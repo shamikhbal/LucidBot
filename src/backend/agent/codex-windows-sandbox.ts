@@ -19,7 +19,7 @@ export const codexWindowsSandboxConfig = Effect.fn("Agent.codexWindowsSandboxCon
   return yield* unelevatedWhenNoSandboxIsReady(agent.workspacePath, client).pipe(
     Effect.catch((failure) =>
       Effect.sync(() => {
-        logger.warn("Codex did not say if its Windows sandbox is ready. OpenBot does not change it.", {
+        logger.warn("Codex did not say if its Windows sandbox is ready. LucidBot does not change it.", {
           message: failure.cause instanceof Error ? failure.cause.message : String(failure.cause),
         });
         return {};
@@ -42,6 +42,6 @@ const unelevatedWhenNoSandboxIsReady = Effect.fn("Agent.unelevatedWhenNoSandboxI
   const mode = getString(getRecord(getRecord(read, "config"), "windows"), "sandbox");
   const unfinishedSetup = readiness === "updateRequired" && mode === "elevated";
   if (mode !== null && !unfinishedSetup) return {};
-  logger.info("Codex has no ready Windows sandbox. OpenBot uses the one that needs no administrator.", { readiness });
+  logger.info("Codex has no ready Windows sandbox. LucidBot uses the one that needs no administrator.", { readiness });
   return { "windows.sandbox": "unelevated" } satisfies CodexWindowsSandboxConfig;
 });

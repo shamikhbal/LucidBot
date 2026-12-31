@@ -250,7 +250,8 @@ try {
     await waitForProvider("the side thread to finish", () => !mailbox.taskBusy(agent.id, missed.taskId));
   }
   const replyPrompts = (await readJsonl<LogEntry>(log)).filter(
-    (entry) => entry.text?.includes("Message from OpenBot teammate Mate") && entry.text.includes("the returned result"),
+    (entry) =>
+      entry.text?.includes("Message from LucidBot teammate Mate") && entry.text.includes("the returned result"),
   );
   const givenWith = (await readJsonl<LogEntry>(log)).filter(
     (entry) => entry.text?.includes("could not start your turn for them") && entry.text.includes("the missed result"),

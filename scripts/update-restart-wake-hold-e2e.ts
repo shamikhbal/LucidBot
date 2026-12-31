@@ -124,7 +124,7 @@ async function main(): Promise<void> {
     holdPid = Number(pidText);
     assert.deepEqual(args, ["-i", "-s", "-t", "420"]);
     const outlivesParent = alive(holdPid);
-    assert.equal(outlivesParent, true, "The wake hold must keep running after OpenBot exits.");
+    assert.equal(outlivesParent, true, "The wake hold must keep running after LucidBot exits.");
     const startedHold = holdPid;
     process.kill(startedHold, "SIGTERM");
     await waitFor(async () => (alive(startedHold) ? null : true), "the hold to stop");

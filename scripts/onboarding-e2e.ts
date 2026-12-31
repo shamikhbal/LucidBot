@@ -44,7 +44,7 @@ const choice = (page: Page, name: string) => page.getByRole("radio", { name, exa
 const select = (page: Page, name: string) => choice(page, name).click();
 const roster = (page: Page) => page.evaluate(() => window.openbot.agent.listAgents());
 async function specialistShapes(page: Page) {
-  const agents = (await roster(page)).filter((agent) => agent.name !== "OpenBot");
+  const agents = (await roster(page)).filter((agent) => agent.name !== "LucidBot");
   return Object.fromEntries(
     agents.map((agent) => [agent.name, bloubAvatarProfile(agent.avatarSeed, agent.avatarHue).shape]),
   );
@@ -100,7 +100,7 @@ const firstQuestion = (page: Page, name?: string) =>
     exact: true,
   });
 const composer = (page: Page) =>
-  page.getByRole("textbox", { name: t("composer.placeholder.message", { name: "OpenBot" }) });
+  page.getByRole("textbox", { name: t("composer.placeholder.message", { name: "LucidBot" }) });
 async function onlyPinned(page: Page, pinned: readonly RailPageName[]) {
   for (const name of pinned) await button(page, t(`app.rail.${name}`)).waitFor();
   const shown: RailPageName[] = [];
@@ -392,7 +392,7 @@ async function checkChat(page: Page, interest: string) {
   await composer(page).waitFor();
   const main = (await roster(page)).find((agent) => agent.setupGuide);
   assert.ok(main?.avatarUrl);
-  assert.equal(main.name, "OpenBot");
+  assert.equal(main.name, "LucidBot");
   assert.equal(main.title, "");
   const state = await setup(page);
   assert.ok(state.completed);
@@ -440,7 +440,7 @@ try {
       assert.equal((await roster(page)).length, 0);
       await failSave(page);
       const created = await roster(page);
-      assert.deepEqual(created.map((item) => item.name).sort(), ["OpenBot", "Penny", "Pixel"]);
+      assert.deepEqual(created.map((item) => item.name).sort(), ["LucidBot", "Penny", "Pixel"]);
       const design = created.find((item) => item.name === "Pixel");
       assert.ok(design);
       const profile = await page.evaluate((id) => window.openbot.agent.readAgentInstructions(id), design.id);
@@ -506,7 +506,7 @@ try {
       await open(page);
       await openSpecialist(page, "Pixel");
       const pixel = (await roster(page)).find((item) => item.name === "Pixel");
-      const other = (await roster(page)).find((item) => !["OpenBot", "Pixel", "Penny"].includes(item.name));
+      const other = (await roster(page)).find((item) => !["LucidBot", "Pixel", "Penny"].includes(item.name));
       assert.ok(pixel && other);
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const moved = await page.evaluateHandle(() => {
@@ -585,7 +585,7 @@ try {
       .check();
     await open(page);
     await checkChat(page, t("onboarding.chat.goals.shop.label"));
-    assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["Cargo", "OpenBot"]);
+    assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["Cargo", "LucidBot"]);
     await choice(page, t("onboarding.chat.phone.install", { platform })).waitFor();
     assert.deepEqual(await pending.evaluate((state) => state.calls), ["codex"]);
   });
@@ -604,7 +604,7 @@ try {
     await ideas.getByRole("checkbox", { name: /Kit/ }).check();
     await open(page);
     await checkChat(page, task);
-    assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["Kit", "OpenBot"]);
+    assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["Kit", "LucidBot"]);
     assert.deepEqual(await pending.evaluate((state) => state.calls), ["codex"]);
   });
 
@@ -620,7 +620,7 @@ try {
     assert.deepEqual(await pending.evaluate((state) => state.calls), ["codex"]);
     assert.deepEqual(
       (await roster(page)).map((item) => item.name),
-      ["OpenBot"],
+      ["LucidBot"],
     );
   });
 
@@ -641,7 +641,7 @@ try {
     assert.deepEqual(await pending.evaluate((state) => state.calls), ["codex", "claude"]);
     await open(page);
     await checkChat(page, t("onboarding.chat.goals.customers.label"));
-    assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["OpenBot", "Pixel"]);
+    assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["LucidBot", "Pixel"]);
   });
 
   await run(
@@ -662,7 +662,7 @@ try {
       await group.getByRole("checkbox", { name: /Relay.*Gmail/ }).check();
       await open(page);
       await checkChat(page, task);
-      assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["Atlas", "Delta", "OpenBot", "Relay"]);
+      assert.deepEqual((await roster(page)).map((item) => item.name).sort(), ["Atlas", "Delta", "LucidBot", "Relay"]);
       assert.deepEqual(await specialistShapes(page), { Atlas: "meduse", Delta: "carre", Relay: "fantome" });
       await weeklyReview(page, topic).waitFor();
       await choice(page, t("onboarding.chat.weekly.once")).waitFor();
@@ -773,7 +773,7 @@ try {
     await ideas.getByRole("checkbox", { name: /Bruno/ }).check();
     await open(page);
     await checkChat(page, t("onboarding.chat.goals.customers.label"));
-    const agents = (await roster(page)).filter((agent) => agent.name !== "OpenBot");
+    const agents = (await roster(page)).filter((agent) => agent.name !== "LucidBot");
     assert.deepEqual(agents.map((agent) => agent.name).toSorted(), ["Bruno", "Tessa"]);
     assert.equal(new Set(Object.values(await specialistShapes(page))).size, 2);
     const tessa = agents.find((agent) => agent.name === "Tessa");
@@ -867,7 +867,7 @@ try {
     await open(page);
     await checkChat(page, task);
     const saved = await roster(page);
-    assert.deepEqual(saved.map((item) => item.name).sort(), ["OpenBot", "Quinn"]);
+    assert.deepEqual(saved.map((item) => item.name).sort(), ["LucidBot", "Quinn"]);
     const tester = saved.find((item) => item.name === "Quinn");
     assert.ok(tester);
     const profile = await page.evaluate((id) => window.openbot.agent.readAgentInstructions(id), tester.id);
@@ -896,7 +896,7 @@ try {
     assert.deepEqual(await calls.jsonValue(), ["claude"]);
     assert.deepEqual(
       (await roster(page)).map((item) => item.name),
-      ["OpenBot"],
+      ["LucidBot"],
     );
   });
 
@@ -1376,7 +1376,7 @@ try {
       await (await uncheckedSuggestions(page)).getByRole("checkbox", { name: /Quill/ }).check();
       await failSave(page);
       const before = await roster(page);
-      assert.deepEqual(before.map((agent) => agent.name).sort(), ["OpenBot", "Quill"]);
+      assert.deepEqual(before.map((agent) => agent.name).sort(), ["LucidBot", "Quill"]);
       await retry(page);
       await checkChat(page, t("onboarding.chat.goals.customers.label"));
       assert.deepEqual(
@@ -1469,7 +1469,7 @@ try {
     assert.deepEqual(await calls.jsonValue(), ["codex"]);
   });
 
-  await run("Hide, restore and move the OpenBot card without a Delete action", "new-workspace", async (page) => {
+  await run("Hide, restore and move the LucidBot card without a Delete action", "new-workspace", async (page) => {
     await page.evaluate((key) => localStorage.setItem(key, "false"), LEFT_PANEL_COLLAPSED_STORAGE_KEY);
     await free(page);
     await interview(page, t("onboarding.chat.goals.shop.label"));
@@ -1541,7 +1541,7 @@ try {
     await row.click({ button: "right" });
     await more();
     await item(t("sidebar.agentMenu.duplicate")).click();
-    const copy = page.locator(".sidebar .agent-row").filter({ hasText: "OpenBot copy" });
+    const copy = page.locator(".sidebar .agent-row").filter({ hasText: "LucidBot copy" });
     await copy.click({ button: "right" });
     await more();
     await remove.waitFor();
@@ -1587,7 +1587,7 @@ try {
 
   await run("Preserve other agents, a namesake, pins, and a custom answer", "first-run-with-agents", async (page) => {
     const before = await roster(page);
-    const first = before.find((agent) => agent.name === "OpenBot");
+    const first = before.find((agent) => agent.name === "LucidBot");
     assert.ok(first);
     await page.evaluate(
       async ({ id, rail, sidebar }) => {
@@ -1846,14 +1846,14 @@ try {
     const agents = await roster(page);
     assert.deepEqual(
       agents.map((agent) => agent.name),
-      ["OpenBot"],
+      ["LucidBot"],
     );
   });
 
   await run("Open an existing server without creating agents", "onboarding", async (page) => {
     const calls = await observeHistory(page);
     const before = await roster(page);
-    await page.getByRole("button", { name: /Open OpenBot team/ }).click();
+    await page.getByRole("button", { name: /Open LucidBot team/ }).click();
     await page.waitForFunction(async () => (await window.openbot.getSetupState()).completed);
     const server = await page.evaluate(async () => (await window.openbot.servers.list()).find((entry) => entry.active));
     assert.equal(server?.kind, "remote");

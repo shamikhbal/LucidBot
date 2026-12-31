@@ -172,7 +172,7 @@ async function check(directory: string) {
     verify(access.access_token === issued[1] && access.expires_in <= 3600, "The token lasts no longer than the grant.");
     verify((await exchange()).status === 400 && issued.length === 2, "A code can issue only one token.");
     await writeFile(join(out, "report.json"), JSON.stringify({ passed: true, checks: report }, null, 2));
-    process.stdout.write(`OpenBot MCP remote · ${report.length} checks passed.\n`);
+    process.stdout.write(`LucidBot MCP remote · ${report.length} checks passed.\n`);
   } finally {
     server.closeAllConnections();
     server.close();

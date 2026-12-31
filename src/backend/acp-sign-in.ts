@@ -234,7 +234,7 @@ export const startAcpAuthentication = Effect.fnUntraced(function* (options: {
               if (logged.state === "failed") return signInFailed(logged.message);
               completedAt ??= performance.now();
               if (performance.now() - completedAt < COMPLETED_ANSWER_WAIT_MS) return;
-              logger.warn("The provider CLI completed a sign-in but did not answer. OpenBot stopped the wait.");
+              logger.warn("The provider CLI completed a sign-in but did not answer. LucidBot stopped the wait.");
               settle(null);
             });
           }, LOG_POLL_MS)
@@ -363,7 +363,7 @@ export const startAcpAuthentication = Effect.fnUntraced(function* (options: {
             terminal: false,
             ...(options.onSignInUrl ? { _meta: { [options.methodId]: true } } : {}),
           },
-          clientInfo: { name: "openbot", title: "OpenBot", version: "0.1.0" },
+          clientInfo: { name: "openbot", title: "LucidBot", version: "0.1.0" },
         },
       });
       return Effect.sync(() => {

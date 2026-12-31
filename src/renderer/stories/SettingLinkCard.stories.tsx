@@ -45,7 +45,7 @@ const meta = {
         title="Read selected text aloud"
         path={["Settings", "Read aloud"]}
         icon={<Volume2 aria-hidden="true" />}
-        note="Open it in the OpenBot app on your computer."
+        note="Open it in the LucidBot app on your computer."
       />
     </main>
   ),

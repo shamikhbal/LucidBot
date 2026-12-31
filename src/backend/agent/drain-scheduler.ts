@@ -1746,7 +1746,7 @@ export class DrainScheduler {
         const adopted = yield* Effect.result(this.#threads.adoptCompactedSession(agent.id, client, threadId, false));
         if (Result.isSuccess(adopted)) threadId = adopted.success ?? threadId;
         else {
-          logger.warn("OpenBot could not switch to the compaction prepared beside the session.", {
+          logger.warn("LucidBot could not switch to the compaction prepared beside the session.", {
             provider: client.provider,
             error: String(adopted.failure.cause),
           });
@@ -2408,7 +2408,7 @@ export class DrainScheduler {
           ) {
             for (const item of batch) yield* this.#mailbox.restoreQueued(item.delivery.id).pipe(toDeliveryStartFailed);
             this.#mailboxSync.emitQueue(delivery.recipientAgentId);
-            logger.warn("OpenBot stopped before the turn was sent. Its messages start after the next start.", {
+            logger.warn("LucidBot stopped before the turn was sent. Its messages start after the next start.", {
               agentId: delivery.recipientAgentId,
               reason: this.#hooks.redactMcp(error instanceof Error ? error.message : String(error)),
             });

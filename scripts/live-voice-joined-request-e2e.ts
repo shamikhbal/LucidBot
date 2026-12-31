@@ -340,7 +340,7 @@ const answer = (m) => { const p = m.params || {};
     case "model/list": return write({ id: m.id, result: { data: [{ model: "gpt-5.5", displayName: "GPT-5.5" }] } });
     case "plugin/list": return write({ id: m.id, result: { marketplaces: [] } });
     case "config/read": return write({ id: m.id, result: config });
-    case "thread/start": case "thread/resume": { const relay = String(p.baseInstructions || "").startsWith("OpenBot sends each request"); const id = m.method === "thread/resume" ? p.threadId : relay ? "relay-" + P : "thread-" + P + "-" + (++threads); if (relay) relayThread = id; return write({ id: m.id, result: { thread: { id, turns: [] } } }); }
+    case "thread/start": case "thread/resume": { const relay = String(p.baseInstructions || "").startsWith("LucidBot sends each request"); const id = m.method === "thread/resume" ? p.threadId : relay ? "relay-" + P : "thread-" + P + "-" + (++threads); if (relay) relayThread = id; return write({ id: m.id, result: { thread: { id, turns: [] } } }); }
     case "thread/realtime/start": write({ id: m.id, result: {} }); return write({ method: "thread/realtime/sdp", params: { threadId: p.threadId, sdp: "answer" } });
     case "thread/turns/list": case "thread/items/list": return write({ id: m.id, result: { data: [], nextCursor: null } });
     case "thread/read": return write({ id: m.id, result: { thread: { id: p.threadId, turns: [] } } });

@@ -191,7 +191,7 @@ function separateFoldersNotice(
     "each as a skill of its own next to the main skill folder (.agents/skills/<folder> and .claude/skills/<folder> while the skill is on)";
   const moved =
     when === "installed"
-      ? `No file is missing. OpenBot installed these folders of skills/ ${place}. Folders: ${names}.`
+      ? `No file is missing. LucidBot installed these folders of skills/ ${place}. Folders: ${names}.`
       : `An install puts these folders of skills/ ${place}. Folders: ${names}.`;
   return {
     notice: `${moved} In the installed SKILL.md, a link to skills/<folder>/ does not work. If the skill has such links, correct them in the source folder and use revise_skill; never edit the installed copy. Link to ../<folder>/, or rename the folder so that its name does not start with "${slug}-": it then stays in the main skill folder.`,
@@ -224,7 +224,7 @@ const withSkillEdits = Effect.fn("SkillTools.withEdits")(function* <A>(input: {
   if (!(cause instanceof Error) || cause.message !== refusal) return yield* first.failure;
   if (!ask)
     return yield* skillEditsFailure(
-      "This skill has local changes, and only the owner can discard them. Do not retry in this turn and do not change the installed files. Tell the user to ask for this in your OpenBot chat, or to open Skills in the agent's settings and select Update or Uninstall there.",
+      "This skill has local changes, and only the owner can discard them. Do not retry in this turn and do not change the installed files. Tell the user to ask for this in your LucidBot chat, or to open Skills in the agent's settings and select Update or Uninstall there.",
     );
   const shown = yield* api.edits(target);
   if (shown.files.length === 0) return yield* first.failure;

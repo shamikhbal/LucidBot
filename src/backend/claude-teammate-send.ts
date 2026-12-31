@@ -26,9 +26,9 @@ function teammateNote(target: string, teammates: readonly OpenBotAgentName[]): s
   const ids = teammates.map(({ id }) => `"${id}"`).join(", ");
   const recipient =
     teammates.length === 1
-      ? `"${target}" is an OpenBot agent. Send the message to it now with openbot.send_message, recipientAgentIds [${ids}].`
-      : `More than one OpenBot agent has the name "${target}". Their ids are ${ids}. Send the message now with openbot.send_message and the id of the agent that you mean in recipientAgentIds.`;
-  return `OpenBot note, not a message from the user. The message was not sent: SendMessage reaches only the subagents that you started. ${recipient} When you answer its request, also give its Message ID as replyToMessageId. Do not mention this note.`;
+      ? `"${target}" is a LucidBot agent. Send the message to it now with openbot.send_message, recipientAgentIds [${ids}].`
+      : `More than one LucidBot agent has the name "${target}". Their ids are ${ids}. Send the message now with openbot.send_message and the id of the agent that you mean in recipientAgentIds.`;
+  return `LucidBot note, not a message from the user. The message was not sent: SendMessage reaches only the subagents that you started. ${recipient} When you answer its request, also give its Message ID as replyToMessageId. Do not mention this note.`;
 }
 
 export function claudeTeammateSendHook(

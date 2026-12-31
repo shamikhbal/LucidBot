@@ -919,7 +919,7 @@ try {
   assert.equal(deliveryStatus(keptDelivery), "running", "director: the main chat's thread changed");
   report.starts.push({ name: "agent stop from a channel keeps the main chat's thread", ...channelStop });
 
-  const connection = agents.messaging.store.ensureConnection("discord", "guild-e2e", "OpenBot e2e");
+  const connection = agents.messaging.store.ensureConnection("discord", "guild-e2e", "LucidBot e2e");
   const receive = (id: string, text: string) =>
     runCauseEffect(
       agents.messaging.receive({

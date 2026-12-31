@@ -871,7 +871,7 @@ export class DelegatedSubagentRunner {
         return yield* new DelegatedSubagentFailed({
           reason: `This agent requires user approval before running write tools. Use role research or review, or pass tools: false.${
             appServers.length > 0
-              ? " To change something in a connected app, use provider codex: OpenBot asks the user before each change."
+              ? " To change something in a connected app, use provider codex: LucidBot asks the user before each change."
               : ""
           }`,
         });
@@ -1379,7 +1379,7 @@ export class DelegatedSubagentRunner {
         }
         client.respondError(req.id, {
           code: -32601,
-          message: "Interactive prompts and OpenBot management tools are unavailable in a delegated subagent.",
+          message: "Interactive prompts and LucidBot management tools are unavailable in a delegated subagent.",
         });
       };
       const notification = (event: AppServerNotification) => {

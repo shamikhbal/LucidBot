@@ -285,7 +285,7 @@ try {
     const result = await step(name, "Separate the artwork.", control);
     try {
       expectSafetyText(result, expected);
-      assert.equal(result.reverts, reverts, `${name}: OpenBot sent ${result.reverts} reverts`);
+      assert.equal(result.reverts, reverts, `${name}: LucidBot sent ${result.reverts} reverts`);
     } catch (error) {
       result.passed = false;
       failures.push(error instanceof Error ? error.message : String(error));
@@ -294,7 +294,7 @@ try {
   const replay = await step("a rejected replay", "Hello.", { block: REJECTED_REPLAY, info: "other", revert: true });
   assert.equal(replay.deliveryStatus, "failed", `${replay.name}: the turn did not fail`);
   assert.ok(!replay.deliveryError?.includes(SAFETY), `${replay.name}: the chat shows ${replay.deliveryError}`);
-  assert.equal(replay.reverts, 0, `${replay.name}: OpenBot removed the message`);
+  assert.equal(replay.reverts, 0, `${replay.name}: LucidBot removed the message`);
   replay.passed = true;
 
   const stopped = { block: UNINTENDED, info: "misalignmentPolicyViolation" };
@@ -314,8 +314,8 @@ try {
     const turnsBefore = requestCount("turn/start");
     const result = await step(name, "Hello.", control);
     expectSafetyText(result, STOPPED_CHAT_COMPACTION);
-    assert.equal(result.reverts, 0, `${name}: OpenBot removed the message`);
-    assert.equal(requestCount("turn/start") - turnsBefore, 1, `${name}: OpenBot sent the message again`);
+    assert.equal(result.reverts, 0, `${name}: LucidBot removed the message`);
+    assert.equal(requestCount("turn/start") - turnsBefore, 1, `${name}: LucidBot sent the message again`);
   }
 
   await writeFile(controlPath, JSON.stringify({}));
@@ -328,7 +328,7 @@ try {
   sideThread.passed = true;
   const sideCompaction = await step("a side thread stopped in a compaction", "Hello.", stoppedCompaction, task.id);
   expectDeliveryText(sideCompaction, STOPPED_SIDE_THREAD_COMPACTION);
-  assert.equal(sideCompaction.reverts, 0, `${sideCompaction.name}: OpenBot removed the message`);
+  assert.equal(sideCompaction.reverts, 0, `${sideCompaction.name}: LucidBot removed the message`);
   sideCompaction.passed = true;
 
   await writeFile(controlPath, JSON.stringify({}));
@@ -343,7 +343,7 @@ try {
   for (const [name, control, reverts] of threadBlocks) {
     const result = await step(name, "Why did it fail?", control, sideTask.id);
     expectDeliveryText(result, BLOCKED.thread);
-    assert.equal(result.reverts, reverts, `${name}: OpenBot sent ${result.reverts} reverts`);
+    assert.equal(result.reverts, reverts, `${name}: LucidBot sent ${result.reverts} reverts`);
     result.passed = true;
   }
   const turnsBefore = requestCount("turn/start");
@@ -354,7 +354,7 @@ try {
     sideTask.id,
   );
   expectDeliveryText(sideBlock, sourceText("error.provider.codexCompactionRefused", { provider: "ChatGPT" }));
-  assert.equal(sideBlock.reverts, 0, `${sideBlock.name}: OpenBot removed the message`);
+  assert.equal(sideBlock.reverts, 0, `${sideBlock.name}: LucidBot removed the message`);
   assert.equal(requestCount("turn/start") - turnsBefore, 2, `${sideBlock.name}: the message did not run twice`);
   sideBlock.passed = true;
 
@@ -384,7 +384,7 @@ try {
   const linkedReverts = requestCount("thread/revert");
   assert.equal((await runCauseEffect(receive("client-message-2"))).status, "queued");
   await waitFor("the linked chat to stop in a compaction", () => errors.includes(STOPPED_LINKED_CHAT_COMPACTION));
-  assert.equal(requestCount("thread/revert"), linkedReverts, "OpenBot removed the message of the linked chat");
+  assert.equal(requestCount("thread/revert"), linkedReverts, "LucidBot removed the message of the linked chat");
 
   await writeFile(controlPath, JSON.stringify({ block: SHORT, revert: true }));
   assert.equal((await runCauseEffect(receive("client-message-3"))).status, "queued");
@@ -485,7 +485,7 @@ try {
       passed: false,
     };
     report.steps.push(result);
-    assert.equal(result.reverts, reverts, `${name}: OpenBot sent ${result.reverts} reverts`);
+    assert.equal(result.reverts, reverts, `${name}: LucidBot sent ${result.reverts} reverts`);
     assert.equal(prompt.includes('"localImage"'), pictures.length > 0, `${name}: wrong pictures in the prompt`);
     result.passed = true;
     return prompt;
@@ -499,7 +499,7 @@ try {
       assert.ok(!prompt.includes(part), `${name}: the prompt contains ${part}`);
     next.passed = true;
   };
-  const REMOVED = "OpenBot took that turn out of this session";
+  const REMOVED = "LucidBot took that turn out of this session";
   const removed = { control: { revert: true }, pictures: [picture], reverts: 1 };
 
   await stopTurn("a stopped picture", "Read HERON.", { ...removed, steered: "Read OSPREY." });
@@ -543,7 +543,7 @@ try {
   const blockedNote = await step("a block of the message with the note", "Hello.", { block: SHORT, revert: true });
   for (const part of [REMOVED, "Read CRANE.", "Read SWAN."])
     assert.ok(lastPrompt().includes(part), `the next message does not name ${part}`);
-  assert.equal(blockedNote.reverts, 0, "OpenBot removed the note from the session");
+  assert.equal(blockedNote.reverts, 0, "LucidBot removed the note from the session");
   blockedNote.passed = true;
 
   const after = await step("the chat continues after that", "Something else.", {});

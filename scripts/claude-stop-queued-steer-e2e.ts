@@ -223,10 +223,10 @@ try {
   report.cliEvents = cliEvents();
   report.steerAnswers = shownTexts(agent.id, threadId).filter((text) => text === STEER_ANSWER).length;
   if (OPENBOT_STOP) {
-    assert.equal(drained.ran, 1, "A stop that OpenBot sends by itself keeps the queued message.");
+    assert.equal(drained.ran, 1, "A stop that LucidBot sends by itself keeps the queued message.");
     assert.ok(
       cliEvents().some((entry) => entry.event === "interrupt" && !entry.cancelQueued),
-      "A stop that OpenBot sends by itself does not cancel queued messages.",
+      "A stop that LucidBot sends by itself does not cancel queued messages.",
     );
     report.passed = true;
   } else {

@@ -512,7 +512,7 @@ try {
   await checkAccountsLater();
   await waitFor("the status after a terminal sign-in", () => row("default")?.message === shared("Work"));
   assert.equal(row("default")?.state, "connected");
-  pass("The status shows after a sign-in in a terminal, when OpenBot reads the account again", row("default"));
+  pass("The status shows after a sign-in in a terminal, when LucidBot reads the account again", row("default"));
 
   await writeFile(join(accountStore.home(expired), "expired"), "");
   await checkedLater(expired);

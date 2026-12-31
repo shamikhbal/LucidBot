@@ -91,7 +91,7 @@ function sharedFolderRead<Answer>(readFolder: (path: string) => Promise<Answer>,
       if (Option.isSome(answered)) return answered.value;
       if (!isStalled(read) || read.reported) continue;
       read.reported = true;
-      logger.warn("An added folder does not answer. OpenBot continues without it.");
+      logger.warn("An added folder does not answer. LucidBot continues without it.");
     }
     return noAnswer;
   });

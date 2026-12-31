@@ -656,8 +656,8 @@ try {
     JSON.stringify((await runCauseEffect(agents.readConversation(recoverer.id))).messages).includes("3 orders."),
   );
   step("lost background work stays open until the turn that recovers it (#11251)", () => {
-    assert.equal(starts().length, processesBefore + 1, "OpenBot starts Claude again once.");
-    assert.equal(gaps, 0, "A linked agent must not start while OpenBot starts Claude again.");
+    assert.equal(starts().length, processesBefore + 1, "LucidBot starts Claude again once.");
+    assert.equal(gaps, 0, "A linked agent must not start while LucidBot starts Claude again.");
     assert.ok(!client.turnsWithOpenWork().includes(workTurn), "The recovered work is no longer open.");
   });
 
@@ -693,7 +693,7 @@ try {
     const created = await runCauseEffect(
       agents.createAgent({
         name,
-        description: "Loses its background work when OpenBot closes its process.",
+        description: "Loses its background work when LucidBot closes its process.",
         avatarSeed: name.toLowerCase().replaceAll(" ", "-"),
         avatarHue: null,
         initialMessage: "Start a background task.",
@@ -736,7 +736,7 @@ try {
   await checkStop("Changed tools", "MCP servers or tools that you can use changed", () =>
     runCauseEffect(agents.refreshAllAgentRuntimes("now")),
   );
-  await checkStop("Provider restart", "OpenBot stopped or restarted Claude Code", () =>
+  await checkStop("Provider restart", "LucidBot stopped or restarted Claude Code", () =>
     runCauseEffect(agents.restartProvider("claude")),
   );
 
@@ -833,7 +833,7 @@ try {
   step("an own turn that an update cuts after the longest wait is in the next message once (#22005)", () => {
     assert.equal(startsAfterCut, startsBeforeCut, "The update starts no turn.");
     assert.equal(toldAfterCut.resume, cutWorker.sessionId, "The next message resumes the same session.");
-    assert.ok(toldAfterCut.line.includes("OpenBot stopped or restarted Claude Code"), toldAfterCut.line);
+    assert.ok(toldAfterCut.line.includes("LucidBot stopped or restarted Claude Code"), toldAfterCut.line);
     assert.ok(toldAfterCut.line.includes(`bg-${cutWorker.pid}`), "The note must name the command.");
     assert.ok(!laterPrompt.line.includes(LOST_WORK), "The note comes only once.");
   });
@@ -988,11 +988,11 @@ try {
   const woken = await runCauseEffect(restarted.service.readConversation(restartAgent.id));
   const afterWake = await send(restarted, restartAgent.id);
   step("a restart wakes the agent once with the work that stopped", () => {
-    assert.ok(wake.line?.includes("OpenBot restarted or was closed"), wake.line);
+    assert.ok(wake.line?.includes("LucidBot restarted or was closed"), wake.line);
     assert.ok(wake.line?.includes(`bg-${restartWorker.pid}`), wake.line);
     assert.match(
       wake.line ?? "",
-      /"OpenBot started this turn after a restart\./,
+      /"LucidBot started this turn after a restart\./,
       "The prompt starts with plain text, or the history import shows the answer again.",
     );
     assert.equal(starts().at(-1)?.resume, restartWorker.sessionId, "The wake resumes the same session.");
@@ -1046,7 +1046,7 @@ try {
   const quietPrompt = await send(quiet, restartAgent.id);
   step("a restart with no stopped work starts no turn", () => {
     assert.equal(promptCount() - beforeQuiet, 1);
-    assert.ok(!quietPrompt.includes("OpenBot note"), quietPrompt);
+    assert.ok(!quietPrompt.includes("LucidBot note"), quietPrompt);
   });
 
   programFolder = quiet.service.listAgents().find(({ id }) => id === restartAgent.id)?.workspacePath ?? "";

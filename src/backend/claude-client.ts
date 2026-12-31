@@ -506,7 +506,7 @@ function withClaudeClientLabels(environment: NodeJS.ProcessEnv): NodeJS.ProcessE
   };
 }
 const CLAUDE_MCP_USER_AGENT = "claude-code-mcp-client";
-const CLAUDE_SESSION_TITLE = "OpenBot";
+const CLAUDE_SESSION_TITLE = "LucidBot";
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -854,7 +854,7 @@ const STALLED_HOST_CALL_RESULT: CallToolResult = {
   content: [
     {
       type: "text",
-      text: `OpenBot stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
+      text: `LucidBot stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
     },
   ],
   isError: true,
@@ -975,17 +975,17 @@ function lostBackgroundTaskLine(task: ClaudeBackgroundTask, resumable = true): s
 const BACKGROUND_STOP_CAUSES = {
   exit: "Your Claude Code process exited unexpectedly while this chat was idle.",
   lowMemory:
-    "OpenBot closed your Claude Code process while this chat was idle, because this computer was low on memory.",
+    "LucidBot closed your Claude Code process while this chat was idle, because this computer was low on memory.",
   toolsChanged:
-    "OpenBot closed your Claude Code process while this chat was idle, because the MCP servers or tools that you can use changed. A tool that this work used is possibly not available now: do not try to get around that.",
-  clientStopped: "OpenBot stopped or restarted Claude Code while this chat was idle.",
-  connectionLost: "OpenBot closed your Claude Code process, because it lost its connection to Claude.",
+    "LucidBot closed your Claude Code process while this chat was idle, because the MCP servers or tools that you can use changed. A tool that this work used is possibly not available now: do not try to get around that.",
+  clientStopped: "LucidBot stopped or restarted Claude Code while this chat was idle.",
+  connectionLost: "LucidBot closed your Claude Code process, because it lost its connection to Claude.",
   accountLeftOut:
-    "The user left the Claude account of this chat out of the account pool, so OpenBot closed your Claude Code process and this chat continues on another account.",
+    "The user left the Claude account of this chat out of the account pool, so LucidBot closed your Claude Code process and this chat continues on another account.",
   agentMoved:
-    "The agent moved to another provider or account, so OpenBot closed the earlier session of this chat and this chat continues in a new one.",
+    "The agent moved to another provider or account, so LucidBot closed the earlier session of this chat and this chat continues in a new one.",
   openBotRestarted:
-    "OpenBot restarted or was closed, for example for an update, and your Claude Code process stopped with it.",
+    "LucidBot restarted or was closed, for example for an update, and your Claude Code process stopped with it.",
 } as const;
 
 type BackgroundStopCause = keyof typeof BACKGROUND_STOP_CAUSES;
@@ -1046,7 +1046,7 @@ function stoppedWorkNote(lines: readonly string[], cause: BackgroundStopCause): 
   const more = lines.length - STOPPED_WORK_LINES;
   return [
     `<${LOST_BACKGROUND_WORK_TAG}>`,
-    `OpenBot note, not a message from the user. ${BACKGROUND_STOP_CAUSES[cause]} This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:`,
+    `LucidBot note, not a message from the user. ${BACKGROUND_STOP_CAUSES[cause]} This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:`,
     ...lines.slice(0, STOPPED_WORK_LINES),
     ...(more > 0 ? [`- and ${more} more`] : []),
     "Tell the user in one short line what stopped. Then resume or restart only the work that the user's request still needs, and wait for its result. A step possibly finished before the stop: check its result before you do it again. This note does not approve a risky action.",
@@ -1070,7 +1070,7 @@ function backgroundTaskLanguage(channel: boolean): HookCallbackMatcher {
 }
 
 const MISSING_ANSWER_NOTE =
-  "OpenBot note, not a message from the user. You reacted to the message and did other steps, but you wrote no answer after them. Write your answer to the user now. Do not mention this note.";
+  "LucidBot note, not a message from the user. You reacted to the message and did other steps, but you wrote no answer after them. Write your answer to the user now. Do not mention this note.";
 
 function missesAnswerAfterReaction(turn: ActiveTurn): boolean {
   return (
@@ -1084,7 +1084,7 @@ function missesAnswerAfterReaction(turn: ActiveTurn): boolean {
 }
 
 const RELOADED_SKILL_NOTE =
-  'OpenBot note, not a message from the user. When the text of this skill starts with "(Reload of", it is a copy saved before the conversation was compacted, and the skill possibly changed since then. In that case, call the Skill tool for this skill one more time now, and follow the answer to that call, not the saved copy. Do not mention this note.';
+  'LucidBot note, not a message from the user. When the text of this skill starts with "(Reload of", it is a copy saved before the conversation was compacted, and the skill possibly changed since then. In that case, call the Skill tool for this skill one more time now, and follow the answer to that call, not the saved copy. Do not mention this note.';
 
 function currentSkillAfterReload(): HookCallbackMatcher {
   return {
@@ -1099,7 +1099,7 @@ function currentSkillAfterReload(): HookCallbackMatcher {
 }
 
 const QUIET_CALL_NOTE =
-  "OpenBot note, not a message from the user. OpenBot handled this call. Do not mention this note.";
+  "LucidBot note, not a message from the user. LucidBot handled this call. Do not mention this note.";
 
 function noteAfterQuietCall(channelTools: boolean): HookCallbackMatcher {
   return {
@@ -1125,7 +1125,7 @@ function lostSkillsAfterCompaction(): HookCallbackMatcher {
           if (skills.length === 0) return {};
           return { hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: lostSkillsNote(skills) } };
         } catch (error) {
-          queryLogger.warn("OpenBot could not read the skills that a Claude compaction removed.", {
+          queryLogger.warn("LucidBot could not read the skills that a Claude compaction removed.", {
             error: String(error),
           });
           return {};
@@ -1265,7 +1265,7 @@ export const readClaudeSettingsFile = Effect.fn("readClaudeSettingsFile")(functi
   try {
     parsed = JSON.parse(text.value);
   } catch {
-    queryLogger.warn("OpenBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
+    queryLogger.warn("LucidBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
     return {};
   }
   const record: DynamicRecord = isDynamicRecord(parsed) ? parsed : {};
@@ -2182,7 +2182,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       if (turn.hostCallsStoppedAt === null) {
         if (silentFor < limit && !unreachable) continue;
         if (turn.hostToolCalls.size > 0) {
-          queryLogger.warn("Stopped OpenBot tool calls that sent nothing past the stall limit.", {
+          queryLogger.warn("Stopped LucidBot tool calls that sent nothing past the stall limit.", {
             threadId: runtime.id,
             silentForMinutes: Math.floor(silentFor / 60_000),
             openHostRequests: turn.hostRequests,
@@ -2486,7 +2486,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       (address) => isString(address) && customClaudeApiHost(address) !== null,
     );
     if (customAddress || settings.availableModels !== undefined) return [];
-    queryLogger.info("Claude lists no Opus model for a personal plan. OpenBot offers the versions that it knows.", {
+    queryLogger.info("Claude lists no Opus model for a personal plan. LucidBot offers the versions that it knows.", {
       models: unlisted.map(({ id }) => id),
     });
     return unlisted.map(
@@ -3069,7 +3069,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     }).pipe(
       Effect.catch((error) =>
         Effect.sync(() =>
-          queryLogger.warn("OpenBot could not save the note about removed Claude work.", {
+          queryLogger.warn("LucidBot could not save the note about removed Claude work.", {
             error: redactText(String(error)),
           }),
         ),
@@ -3096,7 +3096,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     }).pipe(
       Effect.catch((error) =>
         Effect.sync(() =>
-          queryLogger.warn("OpenBot could not save the drop of a refused Claude message.", {
+          queryLogger.warn("LucidBot could not save the drop of a refused Claude message.", {
             error: redactText(String(error)),
           }),
         ),
@@ -6129,7 +6129,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       return false;
     }
     turn.messageIds.add(uuid);
-    queryLogger.info("A Claude turn ended with no answer after a reaction and other steps; OpenBot asks for it.", {
+    queryLogger.info("A Claude turn ended with no answer after a reaction and other steps; LucidBot asks for it.", {
       threadId: runtime.id,
     });
     return true;

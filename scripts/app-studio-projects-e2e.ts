@@ -172,8 +172,8 @@ async function checkBuiltPages(page: Page) {
   });
   await downloading(0.4);
   await server("Local").click();
-  await serverRow(page, "OpenBot team").click();
-  await server("OpenBot team").waitFor();
+  await serverRow(page, "LucidBot team").click();
+  await server("LucidBot team").waitFor();
   const builds = await page.evaluate(() => window.gameBuilds.length);
   await openApp(fox);
   await studio.locator(".studio-tab").getByRole("tab", { name: fox, exact: true, selected: true }).waitFor();
@@ -1397,7 +1397,7 @@ async function checkStudio(page: Page, story: (typeof stories)[number]) {
       await chooseServer(from, to);
       await list.waitFor({ timeout: 40_000 });
     }
-    await switchServer("Local", "OpenBot team");
+    await switchServer("Local", "LucidBot team");
     assert.equal(await gameMenu.count(), 0);
     await openProject(fox);
     await gameMenu.click();
@@ -1421,7 +1421,7 @@ async function checkStudio(page: Page, story: (typeof stories)[number]) {
     await studio.locator(".studio-start").waitFor();
     assert.equal(await app(joinedName).count(), 0);
     report.checks.push("Rename and delete work on a joined server.");
-    await chooseServer("OpenBot team", "Research server");
+    await chooseServer("LucidBot team", "Research server");
     await page.locator(".studio-page").waitFor({ state: "detached" });
     assert.equal(await rail(t("app.rail.gameStudio")).count(), 0);
     await rail(t("app.rail.more")).click();

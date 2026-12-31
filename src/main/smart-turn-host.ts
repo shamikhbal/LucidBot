@@ -68,7 +68,7 @@ export function loadSmartTurn(directory: string) {
       if (cleanup) resources.push(() => koffi.call(address(cleanup), release, pointer));
       return pointer;
     }
-    const env = allocate("CreateEnv", ["int", "str"], [3, "OpenBot"], "ReleaseEnv");
+    const env = allocate("CreateEnv", ["int", "str"], [3, "LucidBot"], "ReleaseEnv");
     check(koffi.call(address("DisableTelemetryEvents"), koffi.proto("void *", ["void *"]), env));
     const options = allocate("CreateSessionOptions", [], [], "ReleaseSessionOptions");
     check(koffi.call(address("SetIntraOpNumThreads"), koffi.proto("void *", ["void *", "int"]), options, 2));

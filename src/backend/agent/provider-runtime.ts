@@ -3056,7 +3056,7 @@ export class ProviderRuntime implements ProviderPort {
     if (!read) {
       const program = this.#updatedProgram(provider);
       if (!program) return;
-      logger.info("A provider program changed, so OpenBot reads its models for an agent.", { provider });
+      logger.info("A provider program changed, so LucidBot reads its models for an agent.", { provider });
       read = yield* this.#readProgramModels(provider, program).pipe(Effect.forkIn(this.#scope));
       this.#programReads.set(provider, read);
     }
@@ -3112,7 +3112,7 @@ export class ProviderRuntime implements ProviderPort {
     yield* this.#startEnded(provider);
     const start = Effect.gen({ self: this }, function* () {
       if (!this.#mayStartPausedForAgent(provider, named)) return;
-      logger.info("An agent asked for a paused provider, so OpenBot starts it again.", { provider });
+      logger.info("An agent asked for a paused provider, so LucidBot starts it again.", { provider });
       this.#agentStartedAt.set(provider, Date.now());
       this.#agentStartEnds.set(provider, Deferred.makeUnsafe<void>());
       yield* this.#startProvider(provider, {
@@ -5592,7 +5592,7 @@ export class ProviderRuntime implements ProviderPort {
       .request(
         "initialize",
         {
-          clientInfo: { name: "openbot", title: "OpenBot", version: "0.1.0" },
+          clientInfo: { name: "openbot", title: "LucidBot", version: "0.1.0" },
           capabilities: { experimentalApi: true, mcpServerOpenaiFormElicitation: true },
         },
         decodeRecordResponse,
@@ -5908,12 +5908,12 @@ export class ProviderRuntime implements ProviderPort {
     keepsReleased = false,
   ): void {
     const hasActiveClient = this.#clients.has(provider) || (keepsReleased && this.#released.has(provider));
-    const fallbackMessage = `OpenBot could not connect ${agentProviderName(provider)}. Try again.`;
+    const fallbackMessage = `LucidBot could not connect ${agentProviderName(provider)}. Try again.`;
     const rawMessage = error instanceof Error ? error.message : String(error);
     const readable =
       matchingSourceKeys(rawMessage).length > 0 ||
       error instanceof ProviderSignInError ||
-      /^(ChatGPT connection|OpenBot)/u.test(rawMessage);
+      /^(ChatGPT connection|LucidBot)/u.test(rawMessage);
     const replacesCrashOutput = rawMessage === sourceText("error.provider.kimiNeedsGit");
     if (isProviderTimeout(error) || !readable || replacesCrashOutput) this.#recordProviderError(provider, error);
     const message = readable ? redactText(rawMessage) : fallbackMessage;
@@ -6690,7 +6690,7 @@ export class ProviderRuntime implements ProviderPort {
       const redacted = this.#redactMcp(raw);
       const message = shortenDiagnostic(redacted);
       if (origin?.duringStop) {
-        stderrLogger.warn("A provider wrote an error while OpenBot stopped it.", {
+        stderrLogger.warn("A provider wrote an error while LucidBot stopped it.", {
           provider: client.provider,
           message,
         });
@@ -7032,7 +7032,7 @@ export class ProviderRuntime implements ProviderPort {
               capabilities: { ...this.#status.capabilities, chat: "unavailable" },
               message: startStopped
                 ? this.#startStoppedMessage(client.provider, error.message)
-                : `${agentProviderName(client.provider)} stopped repeatedly. Restart OpenBot after checking the CLI.`,
+                : `${agentProviderName(client.provider)} stopped repeatedly. Restart LucidBot after checking the CLI.`,
             },
       );
       this.#reportNotBack(client.provider);
@@ -7127,7 +7127,7 @@ export class ProviderRuntime implements ProviderPort {
     if (waitsForUser) this.#startWaitsForUser.add(provider);
     else this.#startWaitsForUser.delete(provider);
     if (failures === START_FAILURE_LIMIT || waitsForUser)
-      logger.warn("OpenBot stopped starting a provider by itself.", { provider, failures, waitsForUser });
+      logger.warn("LucidBot stopped starting a provider by itself.", { provider, failures, waitsForUser });
     return true;
   }
 
@@ -7135,7 +7135,7 @@ export class ProviderRuntime implements ProviderPort {
     this.#startFailures.set(provider, START_FAILURE_LIMIT);
     this.#startWaitsForUser.delete(provider);
     this.#cancelRestart(provider);
-    logger.warn("OpenBot stopped starting a provider by itself.", { provider, waitsForUser: false });
+    logger.warn("LucidBot stopped starting a provider by itself.", { provider, waitsForUser: false });
   }
 
   #cancelRestart(provider: AgentProvider): void {
@@ -7163,7 +7163,7 @@ export class ProviderRuntime implements ProviderPort {
       return false;
     if (cliProvider === "opencode" && !sameMajorVersion(cli.version, installed.version)) {
       logger.warn(
-        "OpenBot's OpenCode did not start, and the installed OpenCode of another major version does not run.",
+        "LucidBot's OpenCode did not start, and the installed OpenCode of another major version does not run.",
         {
           provider,
           version: cli.version,
@@ -7172,7 +7172,7 @@ export class ProviderRuntime implements ProviderPort {
       );
       return false;
     }
-    logger.warn("OpenBot's provider CLI did not start, so the installed CLI runs.", {
+    logger.warn("LucidBot's provider CLI did not start, so the installed CLI runs.", {
       provider,
       version: cli.version,
       installedVersion: installed.version,
@@ -7201,7 +7201,7 @@ export class ProviderRuntime implements ProviderPort {
 
   #fallBackToCopy(provider: AgentProvider, cli: AgentCliInfo | null): boolean {
     if (!cli || !this.#copyCanReplace(provider, cli)) return false;
-    logger.warn("The installed provider CLI did not start, so OpenBot's copy runs.", {
+    logger.warn("The installed provider CLI did not start, so LucidBot's copy runs.", {
       provider,
       installedVersion: cli.version,
       version: this.#unusedCopyVersions.get(provider),
@@ -7912,7 +7912,7 @@ export class ProviderRuntime implements ProviderPort {
       ),
       Effect.catch(() =>
         Effect.sync(() => {
-          logger.warn("Codex did not give its model route. OpenBot reads the ChatGPT usage.");
+          logger.warn("Codex did not give its model route. LucidBot reads the ChatGPT usage.");
           return this.#codexRoutesToOpenai.get(client)?.routesToOpenai ?? true;
         }),
       ),

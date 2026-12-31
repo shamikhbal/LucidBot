@@ -88,7 +88,7 @@ const approvalSchema = {
   properties: {
     approval_choice: {
       type: "string",
-      title: "Allow OpenBot to delete this event?",
+      title: "Allow LucidBot to delete this event?",
       enum: ["ALLOW_ONCE", "DENY_ONCE"],
       enumNames: ["Allow once", "Deny"],
     },
@@ -766,7 +766,7 @@ try {
     assert.equal(sent.length, 1, "no approval call from the proxy");
     assert.deepEqual(meta(sent[0] ?? {})[CAPABILITIES_META], { elicitation: { form: {} }, sampling: {} });
     assert.equal(result(answer).resultType, "input_required", "the provider gets the form");
-    assert.equal(asked.length, askedBefore, "no OpenBot card");
+    assert.equal(asked.length, askedBefore, "no LucidBot card");
     return String(result(answer).resultType);
   });
 

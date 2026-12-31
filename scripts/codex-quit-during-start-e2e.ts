@@ -192,7 +192,7 @@ function startService(database: InstanceType<typeof OpenBotDatabase>) {
   return { service, mailbox };
 }
 
-const QUEUED_TEXT = "Message that starts while OpenBot quits.";
+const QUEUED_TEXT = "Message that starts while LucidBot quits.";
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 writeFileSync(holdPath, "[]");
 const database = new OpenBotDatabase(userData);

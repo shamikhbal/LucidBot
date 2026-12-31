@@ -266,7 +266,7 @@ try {
 
   const windows = await windowsServerEnvironment(directory, server);
   for (const [name, value] of Object.entries(WINDOWS_SYSTEM_VARIABLES)) assert.equal(windows[name], value);
-  assert.ok(!(WINDOWS_PARENT_SECRET in windows), "other variables of OpenBot stay out of the server");
+  assert.ok(!(WINDOWS_PARENT_SECRET in windows), "other variables of LucidBot stay out of the server");
   const windowsConfigured = await windowsServerEnvironment(directory, server, [
     { key: "ProgramData", value: "D:\\ProgramData" },
   ]);

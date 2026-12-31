@@ -11,12 +11,12 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/openbot-hub/openbot.git"
+    "url": "git+https://github.com/shamikhbal/LucidBot.git"
   },
   "bugs": {
-    "url": "https://github.com/openbot-hub/openbot/issues"
+    "url": "https://github.com/shamikhbal/LucidBot/issues"
   },
-  "homepage": "https://github.com/openbot-hub/openbot#readme",
+  "homepage": "https://github.com/shamikhbal/LucidBot#readme",
   "keywords": [
     "ai-agents",
     "bun",

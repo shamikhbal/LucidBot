@@ -294,7 +294,7 @@ try {
       const own = messages.find((message) => message.id === reportId);
       assert.ok(own, `The sent post is missing from the history: ${JSON.stringify(messages)}`);
       assert.equal(own.text, "Daily report: 3 tasks done.");
-      assert.equal(own.author, "OpenBot");
+      assert.equal(own.author, "LucidBot");
       return { messages };
     });
 
@@ -472,7 +472,7 @@ try {
       const movedFile = await refusedPost(MOVED_CHAT, { files: [file] });
       const kicked = await refusedPost(KICKED_CHAT, { text: "Report" });
       for (const error of [moved, movedFile])
-        assert.match(error, /not linked to this OpenBot server now.*select Reconnect/u);
+        assert.match(error, /not linked to this LucidBot server now.*select Reconnect/u);
       assert.match(kicked, /telegram_403/u);
       assert.ok(!kicked.includes("not linked"), kicked);
       return { moved, movedFile, kicked };
@@ -621,7 +621,7 @@ try {
       return { errors };
     });
 
-    await step("filesOf says that OpenBot sent a file, and not that the message has no files", async () => {
+    await step("filesOf says that LucidBot sent a file, and not that the message has no files", async () => {
       const clip = join(root, "clip.mp4");
       writeFileSync(clip, "video");
       const answers: DynamicRecord[] = [];
@@ -637,7 +637,7 @@ try {
         assert.match(String(answer.result.error), /OpenBot sent the message.+Telegram accepted/u);
         answers.push(answer.result);
       }
-      const namesake = { from: { id: 6, is_bot: false, first_name: "OpenBot" }, text: "Files: clip.mp4" };
+      const namesake = { from: { id: 6, is_bot: false, first_name: "LucidBot" }, text: "Files: clip.mp4" };
       await runCauseEffect(messaging.deliver(FILES_CHAT, update(15, namesake)));
       const person = await read({ filesOf: "15" });
       assert.match(String(person.result.error), /has no files/u);
@@ -732,7 +732,7 @@ try {
     await runCauseEffect(messaging.addTelegramOrchestrator({}));
     const chat = { id: Number(TOPICS_CHAT), type: "supergroup", title: "Topics", is_forum: true };
     const ana = { id: 5, is_bot: false, first_name: "Ana" };
-    const bot = { id: Number(BOT), is_bot: true, first_name: "OpenBot" };
+    const bot = { id: Number(BOT), is_bot: true, first_name: "LucidBot" };
     const topic = (id: number, creator: DynamicRecord = ana) => ({
       message_thread_id: id,
       is_topic_message: true,

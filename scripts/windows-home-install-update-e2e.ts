@@ -45,7 +45,7 @@ const workspaceFiles = [
   join("Shared", "report.txt"),
   join("Downloads", "picture.txt"),
 ];
-const appFiles = ["OpenBot.exe", "Uninstall OpenBot.exe", "resources", "locales", "ffmpeg.dll", "resources.pak"];
+const appFiles = ["LucidBot.exe", "Uninstall LucidBot.exe", "resources", "locales", "ffmpeg.dll", "resources.pak"];
 
 interface Registration {
   displayName: string | null;
@@ -214,7 +214,7 @@ function waitForAndStopApp(executable: string): boolean {
   const state = powershell(`
     $limit = (Get-Date).AddMinutes(1)
     while ((Get-Date) -lt $limit) {
-      $running = Get-Process -Name OpenBot -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq '${executable}' }
+      $running = Get-Process -Name LucidBot -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq '${executable}' }
       if ($running) {
         $running | ForEach-Object { taskkill.exe /PID $_.Id /T /F 2>&1 | Out-Null }
         'opened'
@@ -314,7 +314,7 @@ function presentAppFiles(folder: string): string[] {
 async function runEarlierUninstallerAsUpdate(): Promise<number> {
   const copyFolder = await mkdtemp(join(tmpdir(), "openbot-old-uninstaller-"));
   const copy = join(copyFolder, "old-uninstaller.exe");
-  await copyFile(join(homeFolder, "Uninstall OpenBot.exe"), copy);
+  await copyFile(join(homeFolder, "Uninstall LucidBot.exe"), copy);
   try {
     return await runInstaller(copy, `/S /KEEP_APP_DATA /currentuser --updated _?=${homeFolder}`);
   } finally {
@@ -325,14 +325,14 @@ async function runEarlierUninstallerAsUpdate(): Promise<number> {
 async function installEarlierInHomeFolder(): Promise<void> {
   await removeEverything();
   check((await runInstaller(earlierInstaller, `/S /D=${homeFolder}`)) === 0, "The earlier installer failed.");
-  check(existsSync(join(homeFolder, "OpenBot.exe")), "The earlier installer did not install in the home folder.");
+  check(existsSync(join(homeFolder, "LucidBot.exe")), "The earlier installer did not install in the home folder.");
 }
 
 async function normalUpdate(visible = false): Promise<void> {
   const kind = visible ? "visible" : "normal";
   await removeEverything();
   check((await runInstaller(earlierInstaller, "/S")) === 0, "The earlier installer failed.");
-  check(existsSync(join(defaultFolder, "OpenBot.exe")), "The earlier installer did not use the default folder.");
+  check(existsSync(join(defaultFolder, "LucidBot.exe")), "The earlier installer did not use the default folder.");
   await makeWorkspaces({ longPath: false });
   const exitCode = await runInstaller(newInstaller, visible ? "--updated" : "--updated /S");
   const result = {
@@ -344,7 +344,7 @@ async function normalUpdate(visible = false): Promise<void> {
   cases[visible ? "visibleUpdate" : "normalUpdate"] = result;
   check(exitCode === 0, `The ${kind} update exited with ${exitCode}.`);
   check(result.registration.installLocation === defaultFolder, `The ${kind} update moved the installation.`);
-  check(result.appFilesInDefaultFolder.includes("OpenBot.exe"), `The ${kind} update did not install OpenBot.exe.`);
+  check(result.appFilesInDefaultFolder.includes("LucidBot.exe"), `The ${kind} update did not install LucidBot.exe.`);
   check(result.missingWorkspaceFiles.length === 0, `The ${kind} update changed the workspaces.`);
 }
 
@@ -399,7 +399,7 @@ async function fullTemporaryDrive(silent = false): Promise<void> {
       exitCode,
       message,
       temporaryFolder: `${fullDrive}\\`,
-      earlierCopyOpened: waitForAndStopApp(join(defaultFolder, "OpenBot.exe")),
+      earlierCopyOpened: waitForAndStopApp(join(defaultFolder, "LucidBot.exe")),
       registration: registration(),
       appFilesInDefaultFolder: presentAppFiles(defaultFolder),
     };
@@ -437,7 +437,7 @@ async function silentUpdateWithRunningHelper(): Promise<void> {
   const result = {
     exitCode,
     message,
-    earlierCopyOpened: waitForAndStopApp(join(defaultFolder, "OpenBot.exe")),
+    earlierCopyOpened: waitForAndStopApp(join(defaultFolder, "LucidBot.exe")),
     registration: registration(),
     appFilesInDefaultFolder: presentAppFiles(defaultFolder),
   };
@@ -487,7 +487,7 @@ async function temporaryFolderOnOtherDrive(): Promise<void> {
   await rm(otherDriveTemporaryFolder, { recursive: true, force: true });
   check(exitCode === 0, `The update with a temporary folder on another drive exited with ${exitCode}.`);
   check(result.registration.displayName !== earlier.displayName, "The update did not install the new version.");
-  check(result.appFilesInDefaultFolder.includes("OpenBot.exe"), "The update did not install OpenBot.exe.");
+  check(result.appFilesInDefaultFolder.includes("LucidBot.exe"), "The update did not install LucidBot.exe.");
 }
 
 async function earlierUninstallerStops(): Promise<void> {
@@ -519,7 +519,7 @@ async function earlierUninstallerDeletesWorkspaces(): Promise<void> {
 async function newInstallerMovesTheInstallation(visible = false): Promise<void> {
   await installEarlierInHomeFolder();
   const longPathFile = await makeWorkspaces({ longPath: true });
-  setLoginItem(join(homeFolder, "OpenBot.exe"));
+  setLoginItem(join(homeFolder, "LucidBot.exe"));
   const exitCode = await runInstaller(newInstaller, visible ? "--updated" : "--updated /S");
   const result = {
     exitCode,
@@ -532,14 +532,14 @@ async function newInstallerMovesTheInstallation(visible = false): Promise<void> 
   cases[visible ? "visibleUpdateMovesTheInstallation" : "newInstallerMovesTheInstallation"] = result;
   check(exitCode === 0, `The new installer exited with ${exitCode}.`);
   check(result.missingWorkspaceFiles.length === 0, `Workspace files are missing: ${result.missingWorkspaceFiles}`);
-  check(result.appFilesInDefaultFolder.includes("OpenBot.exe"), "The new installer did not use the default folder.");
+  check(result.appFilesInDefaultFolder.includes("LucidBot.exe"), "The new installer did not use the default folder.");
   check(result.appFilesInHomeFolder.length === 0, `App files stay in the home folder: ${result.appFilesInHomeFolder}`);
   check(result.registration.installLocation === defaultFolder, "The registry does not name the default folder.");
   check(
     result.registration.uninstallString?.includes(defaultFolder) === true,
     "The uninstall entry does not name the default folder.",
   );
-  check(result.loginItem === `"${join(defaultFolder, "OpenBot.exe")}"`, "The login item does not name the new copy.");
+  check(result.loginItem === `"${join(defaultFolder, "LucidBot.exe")}"`, "The login item does not name the new copy.");
 }
 
 async function newInstallerRemovesTheCopyAbove(): Promise<void> {
@@ -547,12 +547,12 @@ async function newInstallerRemovesTheCopyAbove(): Promise<void> {
   check((await runInstaller(earlierInstaller, "/S")) === 0, "The earlier installer failed.");
   removeRegistration();
   check((await runInstaller(earlierInstaller, `/S /D=${nestedFolder}`)) === 0, "The earlier installer failed again.");
-  check(existsSync(join(defaultFolder, "OpenBot.exe")), "The earlier copy is not in the folder above.");
-  check(existsSync(join(nestedFolder, "OpenBot.exe")), "The earlier installer did not use the subfolder.");
+  check(existsSync(join(defaultFolder, "LucidBot.exe")), "The earlier copy is not in the folder above.");
+  check(existsSync(join(nestedFolder, "LucidBot.exe")), "The earlier installer did not use the subfolder.");
   await rm(join(defaultFolder, "ffmpeg.dll"));
   const otherFile = join(defaultFolder, "notes.txt");
   await writeFile(otherFile, "not an app file\n");
-  setLoginItem(join(defaultFolder, "OpenBot.exe"));
+  setLoginItem(join(defaultFolder, "LucidBot.exe"));
   const exitCode = await runInstaller(newInstaller, "--updated /S");
   const result = {
     exitCode,
@@ -565,10 +565,10 @@ async function newInstallerRemovesTheCopyAbove(): Promise<void> {
   cases.newInstallerRemovesTheCopyAbove = result;
   check(exitCode === 0, `The new installer exited with ${exitCode}.`);
   check(result.registration.installLocation === nestedFolder, "The registry does not name the subfolder.");
-  check(result.appFilesInNestedFolder.includes("OpenBot.exe"), "The new installer did not update the subfolder.");
+  check(result.appFilesInNestedFolder.includes("LucidBot.exe"), "The new installer did not update the subfolder.");
   check(result.appFilesInDefaultFolder.length === 0, `App files stay above: ${result.appFilesInDefaultFolder}`);
   check(result.otherFileKept, "The new installer deleted a file that is not an app file.");
-  check(result.loginItem === `"${join(nestedFolder, "OpenBot.exe")}"`, "The login item does not name the new copy.");
+  check(result.loginItem === `"${join(nestedFolder, "LucidBot.exe")}"`, "The login item does not name the new copy.");
 }
 
 async function updateRepairsAFolderWithoutBackslash(visible = false): Promise<void> {
@@ -578,7 +578,7 @@ async function updateRepairsAFolderWithoutBackslash(visible = false): Promise<vo
   powershell(`
     $entry = Get-ChildItem ${uninstallKey} | Get-ItemProperty |
       Where-Object { $_.DisplayName -like 'LucidBot*' } | Select-Object -First 1
-    Set-ItemProperty -LiteralPath $entry.PSPath -Name UninstallString -Value '"${damagedFolder}\\Uninstall OpenBot.exe" /currentuser'
+    Set-ItemProperty -LiteralPath $entry.PSPath -Name UninstallString -Value '"${damagedFolder}\\Uninstall LucidBot.exe" /currentuser'
     Set-ItemProperty -LiteralPath "HKCU:\\Software\\$($entry.PSChildName)" -Name InstallLocation -Value '${damagedFolder}'`);
   check(registration().installLocation === damagedFolder, "The registry does not hold the damaged folder.");
   const exitCode = await runInstaller(newInstaller, visible ? "--updated" : "--updated /S", {
@@ -599,7 +599,7 @@ async function updateRepairsAFolderWithoutBackslash(visible = false): Promise<vo
     result.registration.uninstallString?.includes(`${chosenFolder}\\`) === true,
     "The update did not repair the uninstall entry.",
   );
-  check(result.appFilesInChosenFolder.includes("OpenBot.exe"), "The update did not install in the chosen folder.");
+  check(result.appFilesInChosenFolder.includes("LucidBot.exe"), "The update did not install in the chosen folder.");
   check(result.appFilesInNestedFolder.length === 0, "The update installed a second copy in the chosen folder.");
 }
 

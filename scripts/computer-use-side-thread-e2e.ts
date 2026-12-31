@@ -259,7 +259,7 @@ try {
 
   const linked = await startLinkedTask(agent.id, "linked");
   pass(
-    "A task from a linked server gets no Computer Use server and no OpenBot tools",
+    "A task from a linked server gets no Computer Use server and no LucidBot tools",
     linked.servers?.length === 0 && linked.body === null,
     JSON.stringify(linked),
   );

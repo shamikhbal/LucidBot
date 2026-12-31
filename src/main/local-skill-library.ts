@@ -74,7 +74,7 @@ export class LocalSkillLibrary {
           continue;
         }
         const skillId = published[index] ?? "";
-        logger.warn(`OpenBot skipped local skill ${skillId}: its latest revision could not be read.`);
+        logger.warn(`LucidBot skipped local skill ${skillId}: its latest revision could not be read.`);
         const cause = result.failure.cause;
         unreadable.push({ skillId, error: cause instanceof Error ? cause.message : String(cause) });
       }
@@ -285,7 +285,7 @@ export class LocalSkillLibrary {
           ),
         );
         if (Result.isFailure(stored)) {
-          logger.warn(`OpenBot skipped revision ${revision} of local skill ${id}: it could not be read.`);
+          logger.warn(`LucidBot skipped revision ${revision} of local skill ${id}: it could not be read.`);
           continue;
         }
         if (sameSkillFiles(incoming, stored.success)) return revision;
@@ -338,7 +338,7 @@ export class LocalSkillLibrary {
     return Effect.gen({ self: this }, function* () {
       const newest = yield* Effect.result(this.get(id, latest));
       if (Result.isSuccess(newest)) return newest.success;
-      logger.warn(`OpenBot could not read revision ${latest} of local skill ${id}.`);
+      logger.warn(`LucidBot could not read revision ${latest} of local skill ${id}.`);
       const older = (yield* this.revisions(id)).filter((revision) => revision < latest).sort((a, b) => b - a);
       for (const revision of older) {
         const readable = yield* Effect.result(this.get(id, revision));

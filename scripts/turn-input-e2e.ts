@@ -80,7 +80,7 @@ function turnInputs(method: "turn/start" | "turn/steer"): TurnStart[] {
     if (!isRecord(entry) || getString(entry, "method") !== method || !isRecord(entry.params)) return [];
     const threadId = getString(entry.params, "threadId");
     const input = Array.isArray(entry.params.input) ? entry.params.input : [];
-    assert.ok(!("openBotLocalTime" in entry.params), "Codex got an OpenBot-only field");
+    assert.ok(!("openBotLocalTime" in entry.params), "Codex got a LucidBot-only field");
     const texts = input.flatMap((item) => (isRecord(item) && getString(item, "text")) || []);
     const localTime = texts.find((text) => text.startsWith(LOCAL_TIME_BLOCK)) ?? null;
     const text = texts.filter((text) => text !== localTime).join("\n");

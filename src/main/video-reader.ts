@@ -64,7 +64,7 @@ export const DECODER_SCRIPT = `window.openbotVideo = {
       video.preload = "auto";
       await new Promise((resolve, reject) => {
         video.onloadeddata = resolve;
-        video.onerror = () => reject(new Error("OpenBot cannot decode the picture of this video."));
+        video.onerror = () => reject(new Error("LucidBot cannot decode the picture of this video."));
         video.src = source;
       });
       const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : knownDuration;
@@ -140,12 +140,12 @@ function ytDlpReason(error: unknown): string {
     .split(/\r?\n/u)
     .reverse()
     .find((entry) => entry.startsWith("ERROR:"));
-  if (!line) return "OpenBot could not get the video from this link.";
+  if (!line) return "LucidBot could not get the video from this link.";
   if (YOUTUBE_BOT_CHECK.test(line)) {
     return "YouTube does not let this computer download its videos: it asks for a sign-in to show that this is not a bot. This often happens on a server. Open the video page with openbot_browser to read it.";
   }
   const message = line.replace(/^ERROR:\s*(\[[^\]]*\]\s*)?([^:\s]+:\s+)?/u, "").trim();
-  return `OpenBot could not get the video: ${message}`;
+  return `LucidBot could not get the video: ${message}`;
 }
 
 const Info = Schema.Record(Schema.String, Schema.Unknown);
@@ -368,7 +368,7 @@ export class VideoReader implements VideoReaderHost {
       Effect.acquireUseRelease(
         Effect.tryPromise({
           try: () => mkdtemp(join(tmpdir(), "openbot-video-")),
-          catch: () => failure("OpenBot could not make a temporary folder for the video."),
+          catch: () => failure("LucidBot could not make a temporary folder for the video."),
         }),
         (directory) => this.#readInto(directory, request),
         (directory) => Effect.promise(() => rm(directory, { recursive: true, force: true }).catch(() => undefined)),
@@ -414,13 +414,13 @@ export class VideoReader implements VideoReaderHost {
     const readInfo = (args: string[]) => run([...args, "--dump-single-json", "--", request.url], INFO_TIMEOUT_MS);
     const { stdout } = yield* readInfo(["--write-subs"]).pipe(Effect.catchTag("VideoReadFailed", () => readInfo([])));
     const decodedInfo = decodeInfo(stdout);
-    if (Option.isNone(decodedInfo)) return yield* failure("OpenBot could not read the details of the video.");
+    if (Option.isNone(decodedInfo)) return yield* failure("LucidBot could not read the details of the video.");
     const info = decodedInfo.value;
     if (info._type === "playlist") return yield* failure("This link is a list of videos. Give the link of one video.");
     const infoPath = join(directory, "info.json");
     yield* Effect.tryPromise({
       try: () => writeFile(infoPath, stdout, { mode: 0o600 }),
-      catch: () => failure("OpenBot could not save the details of the video."),
+      catch: () => failure("LucidBot could not save the details of the video."),
     });
     const captions = yield* this.#captions(run, info, infoPath, directory);
     const decoded: Decoded = !captions
@@ -479,7 +479,7 @@ export class VideoReader implements VideoReaderHost {
     );
     const files = yield* Effect.tryPromise({
       try: () => readdir(directory),
-      catch: () => failure("OpenBot could not find the downloaded video."),
+      catch: () => failure("LucidBot could not find the downloaded video."),
     });
     const fileOf = (prefix: string) => {
       const name = files.find((file) => file.startsWith(prefix));
@@ -532,7 +532,7 @@ export class VideoReader implements VideoReaderHost {
 
   readonly #ytDlp = Effect.fn("VideoReader.ytDlp")(function* (this: VideoReader) {
     const { target, runtimeDirectory } = this.#options;
-    if (!target) return yield* failure("OpenBot cannot read videos on this computer.");
+    if (!target) return yield* failure("LucidBot cannot read videos on this computer.");
     const release = YT_DLP_RELEASES[target];
     const folder = join(runtimeDirectory, YT_DLP_VERSION);
     const executable = join(folder, target === "win32-x64" ? "yt-dlp.exe" : "yt-dlp");
@@ -544,7 +544,7 @@ export class VideoReader implements VideoReaderHost {
     logger.info(`Installing yt-dlp ${YT_DLP_VERSION} for video reading.`);
     const staging = join(folder, `.download-${randomBytes(8).toString("hex")}`);
     const unavailable =
-      "OpenBot could not download its video tool from github.com. Make sure that this computer can open github.com, then try again.";
+      "LucidBot could not download its video tool from github.com. Make sure that this computer can open github.com, then try again.";
     return yield* Effect.tryPromise({
       try: async (signal) => {
         await mkdir(folder, { recursive: true });
@@ -589,7 +589,7 @@ export class VideoReader implements VideoReaderHost {
       .use(files, (contents, origin) => this.#decodeIn(contents, origin, media, frameCount, knownDuration))
       .pipe(
         Effect.catchTag("VideoDecoderFailed", () =>
-          Effect.fail(failure("OpenBot could not open a window to decode the video.")),
+          Effect.fail(failure("LucidBot could not open a window to decode the video.")),
         ),
       );
   });
@@ -620,9 +620,9 @@ export class VideoReader implements VideoReaderHost {
       );
     yield* Effect.tryPromise({
       try: () => contents.loadURL(`${origin}/page`),
-      catch: () => failure("OpenBot could not open its video decoder."),
+      catch: () => failure("LucidBot could not open its video decoder."),
     });
-    yield* script(DECODER_SCRIPT, decodeTrue, "OpenBot could not open its video decoder.");
+    yield* script(DECODER_SCRIPT, decodeTrue, "LucidBot could not open its video decoder.");
 
     let duration = knownDuration;
     let frames: VideoReading["frames"] = [];
@@ -631,7 +631,7 @@ export class VideoReader implements VideoReaderHost {
       const result = yield* script(
         `openbotVideo.frames(${JSON.stringify(`${origin}/video`)}, ${frameCount}, ${knownDuration ?? 0}, ${FRAME_LONG_SIDE})`,
         decodeFramesResult,
-        "OpenBot cannot decode the picture of this video.",
+        "LucidBot cannot decode the picture of this video.",
       ).pipe(Effect.catchTag("VideoReadFailed", (error) => Effect.succeed(error)));
       if (result instanceof VideoReadFailed) framesNote = result.reason;
       else {
@@ -648,14 +648,14 @@ export class VideoReader implements VideoReaderHost {
       const decoded = yield* script(
         `openbotVideo.sound(${JSON.stringify(`${origin}/audio`)}, ${SAMPLE_RATE}, ${MAX_TRANSCRIPT_SECONDS})`,
         decodeNumber,
-        "OpenBot cannot decode the sound of this video.",
+        "LucidBot cannot decode the sound of this video.",
       ).pipe(Effect.catchTag("VideoReadFailed", (error) => Effect.succeed(error)));
       if (decoded instanceof VideoReadFailed) transcriptNote = decoded.reason;
       const samples = decoded instanceof VideoReadFailed ? 0 : decoded;
       if (samples === 0 && (knownDuration ?? 0) > MAX_DECODE_SECONDS)
         transcriptNote =
-          "The video is too long for OpenBot to decode its sound, and OpenBot found no captions for it. The video page can show a transcript.";
-      if (samples === 0 && !transcriptNote) transcriptNote = "The video has no sound that OpenBot can decode.";
+          "The video is too long for LucidBot to decode its sound, and LucidBot found no captions for it. The video page can show a transcript.";
+      if (samples === 0 && !transcriptNote) transcriptNote = "The video has no sound that LucidBot can decode.";
       if (samples > 0) duration ??= samples / SAMPLE_RATE;
       const heard = Math.min(samples, MAX_TRANSCRIPT_SECONDS * SAMPLE_RATE);
       const partLength = TRANSCRIPT_PART_SECONDS * SAMPLE_RATE;
@@ -664,7 +664,7 @@ export class VideoReader implements VideoReaderHost {
         const encoded = yield* script(
           `openbotVideo.part(${start}, ${partLength})`,
           decodeString,
-          "OpenBot cannot decode the sound of this video.",
+          "LucidBot cannot decode the sound of this video.",
         ).pipe(Effect.catchTag("VideoReadFailed", (error) => Effect.succeed(error)));
         if (encoded instanceof VideoReadFailed) {
           transcriptNote = encoded.reason;

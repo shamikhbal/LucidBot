@@ -116,7 +116,7 @@ describe("Vault secret redaction", () => {
     expect(upgraded.reveal({ id: "l1", field: "password" })).toBe("vault-login-secret-2");
   });
 
-  it("keeps a password in text until OpenBot fills it, also after an import and a new load", async () => {
+  it("keeps a password in text until LucidBot fills it, also after an import and a new load", async () => {
     const vault = service();
     await Effect.runPromise(vault.load());
     await Effect.runPromise(vault.save({ ...LOGIN, password: "sunflower" }));
@@ -169,7 +169,7 @@ describe("Vault secret redaction", () => {
     expect(redactText("typed vault-login-secret-3")).toBe("typed vault-login-secret-3");
   });
 
-  it("redacts a password that OpenBot typed in a page and saved", async () => {
+  it("redacts a password that LucidBot typed in a page and saved", async () => {
     const vault = service();
     await Effect.runPromise(vault.load());
     await Effect.runPromise(

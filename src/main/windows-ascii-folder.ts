@@ -20,14 +20,14 @@ async function linkedFolder(folder: string): Promise<string> {
     if (saved && isSameFile(saved, folder)) return saved;
     if (!isAscii(windowsProgramData())) throw new Error("The ProgramData path is not ASCII.");
     const link = await makePrivateWindowsLink({
-      folderPrefix: "OpenBot-remote-desktop-",
+      folderPrefix: "LucidBot-remote-desktop-",
       name: "state",
       create: (target) => symlink(folder, target, "junction"),
     });
     folderLinks.set(folder, link);
     return link;
   } catch (error) {
-    logger.warn("OpenBot could not link the remote desktop folder to an ASCII path, so Sunshine may not start.", {
+    logger.warn("LucidBot could not link the remote desktop folder to an ASCII path, so Sunshine may not start.", {
       code: error instanceof Error && "code" in error ? String(error.code) : null,
     });
     return folder;

@@ -195,7 +195,7 @@ const OPENROUTER_NO_MATCH_REASON =
   "OpenRouter lists only the models that are in Pi's model catalog and that the key's account on openrouter.ai allows. A model that is new on OpenRouter shows only after Pi adds it to its catalog, often after a few days; a change on openrouter.ai does not add it sooner. The privacy, provider and guardrail settings of the account on openrouter.ai can also hide a model; the user changes them on openrouter.ai. To use a missing model now, the user adds it with Add custom provider in the Providers settings, with the base URL https://openrouter.ai/api/v1, the OpenRouter key and the model ID.";
 
 const ACCOUNTS_NOTE =
-  "The provider's own list is the list of the default account. The models of another account are only the models that this list does not have. That account can also have the models of the provider's own list, but not its missingModels. modelsNotRead: OpenBot has no model list of the account yet.";
+  "The provider's own list is the list of the default account. The models of another account are only the models that this list does not have. That account can also have the models of the provider's own list, but not its missingModels. modelsNotRead: LucidBot has no model list of the account yet.";
 
 export interface ListModelsRequest {
   provider?: AgentProvider | undefined;
@@ -653,7 +653,7 @@ export function skippedBackupsNote(agent: Pick<AgentSummary, "access" | "backupM
   if (skipped.length === 0) return null;
   const otherWay =
     skipped.length === order.length ? " To keep Workspace only, add a backup model from Claude or ChatGPT." : "";
-  return `This agent has Workspace only. On this computer, these backup models do not work with Workspace only, so OpenBot skips them: ${skipped.map(namedChoice).join(", ")}. Tell the user. To use them, the user must change Permissions to Full access in the agent settings; an agent cannot do that.${otherWay}`;
+  return `This agent has Workspace only. On this computer, these backup models do not work with Workspace only, so LucidBot skips them: ${skipped.map(namedChoice).join(", ")}. Tell the user. To use them, the user must change Permissions to Full access in the agent settings; an agent cannot do that.${otherWay}`;
 }
 
 export function ownBackupNote(own: AgentModelChoice, returnsToOwn: boolean): string {

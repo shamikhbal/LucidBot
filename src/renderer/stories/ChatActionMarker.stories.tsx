@@ -12,7 +12,7 @@ import { groupRoutineRunMarkers } from "../src/features/conversation/routine-run
 const agents: AgentProfile[] = [
   agent("research", "Research"),
   agent("sales", "Sales"),
-  agent("social", "OpenBot SM manager for very long names"),
+  agent("social", "LucidBot SM manager for very long names"),
 ];
 const onSelectAgent = fn();
 const onOpenRoutine = fn();
@@ -132,7 +132,7 @@ export const AllStates: Story = {
             action: "resume",
             provider: "claude",
             routineId: "routine",
-            text: "OpenBot paused the routine “Morning report” because its runs kept failing.",
+            text: "LucidBot paused the routine “Morning report” because its runs kept failing.",
             timestamp,
           }}
           agents={agents}

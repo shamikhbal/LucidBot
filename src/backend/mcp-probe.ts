@@ -1577,7 +1577,7 @@ class McpToolListUnreadable extends Error {
 
 function unreadableToolList(failure: McpProbeFailure): McpProbeFailure {
   if (!(failure.cause instanceof z.core.$ZodError)) return failure;
-  logger.warn("An MCP server gave no tool list that OpenBot can read.", {
+  logger.warn("An MCP server gave no tool list that LucidBot can read.", {
     message: failure.cause.message.slice(0, 500),
   });
   return new McpProbeFailure({ cause: new McpToolListUnreadable() });
@@ -1743,7 +1743,7 @@ export function networkFailureCode(error: unknown): string | null {
 export const GITHUB_TOOL_SERVER_NETWORK_FAILURE = "github_network_unreachable";
 
 export const GITHUB_TOOL_SERVER_UNREACHABLE =
-  "The computer that runs OpenBot cannot reach the GitHub tool server (api.githubcopilot.com), so the GitHub " +
+  "The computer that runs LucidBot cannot reach the GitHub tool server (api.githubcopilot.com), so the GitHub " +
   "tools cannot run now. This is a different address from github.com and api.github.com, so those can still " +
   "work. Tell the user to check the internet connection of that computer, and to make sure that a VPN, a proxy, " +
   "a firewall or a DNS filter there does not block api.githubcopilot.com. Then try again. Do not try another " +

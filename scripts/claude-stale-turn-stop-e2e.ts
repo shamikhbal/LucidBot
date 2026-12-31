@@ -381,7 +381,7 @@ try {
     () => lostTurnEvents.dropped.includes("turn/completed"),
     2,
   );
-  assert.deepEqual(report.startRecorded.droppedEvents, ["turn/completed"], "OpenBot got the start of the turn.");
+  assert.deepEqual(report.startRecorded.droppedEvents, ["turn/completed"], "LucidBot got the start of the turn.");
   assert.notEqual(
     report.startRecorded.afterStop.activeTurnId,
     report.startRecorded.turnId,

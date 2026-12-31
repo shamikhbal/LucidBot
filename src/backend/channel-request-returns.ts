@@ -260,7 +260,7 @@ function joinedText(joined: ChannelMessage, channelId: string, channelName: stri
   return [
     returnOrigin(channelId, channelName),
     "Status: joined to other work",
-    `Result: OpenBot note, not written by this member: the channel added your request to the open work that ${joined.author.name} asked for. The result of that work goes to ${joined.author.name}, not here.`,
+    `Result: LucidBot note, not written by this member: the channel added your request to the open work that ${joined.author.name} asked for. The result of that work goes to ${joined.author.name}, not here.`,
     "Next: Do not wait for a result and do not send the request again. The result also shows in the channel.",
   ].join("\n");
 }
@@ -279,20 +279,20 @@ function returnText(task: ChannelTask, channelId: string, channelName: string, a
     return [
       origin,
       "Status: paused",
-      `Result: OpenBot note, not written by this member: the channel task stopped before it finished. ${reason}`.trim(),
+      `Result: LucidBot note, not written by this member: the channel task stopped before it finished. ${reason}`.trim(),
       continueNext,
     ].join("\n");
   if (task.state === "failed")
     return [
       origin,
       "Status: blocked",
-      `Result: OpenBot note, not written by this member: the channel task failed before it finished. ${reason}`.trim(),
+      `Result: LucidBot note, not written by this member: the channel task failed before it finished. ${reason}`.trim(),
       continueNext,
     ].join("\n");
   return [
     origin,
     "Status: blocked",
-    `Result: OpenBot note, not written by this member: the channel task was cancelled before it finished. ${reason}`.trim(),
+    `Result: LucidBot note, not written by this member: the channel task was cancelled before it finished. ${reason}`.trim(),
     "Unblock: Read the channel, then send the request again if you still need the result.",
   ].join("\n");
 }

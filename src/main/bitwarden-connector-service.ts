@@ -587,7 +587,7 @@ export class BitwardenConnectorService implements PasswordVault {
       try: () => decodeFolders(JSON.parse(output)),
       catch: failure,
     });
-    const shared = folders.filter((folder) => folder.name === "Shared with OpenBot");
+    const shared = folders.filter((folder) => folder.name === "Shared with LucidBot");
     if (shared.length !== 1 || !shared[0]?.id)
       return yield* new PasswordVaultError({ cause: new Error(sourceText("error.connector.bitwardenFolderMissing")) });
     session.folderId = shared[0].id;

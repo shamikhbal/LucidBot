@@ -201,7 +201,7 @@ const answerToolSchema = z
 export const WORKFLOW_ANSWER_TOOL_DEFINITION = {
   name: WORKFLOW_ANSWER_TOOL,
   description:
-    "Only in a workflow step that asks for answer fields: give them as one JSON object. OpenBot checks them at once and tells you what to correct; then call it again. The last answer that fits is the result of the step.",
+    "Only in a workflow step that asks for answer fields: give them as one JSON object. LucidBot checks them at once and tells you what to correct; then call it again. The last answer that fits is the result of the step.",
   shape: answerToolSchema.shape,
 } as const;
 
@@ -220,7 +220,7 @@ export const handleWorkflowAnswerTool = Effect.fn("WorkflowTools.answer")(functi
     case "saved":
       return openBotToolResult({
         status: "saved",
-        note: "OpenBot keeps this answer as the result of the step. Finish your turn.",
+        note: "LucidBot keeps this answer as the result of the step. Finish your turn.",
       });
     case "problems":
       return openBotToolFailure(result.text);
@@ -1028,13 +1028,13 @@ function newGitHubRepositories(before: WorkflowGraph, after: WorkflowGraph): str
 function gitHubAccessNotes(access: WorkflowGitHubAccess | null): string[] {
   if (!access) return [];
   const press = (button: string) =>
-    `tell the user to open this workflow in OpenBot on a computer, select the GitHub trigger and click ${button}.`;
+    `tell the user to open this workflow in LucidBot on a computer, select the GitHub trigger and click ${button}.`;
   if (!access.connected)
     return [`GitHub is not connected, so the GitHub trigger does not start runs: ${press("Connect GitHub")}`];
   const notes: string[] = [];
   if (access.missing.length > 0)
     notes.push(
-      `OpenBot cannot see ${access.missing.join(", ")} on GitHub, so events there do not start runs. Check the owner and the name. When they are correct, ${press("Choose repositories")}`,
+      `LucidBot cannot see ${access.missing.join(", ")} on GitHub, so events there do not start runs. Check the owner and the name. When they are correct, ${press("Choose repositories")}`,
     );
   if (access.eventsOff.length > 0)
     notes.push(
@@ -1132,7 +1132,7 @@ export interface WorkflowEditApproval {
 
 const EDIT_DECLINED = "The user did not approve these changes, so nothing was saved. Do not try again unless they ask.";
 const EDIT_OUTDATED =
-  "The workflow changed while the card waited for an answer, so nothing was saved. Read the workflow and call edit_workflow again with the changes that still fit: OpenBot shows a new card.";
+  "The workflow changed while the card waited for an answer, so nothing was saved. Read the workflow and call edit_workflow again with the changes that still fit: LucidBot shows a new card.";
 const EDIT_WITHOUT_CHANGE = "This edit changes nothing in the workflow, so nothing was saved.";
 const EDIT_NEEDS_CARD =
   "In this turn, edit_workflow shows the owner a card with the exact changes and an Approve button. First write your full report as a chat message, because the card waits below it. Then call edit_workflow once with all changes. Do not ask for approval in chat or with ask_ui.";
@@ -1140,7 +1140,7 @@ const EDIT_TOO_LARGE =
   "These changes are too long for one approval card, so nothing was saved. Make them in smaller edit_workflow calls.";
 
 const RUN_REPORT_FOLLOWS =
-  "OpenBot starts a new turn for you when this run ends. Do not poll it. Do what does not need its result, tell the user that the workflow runs, and end your turn. Do the steps that need its result in the new turn.";
+  "LucidBot starts a new turn for you when this run ends. Do not poll it. Do what does not need its result, tell the user that the workflow runs, and end your turn. Do the steps that need its result in the new turn.";
 
 export const handleWorkflowTool = Effect.fn("WorkflowTools.handle")(function* (
   tool: string,

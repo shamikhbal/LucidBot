@@ -487,7 +487,7 @@ function glowFrame(
 
 function decodePngDataUrl(value: unknown): Buffer {
   if (typeof value !== "string" || !value.startsWith(PNG_DATA_URL_PREFIX)) {
-    throw new Error("OpenBot could not render the agent avatar.");
+    throw new Error("LucidBot could not render the agent avatar.");
   }
   return Buffer.from(value.slice(PNG_DATA_URL_PREFIX.length), "base64");
 }

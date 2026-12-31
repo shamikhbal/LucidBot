@@ -669,7 +669,7 @@ export class MailboxStore {
         this.#state = normalized.state;
         for (const row of persisted.skippedRows) if (row.kind === "draft" && row.id) skippedDraftIds.push(row.id);
         if (persisted.skippedRows.length > 0) {
-          logger.warn("Stored mailbox rows that OpenBot cannot read were left out.", {
+          logger.warn("Stored mailbox rows that LucidBot cannot read were left out.", {
             skippedRows: persisted.skippedRows,
           });
         } else if (persisted.changed || normalized.changed) {
@@ -4698,7 +4698,7 @@ export class MailboxStore {
       !stoppedByUser &&
       !steered &&
       (answered
-        ? unfinishedLaterTurnNote(outcome === "failed" ? reason : "OpenBot or its provider restarted.")
+        ? unfinishedLaterTurnNote(outcome === "failed" ? reason : "LucidBot or its provider restarted.")
         : sentMessage && stoppedAfterMessageNote(outcome === "failed" ? reason : null));
     const workEvidence = outcome === "failed" && evidence && evidence.lines.length > 0 ? evidence : null;
     yield* this.enqueue({
@@ -4711,14 +4711,14 @@ export class MailboxStore {
           : [
               "Status: blocked",
               workEvidence
-                ? `Result: OpenBot note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
+                ? `Result: LucidBot note, not written by this teammate: the teammate's turn failed after it did work, before the teammate sent a result. Part of the work can be done. ${reason}`
                 : outcome === "failed"
-                  ? `Result: OpenBot note, not written by this teammate: the request failed before the teammate answered. ${reason}`
+                  ? `Result: LucidBot note, not written by this teammate: the request failed before the teammate answered. ${reason}`
                   : stoppedByUser
-                    ? "Result: OpenBot note, not written by this teammate: the user selected Stop for this work, so the user knows that it did not finish. Part of the work can be done."
+                    ? "Result: LucidBot note, not written by this teammate: the user selected Stop for this work, so the user knows that it did not finish. Part of the work can be done."
                     : steered
-                      ? "Result: OpenBot note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
-                      : "Result: OpenBot note, not written by this teammate: the teammate's turn stopped when OpenBot or its provider restarted, before the teammate answered. Part of the work can be done.",
+                      ? "Result: LucidBot note, not written by this teammate: the request went into a running turn of the teammate, and that turn ended before the teammate answered."
+                      : "Result: LucidBot note, not written by this teammate: the teammate's turn stopped when LucidBot or its provider restarted, before the teammate answered. Part of the work can be done.",
               `Evidence: ${workEvidence ? workEvidence.lines.join(" ") : "none"}`,
               workEvidence
                 ? `Unblock: ${workEvidence.unblock}`
@@ -7830,7 +7830,7 @@ function hasStartedTurn({ turnId, resumeAfterUsageLimit, planContinuation }: Sto
 function unfinishedLaterTurnNote(reason: string): string {
   return [
     "Status: partial",
-    `Result: OpenBot note, not written by this teammate: the teammate sent you an earlier message for this request. Its later turn for the same request did not finish. ${reason}`,
+    `Result: LucidBot note, not written by this teammate: the teammate sent you an earlier message for this request. Its later turn for the same request did not finish. ${reason}`,
     "Evidence: none",
     "Unblock: If the earlier message does not have the result that you need, ask the teammate for it. Do not send the whole request again.",
   ].join("\n");
@@ -7839,7 +7839,7 @@ function unfinishedLaterTurnNote(reason: string): string {
 function stoppedAfterMessageNote(cause: string | null): string {
   return [
     "Status: partial",
-    `Result: OpenBot note, not written by this teammate: the teammate sent you a message in the same turn as this request, then its turn stopped before it finished. That message can have the result.${cause === null ? "" : ` Cause of the stop: ${cause}`}`,
+    `Result: LucidBot note, not written by this teammate: the teammate sent you a message in the same turn as this request, then its turn stopped before it finished. That message can have the result.${cause === null ? "" : ` Cause of the stop: ${cause}`}`,
     "Evidence: none",
     `Unblock: Read that message first. If it does not have the result that you need, ask the teammate for the rest. Do not send the whole request again${cause === null ? "" : ", also when the cause says so"}.`,
   ].join("\n");
@@ -7848,7 +7848,7 @@ function stoppedAfterMessageNote(cause: string | null): string {
 function limitWaitNote(request: StoredMessage, { teammateName, providerName, endsAt }: LimitWait): string {
   const reset = endsAt === null ? "" : ` at ${new Date(endsAt).toISOString()}`;
   return [
-    `OpenBot note, not written by this teammate: ${teammateName}'s model on ${providerName} reached its usage limit, so your message ${request.id} waits and its work is not finished.`,
+    `LucidBot note, not written by this teammate: ${teammateName}'s model on ${providerName} reached its usage limit, so your message ${request.id} waits and its work is not finished.`,
     `The work continues by itself when the limit resets${reset}, or when ${teammateName} moves to another account or model.${request.expectsReply === false ? "" : " The result then comes to you."}`,
     `Tell the user that this work waits and why. They can choose another model for ${teammateName}. ${LIMIT_WAIT_NOTE_END}`,
   ].join("\n");
@@ -7859,8 +7859,8 @@ function failedHandoffNote(reason: string, temporary: boolean, started: boolean,
   return [
     "Status: blocked",
     started
-      ? `Result: OpenBot note, not written by this teammate: the teammate's turn for your message failed before it finished. Part of the work can be done. ${reason}`
-      : `Result: OpenBot note, not written by this teammate: your message did not run, so the teammate did not act on it. ${reason}`,
+      ? `Result: LucidBot note, not written by this teammate: the teammate's turn for your message failed before it finished. Part of the work can be done. ${reason}`
+      : `Result: LucidBot note, not written by this teammate: your message did not run, so the teammate did not act on it. ${reason}`,
     "Evidence: none",
     blocked
       ? BLOCKED_REQUEST_UNBLOCK

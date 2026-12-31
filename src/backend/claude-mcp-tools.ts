@@ -72,7 +72,7 @@ export const claudeHasMcpServerRules = Effect.fn("claudeHasMcpServerRules")(
   },
   Effect.catch(() =>
     Effect.sync(() => {
-      logger.warn("OpenBot could not read the Claude rules for MCP servers.");
+      logger.warn("LucidBot could not read the Claude rules for MCP servers.");
       return true;
     }),
   ),

@@ -4863,7 +4863,7 @@ export class ChannelService {
       if (failedParts.some((item) => !asked.has(item.id))) {
         this.#replacementQuestions.set(turnId, new Set([...asked, ...failedParts.map((item) => item.id)]));
         return refuse(
-          `Your task still waits for these failed subtasks:\n${failedParts.map((item) => this.#failedPartLine(item)).join("\n")}\nCall channel_assign again with replacesTaskIds: the ids of the failed subtasks that this new subtask replaces, or [] when it replaces none. OpenBot cancels a replaced subtask, and your task no longer waits for it.`,
+          `Your task still waits for these failed subtasks:\n${failedParts.map((item) => this.#failedPartLine(item)).join("\n")}\nCall channel_assign again with replacesTaskIds: the ids of the failed subtasks that this new subtask replaces, or [] when it replaces none. LucidBot cancels a replaced subtask, and your task no longer waits for it.`,
           "The caller must say which failed subtask it replaces.",
         );
       }

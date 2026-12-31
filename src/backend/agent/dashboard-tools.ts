@@ -116,7 +116,7 @@ type DashboardToolArguments = z.infer<typeof dashboardToolSchema>;
 const IGNORED_FIELDS_NAMED = 5;
 const IGNORED_FIELD_LENGTH = 40;
 const DASHBOARD_LIST_PREVIEW_CHARS = 200;
-const SAVE_FAILED = "OpenBot could not save the Dashboard.";
+const SAVE_FAILED = "LucidBot could not save the Dashboard.";
 const REFRESH_NEEDED =
   "Give refresh {command,everySeconds}. The command reads the source once and prints only the full card content, with no model call. With no live source, or when an update needs a model, save the values in a file in your workspace and print that file. A routine can update the file.";
 

@@ -41,10 +41,10 @@ function cMapUrl(): string {
 function knownFailureReason(cause: unknown): string | null {
   if (cause instanceof PdfPageOutOfRange) return cause.message;
   const name = cause instanceof Error ? cause.name : "";
-  if (name === "PasswordException") return "The PDF has a password. OpenBot cannot open a PDF with a password.";
+  if (name === "PasswordException") return "The PDF has a password. LucidBot cannot open a PDF with a password.";
   if (name === "InvalidPDFException") return "The file is not a valid PDF, or it is damaged.";
   if (cause instanceof Error && UNSUPPORTED_PROTECTION.test(cause.message))
-    return "The PDF has a protection that OpenBot cannot open, such as a certificate or a document rights system. Ask the user for a copy without this protection.";
+    return "The PDF has a protection that LucidBot cannot open, such as a certificate or a document rights system. Ask the user for a copy without this protection.";
   return null;
 }
 

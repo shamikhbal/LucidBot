@@ -283,7 +283,7 @@ async function runCase(path: StartPath, block: Block): Promise<CaseResult> {
     await runCauseEffect(agents.sendMessage({ agentId: worker.id, text: "PLAIN wake" }));
     result.request = await settled(worker.id, "PLAIN request");
     result.note = (
-      await waitForProvider("the note", () => queue(asker.id).find((item) => item.text.includes("OpenBot note")))
+      await waitForProvider("the note", () => queue(asker.id).find((item) => item.text.includes("LucidBot note")))
     ).text;
 
     const channelId = randomUUID();

@@ -18,7 +18,7 @@ const filePreview = (
 
 const MARKDOWN = `# Release notes
 
-OpenBot keeps workspaces, conversations, and attachments on **your** computer.
+LucidBot keeps workspaces, conversations, and attachments on **your** computer.
 
 ## What is new
 

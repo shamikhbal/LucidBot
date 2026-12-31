@@ -688,7 +688,7 @@ try {
     return { runs: finished(morning.id), next: routine(morning.id).trigger.nextRunAt };
   });
 
-  await step("A morning missed while OpenBot is closed runs once at the next start", async () => {
+  await step("A morning missed while LucidBot is closed runs once at the next start", async () => {
     const accepted = new Date("2031-05-01T15:00:00.000Z");
     setSystemTime(accepted);
     const plan = firstMorningPlan(accepted, "Europe/Warsaw");

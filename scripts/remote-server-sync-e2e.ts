@@ -726,7 +726,7 @@ try {
       await runCauseEffect(team.initialize());
       const agent = await runCauseEffect(
         agentStore.createAgent({
-          name: "OpenBot",
+          name: "LucidBot",
           setupGuide: true,
           description: "Synthetic agent for the remote sync check",
           avatarSeed: "remote-sync",

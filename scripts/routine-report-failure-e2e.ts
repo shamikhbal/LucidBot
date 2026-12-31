@@ -214,7 +214,7 @@ const callNext = (turn) => {
       const resumedWake = !woken && text.includes("still needs your answer");
       const named = woken || answered || /<<CALLS([\\s\\S]*?)CALLS>>/.exec(task);
       const next = /<<NEXT([\\s\\S]*?)NEXT>>/.exec(task);
-      const request = !named && task.includes("TEAMMATE-REQUEST") ? /Message from OpenBot teammate .*? \\(([^()\\s]+)\\)\\.\\nMessage ID: (\\S+)/.exec(task) : null;
+      const request = !named && task.includes("TEAMMATE-REQUEST") ? /Message from LucidBot teammate .*? \\(([^()\\s]+)\\)\\.\\nMessage ID: (\\S+)/.exec(task) : null;
       const requestReply = request && { tool: "send_message", arguments: { recipientAgentIds: [request[1]], replyToMessageId: request[2], text: task.includes("PLACEHOLDER-RESULT") ? "Status: done\\nResult: The cache is warm. PLACEHOLDER-REPLY <<ANSWERNo response requested.ANSWER>>" : "Status: done\\nResult: The build passed.\\nEvidence: none", expectsReply: false } };
       const textOnly = task.includes("TEAMMATE-REQUEST-TEXT") || task.includes("TEAMMATE-REQUEST-FILLER");
       const filler = task.includes("FILLER") ? "(empty)" : null;
@@ -798,7 +798,7 @@ try {
       fakeEntries().find(
         (entry) =>
           entry.method === "turn/start" &&
-          entry.text?.includes("Message from OpenBot teammate") === true &&
+          entry.text?.includes("Message from LucidBot teammate") === true &&
           entry.text.includes(text) &&
           !entry.text.includes("<<CALLS"),
       ),
@@ -1046,7 +1046,7 @@ try {
   const sentResults = await resultsForRelay("the result for the unanswered request", unanswered.turn);
   const unansweredDelivery = mailbox.completedDeliveriesOfTurn(checker.id, unanswered.turn.turnId)[0]?.delivery;
   pass(
-    "A teammate request with no reply keeps its answer in the chat after OpenBot sent it to the teammate",
+    "A teammate request with no reply keeps its answer in the chat after LucidBot sent it to the teammate",
     unanswered.event.type === "turn-completed" &&
       unanswered.event.quiet !== true &&
       unanswered.answers.every((message) => message.itemType !== ROUTINE_QUIET_ANSWER_ITEM_TYPE) &&
@@ -1244,7 +1244,7 @@ try {
     stoppedStatus === "interrupted" &&
       lastRunOf("Stopped check")?.status === "cancelled" &&
       lastRunOf("Stopped check").reason ===
-        "Stopped: somebody stopped this run after it started. OpenBot saved no error for it.",
+        "Stopped: somebody stopped this run after it started. LucidBot saved no error for it.",
     lastRunOf("Stopped check") ?? stopList,
   );
   pass(

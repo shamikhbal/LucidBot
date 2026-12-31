@@ -308,7 +308,7 @@ try {
     },
   );
   await step(
-    "a rename onto OpenBot's browser tools: the row is left out, and the chat starts",
+    "a rename onto LucidBot's browser tools: the row is left out, and the chat starts",
     {
       name: "reserved",
       user: `[mcp_servers.browser]${NL}url = "${httpUrl}"${NL}enabled = true${NL}`,
@@ -323,7 +323,7 @@ try {
   );
 
   await step(
-    "same transport onto OpenBot's browser tools: the row keeps the browser key",
+    "same transport onto LucidBot's browser tools: the row keeps the browser key",
     {
       name: "reserved-same-transport",
       user: `[mcp_servers.browser]${NL}command = "node"${NL}args = ["${script}"]${NL}enabled = true${NL}`,

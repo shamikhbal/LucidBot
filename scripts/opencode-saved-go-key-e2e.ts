@@ -332,7 +332,7 @@ const report: { passed: boolean; openCodeVersion: string; turns: Record<string, 
 try {
   const own = await turnOfNewProcess();
   report.turns.noSavedKey = own;
-  assert.deepEqual(own.sentKeys, ["own-old-key"], "With no key in OpenBot, OpenCode uses the user's own key.");
+  assert.deepEqual(own.sentKeys, ["own-old-key"], "With no key in LucidBot, OpenCode uses the user's own key.");
 
   savedKey = "saved-key";
   const saved = await turnOfNewProcess();
@@ -457,7 +457,7 @@ try {
   assert.ok(!sentBodies.some((body) => body.includes("\\u0000")), "No request has a NUL character.");
 
   report.storedKeys = storedKeys();
-  assert.deepEqual(report.storedKeys, ["own-old-key"], "OpenBot does not change OpenCode's own key.");
+  assert.deepEqual(report.storedKeys, ["own-old-key"], "LucidBot does not change OpenCode's own key.");
   report.passed = true;
 } finally {
   await stopClients(clients);

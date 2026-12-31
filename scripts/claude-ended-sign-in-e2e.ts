@@ -813,7 +813,7 @@ async function firstKeyAfterTerminalSignIn() {
     await runCauseEffect(service.agents.initialize());
     writeSignIn("rt-terminal");
     pass(
-      "OpenBot still shows the old signed-out state after a sign-in in a terminal",
+      "LucidBot still shows the old signed-out state after a sign-in in a terminal",
       service.claude()?.state === "sign-in-required",
       { state: service.claude()?.state },
     );
@@ -998,7 +998,7 @@ async function refusedPlan() {
           sourceText("error.provider.acpSignInFailedReason", {
             reason: "Request failed with status code 400, state=[redacted]",
           }) &&
-        silentLogin?.message === "OpenBot could not connect Claude. Try again.",
+        silentLogin?.message === "LucidBot could not connect Claude. Try again.",
       { refusedLogin, silentLogin },
     );
     await rm(refusalFile);
@@ -1376,7 +1376,7 @@ async function plansWithTheirOwnList() {
     const service = await openService(`own-list-${index}`, null);
     try {
       await runCauseEffect(service.agents.initialize());
-      await listsModels(`OpenBot adds no model for ${name}`, service, ids);
+      await listsModels(`LucidBot adds no model for ${name}`, service, ids);
     } finally {
       delete process.env.ANTHROPIC_BASE_URL;
       await service.close();

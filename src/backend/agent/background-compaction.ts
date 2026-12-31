@@ -160,7 +160,7 @@ export class BackgroundCompaction {
     const { loggedSkips } = this.#cycle(agentId, threadId);
     if (loggedSkips.has(reason)) return;
     loggedSkips.add(reason);
-    logger.info("OpenBot did not prepare a compaction beside the session.", {
+    logger.info("LucidBot did not prepare a compaction beside the session.", {
       ...this.#details({ agentId, client }),
       reason,
     });

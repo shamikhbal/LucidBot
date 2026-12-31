@@ -90,7 +90,7 @@ const CLIENT_DOCUMENT_TIMEOUT_MS = 3_000;
 
 const clientDocumentSchema = z.object({ redirect_uris: z.array(z.string()) });
 
-const MCP_CLIENT_NAME = "OpenBot";
+const MCP_CLIENT_NAME = "LucidBot";
 
 export const MCP_OAUTH_REDIRECT_PORT = 28_617;
 

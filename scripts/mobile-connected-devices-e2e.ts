@@ -123,7 +123,7 @@ try {
           publishFirstTime: () => {
             publishes += 1;
             phase = "error";
-            return team.configureWithAccount("OpenBot", signedIn.user, undefined, { enabledOnLaunch: true });
+            return team.configureWithAccount("LucidBot", signedIn.user, undefined, { enabledOnLaunch: true });
           },
         },
         savedServers: () => [{ kind: "local" }],

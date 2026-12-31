@@ -513,7 +513,7 @@ export function denialNote(approval: Pick<AgentApproval, "kind" | "command" | "g
     ? DENIED_ACTION_CHARACTERS - 1
     : DENIED_ACTION_CHARACTERS;
   const action = target ? `${approval.kind}: ${target.slice(0, end)}` : approval.kind;
-  return `${DENIAL_NOTE_TAG}OpenBot note, not a message from the user. The user selected Deny on the approval card for this action (${action}). It did not run and will not run, so do not wait for it. They refused only the goal of that action and what depends on it. Do not run it again, and do not use another command or tool for that goal, unless the user asks for it again. They did not refuse the other parts of the request. Do each other part now with its own command, also when it was in the refused command or needs its own approval card. At the end, say in one short sentence what you did not do. Do not mention this note.</openbot_denial_note>`;
+  return `${DENIAL_NOTE_TAG}LucidBot note, not a message from the user. The user selected Deny on the approval card for this action (${action}). It did not run and will not run, so do not wait for it. They refused only the goal of that action and what depends on it. Do not run it again, and do not use another command or tool for that goal, unless the user asks for it again. They did not refuse the other parts of the request. Do each other part now with its own command, also when it was in the refused command or needs its own approval card. At the end, say in one short sentence what you did not do. Do not mention this note.</openbot_denial_note>`;
 }
 
 export function isHostNote(text: string): boolean {
@@ -547,14 +547,14 @@ export function codexToolFormShown(item: unknown): boolean {
 }
 
 export function toolFormNote(server: string | null, tool: string | null): string {
-  return `${TOOL_VIEW_NOTE_TAG}OpenBot note, not a message from the user. The result of the tool ${server ?? "MCP"}.${tool ?? "tool"} says that a form was shown to the user. That is not true in OpenBot: the user sees no form and cannot submit it. The action is not done, and no result comes later. Do not wait for it. In your answer, say that the action is not done and that OpenBot cannot show this form. Do not say that a form is open, ready, or waiting. Then ask the user if you should do it another way, such as with another tool or in the browser. Do not mention this note.</openbot_tool_view_note>`;
+  return `${TOOL_VIEW_NOTE_TAG}LucidBot note, not a message from the user. The result of the tool ${server ?? "MCP"}.${tool ?? "tool"} says that a form was shown to the user. That is not true in LucidBot: the user sees no form and cannot submit it. The action is not done, and no result comes later. Do not wait for it. In your answer, say that the action is not done and that LucidBot cannot show this form. Do not say that a form is open, ready, or waiting. Then ask the user if you should do it another way, such as with another tool or in the browser. Do not mention this note.</openbot_tool_view_note>`;
 }
 
 export function toolViewNote(server: string | null, tool: string | null): string {
-  return `${TOOL_VIEW_NOTE_TAG}OpenBot did not show the view of the tool ${server ?? "MCP"}.${tool ?? "tool"}: the user sees nothing of it. Do not write that it is displayed or shown, and correct an answer that already said so. Put the result itself in your answer, and draw a diagram or chart as a fenced mermaid block, or as a fenced html block when mermaid cannot show it. When the result says that a form or confirmation view waits for the user, the action is not done and the user cannot submit it: say both, do not wait, and offer to do it another way, such as with another tool or in the browser.</openbot_tool_view_note>`;
+  return `${TOOL_VIEW_NOTE_TAG}LucidBot did not show the view of the tool ${server ?? "MCP"}.${tool ?? "tool"}: the user sees nothing of it. Do not write that it is displayed or shown, and correct an answer that already said so. Put the result itself in your answer, and draw a diagram or chart as a fenced mermaid block, or as a fenced html block when mermaid cannot show it. When the result says that a form or confirmation view waits for the user, the action is not done and the user cannot submit it: say both, do not wait, and offer to do it another way, such as with another tool or in the browser.</openbot_tool_view_note>`;
 }
 
-export const APP_ACCESS_NOTE = `${TOOL_VIEW_NOTE_TAG}OpenBot note, not a message from the user. This ChatGPT app does not run while your Access is Ask first or Full access, because it needs the automatic approval review of Codex. OpenBot does not support that review and has no "Approve for me" mode. Do not tell the user to select "Approve for me" or Ask first, do not call this app again in this turn, and do not report this as an OpenBot bug. In your answer, say that the user can try Workspace only for Access in your agent settings and then ask you again. Say that this is something to try, not a sure fix. Do not mention this note.</openbot_tool_view_note>`;
+export const APP_ACCESS_NOTE = `${TOOL_VIEW_NOTE_TAG}LucidBot note, not a message from the user. This ChatGPT app does not run while your Access is Ask first or Full access, because it needs the automatic approval review of Codex. LucidBot does not support that review and has no "Approve for me" mode. Do not tell the user to select "Approve for me" or Ask first, do not call this app again in this turn, and do not report this as a LucidBot bug. In your answer, say that the user can try Workspace only for Access in your agent settings and then ask you again. Say that this is something to try, not a sure fix. Do not mention this note.</openbot_tool_view_note>`;
 
 export function codexAppNeedsAutoReview(item: unknown): boolean {
   if (getString(item, "type") !== "mcpToolCall" || getString(item, "server") !== CODEX_APPS_MCP_SERVER_NAME)
@@ -710,7 +710,7 @@ function answerValues(answers: Record<string, string[]>, id: string): string[] {
 }
 
 export function teammateAnswerNote(teammateName: string): string {
-  return `OpenBot sent this question to ${teammateName}, who gave you this work, and ${teammateName} answered it (answeredBy ${teammateName}). Continue with this answer and do not ask the same question again. When you report the choice, say that ${teammateName} made it. It does not approve a payment, a deletion, a message to a person, or access: ask the user for those.`;
+  return `LucidBot sent this question to ${teammateName}, who gave you this work, and ${teammateName} answered it (answeredBy ${teammateName}). Continue with this answer and do not ask the same question again. When you report the choice, say that ${teammateName} made it. It does not approve a payment, a deletion, a message to a person, or access: ask the user for those.`;
 }
 
 export function dynamicPromptResult(
@@ -728,7 +728,7 @@ export function dynamicPromptResult(
 }
 
 const OPEN_QUESTION_NOTE =
-  "The question stays open in the chat until the user answers it, writes a new message, or OpenBot restarts, and an answer arrives as the user's next message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open.";
+  "The question stays open in the chat until the user answers it, writes a new message, or LucidBot restarts, and an answer arrives as the user's next message, which quotes the question. If it closes with no answer, LucidBot tells you. Do not ask it again while it is open.";
 
 const DETACHED_PROMPT_NOTE = `The user has not answered yet. ${OPEN_QUESTION_NOTE} End your turn unless other work does not need the answer.`;
 
@@ -740,28 +740,28 @@ export const UNANSWERED_QUESTION_NOTE = `${UNANSWERED_ASSUMPTION_NOTE} ${OPEN_QU
 export const WORKFLOW_STEP_CARD_OPEN_NOTE =
   "The user has not answered yet and can be away for hours. This workflow step waits for the answer. The card stays open in the chat, and an answer arrives as the user's next message, which quotes the question. Finish the step then: your reply to that message is the result of the step, and if the step has answer fields, give them then. Do not assume the answer, do not ask it again while it is open, and do not report a failure because it is missing. No answer is not an approval: do not do the action. Do the work that does not need the answer, say what still waits for the user, then end your turn.";
 
-export const WORKFLOW_STEP_CONFIRMED_ACTION_OPEN_NOTE = `${WORKFLOW_STEP_CARD_OPEN_NOTE} OpenBot does the action itself when the user chooses its button, and that message arrives after the action is done, so do not do it or ask for it again.`;
+export const WORKFLOW_STEP_CONFIRMED_ACTION_OPEN_NOTE = `${WORKFLOW_STEP_CARD_OPEN_NOTE} LucidBot does the action itself when the user chooses its button, and that message arrives after the action is done, so do not do it or ask for it again.`;
 
 export const ROUTINE_QUESTION_OPEN_NOTE =
-  "The user has not answered yet and can be away for hours. The question stays open in this routine's thread after this run, until the user answers it, writes in the thread, you ask something else in it, this routine runs again, or OpenBot restarts. An answer arrives as the user's next message, which quotes the question, and you continue then. Do not ask it again in this run, and do not assume the answer. Do the work that does not need it, say in your final reply what still waits for the user, then end your turn.";
+  "The user has not answered yet and can be away for hours. The question stays open in this routine's thread after this run, until the user answers it, writes in the thread, you ask something else in it, this routine runs again, or LucidBot restarts. An answer arrives as the user's next message, which quotes the question, and you continue then. Do not ask it again in this run, and do not assume the answer. Do the work that does not need it, say in your final reply what still waits for the user, then end your turn.";
 
 export const ROUTINE_DECISION_OPEN_NOTE = `${ROUTINE_QUESTION_OPEN_NOTE} No answer is not an approval: do not do the action. When the user chooses a button, follow only what that later message says.`;
 
-export const ROUTINE_CONFIRMED_ACTION_OPEN_NOTE = `${ROUTINE_DECISION_OPEN_NOTE} OpenBot does the action itself when the user chooses its button, and that message arrives after the action is done, so do not do it or ask for it again.`;
+export const ROUTINE_CONFIRMED_ACTION_OPEN_NOTE = `${ROUTINE_DECISION_OPEN_NOTE} LucidBot does the action itself when the user chooses its button, and that message arrives after the action is done, so do not do it or ask for it again.`;
 
 export const CONFIRM_CARD_OPEN_NOTE = `The user has not answered yet. ${OPEN_QUESTION_NOTE} The card also stays open when you show another card in this chat, so if you show a changed version of it, act on only one of the two answers. No answer is not an approval: do not do the action. Finish the work that does not need it, tell the user what still waits, then end your turn.`;
 
-export const CONFIRMED_ACTION_OPEN_NOTE = `The user has not answered yet. ${OPEN_QUESTION_NOTE} A new card or question in this chat also closes this card. No answer is not an approval: do not do the action. OpenBot does the action itself when the user chooses its button, and the answer arrives after the action is done, so do not do it or ask for it again. Finish the work that does not need it, tell the user what still waits, then end your turn.`;
+export const CONFIRMED_ACTION_OPEN_NOTE = `The user has not answered yet. ${OPEN_QUESTION_NOTE} A new card or question in this chat also closes this card. No answer is not an approval: do not do the action. LucidBot does the action itself when the user chooses its button, and the answer arrives after the action is done, so do not do it or ask for it again. Finish the work that does not need it, tell the user what still waits, then end your turn.`;
 
 export const OWNER_DECISION_PROMPT_NOTE =
-  "A member who cannot choose this card's owner-only action wrote a new message, so the card left this turn. It stays open in the chat until the server owner or an admin answers it or writes a new message, or OpenBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open, and do not ask the member to choose its owner-only action. Follow the new message now.";
+  "A member who cannot choose this card's owner-only action wrote a new message, so the card left this turn. It stays open in the chat until the server owner or an admin answers it or writes a new message, or LucidBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, LucidBot tells you. Do not ask it again while it is open, and do not ask the member to choose its owner-only action. Follow the new message now.";
 
 export const VAULT_FORM_OPEN_NOTE =
-  "The user has not saved the form yet. It stays open in the chat, also after a new message from the user, until the user saves or skips it, you show a new card or question in this chat, or OpenBot restarts. A save arrives as a later message from the user, which quotes the form title. Do not call request_vault_item for it again while it is open. Follow the user's new message if there is one. Otherwise end your turn unless other work does not need the form.";
+  "The user has not saved the form yet. It stays open in the chat, also after a new message from the user, until the user saves or skips it, you show a new card or question in this chat, or LucidBot restarts. A save arrives as a later message from the user, which quotes the form title. Do not call request_vault_item for it again while it is open. Follow the user's new message if there is one. Otherwise end your turn unless other work does not need the form.";
 
 export function spokenTurnPromptNote(staysOpenForNextCard: boolean): string {
   const nextCard = staysOpenForNextCard ? "" : "you show a new card or question in this chat, ";
-  return `The user spoke in a voice call, so the card left this turn. It stays open in the chat until the user answers it, writes a new message, ${nextCard}or OpenBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, OpenBot tells you. Do not ask it again while it is open. Follow the spoken message now.`;
+  return `The user spoke in a voice call, so the card left this turn. It stays open in the chat until the user answers it, writes a new message, ${nextCard}or LucidBot restarts, and an answer arrives as a later message, which quotes the question. If it closes with no answer, LucidBot tells you. Do not ask it again while it is open. Follow the spoken message now.`;
 }
 
 const CLOSED_QUESTION_TITLE_LIMIT = 200;
@@ -943,7 +943,7 @@ const USER_MESSAGE_NOTE =
   "The user wrote a new message in this chat instead of answering. Follow that message. If it is not in your input, end your turn: it starts next. Ask again only if you still need the answer.";
 
 const EMAIL_UNSENT_NOTE =
-  "The user wrote a new message in this chat instead of answering the card, so the card closed and OpenBot did not send the email. Follow that message. Unless it says that the user sent the email themselves, tell the user in one sentence that the email was not sent. Show the card again only when the user still wants to send the email. If the message is not in your input, end your turn: it starts next.";
+  "The user wrote a new message in this chat instead of answering the card, so the card closed and LucidBot did not send the email. Follow that message. Unless it says that the user sent the email themselves, tell the user in one sentence that the email was not sent. Show the card again only when the user still wants to send the email. If the message is not in your input, end your turn: it starts next.";
 
 export function userMessagePromptResult(
   responseKind: "dynamic-tool" | "user-input" | "ui-block",
@@ -1243,7 +1243,7 @@ function healthToolResult(blockId: string, value: HealthToolResult): DynamicTool
 }
 
 const HEALTH_CARD_OPEN_NOTE =
-  "The user has not answered on the iPhone yet. The card stays open in the chat until the user answers it or writes a new message, you show a new card or question in this chat, or OpenBot restarts.";
+  "The user has not answered on the iPhone yet. The card stays open in the chat until the user answers it or writes a new message, you show a new card or question in this chat, or LucidBot restarts.";
 
 export function healthCardOpenNote(request: UiBlockHealthRequest): string {
   return request.action === "read"
@@ -1312,7 +1312,7 @@ function healthResultValue(request: UiBlockHealthRequest, text: string): HealthT
     return {
       status: "saved",
       entries: request.entries.map((entry, index) => ({ type: entry.type, status: written.results[index] })),
-      next: "denied: the user did not allow OpenBot to save this type in Apple Health. Tell the user which entries were not saved.",
+      next: "denied: the user did not allow LucidBot to save this type in Apple Health. Tell the user which entries were not saved.",
     };
   }
   const read = decodeHealthReadAnswer(text);
@@ -1343,7 +1343,7 @@ type VaultRequestArguments = BrowserToolArguments<"request_vault_item">;
 export const VAULT_WEBSITE_INVALID =
   "website must be an HTTP or HTTPS website, such as example.com or http://192.168.1.1.";
 
-const VAULT_REQUEST_WEBSITE_REFUSED = `${VAULT_WEBSITE_INVALID} The Vault keeps only website logins. Tell the user that OpenBot cannot keep this login in the Vault.`;
+const VAULT_REQUEST_WEBSITE_REFUSED = `${VAULT_WEBSITE_INVALID} The Vault keeps only website logins. Tell the user that LucidBot cannot keep this login in the Vault.`;
 
 const VAULT_REQUEST_WEBSITE_CREDENTIALS =
   "website must not hold a user name or password. Give the website without them, and the user name as username.";
@@ -1415,7 +1415,7 @@ export function vaultRequestFormSpec(args: VaultRequestArguments): UiBlockSpec |
   });
   return (
     normalizeUiBlockSpec({ type: "form", title: args.title, fields, submit: sourceText("status.agent.vaultSave") }) ??
-    "OpenBot could not show this form. Use a shorter title or shorter values and retry."
+    "LucidBot could not show this form. Use a shorter title or shorter values and retry."
   );
 }
 
@@ -1434,24 +1434,24 @@ export function vaultPromptResult(
 }
 
 const TAKEOVER_SIGN_IN_MISSING_NEXT =
-  "No sign-in came from the user's own device. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that this site accepts only a sign-in from the OpenBot desktop app on their computer, then call request_takeover with reason sign-in-blocked once more so that they can answer the card there. If this result comes again, do not ask again: tell the user and end your turn.";
+  "No sign-in came from the user's own device. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that this site accepts only a sign-in from the LucidBot desktop app on their computer, then call request_takeover with reason sign-in-blocked once more so that they can answer the card there. If this result comes again, do not ask again: tell the user and end your turn.";
 
 const TAKEOVER_SIGN_IN_UNCHECKED_NEXT =
-  "OpenBot cannot tell if the site accepted this sign-in. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that the site did not accept the sign-in, and wait for the user. Otherwise continue the task.";
+  "LucidBot cannot tell if the site accepted this sign-in. Take a fresh snapshot. If the page still asks for a sign-in, tell the user in one short sentence that the site did not accept the sign-in, and wait for the user. Otherwise continue the task.";
 
 const TAKEOVER_USER_CANCELLED_NEXT =
   "The user selected Cancel. Do not call submit_secret or request_takeover again for this step, and do not try to get the same result another way. Say in your reply that the user cancelled it, and wait for the user before you try again.";
 
 const TAKEOVER_PAGE_RELOADED =
-  "The page did not answer because a script on it kept running, so OpenBot reloaded it before the user took over. Values that were on the page before the reload are gone.";
+  "The page did not answer because a script on it kept running, so LucidBot reloaded it before the user took over. Values that were on the page before the reload are gone.";
 
 const TAKEOVER_PAGE_CLEARED =
-  "OpenBot could not load the page again after the takeover, so it opened a blank page in this tab. Values that were on the page are gone.";
+  "LucidBot could not load the page again after the takeover, so it opened a blank page in this tab. Values that were on the page are gone.";
 
 const TAKEOVER_PAGE_CLEARED_NEXT =
   "Tell the user in one short sentence that the page closed and that this step must be done again. Then open the site again in this tab and repeat the step.";
 
-const TAKEOVER_PAGE_LOADING = "OpenBot is still loading the page again after the takeover.";
+const TAKEOVER_PAGE_LOADING = "LucidBot is still loading the page again after the takeover.";
 
 const TAKEOVER_PAGE_LOADING_NEXT =
   "Wait a few seconds, then take a fresh snapshot. While the page loads, a snapshot can say that the page is protected; then wait and try again. Do not call request_takeover again for this step.";
@@ -1469,15 +1469,15 @@ export interface UserEndedStep {
 
 function userEndedStepNote({ finished, tabMoved }: UserEndedStep, secureInputFailed: string | undefined): string {
   if (!finished) {
-    const button = secureInputFailed === SUBMIT_BUTTON_NOT_READY ? " OpenBot did not press the button." : "";
+    const button = secureInputFailed === SUBMIT_BUTTON_NOT_READY ? " LucidBot did not press the button." : "";
     const page = tabMoved
       ? "Before that, the tab moved to another page, so the value can be sent already. This does not prove that the site accepted it."
-      : "OpenBot did not see the tab move to another page. This does not prove that nothing was sent: some pages send the value without the button.";
-    return `OpenBot stopped first.${button} The user then took over the page and selected “Cancel”. ${page}`;
+      : "LucidBot did not see the tab move to another page. This does not prove that nothing was sent: some pages send the value without the button.";
+    return `LucidBot stopped first.${button} The user then took over the page and selected “Cancel”. ${page}`;
   }
   const page = tabMoved
-    ? "After OpenBot stopped, the tab moved to another page. This does not prove that the site accepted the step."
-    : "OpenBot did not see the tab move to another page. This does not mean that the step failed: some sites continue on the same page.";
+    ? "After LucidBot stopped, the tab moved to another page. This does not prove that the site accepted the step."
+    : "LucidBot did not see the tab move to another page. This does not mean that the step failed: some sites continue on the same page.";
   return `The user then took over the page and selected “I’m done”, so the step can be complete. ${page}`;
 }
 
@@ -1491,7 +1491,7 @@ export interface ClearedSecretCode {
 
 function clearedCodeNext({ saved }: ClearedSecretCode): string {
   const retry = saved
-    ? "call submit_secret once more with the same loginId so that OpenBot fills a new code"
+    ? "call submit_secret once more with the same loginId so that LucidBot fills a new code"
     : "call submit_secret once more so that the user enters a new code";
   return `Take a fresh snapshot. If the page shows that the code was wrong or expired, ${retry}; this does not repeat the same submission. Otherwise continue the task. Never ask the user to type the code in the chat.`;
 }
@@ -1501,15 +1501,15 @@ function clearedCodeNote({ submission, password, saved }: ClearedSecretCode): st
   const sent = submission === "click" ? " and clicked the button" : submission === "enter" ? " and pressed Enter" : "";
   const passwordNote =
     password === "kept"
-      ? " The password that OpenBot entered stays in its field."
+      ? " The password that LucidBot entered stays in its field."
       : password === "removed"
-        ? " OpenBot also removed the password from its field."
+        ? " LucidBot also removed the password from its field."
         : "";
-  return `OpenBot ${entered}${sent}, but no new page loaded within 5 seconds, so OpenBot removed the code from its field. An empty code field does not mean that nothing was entered. OpenBot cannot tell whether the site accepted the code.${passwordNote}`;
+  return `LucidBot ${entered}${sent}, but no new page loaded within 5 seconds, so LucidBot removed the code from its field. An empty code field does not mean that nothing was entered. LucidBot cannot tell whether the site accepted the code.${passwordNote}`;
 }
 
 const SECURE_SUBMIT_PAGE_ALERT =
-  "After the submit, the page showed an alert and OpenBot pressed OK. It can say that the sign-in failed: read it, take a fresh snapshot, and tell the user before you try again. Alert text: ";
+  "After the submit, the page showed an alert and LucidBot pressed OK. It can say that the sign-in failed: read it, take a fresh snapshot, and tell the user before you try again. Alert text: ";
 
 export function secureSubmitAlertNote(pageAlert: string): string {
   return `${SECURE_SUBMIT_PAGE_ALERT}${pageAlert}`;
@@ -1536,7 +1536,7 @@ function browserTakeoverNotes(
     ...(secureInputFailed === undefined
       ? {}
       : {
-          secureInput: `OpenBot could not finish entering the value.${secureInputFailed ? ` ${secureInputFailed}` : ""} The page went to the user.`,
+          secureInput: `LucidBot could not finish entering the value.${secureInputFailed ? ` ${secureInputFailed}` : ""} The page went to the user.`,
         }),
     ...(userEnded ? { user: userEndedStepNote(userEnded, secureInputFailed) } : {}),
     ...(pageAlert === undefined ? {} : { pageAlert: secureSubmitAlertNote(pageAlert) }),
@@ -1645,17 +1645,17 @@ export function browserTakeoverBlocksTools(
       : `waits for the user in your task “${task}”, not in this chat`;
   const openTask = task === undefined ? "" : "open that task, ";
   return reason === "sign-in-blocked"
-    ? `Browser tools are unavailable during user takeover. A browser card in ${place} asks the user to sign in on their own computer. Tell the user in one or two short sentences to open ${opened} in the OpenBot desktop app, select “Sign in on this computer” on the card, sign in in the window that opens, and then select “Done” in OpenBot. When that window is closed, OpenBot shows “Open the sign-in window”. Name “I’m done” only when the user says that the card has no “Sign in on this computer”. “Cancel” stops the step. ${until}`
+    ? `Browser tools are unavailable during user takeover. A browser card in ${place} asks the user to sign in on their own computer. Tell the user in one or two short sentences to open ${opened} in the LucidBot desktop app, select “Sign in on this computer” on the card, sign in in the window that opens, and then select “Done” in LucidBot. When that window is closed, LucidBot shows “Open the sign-in window”. Name “I’m done” only when the user says that the card has no “Sign in on this computer”. “Cancel” stops the step. ${until}`
     : `Browser tools are unavailable during user takeover. A browser card ${waits}. Tell the user in one short sentence to ${openTask}finish the browser step and select “I’m done” on that card, or “Cancel” to stop it. ${until}`;
 }
 
 export type SavedLoginSkip = "not-connected" | "no-password" | "no-authenticator-key" | "unreadable";
 
 const SAVED_LOGIN_SKIP_REASONS: Record<SavedLoginSkip, string> = {
-  "not-connected": "no connected password manager or OpenBot Vault has saved logins that OpenBot can read now",
+  "not-connected": "no connected password manager or LucidBot Vault has saved logins that LucidBot can read now",
   "no-password": "the saved login has no password for this site",
   "no-authenticator-key": "the saved login has no authenticator key for this site",
-  unreadable: "OpenBot could not read the password manager",
+  unreadable: "LucidBot could not read the password manager",
 };
 
 export interface OtherSiteLogin {
@@ -1668,7 +1668,7 @@ function otherSiteLoginReason({ website, fieldSite }: OtherSiteLogin): string {
     const url = websiteUrl(address);
     return url && isWebProtocol(url) ? [url.origin] : [];
   });
-  return `it is saved for ${sites.join(", ") || "another site"}, and the field is on ${fieldSite}. OpenBot does not fill it there`;
+  return `it is saved for ${sites.join(", ") || "another site"}, and the field is on ${fieldSite}. LucidBot does not fill it there`;
 }
 
 export function otherSiteLoginNote(loginId: string, login: OtherSiteLogin): string {
@@ -1678,14 +1678,14 @@ export function otherSiteLoginNote(loginId: string, login: OtherSiteLogin): stri
 export function unknownLoginNote(loginId: string, fieldSite: string): string {
   const wrongId = `no saved login for this site has the id ${loginId}. Call list_logins and give the id of a login exactly as list_logins shows it, with its prefix, for example ${OPENBOT_VAULT_LOGIN_PREFIX}.`;
   if (loginId.startsWith(OPENBOT_VAULT_LOGIN_PREFIX)) return wrongId;
-  return `${wrongId} The field is on ${fieldSite}. When the id is already exact, the login can be saved for another site, and OpenBot does not fill it here: tell the user this reason.`;
+  return `${wrongId} The field is on ${fieldSite}. When the id is already exact, the login can be saved for another site, and LucidBot does not fill it here: tell the user this reason.`;
 }
 
 export function wrongFieldNext(password: boolean): string {
   const [value, card] = password
     ? ["password", "without loginId, so that the user types the password in a card"]
     : ["code", "without loginId and with digits from the page, so that the user types the code in a card"];
-  return `Do not send the same target with the loginId again. Take a fresh snapshot. When the page has another field for the ${value}, call submit_secret with that field and the loginId. When this is the only field for the ${value}, OpenBot cannot fill it: call submit_secret now for this field ${card}, and tell the user why OpenBot did not use the saved login.`;
+  return `Do not send the same target with the loginId again. Take a fresh snapshot. When the page has another field for the ${value}, call submit_secret with that field and the loginId. When this is the only field for the ${value}, LucidBot cannot fill it: call submit_secret now for this field ${card}, and tell the user why LucidBot did not use the saved login.`;
 }
 
 export function savedLoginWaitNote(loginId: string, skip: SavedLoginSkip): string {
@@ -1697,11 +1697,11 @@ export function otherSiteLoginWaitNote(loginId: string, login: OtherSiteLogin): 
 }
 
 function loginWaitNote(loginId: string, reason: string): string {
-  return `OpenBot did not fill saved login ${loginId}: ${reason}. The card stays open, and the user can type the value in it or cancel it. Tell the user this reason one time, in one short sentence, with what to check in the OpenBot Vault or in their password manager. Do not change the request while the card is open.`;
+  return `LucidBot did not fill saved login ${loginId}: ${reason}. The card stays open, and the user can type the value in it or cancel it. Tell the user this reason one time, in one short sentence, with what to check in the LucidBot Vault or in their password manager. Do not change the request while the card is open.`;
 }
 
 export function savedLoginStoppedNote(loginId: string, reason: string): string {
-  return `OpenBot started to fill saved login ${loginId} and could not finish. ${reason} The page is now locked for you and open for the user, who can complete the step there. First write this reason to the user in one short sentence. Then do what next says. A submit_secret call while the card is open only waits for the user: it does not enter or send the login again.`;
+  return `LucidBot started to fill saved login ${loginId} and could not finish. ${reason} The page is now locked for you and open for the user, who can complete the step there. First write this reason to the user in one short sentence. Then do what next says. A submit_secret call while the card is open only waits for the user: it does not enter or send the login again.`;
 }
 
 export interface TakeoverWaitNotes {
@@ -1773,12 +1773,12 @@ export function browserUserControlResult(wait: BrowserUserControlWait, tool: str
       status: "user-control-waiting",
       waitLeftSeconds: Math.ceil(wait.waitLeftMs / 1_000),
       note: "The user still controls this tab, so the tool call did not finish.",
-      next: `Call ${tool} again now with the same arguments to keep waiting. Do not end your turn: OpenBot cannot continue your work by itself after that. When the user gives the tab back, the answer says so.`,
+      next: `Call ${tool} again now with the same arguments to keep waiting. Do not end your turn: LucidBot cannot continue your work by itself after that. When the user gives the tab back, the answer says so.`,
     });
   if (wait === "held")
     return openBotToolResult({
       status: "user-control-held",
-      note: "The user still controls this tab, so the tool call did not finish. OpenBot does not wait for the user any more in this turn.",
+      note: "The user still controls this tab, so the tool call did not finish. LucidBot does not wait for the user any more in this turn.",
       next: "Do not use this tab again in this turn. Tell the user in one short sentence what you need on the page, and that they must select “I’m done” in the browser, if it shows that button, and then send you a message. End your turn unless other work does not need this tab.",
     });
   return openBotToolResult({
@@ -1789,7 +1789,7 @@ export function browserUserControlResult(wait: BrowserUserControlWait, tool: str
 }
 
 export function browserTakeoverError(
-  message = "OpenBot could not create a browser takeover request.",
+  message = "LucidBot could not create a browser takeover request.",
 ): DynamicToolResult {
   return {
     success: false,

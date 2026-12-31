@@ -312,7 +312,7 @@ try {
   await mkdir(OUT, { recursive: true });
   await writeFile(join(OUT, "report.json"), `${JSON.stringify({ ...report, serverCalls }, null, 2)}\n`);
   process.stdout.write(
-    `${report.passed ? "PASS" : "FAIL"} OpenCode ${String(report.openCodeVersion)}: approval forms ${report.formsForwarded ? "reach OpenBot" : "do not reach OpenBot, keep the filter"}. Report: ${join(OUT, "report.json")}\n`,
+    `${report.passed ? "PASS" : "FAIL"} OpenCode ${String(report.openCodeVersion)}: approval forms ${report.formsForwarded ? "reach LucidBot" : "do not reach LucidBot, keep the filter"}. Report: ${join(OUT, "report.json")}\n`,
   );
   process.exit();
 }

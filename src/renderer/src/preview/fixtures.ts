@@ -658,7 +658,7 @@ export const STORY_SERVERS: [ServerSummary, ...ServerSummary[]] = [
   },
   {
     id: "team",
-    name: "OpenBot team",
+    name: "LucidBot team",
     logoUrl: null,
     notificationsMuted: false,
     notificationsMutedUntil: null,
@@ -693,7 +693,7 @@ export const STORY_SERVERS: [ServerSummary, ...ServerSummary[]] = [
 export const STORY_BROWSER_TABS: BrowserTab[] = [
   {
     id: "browser-tab-docs",
-    title: "OpenBot documentation",
+    title: "LucidBot documentation",
     url: "https://openbot.run/docs",
     loading: false,
     ownerThreadId: "thread-chief",
@@ -729,7 +729,7 @@ export const STORY_HOST_STATUS: HostStatus = {
   configured: true,
   enabledOnLaunch: true,
   serverId: "team",
-  serverName: "OpenBot team",
+  serverName: "LucidBot team",
   logoUrl: null,
   appearance: null,
   apiUrl: "https://team.example.com",
@@ -899,7 +899,7 @@ export const STORY_UPDATE_STATUS: UpdateStatus = {
 };
 
 export const STORY_APP_INFO = {
-  name: "OpenBot",
+  name: "LucidBot",
   version: "0.1.11",
   platform: "darwin" as const,
   variant: "production" as const,
@@ -948,7 +948,7 @@ export const STORY_INSTALLED_SKILLS: Record<string, InstalledSkill[]> = {
       skillId: "openbot-skill-creator",
       slug: "openbot-skill-creator",
       name: "openbot-skill-creator",
-      description: "Create or revise a reusable local OpenBot skill.",
+      description: "Create or revise a reusable local LucidBot skill.",
       installedVersion: 1,
       availableVersion: 1,
       state: "installed",

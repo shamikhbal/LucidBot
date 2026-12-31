@@ -23,7 +23,7 @@ const DESKTOP_INPUT_TOOLS: ReadonlySet<string> = new Set([
 ]);
 
 export const UNFINISHED_INPUT_ANSWER =
-  "Computer Use did not finish this call in time, so OpenBot stopped waiting for it. The result is unknown: the input may have arrived. Do not repeat it yet. Call get_window_state for a new picture and check the result first; earlier element tokens are no longer valid. An app that does not respond, often the one in front, can cause this. If it occurs again, use delivery_mode background, or ask the user in one plain sentence to close or restart that app.";
+  "Computer Use did not finish this call in time, so LucidBot stopped waiting for it. The result is unknown: the input may have arrived. Do not repeat it yet. Call get_window_state for a new picture and check the result first; earlier element tokens are no longer valid. An app that does not respond, often the one in front, can cause this. If it occurs again, use delivery_mode background, or ask the user in one plain sentence to close or restart that app.";
 
 const HELD_DESKTOP = "its worker still holds the desktop";
 

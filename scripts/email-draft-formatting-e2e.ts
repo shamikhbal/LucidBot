@@ -390,7 +390,7 @@ try {
     assert.deepEqual(answer(FORMATTED.table), { desktop: false, phone: false });
     assert.deepEqual(answer(UNFORMATTED["Gmail text"]), { desktop: true, phone: true });
   });
-  await step("an OpenBot template draft cannot be changed as text", async () => {
+  await step("a LucidBot template draft cannot be changed as text", async () => {
     const template = { design: EMAIL_TEMPLATE_DESIGNS[0], color: "#336699", logo: null, picture: null };
     assert.deepEqual(editable({ template }), { desktop: false, phone: false });
   });

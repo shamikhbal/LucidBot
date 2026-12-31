@@ -197,7 +197,7 @@ try {
       const { agents } = current();
       const agent = await runCauseEffect(
         agents.createAgentProfile({
-          name: "OpenBot",
+          name: "LucidBot",
           setupGuide: true,
           description: "Checks the logs.",
           avatarSeed: "openbot:face:243",

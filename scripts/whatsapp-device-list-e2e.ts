@@ -122,14 +122,14 @@ const cases: Case[] = [
     copies: [],
   },
   {
-    name: "Message yourself, the answer has only OpenBot (#44268)",
+    name: "Message yourself, the answer has only LucidBot (#44268)",
     to: `${OWN}@s.whatsapp.net`,
     answer: "own-only-openbot",
     sent: false,
     copies: [],
   },
   {
-    name: "contact, the answer has only OpenBot for the own number",
+    name: "contact, the answer has only LucidBot for the own number",
     to: `${CONTACT}@s.whatsapp.net`,
     answer: "own-only-openbot",
     sent: true,

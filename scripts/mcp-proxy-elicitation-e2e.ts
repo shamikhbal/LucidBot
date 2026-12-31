@@ -292,7 +292,7 @@ try {
     const sent = params(forwarded[0]);
     assert.deepEqual(sent.capabilities, { roots: {} });
     assert.ok(isDynamicRecord(sent.clientInfo));
-    assert.equal(sent.clientInfo.title, "OpenCode agent (OpenBot)");
+    assert.equal(sent.clientInfo.title, "OpenCode agent (LucidBot)");
     return JSON.stringify(sent.capabilities);
   });
 

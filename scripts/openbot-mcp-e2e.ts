@@ -127,7 +127,7 @@ export async function checkOpenBotMcp(
     const stdio = await runCauseEffect(inspectMcpServer(stdioConfig));
     assert.equal(stdio.error, null);
     pass(
-      "OpenBot discovers the same MCP task tools over HTTP and stdio",
+      "LucidBot discovers the same MCP task tools over HTTP and stdio",
       http.tools.includes("start_task") && JSON.stringify(http.tools) === JSON.stringify(stdio.tools),
     );
     const list = await call("list_agents", {});
@@ -193,7 +193,7 @@ export async function checkOpenBotMcp(
     };
     await assert.rejects(
       manageGrant({ action: "create", ...sample, agentIds: Array.from({ length: 101 }, () => agentId) }),
-      /Invalid OpenBot MCP data/,
+      /Invalid LucidBot MCP data/,
     );
     const issued = await manageGrant({ action: "create", ...sample });
     assert.ok(issued.connection);

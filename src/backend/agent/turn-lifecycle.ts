@@ -2873,7 +2873,7 @@ export class TurnLifecycle {
       .pipe(
         Effect.catch((failure) =>
           Effect.sync(() =>
-            logger.warn("OpenBot could not save that a plan waits for the user.", { agentId, error: failure.cause }),
+            logger.warn("LucidBot could not save that a plan waits for the user.", { agentId, error: failure.cause }),
           ),
         ),
       );
@@ -2890,7 +2890,7 @@ export class TurnLifecycle {
     const timer = setTimeout(() => {
       this.#compactionDeadlines.delete(threadId);
       if (this.#observedCompactions.get(threadId) !== turnId || !this.#runningTurns.has(turnId)) return;
-      logger.warn("A provider compaction did not end; OpenBot stops its turn.", { provider: client.provider, runMs });
+      logger.warn("A provider compaction did not end; LucidBot stops its turn.", { provider: client.provider, runMs });
       this.#holdCompactionFailure(
         turnId,
         {
@@ -2960,7 +2960,7 @@ export class TurnLifecycle {
   #stopCompactionLoop(agentId: string, threadId: string, turnId: string, client: AgentClient, message: string): void {
     this.#clearCompactionDeadline(threadId);
     if (this.#compactionFailures.get(turnId)?.loop) return;
-    logger.warn("A provider compacted again and again; OpenBot stops its turn.", { provider: client.provider });
+    logger.warn("A provider compacted again and again; LucidBot stops its turn.", { provider: client.provider });
     this.#holdCompactionFailure(
       turnId,
       {
@@ -5896,7 +5896,7 @@ export class TurnLifecycle {
     )
       return false;
     const atCapacity = causeCode === CAPACITY_CAUSE;
-    logger.info("A provider retries a model request, so OpenBot moves the turn to a backup model.", {
+    logger.info("A provider retries a model request, so LucidBot moves the turn to a backup model.", {
       provider,
       model,
       causeCode,
@@ -5915,7 +5915,7 @@ export class TurnLifecycle {
         Effect.catch((error) =>
           Effect.sync(() => {
             if (!this.#dropCapacityHandOff(turnId) || !this.#runningTurns.has(turnId)) return;
-            logger.warn("OpenBot could not stop a turn for a backup model, so the provider tries again.", {
+            logger.warn("LucidBot could not stop a turn for a backup model, so the provider tries again.", {
               provider,
               causeCode,
               error,
@@ -6138,12 +6138,12 @@ export class TurnLifecycle {
       this.#quietStops.add(turnId);
       logger.info(
         trigger === "emptyAnswer"
-          ? "A quiet turn got an empty model reply after its no-update call; OpenBot ends it."
+          ? "A quiet turn got an empty model reply after its no-update call; LucidBot ends it."
           : repeated
-            ? "A quiet turn called the no-update tool again; OpenBot ends it."
+            ? "A quiet turn called the no-update tool again; LucidBot ends it."
             : silentFor < quietFor
-              ? "A quiet turn did not end in time after its no-update call; OpenBot ends it."
-              : "A quiet turn sent nothing after its no-update call; OpenBot ends it.",
+              ? "A quiet turn did not end in time after its no-update call; LucidBot ends it."
+              : "A quiet turn sent nothing after its no-update call; LucidBot ends it.",
         { agentId, turnId, provider: client.provider, refusedRepeats: Math.min(repeats, QUIET_REPEAT_REFUSALS) },
       );
       this.#interruptForOpenBot(client, threadId, turnId, "quiet");
@@ -6205,7 +6205,7 @@ export class TurnLifecycle {
         .some(({ delivery }) => this.#hooks.channelWaitsForMember(delivery.id))
     )
       return;
-    logger.info("A channel turn sent its result again while it must wait for another member; OpenBot ends it.", {
+    logger.info("A channel turn sent its result again while it must wait for another member; LucidBot ends it.", {
       agentId,
       turnId,
       provider: client.provider,
@@ -8327,7 +8327,7 @@ export class TurnLifecycle {
     provider: AgentClient["provider"],
     images: readonly string[] = [],
   ) {
-    logger.warn("A provider session cannot answer; OpenBot opens a new one.", {
+    logger.warn("A provider session cannot answer; LucidBot opens a new one.", {
       provider,
       images: images.length,
     });
@@ -9011,7 +9011,7 @@ export class TurnLifecycle {
         agent.reasoningEffort,
       );
     } catch (error) {
-      logger.warn("OpenBot could not save the model of a provider session.", { agentId: agent.id, error });
+      logger.warn("LucidBot could not save the model of a provider session.", { agentId: agent.id, error });
     }
   }
 
@@ -10047,14 +10047,14 @@ const NO_RESULT_FILE_LIMIT = 8;
 const NO_RESULT_TEXT_LIMIT = 160;
 const NO_REPLY_NOTE = [
   "Status: no reply",
-  "Result: OpenBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
+  "Result: LucidBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
   "Evidence: none",
 ].join("\n");
 
 function nothingToAddNote(work = "a background job of this teammate"): string {
   return [
     "Status: nothing to add",
-    `Result: OpenBot note, not written by this teammate: ${work} ended, and the teammate added nothing to its earlier answer.`,
+    `Result: LucidBot note, not written by this teammate: ${work} ended, and the teammate added nothing to its earlier answer.`,
     "Evidence: none",
     "Unblock: If the earlier answer does not have the result that you need, ask the teammate for the result.",
   ].join("\n");
@@ -10062,7 +10062,7 @@ function nothingToAddNote(work = "a background job of this teammate"): string {
 
 const LATER_RESULT_NOT_SENT_NOTE = [
   "Status: nothing to add",
-  "Result: OpenBot note, not written by this teammate: the teammate got a new message. Its background work for your request still runs, but OpenBot does not send you the later result.",
+  "Result: LucidBot note, not written by this teammate: the teammate got a new message. Its background work for your request still runs, but LucidBot does not send you the later result.",
   "Evidence: none",
   "Unblock: When you need the result, ask the teammate for it later.",
 ].join("\n");
@@ -10088,7 +10088,7 @@ function noResultNote(
   if (lines.length === 0 && withoutEvidence !== null) return withoutEvidence;
   return [
     "Status: blocked",
-    "Result: OpenBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
+    "Result: LucidBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
     `Evidence: ${lines.length > 0 ? lines.join(" ") : "none"}`,
     `Unblock: ${unblock}`,
   ].join("\n");
@@ -10426,7 +10426,7 @@ function openBotStopOf(params: unknown, causeCode: CauseCode): OpenBotStop {
 function endedTaskReportNote(reason: string | null, fallback: string): string {
   return [
     "Status: blocked",
-    `Result: OpenBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
+    `Result: LucidBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
     "Evidence: none",
     "Unblock: The teammate's chat has the task result. Send the request again if you still need the answer.",
   ].join("\n");

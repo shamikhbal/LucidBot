@@ -347,19 +347,19 @@ export const BROWSER_TOOL_DEFINITIONS = [
   }),
   browserTool({
     name: "list_logins",
-    description: `List saved logins (${PASSWORD_MANAGER_BRAND_NAMES.join(", ")}, OpenBot Vault) for this tab (pass id as loginId).`,
+    description: `List saved logins (${PASSWORD_MANAGER_BRAND_NAMES.join(", ")}, LucidBot Vault) for this tab (pass id as loginId).`,
     shape: { tabId },
   }),
   browserTool({
     name: "list_vault_items",
     description:
-      "List OpenBot Vault logins (id, website, username, hasTwoStepKey), cards (id, label, brand, last4, expiry, hasSecurityCode, limitUsd; use fill_card), and contacts (full fields). Never returns secrets.",
+      "List LucidBot Vault logins (id, website, username, hasTwoStepKey), cards (id, label, brand, last4, expiry, hasSecurityCode, limitUsd; use fill_card), and contacts (full fields). Never returns secrets.",
     shape: {},
   }),
   browserTool({
     name: "save_vault_item",
     description:
-      "Add or update a contact, login, or card in OpenBot Vault (id from list_vault_items, not list_logins; omit id to add contact/login). Omitted fields keep values; never repeat secrets. Password/twoStepKey require a person chat turn.",
+      "Add or update a contact, login, or card in LucidBot Vault (id from list_vault_items, not list_logins; omit id to add contact/login). Omitted fields keep values; never repeat secrets. Password/twoStepKey require a person chat turn.",
     shape: {
       kind: z.enum(["contact", "login", "card"]),
       id: identifier.optional().describe("Item id to update; omit to add."),
@@ -747,7 +747,7 @@ export const BROWSER_DYNAMIC_TOOLS = [
   {
     type: "namespace" as const,
     name: OPENBOT_BROWSER_NAMESPACE,
-    description: "Operate OpenBot's private, persistent native Electron/CDP browser.",
+    description: "Operate LucidBot's private, persistent native Electron/CDP browser.",
     tools: BROWSER_TOOL_DEFINITIONS.filter((definition) => definition.name !== "act").map((definition) => ({
       type: "function" as const,
       name: definition.name,

@@ -281,9 +281,9 @@ const CHAT_REFUSALS = {
   agent_thread:
     "You started this thread, so a message in it cannot create or change a channel. Do not retry here: tell the user to send the request in your main chat.",
   outside_chat:
-    "A message in a chat app cannot create or change a channel. Do not retry here: tell the user to send the request in your own OpenBot chat.",
+    "A message in a chat app cannot create or change a channel. Do not retry here: tell the user to send the request in your own LucidBot chat.",
   not_person:
-    "Only a person's message, in your OpenBot chat or a thread they opened, can create or change a channel. This turn did not start from a person's message alone. Do not retry in this turn: tell the user to send the request there as a new message.",
+    "Only a person's message, in your LucidBot chat or a thread they opened, can create or change a channel. This turn did not start from a person's message alone. Do not retry in this turn: tell the user to send the request there as a new message.",
 } as const;
 
 const TASK_REFUSALS = {

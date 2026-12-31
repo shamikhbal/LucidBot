@@ -755,7 +755,7 @@ const TOOL_APPROVAL_METHOD = "openbot/tool-approval";
 const MESSAGING_QUESTION_REFUSED =
   "This conversation is in an external chat, where nobody can answer a question card. Ask the question in your answer: the person replies in the conversation.";
 const MESSAGING_REQUEST_CARD_REFUSED =
-  'This request came from an external chat (Slack, Discord, Telegram or WhatsApp) through another agent, and nobody can answer a card here. Decide on your own and continue. When only the OpenBot user can unblock you, such as a sign-in, a key or a password, stop and say in your answer exactly what the OpenBot user must do in OpenBot. When you need approval to post, send, pay or do another action that is hard to undo, do not do that action and do not try it another way: keep the prepared work, stop, and in Unblock give your agent name and the exact message that the OpenBot user must send you in your OpenBot chat, for example: Open <your agent name> in OpenBot and send "Post the video draft".';
+  'This request came from an external chat (Slack, Discord, Telegram or WhatsApp) through another agent, and nobody can answer a card here. Decide on your own and continue. When only the LucidBot user can unblock you, such as a sign-in, a key or a password, stop and say in your answer exactly what the LucidBot user must do in LucidBot. When you need approval to post, send, pay or do another action that is hard to undo, do not do that action and do not try it another way: keep the prepared work, stop, and in Unblock give your agent name and the exact message that the LucidBot user must send you in your LucidBot chat, for example: Open <your agent name> in LucidBot and send "Post the video draft".';
 const MCP_TOOL_CONSENT_UNANSWERABLE = {
   action: "cancel",
   content: null,
@@ -787,26 +787,26 @@ function closedQuestionKey(agentId: string, publicThreadId: string): string {
 const TAKEOVER_ALREADY_WAITING = "A takeover of this tab already waits for the user. Wait for it to return.";
 const VAULT_UNAVAILABLE = "No Vault is available on this computer. Ask the user.";
 const ROUTINE_SAVED_LOGIN_NOT_FILLED =
-  "This is a routine run, so nobody can answer a password card. When this text says how to correct the call, correct it and call submit_secret again with the loginId. Else stop the sign-in and say in your report that the user must sign in, and why OpenBot did not fill the saved login. Do not call submit_secret without loginId or request_takeover.";
+  "This is a routine run, so nobody can answer a password card. When this text says how to correct the call, correct it and call submit_secret again with the loginId. Else stop the sign-in and say in your report that the user must sign in, and why LucidBot did not fill the saved login. Do not call submit_secret without loginId or request_takeover.";
 const SAVED_LOGIN_NOT_KEPT_NEXT =
   "If this text gives the field limit and you made this password yourself for a new account or a password change on this page, make a new password within that limit, save it with save_vault_item kind=login with the same website and username, and call submit_secret with its loginId one more time. Do not change a password that the user already uses. Else, or if the fill fails again, call request_takeover or ask the user.";
 function savedLoginNotKeptPage(page: TakeoverPageChange) {
   if (page === "loading")
-    return "The page did not go to the user. OpenBot is still loading the page again, and the values on it are gone. Wait a few seconds, then take a fresh snapshot. While the page loads, a snapshot can say that the page is protected; then wait and try again, and do not call request_takeover for that.";
+    return "The page did not go to the user. LucidBot is still loading the page again, and the values on it are gone. Wait a few seconds, then take a fresh snapshot. While the page loads, a snapshot can say that the page is protected; then wait and try again, and do not call request_takeover for that.";
   if (page === "cleared")
-    return "The page did not go to the user. OpenBot could not load the page again, so it opened a blank page in this tab, and the values are gone. Open the site again in this tab.";
-  return "The page did not go to the user. OpenBot loaded the page again, so the values on it are gone. Take a fresh snapshot.";
+    return "The page did not go to the user. LucidBot could not load the page again, so it opened a blank page in this tab, and the values are gone. Open the site again in this tab.";
+  return "The page did not go to the user. LucidBot loaded the page again, so the values on it are gone. Take a fresh snapshot.";
 }
 const NO_LOGIN_FOR_SITE =
-  "No saved login is for the site of this page. A login fits only the site of a website saved in it, with its subdomains, and a sign-in page can be on a different site than the service. When the user says that a login for this account is saved in a source in checked, tell them what to check. In a password manager: add the address of this sign-in page as a website of the login, and keep the login where they share logins with OpenBot; the page of each password manager in Marketplace shows where. In the OpenBot Vault, a login has one website: save a second login for the address of this sign-in page in Server settings > Vault, and let this agent use the login under Agents. When the user did not say that a login is saved, continue as for a site with no saved login.";
+  "No saved login is for the site of this page. A login fits only the site of a website saved in it, with its subdomains, and a sign-in page can be on a different site than the service. When the user says that a login for this account is saved in a source in checked, tell them what to check. In a password manager: add the address of this sign-in page as a website of the login, and keep the login where they share logins with LucidBot; the page of each password manager in Marketplace shows where. In the LucidBot Vault, a login has one website: save a second login for the address of this sign-in page in Server settings > Vault, and let this agent use the login under Agents. When the user did not say that a login is saved, continue as for a site with no saved login.";
 const CONNECT_PASSWORD_MANAGER =
   "When the user keeps this login in 1Password, Bitwarden or Proton Pass, call openbot.suggest_marketplace_app with app onepassword, bitwarden or protonpass, so that the user gets a button to connect it or to fix its connection. Do not read the password with a password manager command or put it in a script.";
 const ONLY_CHECKED_SOURCES =
-  "OpenBot read only the sources in checked. When 1Password, Bitwarden or Proton Pass is not in checked, it is not connected now, and OpenBot did not see the logins in it.";
+  "LucidBot read only the sources in checked. When 1Password, Bitwarden or Proton Pass is not in checked, it is not connected now, and LucidBot did not see the logins in it.";
 const LOGIN_IN_UNCHECKED_MANAGER =
-  "When the user says that a login is saved in one that is not in checked, tell them that it is not connected, and call openbot.suggest_marketplace_app with app onepassword, bitwarden or protonpass, so that the user gets a button to connect it. When the user says that a login is saved or shared, but not where, do not ask them to add or type it: do not call request_vault_item or submit_secret. Tell them which sources OpenBot read. When a password manager is in checked, tell them what to check in it; when none is, ask which password manager has the login. Never offer to take a password in the chat. Then end your turn and wait for the answer. When they then want to add the login to OpenBot, call request_vault_item kind=login, not a menu path; to type the password now, call submit_secret without loginId. When the user did not mention a saved login, do not mention password managers. Do not say that the user connected one before. Do not read the password with a password manager command or put it in a script.";
+  "When the user says that a login is saved in one that is not in checked, tell them that it is not connected, and call openbot.suggest_marketplace_app with app onepassword, bitwarden or protonpass, so that the user gets a button to connect it. When the user says that a login is saved or shared, but not where, do not ask them to add or type it: do not call request_vault_item or submit_secret. Tell them which sources LucidBot read. When a password manager is in checked, tell them what to check in it; when none is, ask which password manager has the login. Never offer to take a password in the chat. Then end your turn and wait for the answer. When they then want to add the login to LucidBot, call request_vault_item kind=login, not a menu path; to type the password now, call submit_secret without loginId. When the user did not mention a saved login, do not mention password managers. Do not say that the user connected one before. Do not read the password with a password manager command or put it in a script.";
 const ROUTINE_NO_LOGIN_FOR_SITE =
-  "This is a routine run, so nobody can answer a question or type a password. Stop the sign-in and say in your report that no saved login is for the site of this page, which sources OpenBot read, and that the user must sign in. Say also what lets OpenBot sign in the next time: a login in a source in checked needs the address of this sign-in page as its website, and a password manager that is not in checked must be connected in Marketplace. Do not call submit_secret without loginId or request_takeover. Do not read the password with a password manager command or put it in a script.";
+  "This is a routine run, so nobody can answer a question or type a password. Stop the sign-in and say in your report that no saved login is for the site of this page, which sources LucidBot read, and that the user must sign in. Say also what lets LucidBot sign in the next time: a login in a source in checked needs the address of this sign-in page as its website, and a password manager that is not in checked must be connected in Marketplace. Do not call submit_secret without loginId or request_takeover. Do not read the password with a password manager command or put it in a script.";
 const SKIPPED_LOGIN_REASONS: Record<SkippedVaultLogin["reason"], string> = {
   reprompt: "Master password re-prompt is on for this login in Bitwarden.",
   matchRule: "The Match detection of its website in Bitwarden is Starts with, Exact or Regular expression.",
@@ -819,7 +819,7 @@ const SKIPPED_LOGIN_REASONS: Record<SkippedVaultLogin["reason"], string> = {
   onePasswordItemType: "The 1Password item is not of the type Login.",
 };
 const BITWARDEN_SKIPPED_LOGINS_FIX =
-  "If they want OpenBot to fill it later, they can change that setting of the login in Bitwarden: Match detection Default or Base domain, or https:// in place of http://. Re-prompt is their choice: do not ask them to turn it off.";
+  "If they want LucidBot to fill it later, they can change that setting of the login in Bitwarden: Match detection Default or Base domain, or https:// in place of http://. Re-prompt is their choice: do not ask them to turn it off.";
 function onePasswordSkippedLoginsFix(reasons: ReadonlyArray<SkippedVaultLogin["reason"]>) {
   const has = (...wanted: SkippedVaultLogin["reason"][]) => reasons.some((reason) => wanted.includes(reason));
   const corrections = [
@@ -830,7 +830,7 @@ function onePasswordSkippedLoginsFix(reasons: ReadonlyArray<SkippedVaultLogin["r
   ].filter(Boolean);
   return [
     corrections.length > 0
-      ? `If they want OpenBot to fill it later, they can correct the login in 1Password: ${corrections.join(", or ")}.`
+      ? `If they want LucidBot to fill it later, they can correct the login in 1Password: ${corrections.join(", or ")}.`
       : "",
     has("onePasswordNeverFill", "onePasswordExactHost")
       ? "The autofill setting of a website is their choice: say what it is, and do not ask them to change it."
@@ -843,9 +843,9 @@ function skippedLoginsNext(reasons: ReadonlyArray<SkippedVaultLogin["reason"]>, 
   const fromOnePassword = reasons.some((reason) => reason.startsWith("onePassword"));
   const fromBitwarden = reasons.some((reason) => !reason.startsWith("onePassword"));
   const managers = [fromBitwarden ? "Bitwarden" : "", fromOnePassword ? "1Password" : ""].filter(Boolean).join(" and ");
-  const what = `OpenBot did not use the ${managers} logins in skipped, for the reason given with each.`;
+  const what = `LucidBot did not use the ${managers} logins in skipped, for the reason given with each.`;
   if (routineRun)
-    return `This is a routine run, so nobody can type a password. ${what} Stop the sign-in and say in your report which login OpenBot did not use and why, and that the user must sign in. Do not call submit_secret without loginId or request_takeover.`;
+    return `This is a routine run, so nobody can type a password. ${what} Stop the sign-in and say in your report which login LucidBot did not use and why, and that the user must sign in. Do not call submit_secret without loginId or request_takeover.`;
   const fixes = [
     fromBitwarden ? BITWARDEN_SKIPPED_LOGINS_FIX : "",
     fromOnePassword ? onePasswordSkippedLoginsFix(reasons) : "",
@@ -854,7 +854,7 @@ function skippedLoginsNext(reasons: ReadonlyArray<SkippedVaultLogin["reason"]>, 
 }
 function notRefreshedNext(sources: readonly string[], routineRun: boolean) {
   const names = sources.join(", ");
-  const what = `OpenBot could not read ${names} again now and used an older list, so a login that the user shared or changed a short time ago can be missing.`;
+  const what = `LucidBot could not read ${names} again now and used an older list, so a login that the user shared or changed a short time ago can be missing.`;
   if (routineRun)
     return `This is a routine run, so nobody can type a password. ${what} Stop the sign-in and say this in your report, and that the user must sign in or run the routine again later. The page of ${names} in Marketplace can show the reason. Do not call submit_secret without loginId or request_takeover. Do not read the password with a password manager command or put it in a script.`;
   return `${what} Tell the user this first, and that the page of ${names} in Marketplace can show the reason. Do not say that the login does not exist, and do not ask them to check its website or vault: it can be correct. They can ask you to try again later, or type the password now: use submit_secret without loginId. A password manager that is not in checked or unreadable is not connected. Never offer to take a password in the chat. Do not read the password with a password manager command or put it in a script.`;
@@ -864,7 +864,7 @@ const VAULT_LOGIN_ADD_FIELDS =
 const VAULT_PASSWORD_EXTERNAL_REFUSED =
   "You cannot save a password in an external chat. Ask the user to add it in Server settings > Vault.";
 const VAULT_PASSWORD_PERSON_ONLY =
-  "Only a person's message, in your OpenBot chat or a thread they opened, can save a password or a two-step key. Ask the user to add it in Server settings > Vault.";
+  "Only a person's message, in your LucidBot chat or a thread they opened, can save a password or a two-step key. Ask the user to add it in Server settings > Vault.";
 const decodePasswordArgument = Schema.decodeUnknownOption(Schema.Struct({ password: Schema.String }));
 
 function vaultListAnswer(items: ReturnType<VaultItems["listForAgent"]>, hidden: number) {
@@ -1053,7 +1053,7 @@ function enteredVaultItem(
 const TYPED_PASSWORD_NOT_SAVED =
   "The password was not saved in the Vault: the page field did not keep it. Tell the user in one short sentence that the password was not saved.";
 const TYPED_PASSWORD_UNCONFIRMED =
-  "OpenBot could not confirm that the site took this password. If the user used a different password on the page, tell the user to correct this login in Server settings > Vault.";
+  "LucidBot could not confirm that the site took this password. If the user used a different password on the page, tell the user to correct this login in Server settings > Vault.";
 
 interface PendingBrowserTakeover {
   client: AgentClient;
@@ -2381,7 +2381,7 @@ export class AttentionRegistry {
         if (pending.vaultLoginId)
           this.#filledLogins.set(pending.request.tabId, { agentId: input.agentId, origin: secret.request.origin });
         const vault = pending.vaultLoginId
-          ? `OpenBot filled saved login ${pending.vaultLoginId}; the user did not type it.`
+          ? `LucidBot filled saved login ${pending.vaultLoginId}; the user did not type it.`
           : undefined;
         this.#resolveBrowserTakeover(input.requestId, pending, "complete", vault);
         return;
@@ -2392,14 +2392,14 @@ export class AttentionRegistry {
         const reason = retryStep ? `${cause} ${retryStep}` : cause;
         pending.resolve(
           browserTakeoverError(
-            `OpenBot could not finish filling saved login ${pending.vaultLoginId}. ${reason}${alert} ${ROUTINE_SAVED_LOGIN_NOT_FILLED}`,
+            `LucidBot could not finish filling saved login ${pending.vaultLoginId}. ${reason}${alert} ${ROUTINE_SAVED_LOGIN_NOT_FILLED}`,
           ),
         );
         this.#resolveBrowserTakeover(input.requestId, pending, "cancel");
         return;
       }
       if (pending.vaultLoginId !== undefined && isKeptValueFailure(pending.secureInputFailed)) {
-        pending.savedLoginNotKept = `OpenBot could not finish filling saved login ${pending.vaultLoginId}. ${pending.secureInputFailed}${alert}`;
+        pending.savedLoginNotKept = `LucidBot could not finish filling saved login ${pending.vaultLoginId}. ${pending.secureInputFailed}${alert}`;
         this.#resolveBrowserTakeover(input.requestId, pending, "cancel");
         return;
       }
@@ -3378,7 +3378,7 @@ export class AttentionRegistry {
     if (!wallet?.ready() || !agentId) return browserTakeoverError(NEAR_UNAVAILABLE);
     if (this.#messagingThread(params.threadId) || this.#messagingRequestTurn(agentId, params.turnId))
       return browserTakeoverError(
-        "request_near_payment does not work for a request from a Slack, Discord or Telegram chat. Ask the user to start the payment in the OpenBot chat.",
+        "request_near_payment does not work for a request from a Slack, Discord or Telegram chat. Ask the user to start the payment in the LucidBot chat.",
       );
     const requestId = String(request.id);
     const plan = yield* Effect.result(wallet.prepare({ agentId, threadId: params.threadId, requestId, ...call.args }));
@@ -3438,7 +3438,7 @@ export class AttentionRegistry {
           ? "Go back to the site and continue."
           : "The payment is settled. Some payments have no public NEAR transaction hash; this is normal. Do not tell the user that the payment is not confirmed. Go back to the site and continue."
         : result.status === "uncertain"
-          ? "Do not pay again. OpenBot finishes this payment; tell the user to check the wallet in Server settings > Vault > Crypto."
+          ? "Do not pay again. LucidBot finishes this payment; tell the user to check the wallet in Server settings > Vault > Crypto."
           : "Do not try again; tell the user.";
     return {
       success: result.status === "paid",
@@ -3656,7 +3656,7 @@ export class AttentionRegistry {
     const { id, name, created, changed, keptOther } = saved.success;
     if (keptOther)
       return notSaved(
-        `The password was not saved in the Vault: OpenBot could not confirm that the site took it, and login ${id} (${name}) has a different password. Tell the user in one short sentence that the Vault still has the earlier password.`,
+        `The password was not saved in the Vault: LucidBot could not confirm that the site took it, and login ${id} (${name}) has a different password. Tell the user in one short sentence that the Vault still has the earlier password.`,
       );
     if (changed) showNote(sourceText(created ? "status.agent.vaultAdded" : "status.agent.vaultUpdated", { name }));
     const note = `The user saved this password in the Vault as login ${id} (${name}).`;
@@ -3708,7 +3708,7 @@ export class AttentionRegistry {
           connected: true,
           logins,
           unreadable,
-          next: `OpenBot could not read the saved logins of ${unreadable.join(", ")}, so this list can be incomplete. Tell the user which of them could not be read: the page of each password manager in Marketplace shows what to do. Use a listed login only when it is the account for the task; else use submit_secret without loginId.`,
+          next: `LucidBot could not read the saved logins of ${unreadable.join(", ")}, so this list can be incomplete. Tell the user which of them could not be read: the page of each password manager in Marketplace shows what to do. Use a listed login only when it is the account for the task; else use submit_secret without loginId.`,
         }
       : logins === null
         ? {
@@ -3804,8 +3804,8 @@ export class AttentionRegistry {
         request.id,
         browserTakeoverError(
           problem
-            ? `OpenBot could not create a user question: ${problem} Correct the arguments and retry.`
-            : "OpenBot could not create a user question.",
+            ? `LucidBot could not create a user question: ${problem} Correct the arguments and retry.`
+            : "LucidBot could not create a user question.",
         ),
       );
       return;
@@ -3858,7 +3858,7 @@ export class AttentionRegistry {
     const uiBlock = pendingUiBlock(block, auto);
     const questions = uiBlockFallbackQuestions(block.spec);
     if (!owner || !uiBlock || !validPromptQuestions(questions)) {
-      refuse("OpenBot could not show this block.");
+      refuse("LucidBot could not show this block.");
       return;
     }
     const { publicThreadId, agentId, turnId } = owner;
@@ -4855,7 +4855,7 @@ export class AttentionRegistry {
   #respondToMalformedApproval(client: AgentClient, request: AppServerRequest): void {
     client.respond(
       request.id,
-      approvalReply(request.method, request.params, "decline", "OpenBot could not identify this approval."),
+      approvalReply(request.method, request.params, "decline", "LucidBot could not identify this approval."),
     );
   }
 
@@ -4889,7 +4889,7 @@ export class AttentionRegistry {
       { loginId, card }: { loginId?: string; card?: BrowserVaultSkipReason } = {},
     ) => {
       logger.info("Shared vault fill skipped", { origin: request.origin, method: request.method, loginId, reason });
-      pending.vaultSkipped = `OpenBot did not fill a saved login: ${note}`;
+      pending.vaultSkipped = `LucidBot did not fill a saved login: ${note}`;
       if (card) pending.request.vaultSkip = card;
       return false;
     };
@@ -4916,7 +4916,7 @@ export class AttentionRegistry {
     this.#scriptSkippedLogins.delete(tabId);
     const withCode = pending.secret.withCode;
     const codeFields =
-      'A code field has autocomplete="one-time-code", or is a text, tel, or number input with a word such as otp, totp, authentication code, or verification code in its id, name, aria-label, placeholder, title, or label, or a field named "code" or "passcode", also in another language that OpenBot supports, whose form, or the nearest part of the page around it, shows text that names an authenticator app and no email or SMS. A text, tel, or number input with another name is a code field only when it is the only visible input of its form, has a maxlength from 6 to 8, and that text names an authenticator app or a second factor, and no email, SMS, phone, call, sent code, PIN, CAPTCHA, or backup code. For a code in one-digit boxes, give all boxes in order as targets: they are code fields when they are the only visible inputs of that part of the page, and the text around them names an authenticator app or a second factor, and no sent, phone, PIN, CAPTCHA, or backup code. A password input is a code field only with such a word, and with no password word or password autocomplete. Its name and label have no backup, recovery, mail, phone, SMS, name, label (except "floating label"), promo, coupon, voucher, discount, gift, invite, referral, zip, postal, country, card, CVC, CVV, or CSC word.';
+      'A code field has autocomplete="one-time-code", or is a text, tel, or number input with a word such as otp, totp, authentication code, or verification code in its id, name, aria-label, placeholder, title, or label, or a field named "code" or "passcode", also in another language that LucidBot supports, whose form, or the nearest part of the page around it, shows text that names an authenticator app and no email or SMS. A text, tel, or number input with another name is a code field only when it is the only visible input of its form, has a maxlength from 6 to 8, and that text names an authenticator app or a second factor, and no email, SMS, phone, call, sent code, PIN, CAPTCHA, or backup code. For a code in one-digit boxes, give all boxes in order as targets: they are code fields when they are the only visible inputs of that part of the page, and the text around them names an authenticator app or a second factor, and no sent, phone, PIN, CAPTCHA, or backup code. A password input is a code field only with such a word, and with no password word or password autocomplete. Its name and label have no backup, recovery, mail, phone, SMS, name, label (except "floating label"), promo, coupon, voucher, discount, gift, invite, referral, zip, postal, country, card, CVC, CVV, or CSC word.';
     if (pending.secret.vaultFillable !== true) {
       return skip(
         "field-kind",
@@ -4959,7 +4959,7 @@ export class AttentionRegistry {
     );
     if (Result.isFailure(found)) {
       logger.warn("Unable to fill from the shared vault", { error: toLogValue(found.failure.cause) });
-      pending.vaultSkipped = "OpenBot did not fill a saved login: the password manager could not be read.";
+      pending.vaultSkipped = "LucidBot did not fill a saved login: the password manager could not be read.";
       if (Result.isSuccess(parsed)) {
         waitNote("unreadable");
         pending.request.vaultSkip = "vault-unreadable";
@@ -5033,19 +5033,19 @@ export class AttentionRegistry {
       return pending.vaultSkipped
         ? `${pending.vaultSkipped} ${MESSAGING_REQUEST_CARD_REFUSED}`
         : MESSAGING_REQUEST_CARD_REFUSED;
-    const skipped = pending.vaultSkipped ?? "OpenBot did not fill a saved login: no password manager is connected.";
+    const skipped = pending.vaultSkipped ?? "LucidBot did not fill a saved login: no password manager is connected.";
     if ((loginId || pending.savedLoginFits) && this.#routines.runsTurn(turnId))
       return `${skipped} ${ROUTINE_SAVED_LOGIN_NOT_FILLED}`;
     if (pending.secret?.withCode)
       return `${skipped} Correct the call, or use request_takeover so that the user signs in.`;
     if (pending.secret && websiteUrl(pending.secret.request.origin)?.protocol === "http:")
-      return `${skipped} On an HTTP page, OpenBot fills only a saved login. Use request_takeover so that the user signs in.`;
+      return `${skipped} On an HTTP page, LucidBot fills only a saved login. Use request_takeover so that the user signs in.`;
     if (pending.loginUnknown)
       return `${pending.vaultSkipped} When no listed login fits, call submit_secret without loginId so that the user types the password or code in a card.`;
     if (pending.request.vaultSkip === "field-kind" && loginId)
       return `${pending.vaultSkipped} ${wrongFieldNext(pending.secret?.request.method === "password")}`;
     if (pending.request.vaultSkip === "agent-script" && loginId)
-      return `${pending.vaultSkipped} When OpenBot still does not fill the saved login, call submit_secret without loginId so that the user types the password, or use request_takeover.`;
+      return `${pending.vaultSkipped} When LucidBot still does not fill the saved login, call submit_secret without loginId so that the user types the password, or use request_takeover.`;
     return null;
   }
 

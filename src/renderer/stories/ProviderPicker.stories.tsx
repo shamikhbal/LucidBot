@@ -243,7 +243,7 @@ export const ProviderSwitchError: Story = {
   render: () => (
     <ProviderSwitchStory
       off={[]}
-      save={() => Promise.reject(new Error("OpenBot could not change the provider setting."))}
+      save={() => Promise.reject(new Error("LucidBot could not change the provider setting."))}
     />
   ),
 };

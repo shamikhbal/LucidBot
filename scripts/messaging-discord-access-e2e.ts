@@ -155,7 +155,7 @@ const rest = {
           { id: GUILD_ONE, name: "@everyone", position: 0 },
           { id: MEMBERS, name: "Members", position: 1 },
           { id: MAINTAINERS, name: "Maintainers", position: 2 },
-          { id: "400000000000000009", name: "OpenBot", position: 3, managed: true },
+          { id: "400000000000000009", name: "LucidBot", position: 3, managed: true },
           { id: LONG_ROLE, name: "🦊".repeat(60), position: 0 },
         ]);
       return Effect.fail(new DiscordTransportError({ status: 404 }));
@@ -403,7 +403,7 @@ try {
     return { listed: listed.places.length, firstThread: threadIds[0], note: listed.note };
   });
 
-  await step("a mention of OpenBot's own role reaches OpenBot; a mention of another role does not", async () => {
+  await step("a mention of LucidBot's own role reaches LucidBot; a mention of another role does not", async () => {
     const BOT_ROLE = "1300000000000000001";
     const OTHER_ROLE = "1300000000000000002";
     const state = readyDiscordState(APP, [GUILD_ONE]);
@@ -414,7 +414,7 @@ try {
         channels: [{ id: CHANNEL_ONE, type: 0, name: "general" }],
         roles,
       });
-    const botRole = { id: BOT_ROLE, name: "OpenBot", managed: true, tags: { bot_id: APP } };
+    const botRole = { id: BOT_ROLE, name: "LucidBot", managed: true, tags: { bot_id: APP } };
     const otherRole = { id: OTHER_ROLE, name: "Mods", managed: false };
     const roleMention = (roleId: string): string | null => {
       const actions = state.handle(
@@ -515,7 +515,7 @@ try {
         () => null,
         (error: unknown) => (error instanceof Error ? error.message : String(error)),
       );
-      assert.equal(failure, "OpenBot cannot list Discord roles yet. Try again later.");
+      assert.equal(failure, "LucidBot cannot list Discord roles yet. Try again later.");
       return { failure };
     });
 
@@ -533,7 +533,7 @@ try {
       return { refused: true };
     });
 
-    await step("with a role list, only members with one of its roles reach OpenBot", async () => {
+    await step("with a role list, only members with one of its roles reach LucidBot", async () => {
       const input = parseSetDiscordAccessInput({
         workspaceId: GUILD_ONE,
         allowedRoles: [{ id: MAINTAINERS, name: "Maintainers" }],
@@ -571,8 +571,8 @@ try {
         content: "do it",
       });
       await received(maintainer);
-      assert.equal(touched(outsider), false, "OpenBot reacted or replied to a member without a listed role.");
-      assert.equal(touched(unknownRoles), false, "OpenBot reacted or replied to a mention without roles.");
+      assert.equal(touched(outsider), false, "LucidBot reacted or replied to a member without a listed role.");
+      assert.equal(touched(unknownRoles), false, "LucidBot reacted or replied to a mention without roles.");
       const record = services.threads.store.connectionForWorkspace("discord", GUILD_ONE);
       assert.ok(record);
       assert.equal(
@@ -613,7 +613,7 @@ try {
           id: replied,
           authorId: KAMIL,
           authorName: "Kamil",
-          content: `Feature idea: webhooks for OpenBot. <@${BOB}> agrees.`,
+          content: `Feature idea: webhooks for LucidBot. <@${BOB}> agrees.`,
         },
       });
       await received(id);
@@ -945,7 +945,7 @@ try {
               {
                 fields: [
                   { name: "What do you need?", value: "```Bug```", inline: false },
-                  { name: "OpenBot version", value: "```0.59.0```", inline: false },
+                  { name: "LucidBot version", value: "```0.59.0```", inline: false },
                   { name: "\u200b", value: "\u200b" },
                 ],
               },
@@ -1075,7 +1075,7 @@ try {
       const lengths: number[] = [];
       for (const length of [1_900, 3_000]) {
         const long = await post(input(length));
-        assert.match(long, /GitHub.*OpenBot host, to allow it\./u);
+        assert.match(long, /GitHub.*LucidBot host, to allow it\./u);
         assert.doesNotMatch(long, /notify|"label":"Approve"/u);
         assert.match(long, /"label":"Deny"/u);
         const { content } = JSON.parse(long);

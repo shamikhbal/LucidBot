@@ -495,11 +495,11 @@ try {
       await step("outage of a connected Slack: the agent gets the cause, and the ids are not blamed", async () => {
         assert.equal(connection(services.messaging, "slack").state, "connected");
         const outages: [SlackOutage, RegExp][] = [
-          ["network", /got no answer from Slack: the computer that runs OpenBot can be offline/u],
+          ["network", /got no answer from Slack: the computer that runs LucidBot can be offline/u],
           [{ status: 503, body: "<html>down</html>" }, /no usable answer from Slack \(http_503\)/u],
           [{ status: 200, body: '{"ok":false,"error":"internal_error"}' }, /error on its side \(internal_error\)/u],
           [{ status: 200, body: '{"ok":false,"error":"ratelimited"}' }, /Slack limits how often/u],
-          [{ status: 200, body: '{"ok":false,"error":"token_revoked"}' }, /Slack no longer accepts OpenBot here/u],
+          [{ status: 200, body: '{"ok":false,"error":"token_revoked"}' }, /Slack no longer accepts LucidBot here/u],
         ];
         const texts: string[] = [];
         for (const [outage, cause] of outages) {

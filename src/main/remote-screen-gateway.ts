@@ -790,7 +790,7 @@ export class RemoteScreenGateway {
               Effect.sync(() =>
                 this.#options.onDiagnostic?.(
                   "sunshine",
-                  `OpenBot: the encoder choice was not saved: ${describeCause(cause)}\n`,
+                  `LucidBot: the encoder choice was not saved: ${describeCause(cause)}\n`,
                 ),
               ),
             ),
@@ -894,12 +894,12 @@ export class RemoteScreenGateway {
       onRefused: (message) => {
         this.#options.onDiagnostic?.(
           "moonlight",
-          `OpenBot: Moonlight rejected remote session ${id}: ${message.slice(0, 500)}\n`,
+          `LucidBot: Moonlight rejected remote session ${id}: ${message.slice(0, 500)}\n`,
         );
         this.#audit(session, "error", "moonlight_stream_rejected");
       },
       onStartFailed: (step) => {
-        this.#options.onDiagnostic?.("moonlight", `OpenBot: remote session ${id} had no video in time (${step}).\n`);
+        this.#options.onDiagnostic?.("moonlight", `LucidBot: remote session ${id} had no video in time (${step}).\n`);
         this.#audit(session, "error", "stream_start_timeout");
         this.#finishStreamStart(id);
       },
@@ -1162,7 +1162,7 @@ export class RemoteScreenGateway {
     const cause = error instanceof RemoteRuntimeStartError ? error.cause : error;
     this.#options.onDiagnostic?.(
       stage === "sunshine" ? "sunshine" : "moonlight",
-      `OpenBot: the remote desktop runtime did not start (${stage ?? "runtime"}): ${describeCause(cause)}\n`,
+      `LucidBot: the remote desktop runtime did not start (${stage ?? "runtime"}): ${describeCause(cause)}\n`,
     );
     if (stage === "sunshine" && this.#runtime?.windowsCaptureDenied?.())
       return new RemoteScreenError(503, "host_unavailable", sourceText("error.remote.windowsCaptureDenied"));

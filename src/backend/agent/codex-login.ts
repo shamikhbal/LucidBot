@@ -28,7 +28,7 @@ export const CHATGPT_BROWSER_LOGIN = {
   codexStreamlinedLogin: true,
   useHostedLoginSuccessPage: true,
 } as const;
-const UNVERIFIED_MESSAGE = "OpenBot could not verify the ChatGPT connection. Try again.";
+const UNVERIFIED_MESSAGE = "LucidBot could not verify the ChatGPT connection. Try again.";
 const CODEX_WORKSPACE_MISSING = "selected workspace missing from routing discovery";
 
 function isCodexWorkspaceMissing(cause: unknown): boolean {
@@ -128,7 +128,7 @@ export class CodexLoginFlow {
         this.#track(client, cli, login.loginId);
         const opened = yield* Effect.result(loginIo(() => openExternal(login.authUrl)));
         if (Result.isFailure(opened)) {
-          yield* this.cancel("OpenBot could not open the ChatGPT connection page.");
+          yield* this.cancel("LucidBot could not open the ChatGPT connection page.");
           return yield* new CodexLoginFailed({ cause: new Error(sourceText("error.provider.chatgptPageFailed")) });
         }
       }),
@@ -400,7 +400,7 @@ export function initializeLoginClient(client: AgentClient): Effect.Effect<void, 
       .request(
         "initialize",
         {
-          clientInfo: { name: "openbot", title: "OpenBot", version: "0.1.0" },
+          clientInfo: { name: "openbot", title: "LucidBot", version: "0.1.0" },
           capabilities: { experimentalApi: true, mcpServerOpenaiFormElicitation: true },
         },
         decodeRecordResponse,

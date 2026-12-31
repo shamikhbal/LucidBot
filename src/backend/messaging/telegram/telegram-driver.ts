@@ -52,11 +52,11 @@ const RATE_LIMIT_WAIT_LIMIT_S = 60;
 const RATE_LIMIT_NOTICE_S = 5;
 const TOO_LARGE: MessagingUploadSkip = { reason: "too_large", limitBytes: TELEGRAM_FILE_BYTES_LIMIT };
 const COPY_TOO_LARGE = `not saved: larger than the ${TELEGRAM_FILE_BYTES_LIMIT / 1024 ** 2} MB limit for Telegram files`;
-const COPY_OFFLINE = "not saved: OpenBot cannot reach its Telegram service now; try again in a few minutes";
-const COPY_NOT_LINKED = "not saved: this Telegram chat is not linked to this OpenBot server now";
+const COPY_OFFLINE = "not saved: LucidBot cannot reach its Telegram service now; try again in a few minutes";
+const COPY_NOT_LINKED = "not saved: this Telegram chat is not linked to this LucidBot server now";
 const COPY_UNFINISHED = "not saved: the download did not finish; try again in a few minutes";
 const COPY_UNWRITABLE =
-  "not saved: OpenBot could not write the file on its computer; tell the user to check the free disk space there";
+  "not saved: LucidBot could not write the file on its computer; tell the user to check the free disk space there";
 const COPY_FAILED =
   "not saved: Telegram did not give the file; try again, and when it fails again, ask the sender to send it again";
 
@@ -253,7 +253,7 @@ class TelegramAdapter implements MessagingAdapter {
       id: postId,
       threadKey: this.#postThreadKey(target, postId),
       authorId: this.#botId,
-      authorName: "OpenBot",
+      authorName: "LucidBot",
       text,
       sentAt: new Date().toISOString(),
     });

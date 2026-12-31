@@ -2365,7 +2365,7 @@ function branchTitle(sourceTitle: string, titles: readonly string[]): string {
 }
 
 const ROUTINE_TASK_REPORT_NOTE =
-  "OpenBot wakes you with a task report to continue this routine. The user does not get the answer of the task from OpenBot, so give the result in your answer to the report.";
+  "LucidBot wakes you with a task report to continue this routine. The user does not get the answer of the task from LucidBot, so give the result in your answer to the report.";
 
 function startedTaskResult(
   task: AgentThreadRecord,
@@ -2378,8 +2378,8 @@ function startedTaskResult(
   const start =
     hold === null
       ? "The task runs in its own conversation beside this chat, and the user can follow it in its tab."
-      : `The task is queued and does not run yet: it ${TASK_HOLD_REASON[hold]}.${hold === "task-limit" ? ` This agent can run ${limit} at the same time.` : ""} OpenBot starts it by itself, in its own conversation beside this chat, so do not start it again. Tell the user that it waits and why.`;
-  const note = `${start} When its turn ends, ${inRoutineRun ? ROUTINE_TASK_REPORT_NOTE : "OpenBot shows its final answer to the user in your main chat and wakes you with a task report."} When you start more than one task in a turn, their answers come back to you only as task reports. Start the other independent tasks now, do the quick parts yourself, tell the user in one sentence what runs, and end your turn. Do not wait for the task or read it to check progress.`;
+      : `The task is queued and does not run yet: it ${TASK_HOLD_REASON[hold]}.${hold === "task-limit" ? ` This agent can run ${limit} at the same time.` : ""} LucidBot starts it by itself, in its own conversation beside this chat, so do not start it again. Tell the user that it waits and why.`;
+  const note = `${start} When its turn ends, ${inRoutineRun ? ROUTINE_TASK_REPORT_NOTE : "LucidBot shows its final answer to the user in your main chat and wakes you with a task report."} When you start more than one task in a turn, their answers come back to you only as task reports. Start the other independent tasks now, do the quick parts yourself, tell the user in one sentence what runs, and end your turn. Do not wait for the task or read it to check progress.`;
   return openBotToolResult({
     taskId: task.taskId,
     title: task.title,
@@ -2388,7 +2388,7 @@ function startedTaskResult(
     note:
       waiting.length === 0
         ? note
-        : `${note} ${waiting.join(", ")} still wait for the result of their request: OpenBot sends them your answer to the task report as your reply. Do not send them a status or a result now.`,
+        : `${note} ${waiting.join(", ")} still wait for the result of their request: LucidBot sends them your answer to the task report as your reply. Do not send them a status or a result now.`,
   });
 }
 
@@ -2411,7 +2411,7 @@ function messagedTaskResult(
       ? "Information sent. No reply is required."
       : inRoutineRun
         ? `The task answers in its own conversation. When its turn ends, ${ROUTINE_TASK_REPORT_NOTE} Continue with other work or end your turn.`
-        : "The task answers in its own conversation, and OpenBot shows that answer to the user in your main chat and wakes you with a task report. Continue with other work or end your turn.",
+        : "The task answers in its own conversation, and LucidBot shows that answer to the user in your main chat and wakes you with a task report. Continue with other work or end your turn.",
   });
 }
 

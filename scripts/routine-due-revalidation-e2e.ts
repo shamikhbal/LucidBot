@@ -1230,7 +1230,7 @@ async function verify() {
   try {
     await runCase("a run started by hand or a script at the usage limit keeps the reason", startedByHandAtUsageLimit);
     await runCase("closed at the scheduled time", reasonWhileClosed);
-    await runCase("no proof that OpenBot was closed at the scheduled time", noReasonWithoutProof);
+    await runCase("no proof that LucidBot was closed at the scheduled time", noReasonWithoutProof);
     await runCase("clock correction after a restart", clockCorrection);
     for (const policy of ["skip", "run-once"] as const) {
       await runCase(`wrong clock, restart before the due time, ${policy}`, () => wrongClockBeforeDue(policy));
@@ -1241,7 +1241,7 @@ async function verify() {
     await runCase("wrong clock, paused routine at the next start", () => pausedDuringCorrection("start"));
     await runCase("wrong clock, paused routine at the correction", () => pausedDuringCorrection("recheck"));
     await runCase("wrong clock, edit before the next start", editAfterWrongClock);
-    await runCase("clock correction while OpenBot stays open", correctedWhileOpen);
+    await runCase("clock correction while LucidBot stays open", correctedWhileOpen);
     await runCase("one timer after a clock correction", oneTimerAfterCorrection);
     for (const repair of ["start", "recheck"] as const) {
       await runCase(`wrong clock, a run before the miss, ${repair}`, () => ranBeforeWrongClockMiss(repair));

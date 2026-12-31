@@ -684,7 +684,7 @@ try {
     provider: "deepseek",
   });
   pass(
-    "list_models finds a CLI that was installed while OpenBot runs, and waits for its models",
+    "list_models finds a CLI that was installed while LucidBot runs, and waits for its models",
     afterInstall.body?.providers?.[0]?.models?.[0]?.id === "deepseek-flash" && providerState("pi") === "not-installed",
     afterInstall.text,
   );
@@ -693,7 +693,7 @@ try {
     backupModels: { automatic: true, order: [{ provider: "pi", model: "local/small" }] },
   });
   pass(
-    "update_profile finds the CLI of a backup model that was installed while OpenBot runs",
+    "update_profile finds the CLI of a backup model that was installed while LucidBot runs",
     piBackup.success &&
       storedAgent(worker.id).backupModels?.order[0]?.provider === "pi" &&
       providerState("pi") === "available",
@@ -719,7 +719,7 @@ try {
   await rm(hermesBroken);
   const recovered = await listHermes("list Hermes after it works again");
   pass(
-    "list_models starts a provider that OpenBot paused after failed starts, and waits for its models",
+    "list_models starts a provider that LucidBot paused after failed starts, and waits for its models",
     recovered.body?.providers?.[0]?.models?.[0]?.id === "custom:scripted" && hermesRow()?.state === "available",
     recovered.text,
   );
@@ -1130,7 +1130,7 @@ try {
   const skippedNote =
     process.platform === "darwin"
       ? undefined
-      : `This agent has Workspace only. On this computer, these backup models do not work with Workspace only, so OpenBot skips them: grok ${GROK_MODEL} (account default). Tell the user. To use them, the user must change Permissions to Full access in the agent settings; an agent cannot do that.`;
+      : `This agent has Workspace only. On this computer, these backup models do not work with Workspace only, so LucidBot skips them: grok ${GROK_MODEL} (account default). Tell the user. To use them, the user must change Permissions to Full access in the agent settings; an agent cannot do that.`;
   const noneWorksNote =
     skippedNote && `${skippedNote} To keep Workspace only, add a backup model from Claude or ChatGPT.`;
   const ownNote = `codex ${MODEL} (account default) is not saved in backupModels: it is this agent's own model. A model cannot be its own backup.`;
@@ -1145,13 +1145,13 @@ try {
     access: "workspace",
   });
   pass(
-    "update_profile names the saved backups that OpenBot skips when it sets Workspace only",
+    "update_profile names the saved backups that LucidBot skips when it sets Workspace only",
     narrowed.success && narrowed.body?.note === skippedNote,
     narrowed.text,
   );
   const skippedSave = await saveBackups("Grok backup with Workspace only", [grokBackup, codexBackup]);
   pass(
-    "update_profile saves a Grok backup of a Workspace only agent and says that OpenBot skips it",
+    "update_profile saves a Grok backup of a Workspace only agent and says that LucidBot skips it",
     skippedSave.success &&
       skippedSave.body?.note === skippedNote &&
       storedAgent(confined.id)

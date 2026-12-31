@@ -173,7 +173,7 @@ export interface ConnectionIdentity {
   missingScopes: string[];
 }
 
-export const OPENBOT_AUTHOR_NAME = "OpenBot";
+export const OPENBOT_AUTHOR_NAME = "LucidBot";
 
 export interface ContextEntry {
   id: string;

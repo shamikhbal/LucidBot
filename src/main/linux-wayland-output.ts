@@ -338,7 +338,7 @@ export const setAboveAppsXWayland = Effect.fn("setAboveAppsXWayland")(function* 
     },
     catch: (cause) => new AboveAppsXWaylandFailure({ cause }),
   });
-  logger.info(`The ${feature} shows above other apps, so OpenBot starts again on XWayland.`);
+  logger.info(`The ${feature} shows above other apps, so LucidBot starts again on XWayland.`);
   relaunchApp(app, process.argv.slice(1));
   app.quit();
 });
@@ -361,7 +361,7 @@ export const restartOnXWaylandForAboveApps = Effect.fn("restartOnXWaylandForAbov
   return yield* startOnX11(
     environment,
     "above-apps",
-    "Could not start OpenBot on XWayland for the windows above other apps:",
+    "Could not start LucidBot on XWayland for the windows above other apps:",
   );
 });
 
@@ -402,7 +402,7 @@ export const restartOnXWaylandForSoftwareRendering = Effect.fn("restartOnXWaylan
   return yield* startOnX11(
     environment,
     "software-rendering",
-    "Could not start OpenBot on XWayland for software rendering:",
+    "Could not start LucidBot on XWayland for software rendering:",
   );
 });
 
@@ -437,8 +437,8 @@ export const restartOnXWaylandWithoutMonitor = Effect.fn("restartOnXWaylandWitho
   const globals = yield* readWaylandGlobals(socketPath, "Could not read the Wayland displays:");
   if (Option.isNone(globals) || globals.value.has("wl_output")) return false;
   if (!environment.DISPLAY) {
-    logger.warn("The Wayland session has no monitor and no XWayland. OpenBot starts when a monitor is on.");
+    logger.warn("The Wayland session has no monitor and no XWayland. LucidBot starts when a monitor is on.");
     return false;
   }
-  return yield* startOnX11(environment, "monitor", "Could not start OpenBot on XWayland:");
+  return yield* startOnX11(environment, "monitor", "Could not start LucidBot on XWayland:");
 });

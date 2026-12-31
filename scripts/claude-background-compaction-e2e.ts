@@ -59,7 +59,7 @@ const log = (entry) =>
 const lines = fs.existsSync(transcript)
   ? fs.readFileSync(transcript, "utf8").split("\\n").filter(Boolean).map((line) => JSON.parse(line))
   : [];
-const copy = lines.some((entry) => entry.type === "custom-title" && entry.customTitle === "OpenBot (background compaction)");
+const copy = lines.some((entry) => entry.type === "custom-title" && entry.customTitle === "LucidBot (background compaction)");
 let parentUuid = lines.filter((entry) => typeof entry.uuid === "string" && ["user", "assistant", "system"].includes(entry.type)).at(-1)?.uuid ?? null;
 let contextTokens = fs.existsSync(tokensFile) ? Number(fs.readFileSync(tokensFile, "utf8")) : 0;
 const setTokens = (value) => {
@@ -669,7 +669,7 @@ async function runCase(mode: CaseMode): Promise<CaseReport> {
       if (result.activeSession !== result.copySession)
         failures.push("The active session in the database is not the compacted copy.");
       if (calls.applied.filter(Boolean).length !== 1)
-        failures.push(`OpenBot switched ${calls.applied.filter(Boolean).length} times, not 1.`);
+        failures.push(`LucidBot switched ${calls.applied.filter(Boolean).length} times, not 1.`);
       if (result.copyProcessExited !== true) failures.push("The process that compacted the copy did not stop.");
       const third = log.find((entry) => entry.event === "turn" && entry.prompt.includes("Third message"));
       const fourth = log.find((entry) => entry.event === "turn" && entry.tokens === 150000);

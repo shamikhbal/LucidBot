@@ -18,7 +18,7 @@ const FAILED_NEXT =
   "Tell the user which agents were not deleted, and why. Do not delete their folders or files another way.";
 
 const FOLDER_LEFT_NEXT =
-  "The agents with folderLeft: true are deleted, but OpenBot could not remove their folders now: something still uses them, for example this reply, or Windows refused access to a file. OpenBot removes the folders later by itself, also after a restart. Do not delete the folders another way.";
+  "The agents with folderLeft: true are deleted, but LucidBot could not remove their folders now: something still uses them, for example this reply, or Windows refused access to a file. LucidBot removes the folders later by itself, also after a restart. Do not delete the folders another way.";
 
 export const deleteAgentToolSchema = z.strictObject({
   agentIds: z
@@ -61,7 +61,7 @@ export const handleDeleteAgentTool = Effect.fn("DeleteAgentTool.handle")(
       );
     if (!options.requestedByPerson)
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can delete an agent. Do not retry in this turn: tell the user to send the request there as a new message, or to delete the agent from its menu in the sidebar.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can delete an agent. Do not retry in this turn: tell the user to send the request there as a new message, or to delete the agent from its menu in the sidebar.",
       );
     const agents = options.listAgents();
     const targets = agentIds.map((agentId) => {

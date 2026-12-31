@@ -218,7 +218,7 @@ export class WhatsAppSession {
   #signalKeys: CacheStore | null = null;
   #state: WhatsAppSessionState = "stopped";
   #started = false;
-  #browserName = "OpenBot";
+  #browserName = "LucidBot";
   #attempt = 0;
   #restartedOnce = false;
   #codeShown = false;
@@ -286,7 +286,7 @@ export class WhatsAppSession {
     if (this.#started) return;
     this.#started = true;
     this.#historySent = this.#store.linked;
-    this.#browserName = options.codeLink ? "Chrome" : "OpenBot";
+    this.#browserName = options.codeLink ? "Chrome" : "LucidBot";
     this.#attempt = 0;
     this.#stalls = [];
     this.#setState("connecting");

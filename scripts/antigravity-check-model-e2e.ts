@@ -367,7 +367,7 @@ async function runTaskAccountCase(): Promise<void> {
     };
     const refused = await startTask();
     assert.ok(refused.includes(`antigravity (${account.id})`), `start_task names the Gemini account: ${refused}`);
-    assert.equal(agents.listTasks(caller.id).tasks.length, 0, "OpenBot does not choose a Gemini account by itself");
+    assert.equal(agents.listTasks(caller.id).tasks.length, 0, "LucidBot does not choose a Gemini account by itself");
     await startTask(account.id);
     const prompt = await waitForProvider(
       "the task to run",

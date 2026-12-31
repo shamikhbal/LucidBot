@@ -57,7 +57,7 @@ function reportFailedFields(details: { messageId: string; hidden: boolean; faile
   const key = JSON.stringify(details);
   if (details.failedFields.length === 0 || reported.has(key) || reported.size >= 1_000) return;
   reported.add(key);
-  logger.warn("A stored message has fields that OpenBot cannot read.", details);
+  logger.warn("A stored message has fields that LucidBot cannot read.", details);
 }
 
 function withoutInvalidTrace(value: JsonValue): JsonValue {

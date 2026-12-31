@@ -1400,7 +1400,7 @@ try {
     const first = list().items[0];
     assert.ok(first);
     assert.equal(first.dueAt, `${thursday}:00.000Z`);
-    assert.ok(south.chatGuidance("ada", "main-ada", owner, quote)?.startsWith("OpenBot Proactivity is on"));
+    assert.ok(south.chatGuidance("ada", "main-ada", owner, quote)?.startsWith("LucidBot Proactivity is on"));
     assert.equal(south.chatGuidance("ada", "main-ada", owner, "ok"), null);
     assert.equal(south.chatGuidance("ada", "main-ada", other, "Book the crew."), null);
     assert.ok(!south.chatGuidance("ada", "main-ada", owner, "Book the crew."));

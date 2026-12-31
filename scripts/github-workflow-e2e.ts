@@ -292,7 +292,7 @@ try {
   check('"not a bot" refuses another bot', dependabotRow?.reason === "filter", dependabotRow);
   const ownBot = await send(comment("acme/app", 4, `${BOT}[bot]`, "Bot").body);
   const ownBotRow = await delivery(queue.summary.id, ownBot.deliveryId);
-  check('"not a bot" refuses OpenBot\'s own bot', ownBotRow?.reason === "filter", ownBotRow);
+  check('"not a bot" refuses LucidBot\'s own bot', ownBotRow?.reason === "filter", ownBotRow);
 
   const chainRows = [];
   for (let index = 0; index < 4; index += 1) {
@@ -300,7 +300,7 @@ try {
     chainRows.push(await delivery(chain.summary.id, sent.deliveryId));
   }
   check(
-    "OpenBot's bot starts runs until the chain is too long",
+    "LucidBot's bot starts runs until the chain is too long",
     chainRows.slice(0, 3).every((row) => row?.outcome === "started") && chainRows[3]?.reason === "chain",
     chainRows,
   );
@@ -708,7 +708,7 @@ try {
   );
   await run(firstRelay.stop());
   const heldAt = await run(githubRouteHeldFile(heldPath).read);
-  check("a quit keeps the time when OpenBot last held the GitHub route", heldAt !== null, heldAt);
+  check("a quit keeps the time when LucidBot last held the GitHub route", heldAt !== null, heldAt);
   const madeAfterQuit = await run(
     workflows.create({ title: "Made after quit", graph: graphOf("acme/restart-new", "notify") }),
   );

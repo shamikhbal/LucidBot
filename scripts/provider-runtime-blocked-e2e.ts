@@ -305,7 +305,7 @@ try {
   assert.equal(versionAfter, pinnedVersion, "a copy on a blocked version moves back to the pinned one");
   assert.equal(blockedCopyKept, false, "the blocked copy goes after the move back");
   assert.equal(versionAfterRestart, pinnedVersion, "a restart keeps the pinned copy");
-  assert.equal(copyInUseKept, true, "a blocked copy that another OpenBot process stamped stays");
+  assert.equal(copyInUseKept, true, "a blocked copy that another LucidBot process stamped stays");
   assert.equal(agentCopyKept, true, "an old copy that an agent's own process runs from stays");
   assert.equal(report.blocked.unusedCopyKept, false, "the next check removes a blocked copy that nothing uses");
 
@@ -330,7 +330,7 @@ try {
     versionAfter: version(userCli.manager),
     blockedCopyKept: existsSync(userCli.blockedRoot),
   };
-  assert.equal(report.userCli.versionAfter, BLOCKED_VERSION, "OpenBot leaves OpenCode alone next to a user's CLI");
+  assert.equal(report.userCli.versionAfter, BLOCKED_VERSION, "LucidBot leaves OpenCode alone next to a user's CLI");
 
   if (process.platform !== "win32") report.crashed = await runCrashedVersion();
 

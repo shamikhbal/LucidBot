@@ -709,9 +709,9 @@ async function runHermesHelperSessions(
     client.start();
     const chat = await startThread(client, { cwd: workspace });
     await runTurn(client, chat, { text: "hello", timeoutMs: 10_000 });
-    const helperReply = await helper("OpenBot finish check.");
-    await helper("OpenBot finish check. BUSY");
-    const failedHelper = await helper("OpenBot finish check. FAIL").then(
+    const helperReply = await helper("LucidBot finish check.");
+    await helper("LucidBot finish check. BUSY");
+    const failedHelper = await helper("LucidBot finish check. FAIL").then(
       () => false,
       () => true,
     );
@@ -1212,7 +1212,7 @@ async function runRelayPlanContinuation(
       agents.messaging.onActivity((activity) => {
         if (activity.type === "finished") answers.push(activity.answer);
       });
-      const { connectionId } = agents.messaging.store.ensureConnection("telegram", "bot-e2e", "OpenBot e2e");
+      const { connectionId } = agents.messaging.store.ensureConnection("telegram", "bot-e2e", "LucidBot e2e");
       const place = {
         connectionId,
         agentId: reader.id,
@@ -1432,7 +1432,7 @@ try {
     assert.equal(result.status, "failed", `${id}: the refused prompt fails the turn.`);
     assert.equal(result.error === sendAgain, ended, `${id}: the turn error tells the user to send again.`);
     assert.equal(result.missingSession, ended, `${id}: the next send ${ended ? "opens a new" : "keeps the"} session.`);
-    if (ended) assert.equal(result.loadedAgain, false, `${id}: OpenBot does not load the ended session again.`);
+    if (ended) assert.equal(result.loadedAgain, false, `${id}: LucidBot does not load the ended session again.`);
   }
 
   const hermes = join(root, "hermes", "bin", "hermes");
@@ -1725,7 +1725,7 @@ try {
     assert.equal(sets.length, 1, `${entry.name} Hermes: the next turn does not set the same model again.`);
     assert.ok(
       !allSets.some(({ sessionId, value }) => sessionId !== probeSession && value === HERMES_NEVER_ASKED_MODEL),
-      `${entry.name} Hermes: OpenBot does not ask for a model that Hermes would send to its default endpoint.`,
+      `${entry.name} Hermes: LucidBot does not ask for a model that Hermes would send to its default endpoint.`,
     );
     for (const [model, reason] of Object.entries(HERMES_REFUSED_MODELS))
       assert.equal(

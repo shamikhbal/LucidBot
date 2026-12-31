@@ -86,7 +86,7 @@ const ACCOUNT_CHECK_TIMEOUT_MS = 5_000;
 const MENTION_LOOKUP_TIMEOUT_MS = 5_000;
 const MENTION_TOKENS = /```[\s\S]*?(?:```|$)|`[^`\n]+`|(?<![A-Za-z0-9@])@(\+?[0-9]{5,20})(?![A-Za-z0-9])/gu;
 const SAVED_HISTORY_NOTE =
-  "WhatsApp sends no older messages to OpenBot. OpenBot has only the messages that it received after the number was linked and the chat was allowed, for 90 days, also those that the user sent from the phone or another linked device. An outgoing message is from this number: the user, or OpenBot. Fewer messages here does not mean that the connection has a problem: tell the user what OpenBot can read.";
+  "WhatsApp sends no older messages to LucidBot. LucidBot has only the messages that it received after the number was linked and the chat was allowed, for 90 days, also those that the user sent from the phone or another linked device. An outgoing message is from this number: the user, or LucidBot. Fewer messages here does not mean that the connection has a problem: tell the user what LucidBot can read.";
 const EVERY_MESSAGE_NOTE =
   "In a group with everyMessage, each message reaches the agent, also without a mention. The agent answers requests. Greetings, thanks and chat between people get no answer and no reaction: this is not a fault. When the user asks why such a message got no answer, say this, and that a message that mentions the number always asks for an answer.";
 

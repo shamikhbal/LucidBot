@@ -91,8 +91,8 @@ async function savedBeforeAnswer(item: chrome.downloads.DownloadItem, denied: bo
     () => false,
   );
   return deleted
-    ? `The person denied the download of ${name}. Chrome had already saved the file, so OpenBot deleted it.`
-    : `The person denied the download of ${name}, but Chrome had already saved the file, and OpenBot could not delete it. Tell the person to look for it in the downloads folder.`;
+    ? `The person denied the download of ${name}. Chrome had already saved the file, so LucidBot deleted it.`
+    : `The person denied the download of ${name}, but Chrome had already saved the file, and LucidBot could not delete it. Tell the person to look for it in the downloads folder.`;
 }
 
 interface LateAnswer {
@@ -513,7 +513,7 @@ export function startClientBrowser(options: Options): ClientBrowserWorker {
     });
     try {
       if (!(await readSharingEnabled())) {
-        return fail("not-shared", "Tab sharing is turned off in the OpenBot extension settings.");
+        return fail("not-shared", "Tab sharing is turned off in the LucidBot extension settings.");
       }
       const result = await runCommand(event.command, {
         agentId: event.agentId,

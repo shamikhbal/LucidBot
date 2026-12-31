@@ -104,7 +104,7 @@ function promptsIn(provider: SetupHistoryProvider, text: string, index: boolean,
       !prompt ||
       prompt.startsWith("# AGENTS.md instructions") ||
       prompt.startsWith("<environment_context>") ||
-      prompt.startsWith("OpenBot sent this private setup message") ||
+      prompt.startsWith("LucidBot sent this private setup message") ||
       prompt.startsWith("[Request interrupted by user")
     )
       return;

@@ -624,7 +624,7 @@ try {
   await runCauseEffect(engine.dispose());
   assert.equal(stopped, true);
   assert.equal((await saving)._tag, "Failure");
-  checks.push("The game tools stay while a game is saved as an app, and closing OpenBot stops that work");
+  checks.push("The game tools stay while a game is saved as an app, and closing LucidBot stops that work");
   assert.equal(await runCauseEffect(engine.remove()), 0);
   assert.equal(existsSync(tools), false);
   assert.equal((await usage(true)).runtimes, 0);

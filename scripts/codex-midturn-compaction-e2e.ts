@@ -19,7 +19,7 @@ const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
 const accountsRoot = join(root, "provider-accounts");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
+const NOTE_MARKER = "LucidBot note, not a message from the user";
 const CODEX_ERROR = "Error running remote compact task: Connection failed: error sending request";
 const COMPACTION_TIMEOUT_MS = 200;
 const AUTO_COMPACT_LIMIT = 30_000;
@@ -280,7 +280,7 @@ try {
   await check("a compaction that sends nothing is stopped at the deadline, then continues", async () => {
     const result = await request("Stalled", ["stall", "ok"]);
     assert.equal(result.status, "completed", "The request did not complete.");
-    assert.deepEqual(result.interrupts, [{ stalled: true }], "OpenBot did not stop the stalled turn.");
+    assert.deepEqual(result.interrupts, [{ stalled: true }], "LucidBot did not stop the stalled turn.");
     assert.deepEqual(result.turns, [
       { kind: "stall", note: false },
       { kind: "ok", note: true },
@@ -308,8 +308,8 @@ try {
     async () => {
       const result = await request("Looping", ["loop", "ok"]);
       assert.equal(result.status, "failed", "The request did not fail.");
-      assert.equal(result.compactions, 3, "OpenBot did not stop the loop at its third compaction.");
-      assert.equal(result.interrupts.length, 1, "OpenBot did not stop the turn once.");
+      assert.equal(result.compactions, 3, "LucidBot did not stop the loop at its third compaction.");
+      assert.equal(result.interrupts.length, 1, "LucidBot did not stop the turn once.");
       assert.deepEqual(result.turns, [{ kind: "loop", note: false }], "The stopped turn continued.");
       assert.deepEqual(result.errors, [freshSessionError], "The error does not say that a fresh session starts.");
       assert.equal(result.deliveryError, freshSessionError);
@@ -331,7 +331,7 @@ try {
     assert.deepEqual(second.errors, [loopError], "The second error promises another fresh session.");
     const third = await request("Again", ["ok"], first.agent);
     assert.equal(third.status, "completed", "The third message did not complete.");
-    assert.equal(third.threadIds[0], second.threadIds[0], "OpenBot started another fresh session.");
+    assert.equal(third.threadIds[0], second.threadIds[0], "LucidBot started another fresh session.");
     return { first, second, third };
   });
 
@@ -339,8 +339,8 @@ try {
     const agent = await newAgent("Listening", AUDIO_MODEL);
     const result = await request("Listening", ["audio"], agent);
     assert.equal(result.status, "completed", "The audio turn did not complete.");
-    assert.equal(result.compactions, AUDIO_TRIMS, "OpenBot did not let each audio removal run.");
-    assert.deepEqual(result.interrupts, [], "OpenBot stopped the audio turn.");
+    assert.equal(result.compactions, AUDIO_TRIMS, "LucidBot did not let each audio removal run.");
+    assert.deepEqual(result.interrupts, [], "LucidBot stopped the audio turn.");
     assert.deepEqual(result.errors, [], "An error showed.");
     return result;
   });
@@ -359,7 +359,7 @@ try {
       const result = await request("Added", ["audio"], agent);
       assert.deepEqual(result.accounts, ["added"], `${model}: the turn did not run on the added account.`);
       assert.equal(result.status, "completed", `${model}: the audio turn did not complete.`);
-      assert.equal(result.compactions, AUDIO_TRIMS, `${model}: OpenBot did not let each audio removal run.`);
+      assert.equal(result.compactions, AUDIO_TRIMS, `${model}: LucidBot did not let each audio removal run.`);
       assert.deepEqual(result.errors, [], `${model}: an error showed.`);
       results.push(result);
     }
@@ -368,17 +368,17 @@ try {
 
   await check("slow compactions, and a model without audio, still stop at the third compaction", async () => {
     const slow = await request("Slow", ["slowAudio"], await newAgent("Slow", AUDIO_MODEL));
-    assert.equal(slow.compactions, 3, "OpenBot did not stop the slow loop at its third compaction.");
+    assert.equal(slow.compactions, 3, "LucidBot did not stop the slow loop at its third compaction.");
     assert.deepEqual(slow.errors, [freshSessionError]);
     const again = await request("Slow", ["slowAudio"], slow.agent);
     assert.deepEqual(again.errors, [loopError]);
     const next = await request("Slow", ["ok"], slow.agent);
-    const noted = next.turnTexts.find((text) => text.includes("OpenBot stopped a recent turn of yours"));
+    const noted = next.turnTexts.find((text) => text.includes("LucidBot stopped a recent turn of yours"));
     assert.ok(noted, "The agent did not get a note about the stop.");
     assert.ok(noted.includes("compacted again and again"), "The note does not give the reason of the stop.");
     assert.ok(!noted.includes("did not end"), "The note gives the reason of the time limit.");
     const deaf = await request("Deaf", ["audio"], await newAgent("Deaf", "gpt-6-luna"));
-    assert.equal(deaf.compactions, 3, "OpenBot did not stop the loop of a model without audio.");
+    assert.equal(deaf.compactions, 3, "LucidBot did not stop the loop of a model without audio.");
     assert.deepEqual(deaf.errors, [freshSessionError]);
     return { slow, again, next, deaf };
   });

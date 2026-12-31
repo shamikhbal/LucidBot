@@ -269,7 +269,7 @@ try {
           getSpeechModelStatus: async () => speechModel,
           speak: async ({ text, language }) => {
             spoken.push({ text, language });
-            if (speechModel.phase !== "ready") throw new Error("OpenBot could not read the reply aloud.");
+            if (speechModel.phase !== "ready") throw new Error("LucidBot could not read the reply aloud.");
             return { pcm: new Uint8Array(4800), sampleRate: 24_000 };
           },
           predictTurnEnd: async () => 1,
@@ -894,7 +894,7 @@ try {
   await readReplies("missing");
   await reply(english);
   await alert.waitFor({ timeout: 3000 });
-  assert.equal(await alert.innerText(), "OpenBot could not read the reply aloud.");
+  assert.equal(await alert.innerText(), "LucidBot could not read the reply aloud.");
   await readReplies("ready", "pokka");
   await reply(chinese);
   assert.deepEqual(await spoken(4), { text: chinese, language: "zh" });

@@ -29,24 +29,24 @@ const CLICK_ATTEMPTS = 3;
 const OVERLAY_REFRESH_MS = 15_000;
 const ASK_FOLLOW_MS = 100;
 const TAB_NOT_ANSWERING =
-  "The tab did not answer in time, so OpenBot stopped this action. The action may have happened: read the page before you try again.";
+  "The tab did not answer in time, so LucidBot stopped this action. The action may have happened: read the page before you try again.";
 const OTHER_EXTENSION_REFUSAL = /Cannot access a chrome-extension:\/\/ URL of different extension/iu;
 const OTHER_EXTENSION_BLOCKS =
-  'Another Chrome extension shows its own part inside this page, so Chrome does not let OpenBot read or use the page. Do not try again now. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Password managers and writing helpers often do this. Then reload the page. Try again only after the person says that it is done.';
+  'Another Chrome extension shows its own part inside this page, so Chrome does not let LucidBot read or use the page. Do not try again now. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Password managers and writing helpers often do this. Then reload the page. Try again only after the person says that it is done.';
 const ONLY_WEB_PAGES = "Agents can use only web pages (http and https).";
 const PAGE_CHANGED =
   "The tab went to another page while the person was asked, so this action did not run. Take a new snapshot before you act on this tab again.";
 const RELOAD_ERASES =
-  "A script of the site made the page in this tab, so a reload can erase it. OpenBot did not reload it. To make the page again, use the tab that opened it.";
+  "A script of the site made the page in this tab, so a reload can erase it. LucidBot did not reload it. To make the page again, use the tab that opened it.";
 const TYPED_AT_DROPDOWN =
   "This field is a dropdown, so typing cannot choose an option. Nothing was typed. Use select_option with the text of the option. If that is refused, ask the person to choose the option in the tab.";
 const LOST_DEBUGGER = /Debugger is not attached|Detached while handling command/iu;
 const DETACHED =
-  "OpenBot lost access to this tab while this action ran. The action may have happened: read the page before you try again.";
+  "LucidBot lost access to this tab while this action ran. The action may have happened: read the page before you try again.";
 const DETACHED_BY_PERSON =
-  "The person closed the Chrome bar that shows that OpenBot uses this tab, so Chrome stopped OpenBot's access to the tab while this action ran. The action may have happened: read the page before you try again. Do not try again now. Ask the person if you can continue in this tab.";
+  "The person closed the Chrome bar that shows that LucidBot uses this tab, so Chrome stopped LucidBot's access to the tab while this action ran. The action may have happened: read the page before you try again. Do not try again now. Ask the person if you can continue in this tab.";
 const DETACHED_BY_CHROME =
-  'Chrome stopped OpenBot\'s access to this tab while this action ran. The action may have happened: read the page before you try again. Usually another Chrome extension caused this: it shows its own part inside the page when the pointer moves or a field gets focus, for example a password manager or a writing helper menu. If the next try fails again, do not try again. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Then reload the page. Try again only after the person says that it is done.';
+  'Chrome stopped LucidBot\'s access to this tab while this action ran. The action may have happened: read the page before you try again. Usually another Chrome extension caused this: it shows its own part inside the page when the pointer moves or a field gets focus, for example a password manager or a writing helper menu. If the next try fails again, do not try again. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Then reload the page. Try again only after the person says that it is done.';
 const SNAPSHOT_TEXT = 40_000;
 const SNAPSHOT_ELEMENTS = 400;
 const LAST_REF_KEY = "openbot-last-ref";
@@ -68,9 +68,9 @@ const PAGE_STILL_LOADING =
 const PAGE_NOT_LOADED =
   "No web page loaded in this tab. If the person must answer a question about a file or an app in Chrome, wait with wait_for and a time. Otherwise close the tab.";
 const EMPTY_TAB_CLOSED =
-  "The site sent no web page for this address, so OpenBot closed the empty tab. Check the address, or tell the person.";
+  "The site sent no web page for this address, so LucidBot closed the empty tab. Check the address, or tell the person.";
 const EMPTY_TAB_KEPT =
-  "No web page loaded in the new tab. The address can start a download or open an app, and Chrome or OpenBot can now ask the person about it. Tell the person, and do not open the address again. Close the tab when nothing waits for the person.";
+  "No web page loaded in the new tab. The address can start a download or open an app, and Chrome or LucidBot can now ask the person about it. Tell the person, and do not open the address again. Close the tab when nothing waits for the person.";
 const NO_CONTENT_STATUSES = new Set([204, 205]);
 const UNLOADED_TAB_KEY = "openbot.client-browser.unloaded.v1.";
 const TERMINAL_MULTILINE_ERROR =
@@ -1067,7 +1067,7 @@ async function openTab(url: string, context: CommandContext): Promise<ClientBrow
   });
   const tab = await chrome.tabs.get(id).catch(() => null);
   if (!tab) throw new BrowserCommandError("not-found", "The tab closed.");
-  const place = grouped ? ' It is in the "OpenBot" tab group only while you work in it.' : "";
+  const place = grouped ? ' It is in the "LucidBot" tab group only while you work in it.' : "";
   if (!showsPage(tab) && isWebUrl(tab.pendingUrl)) {
     await rememberUnloadedTab(id, context.agentId, tab.pendingUrl);
     return result(`${tab.pendingUrl} is still loading in a new tab.${place}`, tab);

@@ -61,7 +61,7 @@ const startingPhoto: ComposerUploadFile = {
 };
 const failedArchive: ComposerUploadFile = {
   ...uploadingArchive,
-  error: "The connection to OpenBot team closed.",
+  error: "The connection to LucidBot team closed.",
 };
 
 const stalledArchive: ComposerUploadFile = { ...uploadingArchive, sent: 0, stalled: true };

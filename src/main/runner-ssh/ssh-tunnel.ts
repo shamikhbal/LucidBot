@@ -462,7 +462,7 @@ export class SshTunnel {
         this.#heardAt = Date.now();
         this.#open = { port, door, challenge: beat.challenge, provenAt: this.#heardAt, lost };
       }
-      logger.info("An SSH connection to a runner stopped answering. OpenBot opens it again.");
+      logger.info("An SSH connection to a runner stopped answering. LucidBot opens it again.");
     });
     yield* Effect.raceFirst(serve, ended);
   });

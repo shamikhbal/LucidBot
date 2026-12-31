@@ -146,11 +146,11 @@ const LIDS = new Map([
 ]);
 const PAIRING_CODE: string = "ABCD1234";
 const lidDirectId = "IN-LID-DIRECT";
-const UNREADABLE_LABEL = "[A WhatsApp message that OpenBot cannot read]";
+const UNREADABLE_LABEL = "[A WhatsApp message that LucidBot cannot read]";
 const PHONE_ONLY_LABEL = "[A WhatsApp message that only the phone can show]";
 const NOTE_ONLY_RULE = "say only that you left a note";
 const HANDOFF_CLAIM_RULE = "unless you post it to them with openbot.messaging_post";
-const NO_OWNER_CHECK_RULE = "OpenBot cannot confirm that a person in this chat is the OpenBot user";
+const NO_OWNER_CHECK_RULE = "LucidBot cannot confirm that a person in this chat is the LucidBot user";
 const DAY_MS = 24 * 60 * 60_000;
 let clockOffset = 0;
 let clockStep = 0;
@@ -742,7 +742,7 @@ async function leadReply(
   const request = mailbox.unresolvedMessagingDeliveries(link.linkId)[0];
   assert.ok(request, "No request waits in the lead's chat.");
   const prepared = await runCauseEffect(messaging.prepare({ delivery: request.delivery, managedAttachments: [] }));
-  assert.equal(phone.textsTo(jid).length, 1, "OpenBot wrote more than the agent's post to the lead.");
+  assert.equal(phone.textsTo(jid).length, 1, "LucidBot wrote more than the agent's post to the lead.");
   return { agentId: link.agentId, prompt: prepared?.text ?? "" };
 }
 
@@ -763,7 +763,7 @@ async function leadSavedInOtherForm(
   const post = "Hello, do you still need the offer?";
   const reply = await leadReply(agents, mailbox, lead.account, agentId, post);
   assert.equal(reply.agentId, agentId, "The reply did not reach the agent that posted.");
-  assert.ok(reply.prompt.includes(`OpenBot, a post of yours: ${post}`), "The agent does not see its own post.");
+  assert.ok(reply.prompt.includes(`LucidBot, a post of yours: ${post}`), "The agent does not see its own post.");
   await postAs(agents, agentId, savedJid, "Here is the offer.");
   const folder = await mkdtemp(join(tmpdir(), "openbot-wa-other-form-"));
   try {
@@ -785,7 +785,7 @@ async function leadSavedInOtherForm(
   const sentTo = (jid: string) => phone.sent.filter((sent) => sent.jid === jid && !("react" in sent.content)).length;
   assert.equal(sentTo(savedJid), 1, "A post went to the number with no account.");
   assert.equal(sentTo(accountJid), 3, "A post did not reach the number with the account.");
-  assert.equal(phone.lookups.length - lookupsBefore, 6, "OpenBot asked WhatsApp too often about one contact.");
+  assert.equal(phone.lookups.length - lookupsBefore, 6, "LucidBot asked WhatsApp too often about one contact.");
   const expected = [
     "Sent while WhatsApp does not answer.",
     post,
@@ -983,7 +983,7 @@ async function run() {
       assert.equal(started.status, "waiting");
       const waiting = await linkState(messaging, (state) => state.qr !== null, "a QR code");
       assert.match(waiting.qr ?? "", /^2@fake-qr-/u);
-      assert.equal(phone.current().config.browser?.[1], "OpenBot", "A QR link does not show as OpenBot.");
+      assert.equal(phone.current().config.browser?.[1], "LucidBot", "A QR link does not show as LucidBot.");
       const early = message({ chat: OWNER_JID, fromMe: true, text: "first message after the link" });
       phone.onOpen = early;
       phone.current().scan();
@@ -1004,7 +1004,7 @@ async function run() {
           phone
             .textsTo(OWNER_JID)
             .includes(
-              "No agent can answer here yet. In OpenBot, open Marketplace > Apps > WhatsApp and add the WhatsApp Orchestrator.",
+              "No agent can answer here yet. In LucidBot, open Marketplace > Apps > WhatsApp and add the WhatsApp Orchestrator.",
             ),
         "the answer to the message that came before the transport listened",
       );
@@ -1036,8 +1036,8 @@ async function run() {
         () => phone.textsTo(OWNER_JID).filter((text) => text.includes("No agent can answer")).length > ownBefore,
         "the notice in the owner's own chat",
       );
-      assert.equal(phone.textsTo(friendJid).length, 0, "OpenBot wrote setup text to an allowed contact.");
-      assert.equal(phone.textsTo(GROUP).length, 0, "OpenBot wrote setup text to a group for the owner's message.");
+      assert.equal(phone.textsTo(friendJid).length, 0, "LucidBot wrote setup text to an allowed contact.");
+      assert.equal(phone.textsTo(GROUP).length, 0, "LucidBot wrote setup text to a group for the owner's message.");
       await runCauseEffect(messaging.removeWhatsAppSender(OWNER, GROUP));
       await runCauseEffect(messaging.removeWhatsAppSender(OWNER, input.sender.id));
     });
@@ -1055,7 +1055,7 @@ async function run() {
       const post = "Hello, do you still need the offer?";
       const reply = await leadReply(agents, mailbox, LEAD, sales.id, post);
       assert.equal(reply.agentId, sales.id, "The reply did not reach the agent that posted.");
-      assert.ok(reply.prompt.includes(`OpenBot, a post of yours: ${post}`), "The agent does not see its own post.");
+      assert.ok(reply.prompt.includes(`LucidBot, a post of yours: ${post}`), "The agent does not see its own post.");
       await runCauseEffect(messaging.removeWhatsAppSender(OWNER, LEAD));
       await postAs(agents, sales.id, OWNER_JID, "Your morning report.");
       const notices = () => phone.textsTo(OWNER_JID).filter((text) => text.includes("No agent can answer")).length;
@@ -1197,7 +1197,7 @@ async function run() {
         "The orchestrator lost the conversation.",
       );
       assert.ok(
-        reply.prompt.includes(`OpenBot, a post by your teammate Sales: ${post}`),
+        reply.prompt.includes(`LucidBot, a post by your teammate Sales: ${post}`),
         "The orchestrator does not know which teammate wrote to the lead.",
       );
       await runCauseEffect(messaging.removeWhatsAppSender(OWNER, OTHER_LEAD));
@@ -1228,7 +1228,7 @@ async function run() {
           return prompts;
         };
         const promptFor = async (chat: string, reply: WAMessage) => (await promptsFor(chat, [reply]))[0] ?? "";
-        const teammatePost = (text: string) => `OpenBot, a post by your teammate Sales: ${text}`;
+        const teammatePost = (text: string) => `LucidBot, a post by your teammate Sales: ${text}`;
 
         const sentTexts = (chat: string) =>
           phone.sent.flatMap(({ jid: to, id, content }) =>
@@ -1303,7 +1303,7 @@ async function run() {
           "A reply to Sales was linked to another agent's post.",
         );
         const toNewer = await promptFor(OWNER_JID, replyTo(OWNER_JID, "You too.", byOrchestrator));
-        assert.ok(toNewer.includes(`OpenBot, a post of yours: ${sameWords}`), "The newer question was lost.");
+        assert.ok(toNewer.includes(`LucidBot, a post of yours: ${sameWords}`), "The newer question was lost.");
         const longQuestion = `${"The list of open offers is long. ".repeat(150)}\n\nWhich offer goes first?`;
         const before = sentTexts(OWNER_JID).length;
         await postAs(agents, sales.id, OWNER_JID, longQuestion);
@@ -1400,7 +1400,7 @@ async function run() {
         };
         const saveAgentAnswer = (id: string, text: string) => {
           const now = new Date().toISOString();
-          const entry = { id, authorName: "OpenBot", text, sentAt: now };
+          const entry = { id, authorName: "LucidBot", text, sentAt: now };
           assert.ok(agents.messaging.history.save(connectionId(agents), jid, "dm", OWNER, entry, now));
         };
         const beforeOwner = "Shall I send the contract?";
@@ -1413,7 +1413,7 @@ async function run() {
           "A message after the owner's own message was shown as a reply to the older post (#42109).",
         );
         assert.ok(toOwner.includes("Ana: Lunch tomorrow at noon?"), "The owner's message is not in the prompt.");
-        assert.ok(toOwner.includes(`OpenBot: ${beforeOwner}`), "The older post is not in the earlier messages.");
+        assert.ok(toOwner.includes(`LucidBot: ${beforeOwner}`), "The older post is not in the earlier messages.");
         saveAgentAnswer("AGENT-ANSWER", "See you there.");
         const ownerRow = agents.messaging.history
           .latest(connectionId(agents), jid, 10)
@@ -1496,7 +1496,7 @@ async function run() {
         phone.lookupFails = false;
         const refused = await postResult(agents, sales.id, jid, "Nobody gets this.");
         const text = refused.contentItems[0]?.text ?? "";
-        assert.ok(text.includes("OpenBot sent nothing"), `The agent was not told that the post failed: ${text}`);
+        assert.ok(text.includes("LucidBot sent nothing"), `The agent was not told that the post failed: ${text}`);
         assert.ok(text.includes("country code"), "The agent was not told about the country code.");
         assert.equal(phone.textsTo(jid).length, 1, "A post to a number with no account went out.");
         await runCauseEffect(messaging.addWhatsAppSender(OWNER, { id: FRIEND, kind: "contact", name: "Ewa" }));
@@ -1508,10 +1508,10 @@ async function run() {
         assert.equal(
           phone.lookups.filter((number) => number === FRIEND).length - lookupsBefore,
           1,
-          "OpenBot asked WhatsApp again about a contact it already checked on this connection.",
+          "LucidBot asked WhatsApp again about a contact it already checked on this connection.",
         );
         const contacts = messaging.whatsappOverview().accounts[0]?.allowedSenders.map((sender) => sender.id) ?? [];
-        assert.ok(contacts.includes(NO_COUNTRY_CODE), "OpenBot removed the saved contact.");
+        assert.ok(contacts.includes(NO_COUNTRY_CODE), "LucidBot removed the saved contact.");
       } finally {
         phone.lookupFails = false;
         phone.noAccount.clear();
@@ -1545,10 +1545,10 @@ async function run() {
           const lookupsBefore = phone.lookups.length;
           const refused = await postResult(agents, sales.id, localJid, "Nobody gets this.");
           const text = refused.contentItems[0]?.text ?? "";
-          assert.ok(text.includes("OpenBot sent nothing"), `The agent was not told that the post failed: ${text}`);
+          assert.ok(text.includes("LucidBot sent nothing"), `The agent was not told that the post failed: ${text}`);
           assert.ok(text.includes("country code"), "The agent was not told about the country code.");
           assert.equal(phone.textsTo(localJid).length, 0, "A post to a number with a leading 0 went out.");
-          assert.equal(phone.lookups.length, lookupsBefore, "OpenBot asked WhatsApp about a number with a leading 0.");
+          assert.equal(phone.lookups.length, lookupsBefore, "LucidBot asked WhatsApp about a number with a leading 0.");
           await runCauseEffect(messaging.removeWhatsAppSender(OWNER, LOCAL_NUMBER));
           assert.ok(!saved().includes(LOCAL_NUMBER), "The saved contact with a leading 0 could not be removed.");
           phone.lookupFails = false;
@@ -1639,7 +1639,7 @@ async function run() {
       return { linkId: link.linkId };
     });
 
-    await reactionStep("echo guard: OpenBot's own post in the owner's chat is not a new request", async () => {
+    await reactionStep("echo guard: LucidBot's own post in the owner's chat is not a new request", async () => {
       const own = phone.sent.at(-1);
       assert.ok(own);
       phone.current().receive([message({ chat: OWNER_JID, fromMe: true, text: "👀", id: own.id })]);
@@ -1655,9 +1655,9 @@ async function run() {
           t("error.provider.codexThreadInUse"),
           t("status.messaging.whatsappWelcomeDedicated"),
           t("status.messaging.whatsappNoAgent"),
-          "No agent can answer here yet. Add the WhatsApp Orchestrator in OpenBot.",
-          "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no OpenBot.",
-          "這裡還沒有助手能回答。請在 OpenBot 中新增 WhatsApp 排程助手。",
+          "No agent can answer here yet. Add the WhatsApp Orchestrator in LucidBot.",
+          "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no LucidBot.",
+          "這裡還沒有助手能回答。請在 LucidBot 中新增 WhatsApp 排程助手。",
         ].map((text) => message({ chat: OWNER_JID, fromMe: true, text })),
       ];
       phone.current().receive(otherPosts);
@@ -1666,9 +1666,10 @@ async function run() {
       await until(() => received(agents, OWNER_JID, later.key.id ?? ""), "the later message");
       assert.equal(received(agents, OWNER_JID, own.id), false, "An own post was read as a request.");
       for (const other of otherPosts)
-        assert.equal(received(agents, OWNER_JID, other.key.id ?? ""), false, "Another OpenBot's post was a request.");
-      const told = () => phone.textsTo(OWNER_JID).filter((text) => text.startsWith("Another OpenBot is linked")).length;
-      await until(() => told() === 1, "one notice about the other OpenBot");
+        assert.equal(received(agents, OWNER_JID, other.key.id ?? ""), false, "Another LucidBot's post was a request.");
+      const told = () =>
+        phone.textsTo(OWNER_JID).filter((text) => text.startsWith("Another LucidBot is linked")).length;
+      await until(() => told() === 1, "one notice about the other LucidBot");
       return { echoId: own.id, otherOpenBotNotices: told() };
     });
 
@@ -1958,17 +1959,17 @@ async function run() {
         endpointStall,
         stalled,
         sourceTranslateFor("pt")("status.messaging.failed"),
-        `OpenBot · Team · 18/12/2026 10:30\n${custom}`,
+        `LucidBot · Team · 18/12/2026 10:30\n${custom}`,
       ].map((text) => message({ chat: OWNER_JID, fromMe: true, text }));
       phone.current().receive(otherReasons);
-      const later = message({ chat: OWNER_JID, fromMe: true, text: "after the other OpenBot's reason" });
+      const later = message({ chat: OWNER_JID, fromMe: true, text: "after the other LucidBot's reason" });
       phone.current().receive([later]);
       await until(() => received(agents, OWNER_JID, later.key.id ?? ""), "the message after the other reason");
       for (const otherReason of otherReasons)
         assert.equal(
           received(agents, OWNER_JID, otherReason.key.id ?? ""),
           false,
-          `Another OpenBot's reason was a request: ${otherReason.message?.conversation ?? ""}`,
+          `Another LucidBot's reason was a request: ${otherReason.message?.conversation ?? ""}`,
         );
       await refill(link, "request again");
       return { reason: signIn, general };
@@ -2028,7 +2029,7 @@ async function run() {
       assert.equal(notice?.author, "system");
       assert.equal(notice?.text, sourceText("status.messaging.whatsappNotDelivered"));
       assert.ok(!notice?.text.includes("463"), "The line shows the WhatsApp error code.");
-      assert.equal(posts(answer), 1, "OpenBot posted a refused answer again.");
+      assert.equal(posts(answer), 1, "LucidBot posted a refused answer again.");
       const messages = database.readConversation(link.agentId, link.threadId).messages;
       assert.equal(messages.at(-1)?.id, notice?.id, "The line is not after the refused answer.");
       assert.equal(connection(messaging)?.state, "connected", "A refused answer changed the connection state.");
@@ -2096,7 +2097,7 @@ async function run() {
         assert.equal(notices().length, 2, "An answer that was sent later got a not-delivered line.");
         await blockAnswer("turn-no-devices-always", lostAnswer);
         for (let attempt = 2; attempt <= 5; attempt += 1) {
-          assert.equal(notices().length, 2, "OpenBot gave up before the last try.");
+          assert.equal(notices().length, 2, "LucidBot gave up before the last try.");
           reconnect();
           await until(() => phone.noDeviceListAttempts === attempt, `try ${attempt} of the answer`, 30_000);
         }
@@ -2223,9 +2224,9 @@ async function run() {
         await until(() => phone.reactedTo(marker.key.id), "the marker");
         assert.equal(received(agents, `${STRANGER}@s.whatsapp.net`, personal.key.id ?? ""), false);
         assert.equal(received(agents, GROUP, groupChat.key.id ?? ""), false);
-        assert.equal(phone.textsTo(`${STRANGER}@s.whatsapp.net`).length, 0, "OpenBot wrote to a personal contact.");
+        assert.equal(phone.textsTo(`${STRANGER}@s.whatsapp.net`).length, 0, "LucidBot wrote to a personal contact.");
         assert.equal(messaging.whatsappOverview().accounts[0]?.pendingRequests.length, 0);
-        assert.equal(elsewhere(), before, "OpenBot posted outside the owner's own chat.");
+        assert.equal(elsewhere(), before, "LucidBot posted outside the owner's own chat.");
       },
     );
 
@@ -2274,7 +2275,7 @@ async function run() {
             ?.text ?? "";
         const dedicated = await prompt();
         assert.ok(dedicated.includes("Place: a direct message to you."), "A dedicated number lost its own framing.");
-        assert.ok(!dedicated.includes("message from the OpenBot user"), "A dedicated number answers as the owner.");
+        assert.ok(!dedicated.includes("message from the LucidBot user"), "A dedicated number answers as the owner.");
         assert.ok(
           dedicated.includes(NOTE_ONLY_RULE) && !dedicated.includes(HANDOFF_CLAIM_RULE),
           "A note from a dedicated number still permits a hand-off claim (#21535).",
@@ -2288,11 +2289,11 @@ async function run() {
         try {
           const personal = await prompt();
           assert.ok(
-            personal.includes("The person writes to the OpenBot user, not to you."),
+            personal.includes("The person writes to the LucidBot user, not to you."),
             "The agent reads a message to the owner as a message to itself.",
           );
           assert.ok(
-            personal.includes("WhatsApp shows your answer as a message from the OpenBot user."),
+            personal.includes("WhatsApp shows your answer as a message from the LucidBot user."),
             "The agent does not know that its answer shows as the owner.",
           );
           assert.ok(!personal.includes("Place: a direct message to you."), "The personal number kept the bot framing.");
@@ -2437,7 +2438,7 @@ async function run() {
     });
 
     await step(
-      "group quotes: a post quotes only a message that OpenBot knows, with its author and text (#28229)",
+      "group quotes: a post quotes only a message that LucidBot knows, with its author and text (#28229)",
       async () => {
         const adapter = await openAdapter();
         const author = `${FRIEND}@s.whatsapp.net`;
@@ -2475,7 +2476,7 @@ async function run() {
           "A quoted photo with no text has an empty quote.",
         );
         const unknown = await post("IN-QUOTE-NEVER-SEEN", "@48600100300 see you there");
-        assert.equal(unknown.quoted, null, "A post quotes a message that OpenBot does not know.");
+        assert.equal(unknown.quoted, null, "A post quotes a message that LucidBot does not know.");
         assert.deepEqual(mentionsOf(unknown), [author], "The post without a quote lost its mention.");
         const own = await post(known.id, "Thanks");
         assert.equal(own.quoted?.key.fromMe, true, "The quote of an own post is not marked as own.");
@@ -2523,7 +2524,7 @@ async function run() {
         !toGroup.some((sent) => "text" in sent.content),
         "The group got a text post for a turn with no answer.",
       );
-      assert.ok(!toGroup.some((sent) => "delete" in sent.content), "OpenBot deleted a message in the group.");
+      assert.ok(!toGroup.some((sent) => "delete" in sent.content), "LucidBot deleted a message in the group.");
       assert.ok(
         !toGroup.some((sent) => "react" in sent.content && sent.content.react.text === "✅"),
         "A quiet group turn got the done reaction.",
@@ -2733,7 +2734,7 @@ async function run() {
           ["I checked the menu.", "The first option.", "It is noon."],
           "The direct chat got a status, waiting or notice post.",
         );
-        assert.ok(!toChat.some((sent) => "delete" in sent.content), "OpenBot deleted a message in the direct chat.");
+        assert.ok(!toChat.some((sent) => "delete" in sent.content), "LucidBot deleted a message in the direct chat.");
         assert.ok(!phone.reactedTo(startedOffId), "A quiet turn cleared a reaction that was never sent.");
         assert.ok(!reacted(refusedId, ""), "A quiet turn cleared a reaction that WhatsApp refused.");
         assert.ok(!reacted(quietId, "✅"), "A quiet direct turn got the done reaction.");
@@ -3038,7 +3039,7 @@ async function run() {
             { done: true, texts: 1 },
             null,
           );
-          assert.equal(phone.textsTo(direct).at(-1), "OpenBot finished without a written answer.");
+          assert.equal(phone.textsTo(direct).at(-1), "LucidBot finished without a written answer.");
           const ownChatStart = phone.sent.length;
           await quietTurn(OWNER_JID, handOff("open"), null);
           assert.ok(
@@ -3115,7 +3116,7 @@ async function run() {
             mailbox.enqueue({
               sender: { kind: "agent", agentId: helper.id },
               recipientAgentIds: [agentId],
-              text: 'Status: blocked\nUnblock: Open Approval Helper in OpenBot and send "Post the video draft".',
+              text: 'Status: blocked\nUnblock: Open Approval Helper in LucidBot and send "Post the video draft".',
               replyToMessageId: asked.messageId,
               expectsReply: false,
             }),
@@ -3141,7 +3142,7 @@ async function run() {
           return input.map((item) => (item.type === "text" ? item.text : "")).join("\n");
         };
         const givesStep = "give that step with the teammate's name and the exact message";
-        const saysApproval = "the OpenBot user can approve it in the OpenBot app";
+        const saysApproval = "the LucidBot user can approve it in the LucidBot app";
         const staysQuiet = "answer only NO_REPLY, unless your instructions say what to answer";
         const rules = (prompt: string) => [givesStep, saysApproval, staysQuiet].filter((rule) => prompt.includes(rule));
         try {
@@ -3813,7 +3814,7 @@ async function run() {
     );
 
     await step(
-      "read only: a read-only group or contact is saved, starts no work, and OpenBot sends nothing to it",
+      "read only: a read-only group or contact is saved, starts no work, and LucidBot sends nothing to it",
       async () => {
         const id = connectionId(agents);
         const reader = "48600100800";
@@ -3889,7 +3890,7 @@ async function run() {
           ["@Ana we chose the blue logo"],
         );
         const elsewhere = phone.sent.slice(from).filter((sent) => sent.jid !== OWNER_JID);
-        assert.deepEqual(elsewhere, [], "OpenBot sent something to a read-only chat.");
+        assert.deepEqual(elsewhere, [], "LucidBot sent something to a read-only chat.");
         await runCauseEffect(messaging.setWhatsAppSenderReadOnly(OWNER, GROUP, false));
         await runCauseEffect(messaging.removeWhatsAppSender(OWNER, reader));
         assert.equal(modes().get(GROUP), false, "The group does not give work again.");
@@ -3999,7 +4000,7 @@ async function run() {
           "An agent cannot see why a message in the group got no answer (#46167).",
         );
         const agentName = agents.listAgents()[0]?.name ?? "";
-        assert.ok(!prompt.includes("OpenBot agents of this team"), "A message that names no agent lists agents.");
+        assert.ok(!prompt.includes("LucidBot agents of this team"), "A message that names no agent lists agents.");
         const toAgent = message({
           chat: GROUP,
           participant: "48600100905@s.whatsapp.net",
@@ -4019,11 +4020,11 @@ async function run() {
             )
           )?.text ?? "";
         assert.ok(
-          toAgentPrompt.includes(`OpenBot agents of this team that this message names: ${agentName}`),
+          toAgentPrompt.includes(`LucidBot agents of this team that this message names: ${agentName}`),
           "The prompt does not say that the name in the message is an agent (#46167).",
         );
         const toGroup = phone.sent.slice(from).filter((sent) => sent.jid === GROUP);
-        assert.deepEqual(toGroup, [], "OpenBot reacted or posted in the group before an answer.");
+        assert.deepEqual(toGroup, [], "LucidBot reacted or posted in the group before an answer.");
         const stopChatter = message({
           chat: GROUP,
           participant: "48600100901@s.whatsapp.net",
@@ -4210,8 +4211,8 @@ async function run() {
           place: "[Location: Cafe 52.2,21]",
           poll: "[Poll: Lunch? Options: Pizza, Sushi]",
           longPoll: `[Poll: ${longQuestion} Options: ${longOptions.join(", ")}]`,
-          event: "[A WhatsApp message that OpenBot cannot read]",
-          phoneOnly: "[A WhatsApp message that OpenBot cannot read]",
+          event: "[A WhatsApp message that LucidBot cannot read]",
+          phoneOnly: "[A WhatsApp message that LucidBot cannot read]",
           vote: null,
           album: null,
           senderKey: null,
@@ -4251,10 +4252,10 @@ async function run() {
           "A quoted wrapped photo was kept without its opened content, so its download fails.",
         );
         const unknown = await direct("DM-EVENT", { eventMessage: { name: "Party" } });
-        assert.equal(unknown, null, "A message that OpenBot cannot read started an agent turn.");
+        assert.equal(unknown, null, "A message that LucidBot cannot read started an agent turn.");
         assert.equal(
           chats.recent(`${FRIEND}@s.whatsapp.net`, null, 10).find((entry) => entry.id === "DM-EVENT")?.text,
-          "[A WhatsApp message that OpenBot cannot read]",
+          "[A WhatsApp message that LucidBot cannot read]",
         );
         const lost = async (id: string, content: BinaryNode, attrs: BinaryNode["attrs"] = {}) => {
           const decoded = decryptMessageNode(
@@ -4735,7 +4736,7 @@ async function run() {
           }),
           everyGroup,
         );
-        assert.equal(otherOpenBot, null, "A post of another OpenBot number in an every-message group started work.");
+        assert.equal(otherOpenBot, null, "A post of another LucidBot number in an every-message group started work.");
         const mentionsOnly = {
           ...everyGroup,
           rules: { ...everyGroup.rules, everyMessage: new Set<string>() },
@@ -4827,7 +4828,7 @@ async function run() {
     );
 
     await step(
-      "quotes: a reply to the owner's own message keeps its quote, and only an agent post counts as OpenBot's (#31292)",
+      "quotes: a reply to the owner's own message keeps its quote, and only an agent post counts as LucidBot's (#31292)",
       async () => {
         const context = inboundContext({
           me: { number: OWNER, lid: `${OWNER_LID}@lid` },
@@ -4858,7 +4859,7 @@ async function run() {
           quotedParticipant: OWNER_JID,
         });
         assert.equal(selfChatOwn?.text, "earlier", "A self-chat reply to the owner's message lost its quote.");
-        assert.equal(selfChatOwn?.ownPost, undefined, "The owner's own message counted as an OpenBot post.");
+        assert.equal(selfChatOwn?.ownPost, undefined, "The owner's own message counted as a LucidBot post.");
         const contactOwn = await quoteOf({
           chat: `${FRIEND}@s.whatsapp.net`,
           text: "Which call?",
@@ -4873,7 +4874,7 @@ async function run() {
           quotedId: "AGENT-POST",
           quotedParticipant: OWNER_JID,
         });
-        assert.equal(agentPost?.ownPost, true, "A quote of an agent post does not say that OpenBot posted it.");
+        assert.equal(agentPost?.ownPost, true, "A quote of an agent post does not say that LucidBot posted it.");
         const groupQuote = (quotedId: string) =>
           quoteOf({
             chat: GROUP,
@@ -5212,12 +5213,12 @@ async function run() {
             const label = JSON.stringify(args);
             assert.equal(success, false, `${label} counted as sent: ${text}`);
             assert.ok(
-              text.includes("text" in args ? "OpenBot sent nothing" : "the file was not sent"),
+              text.includes("text" in args ? "LucidBot sent nothing" : "the file was not sent"),
               `${label}: the agent does not know that nothing was sent: ${text}`,
             );
             assert.ok(text.includes("again in a few minutes"), `${label}: no way to continue: ${text}`);
             assert.ok(!text.includes("Do not post it again"), `${label}: the text forbids a new post: ${text}`);
-            assert.equal(phone.noDeviceListAttempts, 1, `${label}: OpenBot tried it again by itself.`);
+            assert.equal(phone.noDeviceListAttempts, 1, `${label}: LucidBot tried it again by itself.`);
             assert.equal(sentTo(place), before, `${label} was sent.`);
           }
           phone.noDeviceList = (place, content) => place === jid && "document" in content;
@@ -5824,7 +5825,7 @@ async function run() {
       "loop guard: a loop in the owner's own chat pauses it, a burst does not, and stop goes through",
       async () => {
         const paused = () =>
-          phone.textsTo(OWNER_JID).filter((text) => text.startsWith("OpenBot stopped answering here")).length;
+          phone.textsTo(OWNER_JID).filter((text) => text.startsWith("LucidBot stopped answering here")).length;
         const handle = runtime.get(credentials.get(connectionId(agents))?.storeId ?? "");
         assert.ok(handle, "No open store.");
         const journaled = (chat: string, id: string | null | undefined) =>
@@ -6064,7 +6065,7 @@ async function run() {
         await until(
           () =>
             phone.textsTo(OWNER_JID).includes(sourceTranslateFor("pt")("status.messaging.whatsappWelcomeDedicated")),
-          "the Portuguese welcome message of a number only for OpenBot",
+          "the Portuguese welcome message of a number only for LucidBot",
         );
         const account = messaging.whatsappOverview().accounts[0];
         assert.ok(

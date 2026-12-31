@@ -27,7 +27,7 @@ const EMAIL = "owner@example.com";
 const CODE = "K7PQ-R2MX";
 const WRONG_CODE = "22222222";
 const CHALLENGE = "challenge-e2e";
-const SERVER_NAME = "OpenBot";
+const SERVER_NAME = "LucidBot";
 
 let account: CentralAuthState = { status: "signed_out" };
 let unreadableSession = false;
@@ -226,7 +226,7 @@ try {
       }
     });
     await tab.goto(`${origin}/`);
-    await tab.getByRole("heading", { name: "Sign in to OpenBot" }).waitFor();
+    await tab.getByRole("heading", { name: "Sign in to LucidBot" }).waitFor();
     const recovery = tab.getByText("The original keyring may be locked or missing.", { exact: false });
     assert.equal(await recovery.count(), 0);
     unreadableSession = true;
@@ -259,7 +259,7 @@ try {
     await tab.getByText(`Signed in as ${EMAIL}`).waitFor();
     assert.equal(await recovery.count(), 0);
     checks.sessionRecovery = "shown before sign-in and during code entry, cleared after sign-in";
-    const appLink = await tab.getByRole("link", { name: "Open OpenBot" }).getAttribute("href");
+    const appLink = await tab.getByRole("link", { name: "Open LucidBot" }).getAttribute("href");
     assert.equal(appLink, "https://openbot.run/app");
     await settledScreenshot(tab, join(OUT, "3-online.png"));
     assert.equal(hostStatus.serverName, SERVER_NAME);

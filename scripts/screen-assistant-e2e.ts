@@ -893,7 +893,7 @@ async function checkEverydayCommands() {
   besideFront = false;
   assert.deepEqual(await sentBy("Open my Notes app."), ["launch Notes", "bring_to_front"]);
   assert.deepEqual(await sentBy("Open VS Code."), ["launch Visual Studio Code", "bring_to_front"]);
-  for (const text of ["Switch to Notes.", "Open 1Password.", "Open OpenBot.", "Open Excalidraw.", "Again."])
+  for (const text of ["Switch to Notes.", "Open 1Password.", "Open LucidBot.", "Open Excalidraw.", "Again."])
     await forwarded(text);
   controls = [{ name: "Notes" }];
   await forwarded("Open Notes.");

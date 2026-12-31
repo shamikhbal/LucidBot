@@ -128,17 +128,17 @@ export function mockWebRuntimeFor(mock: MockOpenBotControls, events: WebRuntimeE
     },
     cancelUpload: async () => {},
     discard: (id) => agent.discardDraftAttachment(id),
-    download: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("OpenBot file preview") }),
+    download: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("LucidBot file preview") }),
     downloadPreview: async () => ({
       name: "preview.txt",
       mimeType: "text/plain",
-      base64: btoa("OpenBot file preview"),
+      base64: btoa("LucidBot file preview"),
     }),
     downloadPoster: async () => {
       throw new Error("The preview has no video posters.");
     },
-    sharedFile: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("OpenBot file preview") }),
-    workspaceFile: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("OpenBot file preview") }),
+    sharedFile: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("LucidBot file preview") }),
+    workspaceFile: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("LucidBot file preview") }),
     studioHistory: (input) => mock.api.gameStudio.history(input),
     studioShare: (input) => mock.api.gameStudio.share(input),
     studioExplore: (input) => mock.api.gameStudio.exploreHost(input),

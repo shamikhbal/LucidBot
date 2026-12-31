@@ -447,17 +447,17 @@ try {
           ),
         "a read mark with typing",
       );
-      assert.equal(platform.textsToOwner().length, 0, "OpenBot posted a status message to the owner.");
+      assert.equal(platform.textsToOwner().length, 0, "LucidBot posted a status message to the owner.");
       const request = mailbox.unresolvedMessagingDeliveries(link.linkId)[0];
       assert.ok(request, "No request waits in the owner's chat.");
       const prepared = await runCauseEffect(
         agents.messaging.prepare({ delivery: request.delivery, managedAttachments: [] }),
       );
       const prompt = prepared?.text ?? "";
-      assert.ok(prompt.includes("Message from the OpenBot user"), "The prompt does not say the user wrote it.");
+      assert.ok(prompt.includes("Message from the LucidBot user"), "The prompt does not say the user wrote it.");
       assert.ok(prompt.includes("WhatsApp agent"), "The prompt does not name the WhatsApp agent chat.");
-      assert.ok(!prompt.includes("This person is not the OpenBot user"), "The prompt treats the owner as a stranger.");
-      assert.ok(!prompt.includes("OpenBot cannot confirm"), "The prompt doubts the owner in their own chat (#38442).");
+      assert.ok(!prompt.includes("This person is not the LucidBot user"), "The prompt treats the owner as a stranger.");
+      assert.ok(!prompt.includes("LucidBot cannot confirm"), "The prompt doubts the owner in their own chat (#38442).");
       const saved = credentials.get(connectionId(agents));
       assert.equal(saved?.whatsappAgentOwnerId, OWNER, "The owner id is not saved for later posts.");
       return { agentId: link.agentId, offset: saved?.whatsappAgentOffset };
@@ -701,7 +701,7 @@ try {
         () => platform.statuses.find((status) => status.message_id === "wamid.busy-3" && status.status === "read"),
         "a read mark on the joined message",
       );
-      assert.deepEqual(platform.textsToOwner().slice(sent), [], "OpenBot posted a status message.");
+      assert.deepEqual(platform.textsToOwner().slice(sent), [], "LucidBot posted a status message.");
       clearQueue(agents, mailbox);
       return { requests: open.length };
     });
@@ -727,7 +727,7 @@ try {
       );
       const texts = platform.sent.slice(sent).map((entry) => entry.text?.body ?? "");
       assert.equal(received(agents, "wamid.edit-3"), false, "The third message reached the agent.");
-      assert.deepEqual(texts, [busy], "OpenBot posted a different status message.");
+      assert.deepEqual(texts, [busy], "LucidBot posted a different status message.");
       assert.ok(
         !platform.statuses.some((status) => status.message_id === "wamid.edit-3"),
         "The refused message got a read mark.",
@@ -861,7 +861,7 @@ try {
   });
 
   await step(
-    "stop during a transcription: OpenBot stops at once and keeps the voice message and the next text",
+    "stop during a transcription: LucidBot stops at once and keeps the voice message and the next text",
     async () => {
       let stopStarted = 0;
       await boot(async ({ agents, messaging, mailbox }) => {
@@ -958,7 +958,7 @@ try {
       );
       const polls = platform.polls.length;
       await new Promise((resume) => setTimeout(resume, 1_000));
-      assert.equal(platform.polls.length, polls, "OpenBot still polls after the disconnect.");
+      assert.equal(platform.polls.length, polls, "LucidBot still polls after the disconnect.");
       return { polls };
     });
   });

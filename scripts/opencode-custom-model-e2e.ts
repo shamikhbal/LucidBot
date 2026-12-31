@@ -1443,7 +1443,7 @@ try {
         ),
       shown,
     })),
-    "OpenBot decides on the text with its advice, and shows a long reason alone.",
+    "LucidBot decides on the text with its advice, and shows a long reason alone.",
   );
   for (const [index, { id, key, shown }] of limitRefusals.entries()) {
     const refused: { error: string | null; cause: string | null } | undefined = report.limitRefusals[index];
@@ -1579,7 +1579,7 @@ try {
   const recovered = sourceText("status.provider.modelRetryRecovered");
   assert.ok(
     !progress.some((notification) => notification.includes(recovered)),
-    "The chat must not show the request that OpenBot sends again.",
+    "The chat must not show the request that LucidBot sends again.",
   );
   report.passed = true;
 } catch (error) {

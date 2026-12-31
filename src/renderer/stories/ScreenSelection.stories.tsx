@@ -91,7 +91,7 @@ function SelectAreaStory() {
             initialAgentStatus={openCodeInstalledAgentStatus}
             render={(settings) => (
               <ServerOnboarding
-                serverName="OpenBot"
+                serverName="LucidBot"
                 setup={hostSetupProviderProps(settings)}
                 onClose={fn()}
                 onContinue={fn()}

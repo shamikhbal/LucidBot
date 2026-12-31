@@ -117,12 +117,12 @@ class ManagedSkillService {
 
   private reportResult(result: SyncTargetsResult): void {
     for (const target of result.collisions)
-      logger.warn(`OpenBot preserved an unowned managed-skill collision at ${target}.`);
+      logger.warn(`LucidBot preserved an unowned managed-skill collision at ${target}.`);
     for (const failure of result.failures) this.reportFailure(failure.target, failure.error);
   }
 
   private reportFailure(target: string, error: unknown): void {
-    logger.error(`OpenBot could not synchronize the managed skill at ${target}.`, toLogValue(error));
+    logger.error(`LucidBot could not synchronize the managed skill at ${target}.`, toLogValue(error));
   }
 }
 

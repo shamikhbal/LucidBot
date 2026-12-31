@@ -138,11 +138,11 @@ class VoiceServer extends EventEmitter<ClientEvents> implements AgentClient {
           if ((yield* Deferred.await(gate)) === "refuse")
             return yield* new ProviderClientOperationError({ cause: new Error(SPEECH_REFUSED) });
         }
-        const label = ["Update", "Final answer", "OpenBot note"].find((name) => speech.startsWith(`${name}: `));
+        const label = ["Update", "Final answer", "LucidBot note"].find((name) => speech.startsWith(`${name}: `));
         const text = label ? decodeQuotedAnswer(speech.slice(`${label}: `.length)) : speech;
         if (label === "Update") this.updates.push(text);
         if (label === "Final answer") this.answers.push(text);
-        if (label === "OpenBot note") this.notes.push(text);
+        if (label === "LucidBot note") this.notes.push(text);
         this.spoken.push(text);
         this.emit("speech", text);
         if (!this.keepsTalking) this.voiceStops();
@@ -1081,7 +1081,7 @@ try {
   assert.deepEqual(
     server.notes.splice(0),
     ["Cannot send redacted.", failed, failed],
-    "A failure is an OpenBot note, not an answer.",
+    "A failure is a LucidBot note, not an answer.",
   );
 
   summaryText = " ";
@@ -1536,7 +1536,7 @@ try {
     ["I cannot find the plane.", "I cannot find the plane."],
     "A failure is always said.",
   );
-  assert.deepEqual(server.notes, ["I cannot find the plane."], "Only the failure is an OpenBot note.");
+  assert.deepEqual(server.notes, ["I cannot find the plane."], "Only the failure is a LucidBot note.");
   deliveryTurn = "agent-turn";
 
   busy = true;

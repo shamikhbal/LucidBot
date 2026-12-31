@@ -379,7 +379,7 @@ try {
       "Signal is ready",
       30_000,
     );
-  await until(() => output.join("").includes("OpenBot Signal is the entry."), "home a is the entry");
+  await until(() => output.join("").includes("LucidBot Signal is the entry."), "home a is the entry");
   await host.manage({ ...grant("local") });
 
   await check("The option shows only on a server with an account", async () => {

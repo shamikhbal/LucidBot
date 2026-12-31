@@ -179,7 +179,7 @@ function check(test: Case, outcome: Outcome): string | null {
     assert.equal(outcome.textError, null);
     assert.equal(outcome.settingsError, null);
     assert.equal(outcome.ownServerStarted, false, "a turned-off server started");
-    assert.equal(outcome.openBotServerStarted, test.openBotServer !== undefined, "the OpenBot server state is wrong");
+    assert.equal(outcome.openBotServerStarted, test.openBotServer !== undefined, "the LucidBot server state is wrong");
     assert.ok(!JSON.stringify(outcome.sent).includes("private-value"), "the address of the user's server was sent");
     if (test.name === "same-key-openbot-server")
       assert.deepEqual(getRecord(getRecord(outcome.sent, "own"), "tools"), { ping: { approval_mode: "approve" } });

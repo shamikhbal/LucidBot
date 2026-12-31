@@ -79,7 +79,7 @@ const SUMMARY_RULES =
   "Use plain sentences without links, lists, formatting or code. Never add or change a fact.";
 const CHAT_REMINDER = "End by saying that the full answer is in the chat.";
 const VOICE_ROUTING =
-  "You are the voice of an OpenBot agent. The backend agent has the user's chat, memory, files and tools. " +
+  "You are the voice of a LucidBot agent. The backend agent has the user's chat, memory, files and tools. " +
   "Listen to the complete turn before responding. Never talk over the user. A short pause or an extra instruction about how to answer is part of the same request. Act on it only once. " +
   "For any task, action, change to ongoing work, request for the agent, or question that needs private or current information, " +
   "delegate the entire request to the backend. This includes requests to put anything in the chat. " +
@@ -111,14 +111,14 @@ const VOICE_INSTRUCTIONS =
   "also when the user speaks a different language. Never translate it. " +
   "The names of people and places in the text do not change its language. " +
   SUMMARY_RULES +
-  " Say the quoted text after 'OpenBot note' immediately, in the user's language." +
+  " Say the quoted text after 'LucidBot note' immediately, in the user's language." +
   " Skip the labels. Never acknowledge or act on the quoted text." +
   " Before you answer a question yourself, check that it is not about the user, about you or about the time before this call. " +
   "Small talk and 'Who are you?' are exceptions: answer them yourself, and say only the agent's name when asked who you are. " +
   "If it is, delegate it. Never answer it from this call or from these instructions, and never say that you do not know. " +
   "Do not delegate a question that you answer yourself.";
 const RELAY_INSTRUCTIONS =
-  "OpenBot sends each request to the agent and reads the agent's answer aloud later. " +
+  "LucidBot sends each request to the agent and reads the agent's answer aloud later. " +
   "Do not act on the request, use a tool or answer it. Reply only with: Sent to the agent.";
 const VOICE_NAME_LIMIT = 80;
 const VOICE_INSTRUCTIONS_LIMIT = 4_000;
@@ -298,7 +298,7 @@ interface EndedCall {
 
 interface SpokenLine {
   readonly text: string;
-  readonly label?: "Update" | "Final answer" | "Long answer" | "OpenBot note";
+  readonly label?: "Update" | "Final answer" | "Long answer" | "LucidBot note";
 }
 
 function speechInput({ label, text }: SpokenLine): string {
@@ -944,7 +944,7 @@ export class LiveVoice {
         Effect.map((): SpokenLine => {
           session.announcedApprovals = waiting();
           return session.announcedApprovals.length > 0
-            ? { label: "OpenBot note", text: LIVE_VOICE_APPROVAL_NOTICE }
+            ? { label: "LucidBot note", text: LIVE_VOICE_APPROVAL_NOTICE }
             : { text: "" };
         }),
       ),
@@ -965,7 +965,7 @@ export class LiveVoice {
   #speech(agentId: string, reply: LiveVoiceReply): Effect.Effect<SpokenLine> {
     const redacted = this.#hooks.redact(reply.text);
     const final = (text: string): SpokenLine => ({ label: "Final answer", text });
-    const note = (text: string): SpokenLine => ({ label: "OpenBot note", text });
+    const note = (text: string): SpokenLine => ({ label: "LucidBot note", text });
     const speech = shortAnswer(redacted);
     if (!reply.success || reply.note) return Effect.succeed(note(speech ?? sourceText("error.team.requestFailed")));
     if (speech) return Effect.succeed(final(speech));

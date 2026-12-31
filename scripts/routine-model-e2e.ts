@@ -40,7 +40,7 @@ await writeFile(process.env.OPENBOT_MUSE_PATH, "#!/bin/sh\necho 'muse 1.0.0'\n",
 
 const WAIT_LIMIT_MS = 6_000;
 const LONG_TIMER_MS = 60_000;
-const FINISH_CHECK_MARKER = "OpenBot finish check";
+const FINISH_CHECK_MARKER = "LucidBot finish check";
 const CHECKED_WORK = "CHAT-CHECKED";
 const longTimers = new Set<() => void>();
 const realSetTimeout = globalThis.setTimeout;

@@ -2,7 +2,7 @@ appId: io.github.shamikhbal.lucidbot.desktop
 productName: LucidBot
 extraMetadata:
   name: lucidbot
-copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
+copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością. LucidBot is an independent fork, not affiliated with OpenBot.
 protocols:
   - name: LucidBot invitations
     schemes:

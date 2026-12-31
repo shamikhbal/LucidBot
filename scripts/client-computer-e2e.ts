@@ -298,7 +298,7 @@ async function main() {
       !scriptRequester.success &&
         text(scriptRequester).includes("A local script sent this message") &&
         text(scriptRequester).includes("use your own shell, files and browser") &&
-        text(scriptRequester).includes("in their own message in the OpenBot app") &&
+        text(scriptRequester).includes("in their own message in the LucidBot app") &&
         !text(scriptRequester).includes("Share this computer"),
       scriptRequester,
     );

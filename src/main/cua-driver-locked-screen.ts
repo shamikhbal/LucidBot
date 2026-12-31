@@ -16,7 +16,7 @@ const PICTURE_FIELDS = new Set([
 ]);
 
 const LOCKED_SCREEN_NOTE =
-  "screenshot unavailable: Windows is locked, runs the screen saver, or shows a secure prompt (UAC), so the picture can show that screen and not the app. OpenBot removed the picture. Do not take it again now, and do not describe what the app shows from a picture. Tell the user in one plain sentence that the computer is locked, and that you can try again after they unlock it. The window text in this answer, if any, comes from the app.";
+  "screenshot unavailable: Windows is locked, runs the screen saver, or shows a secure prompt (UAC), so the picture can show that screen and not the app. LucidBot removed the picture. Do not take it again now, and do not describe what the app shows from a picture. Tell the user in one plain sentence that the computer is locked, and that you can try again after they unlock it. The window text in this answer, if any, comes from the app.";
 const LOCKED_SCREEN_FILE_NOTE = " The image file that this call wrote has the same problem: do not use or send it.";
 
 export function takesWindowPicture(tool: string): boolean {

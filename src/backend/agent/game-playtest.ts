@@ -214,14 +214,14 @@ const projectVersion = (workspace: string) =>
 function stillTesting(startedAt: number): DynamicToolResult {
   const waitedMs = Date.now() - startedAt;
   const reason =
-    "OpenBot is still getting the app ready and testing it. This does not mean that the app is broken. The first test of a Godot game can take some minutes, because OpenBot downloads the game engine one time.";
+    "LucidBot is still getting the app ready and testing it. This does not mean that the app is broken. The first test of a Godot game can take some minutes, because LucidBot downloads the game engine one time.";
   return openBotToolResult({
     status: "waiting",
     waitedSeconds: Math.round(waitedMs / 1000),
     next:
       waitedMs < CALL_AGAIN_LIMIT_MS
         ? `${reason} Run openbot.playtest_game again now with the same arguments to wait for the result. That call does not start a second test. Do not change the project files before you have the result.`
-        : `${reason} Do not wait longer in this turn. Tell the person that the app is not tested yet, that OpenBot continues to get the game tools, and that they can ask you to test it again later.`,
+        : `${reason} Do not wait longer in this turn. Tell the person that the app is not tested yet, that LucidBot continues to get the game tools, and that they can ask you to test it again later.`,
   });
 }
 

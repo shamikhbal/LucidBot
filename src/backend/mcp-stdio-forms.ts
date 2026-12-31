@@ -38,10 +38,10 @@ interface OpenCall {
 }
 
 const SEVERAL_CALLS_TEXT =
-  "This app asks for the user's approval while it runs several calls, so OpenBot cannot tell which call the approval is for. OpenBot did not approve it. Call the tools of this app one at a time.";
+  "This app asks for the user's approval while it runs several calls, so LucidBot cannot tell which call the approval is for. LucidBot did not approve it. Call the tools of this app one at a time.";
 
 const CLOSED_CARD_NOTE =
-  "OpenBot note: the approval card of this app closed before the user answered. The result above shows what the app did without an answer. Ask the user before you try it again.";
+  "LucidBot note: the approval card of this app closed before the user answered. The result above shows what the app did without an answer. Ask the user before you try it again.";
 
 export class StdioMcpCalls {
   readonly #calls = new Map<RequestId, OpenCall>();
@@ -114,7 +114,7 @@ export class StdioMcpCalls {
     clearTimeout(timer);
     if (!this.#forms.delete(request.id)) return null;
     if (Exit.isFailure(asked)) {
-      logger.warn("OpenBot could not show the form of an MCP server.", { cause: toLogValue(asked.cause) });
+      logger.warn("LucidBot could not show the form of an MCP server.", { cause: toLogValue(asked.cause) });
       return refuse(sourceText("error.backend.mcpApprovalUnavailable"));
     }
     const answer = asked.value;

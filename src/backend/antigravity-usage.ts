@@ -176,7 +176,7 @@ export const readAntigravityUsage = Effect.fn("AntigravityUsage.read")(function*
       if (answerRanPrompt(output)) {
         executablesThatPrompt.add(options.executable);
         logger.warn(
-          "The Antigravity CLI ran /usage as a prompt, so OpenBot stops reading the Gemini plan usage with it.",
+          "The Antigravity CLI ran /usage as a prompt, so LucidBot stops reading the Gemini plan usage with it.",
         );
         return NO_USAGE;
       }

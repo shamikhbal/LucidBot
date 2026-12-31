@@ -87,9 +87,9 @@ export function git(cwd: string, args: string[]): string {
     encoding: "utf8",
     env: {
       ...process.env,
-      GIT_AUTHOR_NAME: "OpenBot Test",
+      GIT_AUTHOR_NAME: "LucidBot Test",
       GIT_AUTHOR_EMAIL: "test@openbot.run",
-      GIT_COMMITTER_NAME: "OpenBot Test",
+      GIT_COMMITTER_NAME: "LucidBot Test",
       GIT_COMMITTER_EMAIL: "test@openbot.run",
     },
   }).trim();

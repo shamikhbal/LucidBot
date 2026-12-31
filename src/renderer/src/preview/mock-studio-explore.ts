@@ -59,7 +59,7 @@ function initialExploreApps(): StudioExploreApp[] {
       remixes: 0,
       featured: index < 2,
       spotlightRank: index < 2 ? index + 1 : null,
-      creatorName: "OpenBot",
+      creatorName: "LucidBot",
       publishedAt,
       updatedAt: publishedAt,
     };

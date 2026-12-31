@@ -210,7 +210,7 @@ const PI_PROMPT_SUGGESTION_FOLDER_PREFIX = "openbot-pi-suggestion-";
 const PI_PROMPT_SUGGESTION_STALE_MS = 10 * 60_000;
 
 const PI_PROMPT_SUGGESTION_GUARD = `export default function (pi) {
-  pi.on("tool_call", () => ({ block: true, reason: "Tools are not available while OpenBot predicts the next message." }));
+  pi.on("tool_call", () => ({ block: true, reason: "Tools are not available while LucidBot predicts the next message." }));
   pi.on("session_before_compact", () => ({ cancel: true }));
 }
 `;
@@ -741,7 +741,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
   readonly releaseIdleThreads = Effect.fn("PiAgentClient.releaseIdleThreads")(function* (this: PiAgentClient) {
     for (const thread of [...this.#threads.values()]) {
       if (thread.workSince !== null && !thread.turn)
-        logger.warn("Memory is low, so OpenBot stops a Pi process with running background work.", {
+        logger.warn("Memory is low, so LucidBot stops a Pi process with running background work.", {
           provider: this.provider,
           threadId: thread.id,
         });
@@ -752,7 +752,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
   readonly #holdsWork = Effect.fn("PiAgentClient.holdsWork")(function* (this: PiAgentClient, thread: PiThread) {
     const now = Date.now();
     if (thread.workSince !== null && now - thread.workSince >= PI_WORK_HOLD_MAX_MS) {
-      logger.warn("Pi background work ran past the hold limit, so OpenBot stops the Pi process.", {
+      logger.warn("Pi background work ran past the hold limit, so LucidBot stops the Pi process.", {
         provider: this.provider,
         threadId: thread.id,
       });

@@ -122,7 +122,7 @@ serveFakeAcpAgent({
         logEntry({
           event: "prompt",
           sessionId,
-          toolsNote: prompt.includes("refused OpenBot's MCP servers"),
+          toolsNote: prompt.includes("refused LucidBot's MCP servers"),
           toolResults,
         });
         peer.say(sessionId, "OK");

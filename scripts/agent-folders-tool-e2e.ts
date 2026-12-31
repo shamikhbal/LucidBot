@@ -197,8 +197,8 @@ try {
     folders: [root],
   });
   pass(
-    "A folder that holds OpenBot data is refused",
-    !withProtected.success && withProtected.text.includes("OpenBot data"),
+    "A folder that holds LucidBot data is refused",
+    !withProtected.success && withProtected.text.includes("LucidBot data"),
     withProtected.text,
   );
   const covered = await callFromChat("add a shared folder", chief.id, {

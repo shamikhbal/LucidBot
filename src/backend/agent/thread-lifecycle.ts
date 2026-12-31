@@ -193,7 +193,7 @@ const SESSION_START_LIMIT = 256;
 export type SessionStart = "loaded" | "reopened" | "resumed" | "routine-session" | ProviderSessionStartReason;
 
 type CodexToolApprovals = Array<[string, DynamicRecord]>;
-const SESSION_NAME_PREFIX = "OpenBot · ";
+const SESSION_NAME_PREFIX = "LucidBot · ";
 
 const AS_STARTED = "start";
 const CHANGED_SINCE_START = "changed";
@@ -313,7 +313,7 @@ function codexModelRoute(client: AgentClient): Effect.Effect<CodexModelRoute> {
   return readCodexModelRoute(client, providerCheckTimeoutMs(CODEX_ROUTE_READ_TIMEOUT_MS)).pipe(
     Effect.catch((failure) =>
       Effect.sync(() => {
-        logger.warn("Codex did not give its model route. OpenBot keeps the Codex web search.", {
+        logger.warn("Codex did not give its model route. LucidBot keeps the Codex web search.", {
           message: failure instanceof Error ? failure.message : String(failure),
         });
         return { routesToOpenai: false, keepsHostedWebSearch: true };
@@ -326,7 +326,7 @@ function codexKeepsModelProvider(client: AgentClient, sessionId: string): Effect
   return codexThreadUsesCurrentProvider(client, sessionId, providerCheckTimeoutMs(CODEX_ROUTE_READ_TIMEOUT_MS)).pipe(
     Effect.catch((failure) =>
       Effect.sync(() => {
-        logger.warn("Codex did not give the model provider of a session. OpenBot keeps the session.", {
+        logger.warn("Codex did not give the model provider of a session. LucidBot keeps the session.", {
           error: failure.cause,
         });
         return true;

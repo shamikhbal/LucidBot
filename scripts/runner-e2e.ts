@@ -489,7 +489,7 @@ async function files(): Promise<void> {
     });
     const { env } = JSON.parse(await new Lines(claude).until('"hello"'));
     check(
-      `a managed Claude gets the flags of OpenBot when home sends its settings as ${form}`,
+      `a managed Claude gets the flags of LucidBot when home sends its settings as ${form}`,
       env.DISABLE_AUTOUPDATER === "1" && isDynamicRecord(sentVariables) && sentVariables.DISABLE_PROMPT_CACHING === "1",
       [env.DISABLE_AUTOUPDATER, sentVariables],
     );
@@ -859,7 +859,7 @@ async function files(): Promise<void> {
   write(movedShared, "home.txt", "from home");
   await sync();
   check(
-    "the Shared folder synchronizes when OpenBot moved it away from another app",
+    "the Shared folder synchronizes when LucidBot moved it away from another app",
     read(movedShared, "team.txt") === "from the runner" && read(remoteRoot, "Shared/home.txt") === "from home",
     [read(movedShared, "team.txt"), read(remoteRoot, "Shared/home.txt")],
   );
@@ -1225,7 +1225,7 @@ async function bigFiles(): Promise<void> {
   writeFileSync(join(there, "huge.bin"), big("h", 101));
   const [workspace] = await sync();
   check(
-    "a new file over 100 MB stays on the runner, and OpenBot knows it",
+    "a new file over 100 MB stays on the runner, and LucidBot knows it",
     workspace?.tooLarge.join() === "Agents/agent-cleo/huge.bin" && !existsSync(join(here, "huge.bin")),
     workspace,
   );

@@ -104,7 +104,7 @@ export function StartSplashStory(props: StartSplashArgs) {
       <Show when={state.playing && state.run} keyed>
         <AppLoadingScreen
           scene="layers"
-          title="Loading OpenBot"
+          title="Loading LucidBot"
           appWindow={appWindow()}
           ready={state.ready}
           onExited={() =>

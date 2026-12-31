@@ -478,7 +478,7 @@ export class SunshineMoonlightRuntime {
   ): Effect.fn.Return<void, RemoteDesktopOperationError> {
     if (!this.canSwitchToSoftwareEncoder()) return;
     yield* this.#persistSoftwareEncoderEffect(
-      "OpenBot: no picture reached the viewer with the hardware encoder. Sunshine uses the software encoder for 7 days from its next start.\n",
+      "LucidBot: no picture reached the viewer with the hardware encoder. Sunshine uses the software encoder for 7 days from its next start.\n",
     );
   }).bind(this);
 
@@ -621,7 +621,7 @@ export class SunshineMoonlightRuntime {
           this.#moonlight,
           this.#options.readinessTimeoutMs,
         ).pipe(Effect.mapError(this.#failStart("moonlight")));
-        this.#options.onDiagnostic?.("moonlight", "OpenBot: Moonlight Web is ready.\n");
+        this.#options.onDiagnostic?.("moonlight", "LucidBot: Moonlight Web is ready.\n");
         const paired = yield* this.#bootstrapMoonlightEffect(moonlightPort).pipe(
           Effect.mapError(this.#failStart("pairing")),
         );
@@ -677,7 +677,7 @@ export class SunshineMoonlightRuntime {
     this.#softwareEncoder =
       this.#options.platform === "win32" && (forceSoftwareEncoder || (yield* this.#softwareEncoderActiveEffect()));
     const values = [
-      "sunshine_name = OpenBot Remote Desktop",
+      "sunshine_name = LucidBot Remote Desktop",
       `port = ${basePort}`,
       "upnp = disabled",
       "stream_audio = disabled",
@@ -801,12 +801,12 @@ export class SunshineMoonlightRuntime {
         if (Result.isSuccess(result)) {
           if (forceSoftwareEncoder) {
             yield* this.#persistSoftwareEncoderEffect(
-              "OpenBot: Sunshine did not start with the hardware encoder. Sunshine uses the software encoder for 7 days.\n",
+              "LucidBot: Sunshine did not start with the hardware encoder. Sunshine uses the software encoder for 7 days.\n",
             ).pipe(
               Effect.catch(({ cause }) =>
                 Effect.sync(() => {
                   const message = cause instanceof Error ? cause.message : String(cause);
-                  this.#options.onDiagnostic?.("sunshine", `OpenBot: the encoder choice was not saved: ${message}\n`);
+                  this.#options.onDiagnostic?.("sunshine", `LucidBot: the encoder choice was not saved: ${message}\n`);
                 }),
               ),
             );
@@ -931,7 +931,7 @@ export class SunshineMoonlightRuntime {
       )).hosts;
       this.#options.onDiagnostic?.(
         "moonlight",
-        `OpenBot: found ${hosts.length} local Moonlight hosts for streamer slot ${slot}.\n`,
+        `LucidBot: found ${hosts.length} local Moonlight hosts for streamer slot ${slot}.\n`,
       );
       const [savedHost] = hosts;
       const savedHostStale =
@@ -970,7 +970,7 @@ export class SunshineMoonlightRuntime {
       if (host.paired !== "Paired") {
         this.#options.onDiagnostic?.(
           "moonlight",
-          `OpenBot: pairing local host ${host.host_id} for streamer slot ${slot}.\n`,
+          `LucidBot: pairing local host ${host.host_id} for streamer slot ${slot}.\n`,
         );
         yield* this.#pairMoonlightEffect(baseUrl, host.host_id, user);
       }
@@ -1017,8 +1017,8 @@ export class SunshineMoonlightRuntime {
     this.#options.onDiagnostic?.(
       "moonlight",
       savedPort === null
-        ? `OpenBot: could not read local host ${hostId}; replacing it.\n`
-        : `OpenBot: local host ${hostId} uses Sunshine port ${savedPort}, not ${sunshineHttpPort}; replacing it.\n`,
+        ? `LucidBot: could not read local host ${hostId}; replacing it.\n`
+        : `LucidBot: local host ${hostId} uses Sunshine port ${savedPort}, not ${sunshineHttpPort}; replacing it.\n`,
     );
     return true;
   });
@@ -1122,16 +1122,16 @@ export class SunshineMoonlightRuntime {
               const json = yield* desktopSync(() => JSON.parse(line));
               const message = yield* decodeMoonlightPairMessage(json).pipe(Effect.mapError(desktopFailure));
               if (typeof message === "object" && "Pin" in message) {
-                this.#options.onDiagnostic?.("moonlight", "OpenBot: received local pairing PIN.\n");
+                this.#options.onDiagnostic?.("moonlight", "LucidBot: received local pairing PIN.\n");
                 const pairingId = yield* this.#waitForPairingRequestEffect();
                 yield* sunshineRequestEffect(
                   yield* desktopSync(() => this.#requireSunshineHttpsPort()),
                   "/api/pin",
                   this.#options.credentials,
                   join(this.#options.stateDirectory, "sunshine-cert.pem"),
-                  JSON.stringify({ pairing_id: pairingId, pin: message.Pin, name: "OpenBot Remote Desktop" }),
+                  JSON.stringify({ pairing_id: pairingId, pin: message.Pin, name: "LucidBot Remote Desktop" }),
                 );
-                this.#options.onDiagnostic?.("moonlight", "OpenBot: submitted local pairing PIN.\n");
+                this.#options.onDiagnostic?.("moonlight", "LucidBot: submitted local pairing PIN.\n");
                 pinSubmitted = true;
                 continue;
               }
@@ -1217,12 +1217,12 @@ export class SunshineMoonlightRuntime {
 
   #watchExit(child: ChildProcess, source: "sunshine" | "moonlight"): void {
     child.on("error", (error) => {
-      this.#options.onDiagnostic?.(source, `OpenBot: ${source} had a process error (${error.message}).\n`);
+      this.#options.onDiagnostic?.(source, `LucidBot: ${source} had a process error (${error.message}).\n`);
     });
     child.once("exit", (code, signal) => {
       if ((source === "sunshine" ? this.#sunshine : this.#moonlight) !== child || !this.#state) return;
       this.#state = null;
-      this.#options.onDiagnostic?.(source, `OpenBot: ${source} exited unexpectedly (${signal ?? `code ${code}`}).\n`);
+      this.#options.onDiagnostic?.(source, `LucidBot: ${source} exited unexpectedly (${signal ?? `code ${code}`}).\n`);
       this.#options.onExit?.(source);
     });
   }

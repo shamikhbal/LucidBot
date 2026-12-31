@@ -27,12 +27,12 @@ function MockedHelp(props: {
   const mock = useMockOpenBot();
   mock.api.computerUse.getState = async () => state(props.granted ?? []);
   mock.api.computerUse.hasScreenRecordingAccess = async () => props.granted?.includes("screen-recording") ?? false;
-  const name = props.app === undefined ? "OpenBot" : props.app;
+  const name = props.app === undefined ? "LucidBot" : props.app;
   mock.api.computerUse.getPermissionApp = async () =>
     name
       ? {
           name,
-          iconDataUrl: name === "OpenBot" ? logo : null,
+          iconDataUrl: name === "LucidBot" ? logo : null,
           ...(props.macos27 ? { macos27: true } : {}),
           ...(props.canReset ? { canReset: true } : {}),
         }

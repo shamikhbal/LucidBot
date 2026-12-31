@@ -218,7 +218,7 @@ try {
   const carriedEntries = kimiLog().slice(beforeCarried);
   const expected = `ses_${oldCarried}`;
   check("2. the message after the update completes", first.status === "completed", first);
-  check("2. OpenBot tried the old session first", restores(carriedEntries, oldCarried).length >= 1, {
+  check("2. LucidBot tried the old session first", restores(carriedEntries, oldCarried).length >= 1, {
     entries: carriedEntries,
   });
   check(
@@ -227,10 +227,10 @@ try {
       .slice(beforeUpgrade)
       .filter((entry) => entry.event === "migrate").length === 1,
   );
-  check("2. OpenBot opened the migrated session", restores(carriedEntries, expected).length >= 1, {
+  check("2. LucidBot opened the migrated session", restores(carriedEntries, expected).length >= 1, {
     entries: carriedEntries,
   });
-  check("2. OpenBot did not start a new session", newSessions(carriedEntries).length === 0, {
+  check("2. LucidBot did not start a new session", newSessions(carriedEntries).length === 0, {
     entries: carriedEntries,
   });
   check("2. the migrated session is now active", activeSession(carried) === expected, { rows: sessionRows(carried) });
@@ -266,7 +266,7 @@ try {
   await restart(runtimeLock.kimi.version);
   const later = await send(carried, "A message after one more restart.");
   check("5. a message after one more restart completes", later.status === "completed", later);
-  check("5. OpenBot does not replace a Kimi Code sign-in that exists", readOrNull(kimiCodeSignIn) === FAKE_SIGN_IN);
+  check("5. LucidBot does not replace a Kimi Code sign-in that exists", readOrNull(kimiCodeSignIn) === FAKE_SIGN_IN);
 
   const kept = activeSession(carried);
   await writeFile(join(state, "refuse-resume.json"), JSON.stringify([kept]));
@@ -280,14 +280,14 @@ try {
     refused,
   );
   check(
-    "6. OpenBot confirmed with session/list",
+    "6. LucidBot confirmed with session/list",
     refusedEntries.some((entry) => entry.method === "session/list"),
     {
       entries: refusedEntries,
     },
   );
-  check("6. OpenBot keeps the listed session", activeSession(carried) === kept, { rows: sessionRows(carried) });
-  check("6. OpenBot did not start a new session", newSessions(refusedEntries).length === 0, {
+  check("6. LucidBot keeps the listed session", activeSession(carried) === kept, { rows: sessionRows(carried) });
+  check("6. LucidBot did not start a new session", newSessions(refusedEntries).length === 0, {
     entries: refusedEntries,
   });
   await writeFile(join(state, "refuse-resume.json"), "[]");
@@ -308,7 +308,7 @@ try {
   await restart(runtimeLock.kimi.version);
   const afterSignOut = await send(carried, "A message after a sign-out of Kimi Code.");
   check("7. a message after a sign-out of Kimi Code ends", afterSignOut.status !== null, afterSignOut);
-  check("7. OpenBot does not put the Kimi sign-in back after a sign-out", readOrNull(kimiCodeSignIn) === null);
+  check("7. LucidBot does not put the Kimi sign-in back after a sign-out", readOrNull(kimiCodeSignIn) === null);
   await writeFile(kimiCodeSignIn, FAKE_SIGN_IN, { mode: 0o600 });
   await restart(runtimeLock.kimi.version);
   const signedInAgain = await send(carried, "Continue the same chat after sign-in.");

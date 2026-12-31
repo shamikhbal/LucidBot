@@ -138,7 +138,7 @@ export class CustomProviderStore {
         this.#lock = file;
         this.#entries = [];
         this.#unreadable = [];
-        logger.warn("The saved custom providers cannot be read. OpenBot keeps the file and does not change it.", {
+        logger.warn("The saved custom providers cannot be read. LucidBot keeps the file and does not change it.", {
           reason: file,
         });
         return;
@@ -185,7 +185,7 @@ export class CustomProviderStore {
     if (this.#lock === "newer") return yield* new CustomProviderFailure({ cause: new Error(LOCK_MESSAGES.newer) });
     yield* providerIO(() => rename(this.#path, `${this.#path}.unreadable-${Date.now()}`));
     this.#lock = null;
-    logger.warn("OpenBot moved the unreadable custom provider file aside and started a new list.");
+    logger.warn("LucidBot moved the unreadable custom provider file aside and started a new list.");
   });
 
   #checkUnlocked(): void {
@@ -403,7 +403,7 @@ function sortEntries(providers: readonly unknown[]): { readable: StoredEntry[]; 
     }
     const label = labelSchema.safeParse(raw).data;
     unreadable.push({ key: randomUUID(), id: label?.id ?? null, name: shownName(label?.name, label?.id), raw });
-    logger.warn("A saved custom provider cannot be read. OpenBot keeps it in the file and does not use it.", {
+    logger.warn("A saved custom provider cannot be read. LucidBot keeps it in the file and does not use it.", {
       position: index + 1,
       fields: [...new Set(parsed.error.issues.map((issue) => issue.path.join(".")))],
     });

@@ -101,7 +101,7 @@ frames.forEach((frame,index)=>{frame.setAttribute("sandbox","allow-scripts");fra
 }
 
 const GRAPHICS_RETURN_SOON =
-  "The 3D graphics of this computer stopped a moment ago. The game did not cause this. They return by themselves about 2 minutes after the last stop. Wait 2 minutes, then run this test again. Do not change the game for this, and do not ask the person to restart OpenBot.";
+  "The 3D graphics of this computer stopped a moment ago. The game did not cause this. They return by themselves about 2 minutes after the last stop. Wait 2 minutes, then run this test again. Do not change the game for this, and do not ask the person to restart LucidBot.";
 
 const KEEPS_HIDDEN_WINDOW_DRAWING = { format: "jpeg", quality: 0, everyNthFrame: 2 ** 31 - 1 } as const;
 
@@ -386,7 +386,7 @@ export class GameWebTest {
     const engine = !!gamePageSource(test.html);
     if (engine && !this.engine) return yield* failure(NO_GODOT_ON_THIS_HOST);
     if (engine && this.engine)
-      yield* this.engine.prepare().pipe(Effect.mapError(() => failure("OpenBot could not get the game engine.")));
+      yield* this.engine.prepare().pipe(Effect.mapError(() => failure("LucidBot could not get the game engine.")));
     const three = isThreeGamePage(test.html);
     const seconds = engine || three ? 45 : 20;
     return yield* this.#lock.withPermit(
@@ -418,7 +418,7 @@ export class GameWebTest {
             const pageFile = three ? THREE_GAME_FILE : "index.html";
             return { window, url, pageFile: source === test.html && !engine ? pageFile : undefined };
           },
-          catch: () => failure("OpenBot could not create a private test window."),
+          catch: () => failure("LucidBot could not create a private test window."),
         }),
         ({ window, url, pageFile }) =>
           testWindow(window, url, { pageFile, engine }, test).pipe(

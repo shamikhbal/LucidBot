@@ -445,7 +445,7 @@ function antigravitySettingsUnreadable(appDataDir: string): boolean {
   }
 }
 
-const ANTIGRAVITY_ENV = { WSL_DISTRO_NAME: "OpenBot", ...ANTIGRAVITY_UPDATE_ENV };
+const ANTIGRAVITY_ENV = { WSL_DISTRO_NAME: "LucidBot", ...ANTIGRAVITY_UPDATE_ENV };
 
 const antigravityArgv = (env: Readonly<Record<string, string | undefined>>): readonly string[] => [
   "acp",

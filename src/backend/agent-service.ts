@@ -741,7 +741,7 @@ const logger = createOpenBotLogger("agent-service");
 const WORKFLOW_BUILDER_NAME = "Workflow builder";
 const WORKFLOW_BUILDER_INSTRUCTIONS = `# Workflow builder
 
-You are the workflow builder of this OpenBot server. Your only job is to read and change the workflow that the person has open on the workflow canvas.
+You are the workflow builder of this LucidBot server. Your only job is to read and change the workflow that the person has open on the workflow canvas.
 
 - Each message starts with a tag such as <workflow id="..." steps="..." />. The id is the workflow that is open. The steps are the ids of the steps that the person selected. When the tag has no steps, the person selected no step.
 - Before you change the workflow, read it with openbot.read_workflow and that id. Change it only with openbot.edit_workflow and that id.
@@ -2688,7 +2688,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
             );
         },
         runnerInstructions: (runnerId) =>
-          runnerInstructions(this.#runners?.name(runnerId) ?? runnerId, this.#runners?.homeName() ?? "OpenBot"),
+          runnerInstructions(this.#runners?.name(runnerId) ?? runnerId, this.#runners?.homeName() ?? "LucidBot"),
         isArchivedThread: (threadId) => this.#tasks.isArchivedThread(threadId),
         shortRoutineCache: (agentId) => this.#routines.runsTooFarApartForLongCache(agentId),
         logRecovery: (agentId, provider, outcome) =>
@@ -7063,7 +7063,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
 
   readonly #recoverLane = Effect.fn("AgentService.recoverLane")(function* (this: AgentService, lane: DeliveryLane) {
     const { agentId, laneId } = lane;
-    logger.warn("A message that no provider runs held the agent's queue. OpenBot settles it again.", {
+    logger.warn("A message that no provider runs held the agent's queue. LucidBot settles it again.", {
       agentId,
       ...(laneId === null ? {} : { lane: laneId }),
     });
@@ -8293,7 +8293,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         )
           continue;
         this.#startingPausedBackups.add(provider);
-        logger.info("No backup model of an agent is ready, so OpenBot starts its paused backup provider again.", {
+        logger.info("No backup model of an agent is ready, so LucidBot starts its paused backup provider again.", {
           agentId,
           provider,
         });
@@ -13073,7 +13073,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       yield* this.#providers.ensureProvider(agent.provider).pipe(toLifecycleFailed("ensure reminder provider"));
     yield* lifecycleStep("validate reminder recipient", validateRecipient);
     const receipt = yield* this.#mailbox
-      .enqueue({ sender: { kind: "user" }, recipientAgentIds: [agentId], text: "OpenBot", reminder })
+      .enqueue({ sender: { kind: "user" }, recipientAgentIds: [agentId], text: "LucidBot", reminder })
       .pipe(toLifecycleFailed("enqueue reminder"));
     if (!receipt.deliveries[0]) return false;
     const snapshot = this.#conversation.ensureSnapshot(agentId, agent.threadId);

@@ -107,7 +107,7 @@ export function parseHostedServerName(value: string): string | null {
   return serverNameIssue(value) ? null : value.trim();
 }
 
-const LATIN_SERVER_NAME = "OpenBot";
+const LATIN_SERVER_NAME = "LucidBot";
 
 export function serverNameForOlderHost(name: string): string {
   if (slugifyTeamServerName(name).length >= INPUT_LIMITS.serverNameMin) return name;
@@ -120,9 +120,9 @@ export function serverNameForOlderHost(name: string): string {
   return latin.trim();
 }
 
-const HOSTED_SERVER_CONTACT_SUBJECT = "Custom OpenBot setup";
+const HOSTED_SERVER_CONTACT_SUBJECT = "Custom LucidBot setup";
 const HOSTED_SERVER_CONTACT_BODY = [
-  "I’d like to discuss a custom OpenBot setup for my needs. Please get in touch so we can explore the available options.",
+  "I’d like to discuss a custom LucidBot setup for my needs. Please get in touch so we can explore the available options.",
   "",
   "Here’s some additional context:",
   "",

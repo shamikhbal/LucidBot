@@ -285,7 +285,7 @@ try {
   const chatCopies = openBotCopies(chattyThread);
   const sideCopies = openBotCopies("chatty-side-thread");
   await runCauseEffect(agents.deleteAgentHistory(chatty.id));
-  pass("Delete history of a chat deletes OpenBot's handoff and work-step files of each session", chatCopies() === 0);
+  pass("Delete history of a chat deletes LucidBot's handoff and work-step files of each session", chatCopies() === 0);
   pass("Delete history of a chat keeps the handoff and work-step files of a side thread", sideCopies() === 3);
   pass("Delete history of a chat deletes its active Claude transcript", !existsSync(chatFiles.active));
   pass("Delete history of a chat deletes the transcript of its earlier session", !existsSync(chatFiles.old));
@@ -303,7 +303,7 @@ try {
   const keptImport = stage(chattyThread);
   const keptCopies = openBotCopies(chattyThread);
   await runCauseEffect(agents.deleteAgentHistory(chatty.id, "keep"));
-  pass("Delete history for an older client deletes OpenBot's handoff and work-step files", keptCopies() === 0);
+  pass("Delete history for an older client deletes LucidBot's handoff and work-step files", keptCopies() === 0);
   pass("Delete history for an older client keeps the Claude transcript", existsSync(chatFiles.kept));
   pass("Delete history for an older client deletes the staged provider items", keptImport().items === 0);
 
@@ -382,7 +382,7 @@ try {
   const channelImport = stage(channelThread);
   const channelCopies = openBotCopies(channelThread);
   await runCauseEffect(agents.deleteChannelHistory(channelId));
-  pass("Delete history of a channel deletes OpenBot's handoff and work-step files", channelCopies() === 0);
+  pass("Delete history of a channel deletes LucidBot's handoff and work-step files", channelCopies() === 0);
   pass("Delete history of a channel deletes the member's Claude transcript", !existsSync(chatFiles.channel));
   pass("Delete history of a channel deletes the staged provider items", channelImport().items === 0);
   pass("Delete history of a channel keeps the transcript of the member's side thread", existsSync(chatFiles.side));

@@ -229,25 +229,25 @@ try {
   checks.push({ name: "TeamApiServer rate limits, lockout preservation, and overflow", status: "pass" });
 
   const zipDir = join(root, "zip");
-  const source = join(zipDir, "OpenBot Backup");
+  const source = join(zipDir, "LucidBot Backup");
   mkdirSync(join(source, "attachments"), { recursive: true });
   writeFileSync(join(source, "openbot-data.json"), '{"schemaVersion":4}\n', "utf8");
   writeFileSync(join(source, "attachments", "note.txt"), "hello backup", "utf8");
   const archivePath = join(zipDir, "backup.zip");
-  await writeDirectoryZip(source, archivePath, "OpenBot Backup");
+  await writeDirectoryZip(source, archivePath, "LucidBot Backup");
   const entries = unzipSync(new Uint8Array(readFileSync(archivePath)));
   assert.deepEqual(Object.keys(entries).sort(), [
-    "OpenBot Backup/attachments/note.txt",
-    "OpenBot Backup/openbot-data.json",
+    "LucidBot Backup/attachments/note.txt",
+    "LucidBot Backup/openbot-data.json",
   ]);
-  assert.equal(strFromU8(entries["OpenBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
+  assert.equal(strFromU8(entries["LucidBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
   if (process.platform !== "win32") {
     assert.ok(execFileSync("unzip", ["-t", archivePath], { encoding: "utf8" }).includes("No errors detected"));
   }
   const limitPath = join(zipDir, "limit.zip");
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "LucidBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
   assert.equal(existsSync(limitPath), false);
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "LucidBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
   assert.equal(existsSync(limitPath), false);
   checks.push({ name: "portable zip creation and ZIP32 limit guards", status: "pass" });
 

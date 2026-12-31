@@ -84,7 +84,7 @@ async function checkGeneration() {
     requests: [1, 2, 2, 99, 1.5],
   };
   const rejected = [
-    { ...agent, name: "OpenBot" },
+    { ...agent, name: "LucidBot" },
     { ...agent, name: "tessa" },
     { ...agent, name: "Vera", requests: [0, 4] },
     { ...agent, name: "Lina", role: "admin" },

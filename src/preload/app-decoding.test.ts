@@ -223,18 +223,18 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "dev" } satisfies AppInfo,
+    { name: "LucidBot", version: "1.0.0", platform: "darwin", variant: "dev" } satisfies AppInfo,
   ],
   [
     "app info with Meet enabled",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "dev", meetEnabled: true } satisfies AppInfo,
+    { name: "LucidBot", version: "1.0.0", platform: "darwin", variant: "dev", meetEnabled: true } satisfies AppInfo,
   ],
   [
     "app info with an install ID",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "LucidBot",
       version: "1.0.0",
       platform: "darwin",
       variant: "production",
@@ -245,7 +245,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info drawn on the CPU",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "LucidBot",
       version: "1.0.0",
       platform: "linux",
       variant: "production",
@@ -256,7 +256,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info on a Mac set to a 24-hour clock",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "LucidBot",
       version: "1.0.0",
       platform: "darwin",
       variant: "production",
@@ -267,7 +267,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info on an X11 desktop with no compositor",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "LucidBot",
       version: "1.0.0",
       platform: "linux",
       variant: "production",
@@ -278,7 +278,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info on a server with no Dynamic Island",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "LucidBot",
       version: "1.0.0",
       platform: "linux",
       variant: "production",
@@ -289,7 +289,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info with all telemetry off",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "LucidBot",
       version: "1.0.0",
       platform: "darwin",
       variant: "production",
@@ -624,32 +624,32 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info with an install ID that is not text",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "production", analyticsInstallId: 1 },
+    { name: "LucidBot", version: "1.0.0", platform: "darwin", variant: "production", analyticsInstallId: 1 },
   ],
   [
     "app info with invalid Meet availability",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "dev", meetEnabled: "false" },
+    { name: "LucidBot", version: "1.0.0", platform: "darwin", variant: "dev", meetEnabled: "false" },
   ],
   [
     "app info with a software rendering flag that is not a boolean",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "linux", variant: "production", softwareRendering: "yes" },
+    { name: "LucidBot", version: "1.0.0", platform: "linux", variant: "production", softwareRendering: "yes" },
   ],
   [
     "app info with an unknown hour cycle",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "production", hourCycle: "h24" },
+    { name: "LucidBot", version: "1.0.0", platform: "darwin", variant: "production", hourCycle: "h24" },
   ],
   [
     "app info with an unknown agent dock screen support",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "linux", variant: "production", aboveAppsSupport: "no-composer" },
+    { name: "LucidBot", version: "1.0.0", platform: "linux", variant: "production", aboveAppsSupport: "no-composer" },
   ],
   [
     "app info with a Dynamic Island availability that is not a boolean",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "linux", variant: "production", dynamicIslandUnavailable: "yes" },
+    { name: "LucidBot", version: "1.0.0", platform: "linux", variant: "production", dynamicIslandUnavailable: "yes" },
   ],
   ["a negative Smart Turn probability", decodeTurnProbability, -0.5],
   ["a Smart Turn probability above one", decodeTurnProbability, 1.1],
@@ -675,7 +675,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info on an unknown platform",
     decodeAppInfo,
-    { name: "OpenBot", version: "1", platform: "aix", variant: "dev" },
+    { name: "LucidBot", version: "1", platform: "aix", variant: "dev" },
   ],
   [
     "setup state with an unknown provider",
@@ -688,7 +688,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info with a telemetry switch that is not true",
     decodeAppInfo,
-    { name: "OpenBot", version: "1", platform: "darwin", variant: "production", telemetryOff: false },
+    { name: "LucidBot", version: "1", platform: "darwin", variant: "production", telemetryOff: false },
   ],
   ["approval automation without overrides", decodeApprovalAutomationPreference, { defaultAutoApprove: true }],
   ["language preference with an unknown tag", decodeAppLanguagePreference, { language: "xx" }],

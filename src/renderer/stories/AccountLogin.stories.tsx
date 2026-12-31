@@ -186,7 +186,8 @@ export const NewAddressLimitWithHumanCheck: Story = {
       status: "error",
       issue: {
         code: "rate_limited",
-        message: "This email address has no OpenBot account yet, so it gets only a few sign-in codes. Try again later.",
+        message:
+          "This email address has no LucidBot account yet, so it gets only a few sign-in codes. Try again later.",
         retryAfterSeconds: 20 * 60 * 60,
         humanCheckUrl: "https://openbot.run/human-check#t=story",
       },
@@ -204,7 +205,7 @@ export const ServiceUnavailable: Story = {
       status: "error",
       issue: {
         code: "auth_api_unavailable",
-        message: "OpenBot could not reach the account service. Check your connection and try again.",
+        message: "LucidBot could not reach the account service. Check your connection and try again.",
       },
     },
   },

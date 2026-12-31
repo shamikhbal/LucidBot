@@ -36,7 +36,7 @@ export function configureMacGpu({ ownsInstance }: { ownsInstance: boolean }): vo
     recovers = false;
     app.commandLine.removeSwitch(CRASH_LIMIT_OFF);
     logger.warn(
-      `${stopped} It stopped ${FAILURE_LIMIT} times in 10 minutes, so OpenBot renders on the CPU after the next failure.`,
+      `${stopped} It stopped ${FAILURE_LIMIT} times in 10 minutes, so LucidBot renders on the CPU after the next failure.`,
     );
   });
 }

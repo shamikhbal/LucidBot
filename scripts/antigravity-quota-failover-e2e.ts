@@ -561,7 +561,7 @@ try {
       passed: status === "failed" && sent.length === 1 && error.includes(plain),
     });
     assert.equal(status, "failed", `${name}: the message fails`);
-    assert.deepEqual(sent, ["gemini-lost-c"], `${name}: OpenBot sends the message one time only`);
+    assert.deepEqual(sent, ["gemini-lost-c"], `${name}: LucidBot sends the message one time only`);
     assert.ok(
       error.includes(plain),
       `${name}: the error says that the Gemini service did not complete the request: ${error}`,
@@ -927,7 +927,7 @@ try {
           ? sourceText("status.agent.modelSwitchedForError", { model: backup })
           : sourceText("status.agent.modelSwitchedForErrorReason", { model: backup, reason: cause }),
       ],
-      `${name}: the note gives the cause when OpenBot knows it, and no provider text.`,
+      `${name}: the note gives the cause when LucidBot knows it, and no provider text.`,
     );
     moved.passed = true;
   }

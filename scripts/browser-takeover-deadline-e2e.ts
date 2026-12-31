@@ -400,7 +400,7 @@ try {
     return answer;
   });
 
-  await step("a code on a page that stayed tells the agent that OpenBot entered and removed it", async () => {
+  await step("a code on a page that stayed tells the agent that LucidBot entered and removed it", async () => {
     submitOutcome = "page-stayed";
     try {
       const shown = count("browser-takeover-requested");
@@ -1289,7 +1289,7 @@ try {
     await callOn(inTask, "request_takeover", "turn-task-sign-in", undefined, { reason: "sign-in-blocked" });
     const signIn = inTask.browserTakeoverBlock(AGENT, "thread-other", TAB) ?? "";
     assert(signIn.includes(`in your task “${TASK}”, not in this chat`), signIn);
-    assert.match(signIn, /open that task in the OpenBot desktop app, select “Sign in on this computer”/u);
+    assert.match(signIn, /open that task in the LucidBot desktop app, select “Sign in on this computer”/u);
     inTask.clearForTurn(THREAD, "turn-task-sign-in", false);
     assert.equal(inTask.browserTakeoverBlock(AGENT, "thread-other", TAB), undefined, "the tab stayed locked");
     return { other, signIn };
@@ -2107,7 +2107,7 @@ try {
     );
     assert.equal(
       answer.secureInput,
-      "OpenBot could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
+      "LucidBot could not finish entering the value. Authentication submit button is not ready. The page went to the user.",
     );
     return answer;
   });
@@ -2119,14 +2119,14 @@ try {
     );
     assert.equal(
       answer.secureInput,
-      "OpenBot could not finish entering the value. Secure input is unavailable while a connected popup or opener tab shows the same site. The page went to the user.",
+      "LucidBot could not finish entering the value. Secure input is unavailable while a connected popup or opener tab shows the same site. The page went to the user.",
     );
     return answer;
   });
 
   await step("a failed fill with another error tells the agent no page text", async () => {
     const answer = await failedFill("turn-10", new Error(`ERR_ABORTED loading https://example.test/?code=${SECRET}`));
-    assert.equal(answer.secureInput, "OpenBot could not finish entering the value. The page went to the user.");
+    assert.equal(answer.secureInput, "LucidBot could not finish entering the value. The page went to the user.");
     return answer;
   });
 
@@ -2179,7 +2179,7 @@ try {
       assert.equal(cancelled.status, "cancelled");
       assert.match(
         cancelled.user ?? "",
-        /^OpenBot stopped first\. The user .*“Cancel”.*the tab moved to another page/u,
+        /^LucidBot stopped first\. The user .*“Cancel”.*the tab moved to another page/u,
       );
       assert.doesNotMatch(cancelled.user ?? "", /I’m done|press the button/u, "a cancelled step has a wrong claim");
       assert.match(cancelled.next ?? "", /^The user selected Cancel\. Do not call submit_secret/u);
@@ -2337,7 +2337,7 @@ try {
     assert.equal(await password("gus"), SECRET, "a mistyped unconfirmed password blocked the next one");
     assert.deepEqual(again.noted, ["Changed in Vault: example.test"]);
     const used = await type("gus", timedOut, { secret: "e2e-mistyped-password-52" });
-    assert.equal(await password("gus"), SECRET, "an unconfirmed password replaced one that OpenBot used");
+    assert.equal(await password("gus"), SECRET, "an unconfirmed password replaced one that LucidBot used");
     assert.deepEqual(used.noted, ["Password not saved to Vault: example.test"]);
 
     const cut = await type("eve", "Authentication field did not keep the value.");
@@ -2372,7 +2372,7 @@ try {
       cliInstall: null,
       openExternal: async () => {},
       createClient: async () => ({
-        vaults: { list: async () => [{ id: "test", title: "Shared with OpenBot" }] },
+        vaults: { list: async () => [{ id: "test", title: "Shared with LucidBot" }] },
         items: {
           list: async () => [login],
           get: async () => {
@@ -2538,7 +2538,7 @@ try {
             token: "fixture-token",
             encryptionKey: "fixture-key",
             agentName: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with LucidBot"],
             method: "key",
             expiresAt: 1,
             connectedAt: 0,
@@ -2567,7 +2567,7 @@ try {
         ...registryOptions,
         passwordVault: passwordVaultRouter([
           { prefix: "protonpass:", name: "Proton Pass", vault: protonPass },
-          { prefix: "openbot:", name: "the OpenBot Vault", vault: openBotVault },
+          { prefix: "openbot:", name: "the LucidBot Vault", vault: openBotVault },
         ]),
       });
       try {
@@ -2747,7 +2747,7 @@ try {
   });
 
   await step(
-    "a saved login that OpenBot does not fill tells the waiting agent why, one time, and keeps the card (#27732)",
+    "a saved login that LucidBot does not fill tells the waiting agent why, one time, and keeps the card (#27732)",
     async () => {
       const saved = { id: "openbot:hkid" };
       let connected = true;
@@ -2779,7 +2779,7 @@ try {
       };
       const noPassword = answerOf(await signIn("turn-skip-1", saved.id));
       assert.equal(noPassword.status, "waiting");
-      assert.match(noPassword.vaultSkipped ?? "", /^OpenBot did not fill saved login openbot:hkid: /);
+      assert.match(noPassword.vaultSkipped ?? "", /^LucidBot did not fill saved login openbot:hkid: /);
       assert.match(noPassword.vaultSkipped ?? "", /the saved login has no password for this site/);
       assert.match(noPassword.vaultSkipped ?? "", /the user can type the value in it or cancel it/);
       assert.doesNotMatch(
@@ -2800,7 +2800,7 @@ try {
       connected = false;
       const notConnected = answerOf(await signIn("turn-skip-2", saved.id));
       assert.equal(notConnected.status, "waiting");
-      assert.match(notConnected.vaultSkipped ?? "", /no connected password manager or OpenBot Vault has saved logins/);
+      assert.match(notConnected.vaultSkipped ?? "", /no connected password manager or LucidBot Vault has saved logins/);
       assert.doesNotMatch(notConnected.vaultSkipped ?? "", /locked/);
       await closeCard();
       await signIn("turn-skip-2", saved.id);
@@ -3020,7 +3020,7 @@ try {
     },
   );
 
-  await step("a saved login that OpenBot starts and cannot finish gives the reason at once (#44738)", async () => {
+  await step("a saved login that LucidBot starts and cannot finish gives the reason at once (#44738)", async () => {
     const cards: AgentEvent[] = [];
     const lateAnswers: string[] = [];
     let failure = SUBMIT_BUTTON_NOT_READY;
@@ -3107,7 +3107,7 @@ try {
     assert.match(first.secureInput ?? "", /Authentication submit button is not ready\./u);
     assert.match(first.secureInput ?? "", /First write this reason to the user/u);
     assert.match(first.next ?? "", /Call submit_secret again now with tabId "tab-1"/u);
-    assert.equal(first.vaultSkipped, undefined, "the answer says that OpenBot did not use the login");
+    assert.equal(first.vaultSkipped, undefined, "the answer says that LucidBot did not use the login");
     assert.ok(!JSON.stringify(first).includes(VAULT_SECRET), "the saved password reached the agent");
     assert.equal(open().length, 1, "the page did not go to the user");
     chat.closeDetachedForUserMessage(AGENT, THREAD);
@@ -3122,7 +3122,7 @@ try {
     assert.match(done.secureInput ?? "", /The page went to the user\./u);
     assert.deepEqual([fills, cards.length], [1, 1], "a second call filled the login again or showed a new card");
 
-    failure = "A page text that OpenBot does not know: hunter2";
+    failure = "A page text that LucidBot does not know: hunter2";
     const unknown = await submit("stopped-2");
     assert.match(unknown.secureInput ?? "", /OpenBot did not recognize the cause\./u);
     assert.doesNotMatch(JSON.stringify(unknown), /hunter2/u, "text of the page reached the agent");
@@ -3260,7 +3260,7 @@ try {
         vaultItems: vault.items,
         passwordVault: passwordVaultRouter([
           { prefix: "bitwarden:", name: "Bitwarden", vault: otherManager },
-          { prefix: "openbot:", name: "the OpenBot Vault", vault: vault.logins },
+          { prefix: "openbot:", name: "the LucidBot Vault", vault: vault.logins },
         ]),
       });
       const params = (turnId: string, tool: string, args: DynamicRecord) => ({
@@ -3484,7 +3484,7 @@ try {
   );
 
   await step(
-    "a routine's saved login that OpenBot cannot fill goes back to the agent, with no card (#16283)",
+    "a routine's saved login that LucidBot cannot fill goes back to the agent, with no card (#16283)",
     async () => {
       const vaultEvents: AgentEvent[] = [];
       const attention: string[] = [];
@@ -3570,7 +3570,7 @@ try {
       };
       const failed = await failedFill(
         "routine-failed-fill",
-        Effect.fail(browserFailure("The secure field changed before OpenBot could enter the value.")),
+        Effect.fail(browserFailure("The secure field changed before LucidBot could enter the value.")),
       );
       assert.match(failed.next ?? "", /OpenBot did not recognize the cause\./u, "an unknown cause gave no reason");
       const covered = await failedFill(
@@ -3807,7 +3807,7 @@ try {
     return "accept";
   });
 
-  await step("a Bitwarden login that OpenBot skips on the page gets its reason in list_logins (#22427)", async () => {
+  await step("a Bitwarden login that LucidBot skips on the page gets its reason in list_logins (#22427)", async () => {
     const site = "https://accounts.example.test";
     const username = "skipped-user@example.test";
     let sequence = 0;
@@ -3833,7 +3833,7 @@ try {
       findCli: () => Effect.succeed({ executable: "/fixture/bw" }),
       runCli: async (_executable, args) => {
         if (args[0] === "sync") return "Sync complete.";
-        if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+        if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with LucidBot" }]);
         if (args[1] === "items") return JSON.stringify(items);
         if (args[1] === "item") return JSON.stringify(items.find((entry) => entry.id === args[2]));
         throw new Error(`Unexpected bw call: ${args.join(" ")}`);
@@ -4009,7 +4009,7 @@ try {
       findCli: () => Effect.succeed([]),
       now: () => clock,
       createClient: async () => ({
-        vaults: { list: async () => [{ id: "vault-1", title: "Shared with OpenBot" }] },
+        vaults: { list: async () => [{ id: "vault-1", title: "Shared with LucidBot" }] },
         items: {
           list: async () => {
             vaultReads += 1;
@@ -4184,7 +4184,7 @@ try {
       clock += 31_000;
       const refusedSkipped = await list();
       assert.deepEqual(refusedSkipped.unreadable, ["1Password"]);
-      assert.deepEqual(refusedSkipped.checked, ["Bitwarden"], "a manager that OpenBot read is not in checked");
+      assert.deepEqual(refusedSkipped.checked, ["Bitwarden"], "a manager that LucidBot read is not in checked");
       assert.deepEqual(
         refusedSkipped.skipped.map(({ title }) => title),
         ["Never fill"],
@@ -4229,7 +4229,7 @@ try {
     }
   });
 
-  await step("an empty list_logins answer names the sources that OpenBot read (#18422)", async () => {
+  await step("an empty list_logins answer names the sources that LucidBot read (#18422)", async () => {
     const IDLE_LIMIT_MS = 8 * 60 * 60 * 1000;
     const savedLogin = (site: string) => ({
       id: "00000000-0000-0000-0000-000000000422",
@@ -4245,7 +4245,7 @@ try {
         findCli: () => Effect.succeed({ executable: "/fixture/bw" }),
         runCli: async (_executable, args) => {
           if (args[0] === "sync") return "Sync complete.";
-          if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+          if (args[1] === "folders") return JSON.stringify([{ id: "shared", name: "Shared with LucidBot" }]);
           if (args[1] === "items") return JSON.stringify(items);
           throw new Error(`Unexpected bw call: ${args.join(" ")}`);
         },
@@ -4261,7 +4261,7 @@ try {
         routines: { ...registryOptions.routines, runsTurn: (turn) => turn === "turn-checked-routine" },
         passwordVault: passwordVaultRouter([
           { prefix: "bitwarden:", name: "Bitwarden", vault: bitwarden },
-          { prefix: "openbot:", name: "the OpenBot Vault", vault: openBotVault },
+          { prefix: "openbot:", name: "the LucidBot Vault", vault: openBotVault },
         ]),
       });
       const listed = await runCauseEffect(
@@ -4291,7 +4291,7 @@ try {
       await runCauseEffect(bitwarden.connect("fixture-session-key"));
       const noMatch = await list(bitwarden);
       assert.deepEqual(noMatch.logins, []);
-      assert.deepEqual(noMatch.checked, ["Bitwarden", "the OpenBot Vault"]);
+      assert.deepEqual(noMatch.checked, ["Bitwarden", "the LucidBot Vault"]);
 
       items = [savedLogin(tabs.find((tab) => tab.id === TAB)?.url ?? "")];
       const found = await list(bitwarden);
@@ -4303,7 +4303,7 @@ try {
       assert.equal(bitwarden.connected(), false);
       const dropped = await list(bitwarden);
       assert.deepEqual(dropped.logins, []);
-      assert.deepEqual(dropped.checked, ["the OpenBot Vault"], "a dropped Bitwarden was reported as read");
+      assert.deepEqual(dropped.checked, ["the LucidBot Vault"], "a dropped Bitwarden was reported as read");
       const next = dropped.next ?? "";
       assert(
         next.indexOf("it is not connected now") >= 0 &&
@@ -4318,7 +4318,7 @@ try {
       assert.deepEqual(afterRestart, dropped, "a restart gave another answer than a dropped session");
 
       const routine = await list(bitwarden, "turn-checked-routine");
-      assert.deepEqual(routine.checked, ["the OpenBot Vault"]);
+      assert.deepEqual(routine.checked, ["the LucidBot Vault"]);
       assert.match(routine.next ?? "", /say in your report/u);
       assert.doesNotMatch(routine.next ?? "", /suggest_marketplace_app/u);
       assert.doesNotMatch(routine.next ?? "", /continue as for a site/u, "a routine run got the advice for a user");

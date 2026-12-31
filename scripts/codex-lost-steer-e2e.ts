@@ -568,7 +568,7 @@ async function steerAtExitCase(text: string): Promise<string[]> {
   assert.deepEqual(
     await answers(),
     [`Answered: ${text}`],
-    "exit: OpenBot sent a message again that Codex had answered",
+    "exit: LucidBot sent a message again that Codex had answered",
   );
   return answers();
 }
@@ -604,11 +604,11 @@ try {
       assert.ok(isRecord(params) && !("userLanguageSample" in params), "Codex must not receive the language sample.");
     }
     report.cases.push(result);
-    assert.equal(result.steerRequests, 1, `${mode}: OpenBot did not steer the message one time`);
+    assert.equal(result.steerRequests, 1, `${mode}: LucidBot did not steer the message one time`);
     assert.equal(result.steeredUserMessages, 1, `${mode}: the message shows ${result.steeredUserMessages} times`);
     assert.equal(result.activeTurnId, null, `${mode}: a turn stays active`);
     if (mode === "taken") {
-      assert.equal(result.turnStarts.length, 1, `${mode}: OpenBot sent the read message again`);
+      assert.equal(result.turnStarts.length, 1, `${mode}: LucidBot sent the read message again`);
       assert.ok(result.assistantTexts.includes("Both answered."), `${mode}: no answer`);
     } else {
       assert.equal(result.turnStarts.length, 2, `${mode}: no follow-up turn for the unread message`);
@@ -670,7 +670,7 @@ try {
   });
   const teammateCase = await caseReport("teammate", recipient.id, teammateThreadId, userText);
   report.cases.push(teammateCase);
-  assert.equal(teammateCase.steerRequests, 0, "teammate: OpenBot steered the message into the teammate request");
+  assert.equal(teammateCase.steerRequests, 0, "teammate: LucidBot steered the message into the teammate request");
   assert.equal(teammateCase.turnStarts.length, 3, "teammate: the message did not get its own turn");
   assert.ok(teammateCase.turnStarts[2]?.includes(userText), "teammate: the own turn has another message");
   assert.ok(teammateCase.assistantTexts.includes(`Answered: ${userText}`), "teammate: the message got no answer");
@@ -1044,7 +1044,7 @@ try {
     "retried turn: the chat shows a joined message above the request",
   );
   assert.deepEqual(retriedTurn.requesterResults, ["Teammate answered."], "retried turn: wrong result for the request");
-  assert.equal(retriedTurn.laterInputs.length, 1, "retried turn: OpenBot sent a joined message again");
+  assert.equal(retriedTurn.laterInputs.length, 1, "retried turn: LucidBot sent a joined message again");
   assert.ok(retriedTurn.laterInputs[0]?.includes(waitingText), "retried turn: the waiting message did not run");
 
   await sendAs(asker.id, recipient.id, { ...reply, text: "HOLD-TURN for a follow-up request.", expectsReply: true });
@@ -1102,7 +1102,7 @@ try {
       });
     const found: NewChatCase = { name, toolResult, personTurnKept: null, order: [] };
     report.newChats.push(found);
-    assert.match(toolResult, /"status":"requested"/, `${name}: OpenBot refused the new chat`);
+    assert.match(toolResult, /"status":"requested"/, `${name}: LucidBot refused the new chat`);
     if (personWorks) {
       await waitFor(`${name}: the report`, async () => (await order()).includes("report"));
       await waitFor(`${name}: the closed run`, () =>
@@ -1132,7 +1132,7 @@ try {
     const { started: run, toolResult } = await askForOwnNewChat(() =>
       runCauseEffect(agents.testRoutine({ agentId: recipient.id, routineId: routine.id })),
     );
-    assert.match(toolResult, /"status":"requested"/, `${name}: OpenBot refused the new chat`);
+    assert.match(toolResult, /"status":"requested"/, `${name}: LucidBot refused the new chat`);
     if (stopped) {
       await runCauseEffect(agents.stopRoutineRun({ agentId: recipient.id, routineId: routine.id, runId: run.id }));
       await setControl({ mode: "teammate" });

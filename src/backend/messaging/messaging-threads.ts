@@ -325,18 +325,18 @@ const OUTBOUND_START_WAIT_MS = 60_000;
 const FILES_TIMEOUT_MS = 120_000;
 const FILES_NO_ANSWER = "The files did not arrive in time. Try again in a few minutes.";
 const MISSED_TAGS_REASON =
-  "The message was posted, but these parts of it are plain text and notified nobody: for each one, OpenBot did not find exactly one member of the group. Do not post the message again only because of this. When one of them was meant to tag a person, tell the user that this person was not notified, and check the number with them. A tag is @ and the full number with its country code, digits only, with no +.";
+  "The message was posted, but these parts of it are plain text and notified nobody: for each one, LucidBot did not find exactly one member of the group. Do not post the message again only because of this. When one of them was meant to tag a person, tell the user that this person was not notified, and check the number with them. A tag is @ and the full number with its country code, digits only, with no +.";
 const HISTORY_NO_ANSWER = "The platform did not answer, or it limits reads now. Try again in a minute.";
 const CONVERSATION_READ_NOTE =
   'This read shows only this one conversation. It leaves out any other messages of this place. When you need another message, or before you say that a message is missing, call openbot.messaging_history again with scope "channel".';
 const POST_CHANGE_NO_ANSWER =
   "Discord did not answer in time. The change can be applied already: check the post before you try again.";
 const POST_CHANGE_UNTRACED =
-  "OpenBot cannot confirm that the OpenBot user or a Discord moderator asked for this change, so the post did not change. Tell the OpenBot user to ask for it in their own chat with an agent.";
+  "LucidBot cannot confirm that the LucidBot user or a Discord moderator asked for this change, so the post did not change. Tell the LucidBot user to ask for it in their own chat with an agent.";
 const POST_CHANGE_ROUTINE =
-  "A routine or a workflow cannot change a Discord post, so the post did not change. Tell the OpenBot user to ask for it in their own chat with an agent.";
+  "A routine or a workflow cannot change a Discord post, so the post did not change. Tell the LucidBot user to ask for it in their own chat with an agent.";
 const POST_CHANGE_OTHER_PLACE =
-  "Only a member of this Discord server who has Manage Threads in the post, or the OpenBot user, can ask for this change. The post did not change. Tell the person that.";
+  "Only a member of this Discord server who has Manage Threads in the post, or the LucidBot user, can ask for this change. The post did not change. Tell the person that.";
 
 function historyResult(history: MessagingHistory, scope: "channel" | "conversation"): OpenBotToolResponse {
   const page = boundedHistory(history.messages);
@@ -355,11 +355,11 @@ function historyResult(history: MessagingHistory, scope: "channel" | "conversati
 const FINISHED_TURN_LIMIT = 256;
 export const MESSAGING_NOT_RUNNING = "This connection does not run now.";
 export const TELEGRAM_LINKED_CHATS =
-  "Each Telegram connection is one chat that the user linked in OpenBot. A group where somebody added the bot in Telegram is not linked, and a mention or /start there does not link it. For a Telegram chat that is not here, tell the user to open Marketplace > Apps > Telegram, select Link a chat, then Add to a group or Open a direct chat, and select the chat in Telegram. It then shows as a new connection.";
+  "Each Telegram connection is one chat that the user linked in LucidBot. A group where somebody added the bot in Telegram is not linked, and a mention or /start there does not link it. For a Telegram chat that is not here, tell the user to open Marketplace > Apps > Telegram, select Link a chat, then Add to a group or Open a direct chat, and select the chat in Telegram. It then shows as a new connection.";
 
 export function noAnswerCauses(platform: MessagingPlatform): string {
   const name = PLATFORM_NAMES[platform];
-  return `the computer that runs OpenBot can be offline, its network can block ${name}, or ${name} can be down`;
+  return `the computer that runs LucidBot can be offline, its network can block ${name}, or ${name} can be down`;
 }
 
 function startProblemText(
@@ -367,11 +367,11 @@ function startProblemText(
   { failure, retryAt }: Extract<MessagingStopReason, { kind: "starting" }>,
 ): string {
   const name = PLATFORM_NAMES[platform];
-  if (retryAt) return `${name} limits how often OpenBot can call it, until ${retryAt}.`;
-  if (!failure) return `OpenBot is connecting to ${name} now.`;
+  if (retryAt) return `${name} limits how often LucidBot can call it, until ${retryAt}.`;
+  if (!failure) return `LucidBot is connecting to ${name} now.`;
   if (failure.kind === "refused") return `${name} refused the last try with the error code ${failure.code}.`;
   if (failure.kind === "service")
-    return `The last try got no answer from the OpenBot service, which ${name} calls go through. The computer that runs OpenBot must be online and signed in to OpenBot.`;
+    return `The last try got no answer from the LucidBot service, which ${name} calls go through. The computer that runs LucidBot must be online and signed in to LucidBot.`;
   return `The last try got no answer from ${name}: ${noAnswerCauses(platform)}.`;
 }
 
@@ -379,12 +379,12 @@ export function stoppedConnectionText(platform: MessagingPlatform, reason: Messa
   const name = PLATFORM_NAMES[platform];
   const apps = `Marketplace > Apps > ${name}`;
   if (reason.kind === "keys")
-    return `This connection does not run: OpenBot cannot read its saved keys. Tell the user to connect ${name} again in ${apps}.`;
+    return `This connection does not run: LucidBot cannot read its saved keys. Tell the user to connect ${name} again in ${apps}.`;
   if (reason.kind === "access")
-    return `This connection does not run: ${name} no longer accepts OpenBot here, because the app or bot was removed or its access ended. Tell the user to connect it again in ${apps}.`;
+    return `This connection does not run: ${name} no longer accepts LucidBot here, because the app or bot was removed or its access ended. Tell the user to connect it again in ${apps}.`;
   if (reason.kind === "starting") {
     const next = reason.retryAt ? "wait until then" : `wait a few minutes or use Reconnect in ${apps}`;
-    return `This connection does not run now. ${startProblemText(platform, reason)} OpenBot tries again by itself. Tell the user that ${name} does not work now, why, and that they can ${next}.`;
+    return `This connection does not run now. ${startProblemText(platform, reason)} LucidBot tries again by itself. Tell the user that ${name} does not work now, why, and that they can ${next}.`;
   }
   if (reason.kind === "moved" && reason.relinkedAs)
     return `This Telegram group became a supergroup and got a new id, so this link does not run. The group is linked again as connection ${reason.relinkedAs}: use that connection.`;
@@ -421,7 +421,7 @@ type MessagingHistorySource = (
 ) => Effect.Effect<MessagingHistory | null, MessagingOperationFailed>;
 
 const LOST_REQUEST_NOTE =
-  "OpenBot note: this is a new session, and the earlier session of this external chat is lost. The current message below is about this request from the chat:";
+  "LucidBot note: this is a new session, and the earlier session of this external chat is lost. The current message below is about this request from the chat:";
 
 export class MessagingThreads {
   readonly store: MessagingStore;
@@ -630,7 +630,7 @@ export class MessagingThreads {
     const replyReference = call.tool === "messaging_post" ? cleanReplyReference(call.replyTo) : null;
     if (replyReference && this.#mailbox.replyReferenceMessageId(replyReference))
       return openBotToolFailure(
-        "replyTo is an OpenBot message ID, not a thread or message id of the platform. Nothing was posted. Use an id from openbot.messaging_history of that place, or leave replyTo out.",
+        "replyTo is a LucidBot message ID, not a thread or message id of the platform. Nothing was posted. Use an id from openbot.messaging_history of that place, or leave replyTo out.",
       );
     const enabled = this.store.connections().filter((record) => record.enabled);
     if (call.tool === "messaging_list_places" && !call.connection)

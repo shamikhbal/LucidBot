@@ -237,11 +237,11 @@ const decide = (text, model) => {
     if (text.includes("KEEP-BUSY")) return { kind: "chat", calls: [], empty: false, hold: RELEASE + "-busy-" + mode, reply: "Here are your files." };
     return { kind: "chat", calls: [{ tool: "await_event", arguments: { note: "The check runs.", routineId: /ROUTINE:([\\w-]+)/.exec(text)[1] } }], empty: false, reply: "I will tell you." };
   }
-  const taskReport = /Task report from OpenBot[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
+  const taskReport = /Task report from LucidBot[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
   if (taskReport) {
     const mode = taskReport[1];
     const skips = mode.startsWith("skip-");
-    return { kind: "report", mode, calls: skips ? [{ tool: "routine_no_update", arguments: {} }] : [], empty: mode !== "skip-text" && mode !== "shown-work", plan: mode === "skip-plan", reply: mode === "skip-text" ? "One task found a problem." : mode === "shown-work" ? "The next step is done." : "", quietHint: text.includes("When the reports of this turn have nothing new for the user"), shownHint: text.includes("OpenBot already showed this answer to the user") && text.includes("If no work is left, call the routine_no_update tool"), shownNote: text.includes("your threads reported these results") };
+    return { kind: "report", mode, calls: skips ? [{ tool: "routine_no_update", arguments: {} }] : [], empty: mode !== "skip-text" && mode !== "shown-work", plan: mode === "skip-plan", reply: mode === "skip-text" ? "One task found a problem." : mode === "shown-work" ? "The next step is done." : "", quietHint: text.includes("When the reports of this turn have nothing new for the user"), shownHint: text.includes("LucidBot already showed this answer to the user") && text.includes("If no work is left, call the routine_no_update tool"), shownNote: text.includes("your threads reported these results") };
   }
   const waitingTask = /REPORT-SILENT mode:(skip-[a-z-]+) (first|second)/.exec(text);
   if (waitingTask && !text.includes("ASK-LEAD")) return waitingTask[1] === "skip-failed" && waitingTask[2] === "second" ? { kind: "step-fail", calls: [], empty: false, step: true, fail: true, reply: "" } : { kind: "chat", calls: [], empty: false, reply: "Still waiting for my subagents." };
@@ -2122,7 +2122,7 @@ try {
       assert.deepEqual(
         outcome.lateMessages,
         [{ text: "Turn ended without posting anything.", itemType: ROUTINE_QUIET_ANSWER_ITEM_TYPE }],
-        "OpenBot keeps the text, folded under the quiet turn.",
+        "LucidBot keeps the text, folded under the quiet turn.",
       );
       assert.deepEqual(outcome.errors, []);
       return outcome;
@@ -2148,7 +2148,7 @@ try {
           { text: "Beta found a second leak in the east wing.", itemType: "final_answer" },
           { text: "Reading the results.", itemType: "commentary" },
         ],
-        "OpenBot shows the answer as a reply.",
+        "LucidBot shows the answer as a reply.",
       );
       assert.deepEqual(outcome.errors, []);
       return outcome;
@@ -2857,7 +2857,7 @@ try {
     await waitFor("the lead to be idle", () => agents.listQueue(lead.id).deliveries.every((d) => ended(d.status)));
     const steers: string[] = readJsonLines(`${fakeLog}.steers`);
     assert.equal(steers.length, 1);
-    assert.ok(steers[0]?.includes("OpenBot already showed this answer to the user"), JSON.stringify(steers));
+    assert.ok(steers[0]?.includes("LucidBot already showed this answer to the user"), JSON.stringify(steers));
     assert.ok(!steers[0]?.includes("give all results together after the last report"), JSON.stringify(steers));
     const turns = fakeTurns().filter((turn) => turn.kind === "report" && turn.mode === mode);
     assert.equal(turns.length, 0, "The steered report starts no turn of its own.");
@@ -2929,8 +2929,8 @@ try {
     );
     assert.ok(outcome.errors.includes(NO_ANSWER), `The error still shows: ${JSON.stringify(outcome)}`);
     assert.ok(
-      outcome.rows.some((row) => row.author === "system" && row.text.includes("OpenBot note")),
-      `The waiting teammate gets the OpenBot note: ${JSON.stringify(outcome)}`,
+      outcome.rows.some((row) => row.author === "system" && row.text.includes("LucidBot note")),
+      `The waiting teammate gets the LucidBot note: ${JSON.stringify(outcome)}`,
     );
     return outcome;
   });

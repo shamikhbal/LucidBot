@@ -155,7 +155,7 @@ async function checkRecovery(label: string, agentId: string, lost: string) {
   const replacement = activeSession(agentId);
   check(`${label}: the message after the lost session completes`, first.status === "completed", first);
   check(
-    `${label}: OpenBot tried to resume the lost session once`,
+    `${label}: LucidBot tried to resume the lost session once`,
     firstSpawns.filter((spawn) => spawn.resume === lost).length === 1,
     { spawns: firstSpawns },
   );
@@ -252,7 +252,7 @@ async function checkChannelRecovery(label: string, channelId: string, leadId: st
   const replacement = channelSession(channelId);
   check(`${label}: the channel task completes without Continue`, outcome.state === "completed", outcome);
   check(
-    `${label}: OpenBot tried to resume the lost channel session once`,
+    `${label}: LucidBot tried to resume the lost channel session once`,
     spawns.filter((spawn) => spawn.resume === lost).length === 1,
     { spawns },
   );
@@ -335,7 +335,7 @@ async function checkWhatsAppRecovery(label: string, agentId: string, lost: strin
     { historyCursors },
   );
   check(
-    `${label}: OpenBot tried to resume the lost WhatsApp session once`,
+    `${label}: LucidBot tried to resume the lost WhatsApp session once`,
     spawns.filter((spawn) => spawn.resume === lost).length === 1,
     { spawns },
   );

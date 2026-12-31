@@ -61,7 +61,7 @@ export type AgentCustomWidgets = Pick<
 >;
 
 export const CUSTOM_WIDGET_TOOL_DESCRIPTION =
-  'Create/update phone Home Screen widgets (iOS/Android; never build a page/file). Custom: design={background, families:{small,medium,large,extraLarge}, values} + pictures={key:path<=1MB}; preview first. values updates design data; refresh runs updates. Simple layouts: number, progress, list, text. create: own chat only. After create, tell the user to add OpenBot "Custom widget" from the widget gallery and pick it (or Settings > Widgets).';
+  'Create/update phone Home Screen widgets (iOS/Android; never build a page/file). Custom: design={background, families:{small,medium,large,extraLarge}, values} + pictures={key:path<=1MB}; preview first. values updates design data; refresh runs updates. Simple layouts: number, progress, list, text. create: own chat only. After create, tell the user to add LucidBot "Custom widget" from the widget gallery and pick it (or Settings > Widgets).';
 
 const WIDGET_EXAMPLE =
   'design={"background":{"picture":"sky","tone":"dark","dim":0.25},"families":{"small":{"type":"vstack","children":[{"type":"icon","name":{"value":"icon"},"size":20,"color":"#FFFFFF"},{"type":"spacer"},{"type":"text","text":"{temp}","style":"largeTitle","color":"#FFFFFF"}]},"medium":{"type":"text","text":"{temp}","style":"largeTitle","color":"#FFFFFF"},"large":{"type":"text","text":"{temp}","style":"largeTitle","color":"#FFFFFF"},"extraLarge":{"type":"text","text":"{temp}","style":"largeTitle","color":"#FFFFFF"}},"values":{"icon":"cloud-sun","temp":"21°"}}, pictures={"sky":"<path>"} (expand medium/large/extraLarge with richer part trees)';
@@ -164,7 +164,7 @@ const LAYOUT_CONTENT: Record<FixedLayout, readonly ContentField[]> = {
 };
 
 const NEXT_AFTER_CREATE =
-  'Tell the user to add the OpenBot "Custom widget" from the Home Screen widget gallery (on iPhone, its name can be in the language of the phone) and choose this widget (on iPhone: touch and hold the widget, then Edit Widget), or to find it in the app at Settings > Widgets. If the gallery has no Custom widget or the app has no Settings > Widgets, the installed app is too old to show it: say that the widget is saved, and that the user must update the OpenBot app when a newer version is in the store.';
+  'Tell the user to add the LucidBot "Custom widget" from the Home Screen widget gallery (on iPhone, its name can be in the language of the phone) and choose this widget (on iPhone: touch and hold the widget, then Edit Widget), or to find it in the app at Settings > Widgets. If the gallery has no Custom widget or the app has no Settings > Widgets, the installed app is too old to show it: say that the widget is saved, and that the user must update the LucidBot app when a newer version is in the store.';
 
 const NEXT_WITHOUT_REFRESH =
   "If its data changes, offer to keep it current with refresh: a command, or Apple Health on iPhone. Offer a routine only when an update needs your judgment.";
@@ -317,7 +317,7 @@ function refreshIconProblem(design: CustomWidgetDesign | null, refreshes: boolea
 function refused(failure: StoredStateFailure) {
   return failure.cause instanceof CustomWidgetChangeRefused
     ? Effect.succeed(openBotToolFailure(failure.cause.message))
-    : Effect.fail(new StoredStateFailure({ cause: new Error("OpenBot could not save the widget.") }));
+    : Effect.fail(new StoredStateFailure({ cause: new Error("LucidBot could not save the widget.") }));
 }
 
 function pictureType(bytes: Uint8Array): CustomWidgetPictureType | null {
@@ -438,7 +438,7 @@ function checkedDesign(input: DesignInput): DesignInput | OpenBotToolResponse {
   const problems = savedDesignProblems(input.design);
   if (problems.length === 0) return input;
   return designFailure(
-    "OpenBot refused the design because it breaks the widget guidelines. Fix every problem, call preview, then try again.",
+    "LucidBot refused the design because it breaks the widget guidelines. Fix every problem, call preview, then try again.",
     problems,
   );
 }
@@ -456,7 +456,7 @@ function previewWidget(
   return Effect.gen(function* () {
     const capture = context.capture;
     if (!capture)
-      return openBotToolFailure("This OpenBot cannot draw a preview. Check the design by its problems only.");
+      return openBotToolFailure("This LucidBot cannot draw a preview. Check the design by its problems only.");
     const saved = savedDesign(current);
     const raw = args.design ?? saved ?? undefined;
     if (raw === undefined)
@@ -693,7 +693,7 @@ function refreshResponse(result: CustomWidgetRefreshResult): OpenBotToolResponse
   if (result.status === "gone") return openBotToolFailure(NOT_FOUND);
   if (result.status === "stopped")
     return openBotToolFailure("The refresh stopped because the widget changed. Call refresh again.");
-  return openBotToolFailure("This OpenBot cannot run widget refresh commands.");
+  return openBotToolFailure("This LucidBot cannot run widget refresh commands.");
 }
 
 export function runCustomWidgetTool(

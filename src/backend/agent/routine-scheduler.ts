@@ -222,8 +222,8 @@ const PROVIDER_START_HOLDS: ReadonlySet<string> = new Set([
   "provider-start",
 ]);
 const SKIPPED_WITHOUT_KNOWN_CAUSE =
-  "Skipped: OpenBot did not start the routine at the scheduled time. OpenBot does not know why.";
-const STOPPED_AFTER_START = "Stopped: somebody stopped this run after it started. OpenBot saved no error for it.";
+  "Skipped: LucidBot did not start the routine at the scheduled time. LucidBot does not know why.";
+const STOPPED_AFTER_START = "Stopped: somebody stopped this run after it started. LucidBot saved no error for it.";
 const OPEN_RUN_NOTES = {
   current: "This is the run that you work on now. Later runs are skipped or wait until it ends.",
   "needs-attention":
@@ -237,18 +237,18 @@ const WEBHOOK_REQUEST_REFUSALS: Record<Exclude<WebhookRoutineRequester, "person"
   agent_thread:
     "You started this thread, so a message in it cannot create, change or delete a webhook routine. Do not retry here: tell the user to send the request in your main chat.",
   outside_chat:
-    "A message in a channel or a chat app cannot create, change or delete a webhook routine. Do not retry here: tell the user to send the request in your own OpenBot chat.",
+    "A message in a channel or a chat app cannot create, change or delete a webhook routine. Do not retry here: tell the user to send the request in your own LucidBot chat.",
   not_person:
-    "Only a person's message, in your OpenBot chat or a thread they opened, can create, change or delete a webhook routine. This turn did not start from a person's message alone. Do not retry in this turn: tell the user to send the request as a new message.",
+    "Only a person's message, in your LucidBot chat or a thread they opened, can create, change or delete a webhook routine. This turn did not start from a person's message alone. Do not retry in this turn: tell the user to send the request as a new message.",
 };
 const QUEUED_RUN_REASONS: Record<string, string> = {
   "active-turn": "Waiting: another turn still runs in the same chat. This run starts when that turn ends.",
-  "provider-start": "Waiting: the provider did not start a new chat in time. OpenBot tries again later.",
+  "provider-start": "Waiting: the provider did not start a new chat in time. LucidBot tries again later.",
   "usage-limit": "Waiting: the provider usage limit is reached. This run starts when the limit resets.",
   "provider-failover": "Waiting: the model failed. This run starts when the agent moves to its backup.",
   "backup-wait":
     "Waiting: the provider refused a request because of a rate limit, and the backup model is not ready. This run starts in a few minutes.",
-  "sign-in": "Waiting: the provider needs sign-in on the computer that runs OpenBot. This run starts after sign-in.",
+  "sign-in": "Waiting: the provider needs sign-in on the computer that runs LucidBot. This run starts after sign-in.",
   "stopped-turn":
     "Waiting: the provider restarts when its running tasks end. This run starts after the other agents finish their turns.",
 };
@@ -333,7 +333,7 @@ interface WaitingDispatch {
 
 class AgentFolderRetryError extends Error {
   constructor(readonly at: number) {
-    super("The agent's folder did not open. OpenBot tries again.");
+    super("The agent's folder did not open. LucidBot tries again.");
   }
 }
 
@@ -689,7 +689,7 @@ export class RoutineScheduler implements RoutineDueSource {
     return this.#mailbox.saveWaitReminders(deliveryId, waits.map(waitReminderKey)).pipe(
       Effect.catch((failure) =>
         Effect.sync(() =>
-          logger.warn("OpenBot could not save that it reminded an agent of its open waits.", {
+          logger.warn("LucidBot could not save that it reminded an agent of its open waits.", {
             error: failure.cause,
           }),
         ),
@@ -832,7 +832,7 @@ export class RoutineScheduler implements RoutineDueSource {
         if (run && !waits.some((wait) => wait.requestMessageId === delivery.id)) this.#routines.rememberQuietRun(run);
       }
     } catch (error) {
-      logger.warn("OpenBot could not keep that a routine run had nothing new.", { agentId, turnId, error });
+      logger.warn("LucidBot could not keep that a routine run had nothing new.", { agentId, turnId, error });
     }
   }
 
@@ -910,7 +910,7 @@ export class RoutineScheduler implements RoutineDueSource {
         if (run?.kind === "scheduled") this.#routines.keepWhenLate(run);
       }
     } catch (error) {
-      logger.warn("OpenBot could not save that a routine run waits for a usage limit.", {
+      logger.warn("LucidBot could not save that a routine run waits for a usage limit.", {
         error: error instanceof Error ? error.message : String(error),
       });
     }
@@ -923,7 +923,7 @@ export class RoutineScheduler implements RoutineDueSource {
       if (!this.#startsTooLate(run, deliveryId, now)) return false;
       this.#cancelRun(run, sourceText("status.agent.routineSkippedTooLate"));
     } catch (error) {
-      logger.warn("OpenBot could not check whether a queued routine run is too late. The run starts.", {
+      logger.warn("LucidBot could not check whether a queued routine run is too late. The run starts.", {
         error: error instanceof Error ? error.message : String(error),
       });
       return false;
@@ -1039,7 +1039,7 @@ export class RoutineScheduler implements RoutineDueSource {
     try {
       this.#routines.markPausedByRun(routineId, { scheduledFor });
     } catch (error) {
-      logger.warn("OpenBot could not keep why a run paused its routine.", {
+      logger.warn("LucidBot could not keep why a run paused its routine.", {
         error: error instanceof Error ? error.message : String(error),
       });
       return;
@@ -1082,7 +1082,7 @@ export class RoutineScheduler implements RoutineDueSource {
         }
       }
     } catch (error) {
-      logger.warn("OpenBot could not turn on a routine after its problem was fixed.", {
+      logger.warn("LucidBot could not turn on a routine after its problem was fixed.", {
         error: error instanceof Error ? error.message : String(error),
       });
     }

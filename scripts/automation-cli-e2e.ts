@@ -476,7 +476,7 @@ async function serversOnThisComputer(): Promise<void> {
     add(
       "List all servers, and warn about one that does not answer",
       both.code === 0 &&
-        both.stderr.includes("Some agents can be missing. OpenBot does not answer") &&
+        both.stderr.includes("Some agents can be missing. LucidBot does not answer") &&
         isDeepStrictEqual(listed, [
           ["agent-ada", undefined],
           ["agent-cy", undefined],
@@ -1533,7 +1533,7 @@ try {
   );
   busy = false;
   await Effect.runPromise(server.stop());
-  await cliError("Report a stopped server", ["list"], 5, "OpenBot is not running");
+  await cliError("Report a stopped server", ["list"], 5, "LucidBot is not running");
   {
     const viewRoot = join(root, "view-only");
     let viewLevel: "view" | "off" = "view";

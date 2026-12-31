@@ -119,17 +119,17 @@ async function unnamedAgain() {
 }
 let unnamedContents = JSON.stringify({ version: 2, activeAccountId: null, hosts: [] });
 const unnamed = await runCauseEffect(
-  (await unnamedAgain()).configureWithAccount("OpenBot", owner, null, { automaticName: true }),
+  (await unnamedAgain()).configureWithAccount("LucidBot", owner, null, { automaticName: true }),
 );
 unnamedContents = await readFile(unnamedFile, "utf8");
-assert.deepEqual(await chosenAndSavedName(), [null, "OpenBot"], "an automatic name must not count as chosen");
+assert.deepEqual(await chosenAndSavedName(), [null, "LucidBot"], "an automatic name must not count as chosen");
 await runCauseEffect((await unnamedAgain()).updateIdentity({ appearance: null }));
-assert.deepEqual(await chosenAndSavedName(), [null, "OpenBot"], "a look change must not choose the name");
-await runCauseEffect((await unnamedAgain()).updateIdentity({ serverName: "OpenBot" }));
-assert.deepEqual(await chosenAndSavedName(), ["OpenBot", "OpenBot"], "a typed name must count as chosen");
+assert.deepEqual(await chosenAndSavedName(), [null, "LucidBot"], "a look change must not choose the name");
+await runCauseEffect((await unnamedAgain()).updateIdentity({ serverName: "LucidBot" }));
+assert.deepEqual(await chosenAndSavedName(), ["LucidBot", "LucidBot"], "a typed name must count as chosen");
 await runCauseEffect((await unnamedAgain()).setEnabledOnLaunch(unnamed.serverId, true));
-assert.deepEqual(await chosenAndSavedName(), ["OpenBot", "OpenBot"], "a published server must show its name");
-unnamedContents = unnamedContents.replace(/"serverName":\s*"OpenBot"/u, '"serverName":"Renamed by an older app"');
+assert.deepEqual(await chosenAndSavedName(), ["LucidBot", "LucidBot"], "a published server must show its name");
+unnamedContents = unnamedContents.replace(/"serverName":\s*"LucidBot"/u, '"serverName":"Renamed by an older app"');
 await unnamedAgain();
 assert.deepEqual(
   await chosenAndSavedName(),

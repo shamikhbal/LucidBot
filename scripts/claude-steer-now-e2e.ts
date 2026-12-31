@@ -180,7 +180,7 @@ const turn = (message) => {
   const content = message.message.content;
   const bashNote = Array.isArray(content) && content[0]?.text?.startsWith("<openbot_steer>") &&
     content[1]?.text?.includes(${JSON.stringify(STEERED_MESSAGE)});
-  const noteNamesOpenBot = bashNote && content[0].text.includes("OpenBot did it");
+  const noteNamesOpenBot = bashNote && content[0].text.includes("LucidBot did it");
   fs.appendFileSync(${JSON.stringify(priorityLog)}, JSON.stringify({ uuid: message.uuid, priority: message.priority ?? null, stage, bashNote, noteNamesOpenBot }) + "\\n");
   if (held && stage && message.priority === "now") {
     const stopped = held;
@@ -417,7 +417,7 @@ try {
   assert.equal(report.priorities.length, 2, "Claude gets the first message and the steer.");
   assert.equal(report.priorities[0]?.priority, null, "The first message has no priority.");
   assert.equal(report.priorities[1]?.bashNote, HELD_BASH, "Only a Bash steer gets a separate command reminder.");
-  assert.equal(report.priorities[1]?.noteNamesOpenBot, HELD_BASH, "The reminder says that OpenBot moved the command.");
+  assert.equal(report.priorities[1]?.noteNamesOpenBot, HELD_BASH, "The reminder says that LucidBot moved the command.");
   if (HELD_STREAM) {
     assert.equal(report.priorities[1]?.priority, "now", "The steer stops the model step.");
     assert.equal(
@@ -435,7 +435,7 @@ try {
   );
   assert.ok(
     report.turns.every((turn) => turn.status === "completed"),
-    "No OpenBot turn ends as interrupted for a steer.",
+    "No LucidBot turn ends as interrupted for a steer.",
   );
   assert.ok(
     report.deliveries.every((delivery) => delivery.status === "completed"),

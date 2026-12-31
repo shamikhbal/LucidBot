@@ -1435,7 +1435,7 @@ export class MessagingService {
           { platformChannelId: chatId, replyThreadId: null },
           {
             text: this.#translateFor(record.connectionId)("status.messaging.telegramLinked", {
-              bot: botUsername ? `@${botUsername}` : "OpenBot",
+              bot: botUsername ? `@${botUsername}` : "LucidBot",
             }),
           },
         )
@@ -2106,9 +2106,9 @@ export class MessagingService {
   }
 
   #pingAuthor(posterId: string, receiverId: string): string {
-    if (posterId === receiverId) return "OpenBot, a post of yours";
+    if (posterId === receiverId) return "LucidBot, a post of yours";
     const name = this.#agents.listAgents().find((agent) => agent.id === posterId)?.name;
-    return name ? `OpenBot, a post by your teammate ${name}` : "OpenBot";
+    return name ? `LucidBot, a post by your teammate ${name}` : "LucidBot";
   }
 
   #handoffText(activity: MessagingActivity, target: MessageTarget, onlyThisMessage: boolean): string | null {
@@ -3413,15 +3413,15 @@ function redactEmbed(embed: DiscordEmbed): DiscordEmbed {
 }
 
 const WHATSAPP_REPLY_AGAIN =
-  "You cannot turn read only off, so do not offer to do it. When the user asks why OpenBot does not reply in a read only place, or wants it to post there, give these steps for the owner or an admin of this OpenBot. On a computer: Marketplace > Apps > WhatsApp, then the section Who can write to (the number). On the row of a contact, change Read only to Can give work. On the row of a group, change Read only to Mentions only or Every message. On the phone app: Marketplace > Apps > WhatsApp, tap the contact or group, then Let it give work.";
+  "You cannot turn read only off, so do not offer to do it. When the user asks why LucidBot does not reply in a read only place, or wants it to post there, give these steps for the owner or an admin of this LucidBot. On a computer: Marketplace > Apps > WhatsApp, then the section Who can write to (the number). On the row of a contact, change Read only to Can give work. On the row of a group, change Read only to Mentions only or Every message. On the phone app: Marketplace > Apps > WhatsApp, tap the contact or group, then Let it give work.";
 
-const WHATSAPP_ALLOWED_PLACES = `This list has only the WhatsApp chats that the user allowed, not all chats of this number. For a chat that is not in it, tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this number. A place with readOnly is read only: read its history, but OpenBot cannot post in it. Only readOnly makes sure that OpenBot never answers people in a place; an instruction in a chat or routine does not. When the user wants a place only read, call openbot.messaging_change_post with action read_only. ${WHATSAPP_REPLY_AGAIN}`;
+const WHATSAPP_ALLOWED_PLACES = `This list has only the WhatsApp chats that the user allowed, not all chats of this number. For a chat that is not in it, tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this number. A place with readOnly is read only: read its history, but LucidBot cannot post in it. Only readOnly makes sure that LucidBot never answers people in a place; an instruction in a chat or routine does not. When the user wants a place only read, call openbot.messaging_change_post with action read_only. ${WHATSAPP_REPLY_AGAIN}`;
 
 const DISCORD_PLACES_NOTE =
-  "This list has only the Discord channels and threads where OpenBot can post, and Discord gives it new at each call. A private channel shows only when the OpenBot app, or a role that it has, can view the channel and send messages in it. When the user gives that access, the channel shows in the next list. OpenBot does not need to connect again.";
+  "This list has only the Discord channels and threads where LucidBot can post, and Discord gives it new at each call. A private channel shows only when the LucidBot app, or a role that it has, can view the channel and send messages in it. When the user gives that access, the channel shows in the next list. LucidBot does not need to connect again.";
 
 const SLACK_DIRECT_MESSAGES =
-  "This list has only channels. A direct message never shows in it, also after the person writes to OpenBot. To send a direct message, call messaging_post with the Slack member ID of the person (U...) as the place. The person does not have to write first, and gets the message from the OpenBot app. When you do not have the member ID, do not guess it: ask the user to open the profile of the person in Slack, click ⋮, then Copy member ID. For a routine, keep the ID in its prompt. messaging_history does not read direct messages.";
+  "This list has only channels. A direct message never shows in it, also after the person writes to LucidBot. To send a direct message, call messaging_post with the Slack member ID of the person (U...) as the place. The person does not have to write first, and gets the message from the LucidBot app. When you do not have the member ID, do not guess it: ask the user to open the profile of the person in Slack, click ⋮, then Copy member ID. For a routine, keep the ID in its prompt. messaging_history does not read direct messages.";
 
 const PLACES_NOTES: Partial<Record<MessagingPlatform, string>> = {
   slack: SLACK_DIRECT_MESSAGES,
@@ -3497,27 +3497,27 @@ function unconfirmedPostFilesNote(files: MessagingAnswerFile[], skipped: string[
 }
 
 const WHATSAPP_NO_DEVICE_LIST =
-  "OpenBot sent nothing: WhatsApp gave OpenBot no device to deliver the message to. The connection and place ids are not the cause. Tell the user that the message was not sent. You can post it again in a few minutes.";
+  "LucidBot sent nothing: WhatsApp gave LucidBot no device to deliver the message to. The connection and place ids are not the cause. Tell the user that the message was not sent. You can post it again in a few minutes.";
 const WHATSAPP_NO_DEVICE_LIST_FOR_REST =
-  "WhatsApp gave OpenBot no device to deliver the rest of the text to, so only the first part was sent. Tell the user that the rest is missing.";
+  "WhatsApp gave LucidBot no device to deliver the rest of the text to, so only the first part was sent. Tell the user that the rest is missing.";
 
 const WHATSAPP_LOCAL_REFUSALS = new Map([
   ["no_device_list", WHATSAPP_NO_DEVICE_LIST],
   [
     "place_unknown",
-    "OpenBot sent nothing: this place is not a WhatsApp chat id or phone number. Get the place ids with openbot.messaging_list_places. To answer the conversation that you answer now, give the answer in your normal reply. Do not tell the user to allow a chat because of this error.",
+    "LucidBot sent nothing: this place is not a WhatsApp chat id or phone number. Get the place ids with openbot.messaging_list_places. To answer the conversation that you answer now, give the answer in your normal reply. Do not tell the user to allow a chat because of this error.",
   ],
   [
     "place_not_allowed",
-    "OpenBot sent nothing: the user did not allow this WhatsApp chat. Tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this chat. Then the post can go to it.",
+    "LucidBot sent nothing: the user did not allow this WhatsApp chat. Tell the user to open Marketplace, then Apps, then WhatsApp, and to use Add contact or Add group for this chat. Then the post can go to it.",
   ],
   [
     "place_read_only",
-    `OpenBot sent nothing: the user made this WhatsApp chat read only. OpenBot reads it but never posts in it. Do not post it again: give the result in the conversation that you answer. ${WHATSAPP_REPLY_AGAIN}`,
+    `LucidBot sent nothing: the user made this WhatsApp chat read only. LucidBot reads it but never posts in it. Do not post it again: give the result in the conversation that you answer. ${WHATSAPP_REPLY_AGAIN}`,
   ],
   [
     "no_account",
-    `OpenBot sent nothing: WhatsApp has no account for the number of this contact. Tell the user to open Marketplace, then Apps, then WhatsApp, and to check the number of this contact. ${sourceText("error.messaging.whatsappNumberNotFound")} When the number is not correct, the user must remove the contact and add it again.`,
+    `LucidBot sent nothing: WhatsApp has no account for the number of this contact. Tell the user to open Marketplace, then Apps, then WhatsApp, and to check the number of this contact. ${sourceText("error.messaging.whatsappNumberNotFound")} When the number is not correct, the user must remove the contact and add it again.`,
   ],
   ["not_connected", WHATSAPP_NOT_CONNECTED],
   ["not_linked", WHATSAPP_NOT_CONNECTED],
@@ -3528,13 +3528,13 @@ const WHATSAPP_LOCAL_REFUSALS = new Map([
 ]);
 
 const DISCORD_NOT_LINKED =
-  "This Discord server is not linked to this OpenBot server now. Another OpenBot server of the user may answer there. Tell the user to open Marketplace, then Apps, then Discord, and to select Reconnect for this Discord server if this server must answer there.";
+  "This Discord server is not linked to this LucidBot server now. Another LucidBot server of the user may answer there. Tell the user to open Marketplace, then Apps, then Discord, and to select Reconnect for this Discord server if this server must answer there.";
 
 const DISCORD_RELAY_REFUSED =
-  "OpenBot on this computer lost its Discord session with the OpenBot service, or is not connected to that service now. Discord calls go through that service, so Discord did not refuse this call, and the connection and place ids are not the cause. When the call was a post or a change, it can be done already: check the place before you do it again. OpenBot connects again by itself. When a Discord call fails again in a few minutes, tell the user that OpenBot on this computer cannot connect to its service, and that the computer must be online and signed in to OpenBot.";
+  "LucidBot on this computer lost its Discord session with the LucidBot service, or is not connected to that service now. Discord calls go through that service, so Discord did not refuse this call, and the connection and place ids are not the cause. When the call was a post or a change, it can be done already: check the place before you do it again. LucidBot connects again by itself. When a Discord call fails again in a few minutes, tell the user that LucidBot on this computer cannot connect to its service, and that the computer must be online and signed in to LucidBot.";
 const DISCORD_RELAY_REFUSAL_CODES = new Set(["unauthorized", "unavailable"]);
 const DISCORD_RELAY_NO_ANSWER =
-  "OpenBot did not get a usable answer from the OpenBot service for this Discord call. Discord calls go through that service, so Discord did not refuse this call, and the connection and place ids are not the cause. When the call was a post or a change, it can be done already: check the place before you do it again. When a Discord call fails again in a few minutes, tell the user that OpenBot cannot get an answer from its service, and that the computer that runs OpenBot must be online and signed in to OpenBot.";
+  "LucidBot did not get a usable answer from the LucidBot service for this Discord call. Discord calls go through that service, so Discord did not refuse this call, and the connection and place ids are not the cause. When the call was a post or a change, it can be done already: check the place before you do it again. When a Discord call fails again in a few minutes, tell the user that LucidBot cannot get an answer from its service, and that the computer that runs LucidBot must be online and signed in to LucidBot.";
 
 function discordRelayRefusal(failure: MessagingAdapterError): string | null {
   const cause = failure.cause;
@@ -3547,7 +3547,7 @@ const POST_CHANGE_DISCORD_ONLY =
   "Only a Discord forum post or thread can be renamed, locked, closed, pinned or deleted. Use the connection of a Discord server.";
 
 const POST_CHANGE_UNCHECKED =
-  "OpenBot could not check the Discord permissions of the person who asked, so the post did not change. Try again in a minute.";
+  "LucidBot could not check the Discord permissions of the person who asked, so the post did not change. Try again in a minute.";
 
 const POST_CHANGE_NOT_MODERATOR =
   "The person who asked does not have Manage Threads in this place, so the post did not change. Tell the person that only a moderator can ask for this change.";
@@ -3557,7 +3557,7 @@ const POST_CHANGE_NO_POST = "Discord has no post or thread with that id in this 
 const POST_CHANGE_REFUSALS = new Map([
   [
     "forbidden",
-    "Discord refused the change. The OpenBot bot needs the Manage Threads permission in this place: a Discord admin gives it to the OpenBot role in Server Settings, then Roles. Or the place is not in this Discord server.",
+    "Discord refused the change. The LucidBot bot needs the Manage Threads permission in this place: a Discord admin gives it to the LucidBot role in Server Settings, then Roles. Or the place is not in this Discord server.",
   ],
   [
     "invalid_request",
@@ -3597,11 +3597,11 @@ function postChangeRefusal(failure: MessagingAdapterError): string {
 const FILES_OF_TELEGRAM_ONLY =
   "filesOf works only for a Telegram chat. A WhatsApp message already shows the path of each saved file.";
 const FILES_OF_OWN_MESSAGE =
-  'OpenBot sent the message in filesOf. filesOf downloads only files that other people sent. When Telegram accepted files with this message, the "Files:" line at the end of its text in openbot.messaging_history names them.';
+  'LucidBot sent the message in filesOf. filesOf downloads only files that other people sent. When Telegram accepted files with this message, the "Files:" line at the end of its text in openbot.messaging_history names them.';
 const TELEGRAM_RELAY_OFFLINE =
-  "OpenBot on this computer is not connected to the OpenBot service now. Telegram calls go through that service, so Telegram did not refuse this call, and the connection and place ids are not the cause. OpenBot connects again by itself. When a Telegram call fails again in a few minutes, tell the user that OpenBot on this computer cannot connect to its service, and that the computer must be online and signed in to OpenBot.";
+  "LucidBot on this computer is not connected to the LucidBot service now. Telegram calls go through that service, so Telegram did not refuse this call, and the connection and place ids are not the cause. LucidBot connects again by itself. When a Telegram call fails again in a few minutes, tell the user that LucidBot on this computer cannot connect to its service, and that the computer must be online and signed in to LucidBot.";
 const TELEGRAM_RELAY_TIMEOUT =
-  "The OpenBot service did not answer this Telegram call in time. Telegram did not refuse it, and the connection and place ids are not the cause.";
+  "The LucidBot service did not answer this Telegram call in time. Telegram did not refuse it, and the connection and place ids are not the cause.";
 const TELEGRAM_RELAY_REFUSALS = new Map([
   ["telegram_503 relay_unavailable", TELEGRAM_RELAY_OFFLINE],
   ["telegram_504 timeout", TELEGRAM_RELAY_TIMEOUT],
@@ -3613,7 +3613,7 @@ const TELEGRAM_KNOWN_REFUSALS: Record<TelegramKnownRefusal, string> = {
   no_topic:
     "Telegram refused this call: this chat has no forum topic with the id in replyTo. The connection and place ids are not the cause. Use the id of a topic that exists, or leave replyTo out to post outside a topic.",
   not_linked:
-    "This Telegram chat is not linked to this OpenBot server now. Another OpenBot server of the user may answer there. The connection and place ids are not the cause. Tell the user to open Marketplace, then Apps, then Telegram, and to select Reconnect for this chat if this server must post there.",
+    "This Telegram chat is not linked to this LucidBot server now. Another LucidBot server of the user may answer there. The connection and place ids are not the cause. Tell the user to open Marketplace, then Apps, then Telegram, and to select Reconnect for this chat if this server must post there.",
 };
 
 function uploadSkipText(skip: MessagingUploadSkip): string {
@@ -3623,13 +3623,13 @@ function uploadSkipText(skip: MessagingUploadSkip): string {
     case "too_large":
       return `It is larger than ${Math.floor(skip.limitBytes / 1024 / 1024)} MB, the limit for one file on this connection.`;
     case "unreadable":
-      return "OpenBot could not read the file.";
+      return "LucidBot could not read the file.";
     case "offline":
       return TELEGRAM_RELAY_OFFLINE;
     case "no_answer":
       return `${TELEGRAM_RELAY_TIMEOUT} The file can be in the place already: do not post it again only because of this.`;
     case "no_device_list":
-      return "WhatsApp gave OpenBot no device to deliver this file to, so the file was not sent. You can post the file again in a few minutes.";
+      return "WhatsApp gave LucidBot no device to deliver this file to, so the file was not sent. You can post the file again in a few minutes.";
     case "chat_moved":
     case "no_topic":
     case "not_linked":
@@ -3687,15 +3687,15 @@ const DISCORD_READ_PERMISSIONS = "View Channel and Read Message History";
 const DISCORD_UNLISTED_READ_PERMISSIONS = `View Channel, Send Messages and Read Message History. ${DISCORD_THREAD_PERMISSION}`;
 
 function discordAccessSteps(permissions: string): string {
-  return `Tell the user: in Discord, open the settings of the channel, or of the channel that holds the thread, click Permissions, then Add members or roles, select the OpenBot app or a role that it has, and allow ${permissions}. A grant to a different bot or role does not give OpenBot access. Then call openbot.messaging_list_places again. OpenBot does not need to connect again.`;
+  return `Tell the user: in Discord, open the settings of the channel, or of the channel that holds the thread, click Permissions, then Add members or roles, select the LucidBot app or a role that it has, and allow ${permissions}. A grant to a different bot or role does not give LucidBot access. Then call openbot.messaging_list_places again. LucidBot does not need to connect again.`;
 }
 
 function discordHiddenPlace(permissions: string): string {
-  return `When this is a private Discord channel, Discord does not let OpenBot see it. ${discordAccessSteps(permissions)}`;
+  return `When this is a private Discord channel, Discord does not let LucidBot see it. ${discordAccessSteps(permissions)}`;
 }
 
 function discordForbidden(permissions: string): string {
-  return `Discord refused OpenBot in this place. First check the place id with openbot.messaging_list_places: Discord also refuses an id that is not a channel of this server. When the id is correct, OpenBot does not have a permission that it needs in this place. ${discordAccessSteps(permissions)}`;
+  return `Discord refused LucidBot in this place. First check the place id with openbot.messaging_list_places: Discord also refuses an id that is not a channel of this server. When the id is correct, LucidBot does not have a permission that it needs in this place. ${discordAccessSteps(permissions)}`;
 }
 
 const PLATFORM_ERROR_CODE = /^[a-z0-9_]{1,64}$/;
@@ -3737,11 +3737,11 @@ function slackCallProblem(failure: MessagingAdapterError, platform: MessagingPla
   if (!(cause instanceof SlackApiError))
     return `This call got no answer from Slack: ${noAnswerCauses(platform)}. ${SLACK_CALL_NEXT}`;
   if (SLACK_LIMIT_CODES.has(cause.code))
-    return "Slack limits how often OpenBot can call it now. The connection and place ids are not the cause. Wait a minute before you call Slack again.";
+    return "Slack limits how often LucidBot can call it now. The connection and place ids are not the cause. Wait a minute before you call Slack again.";
   if (SLACK_SIDE_ERRORS.has(cause.code))
     return `Slack had an error on its side (${cause.code}) and did not finish this call. ${SLACK_CALL_NEXT}`;
   if (cause.code.startsWith("http_"))
-    return `This call got no usable answer from Slack (${cause.code}): Slack can be down, or the network of the computer that runs OpenBot can block Slack. ${SLACK_CALL_NEXT}`;
+    return `This call got no usable answer from Slack (${cause.code}): Slack can be down, or the network of the computer that runs LucidBot can block Slack. ${SLACK_CALL_NEXT}`;
   return null;
 }
 

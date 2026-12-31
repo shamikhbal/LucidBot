@@ -1032,7 +1032,7 @@ try {
   );
   const hidden = await saveTrigger({ ...available, missing: ["acme/two", "acme/three"] }, "acme/two\nacme/three");
   check(
-    "one note names each repository that OpenBot cannot see",
+    "one note names each repository that LucidBot cannot see",
     hidden.notes.length === 1 &&
       hidden.notes.join().includes("acme/two, acme/three") &&
       hidden.notes.join().includes("Choose repositories"),

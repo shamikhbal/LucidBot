@@ -1257,7 +1257,7 @@ function resolveSessionProxy(url: string): Effect.Effect<string> {
   const proxySession = isDefaultSessionConfigured() ? session.defaultSession : session.fromPartition("openbot-proxy");
   return Effect.tryPromise(() => proxySession.resolveProxy(url)).pipe(
     Effect.tapError(() =>
-      Effect.sync(() => logger.warn("OpenBot could not read the proxy settings. It connects directly.")),
+      Effect.sync(() => logger.warn("LucidBot could not read the proxy settings. It connects directly.")),
     ),
     Effect.orElseSucceed(() => "DIRECT"),
   );
@@ -1283,7 +1283,7 @@ async function createMessagingServices({
 }: MessagingServicesContext): Promise<{ messaging: MessagingService; signalIngress: SignalIngress }> {
   const messagingCredentialLoadError = await messagingCredentialsLoad;
   if (messagingCredentialLoadError)
-    logger.warn(`OpenBot could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
+    logger.warn(`LucidBot could not read all of the messaging token file (${messagingCredentialLoadError.name}).`);
   const signalIngress = new SignalIngress({
     hostId: readHostId,
     signedIn: () => {
@@ -2210,7 +2210,7 @@ export async function createApplicationServices({
       },
     }).catch((error: unknown) => {
       logger.warn(
-        "OpenBot could not listen for MCP sign-ins on this machine, so the lucidbot:// link is used instead. Servers that refuse it cannot be signed in to:",
+        "LucidBot could not listen for MCP sign-ins on this machine, so the lucidbot:// link is used instead. Servers that refuse it cannot be signed in to:",
         toLogValue(error),
       );
       return null;
@@ -3305,7 +3305,7 @@ export async function createApplicationServices({
     mcpOAuthProxyLoad,
   ]);
   if (credentialLoadError) {
-    logger.warn(`OpenBot could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
+    logger.warn(`LucidBot could not read the provider key file (${credentialLoadError.name}). It was left unchanged.`);
   }
   const providerEnvironmentSetting = providerEnvironmentControl(providerEnvironment, providerCredentials, (provider) =>
     service.providerSpawnSettingsChanged(provider).pipe(
@@ -3319,11 +3319,11 @@ export async function createApplicationServices({
     ),
   );
   if (mcpOAuthLoadError) {
-    logger.warn(`OpenBot could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
+    logger.warn(`LucidBot could not read the MCP sign-in file (${mcpOAuthLoadError.name}). It was left unchanged.`);
   }
   if (mcpOAuthProxyLoadError) {
     logger.warn(
-      `OpenBot could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
+      `LucidBot could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
     );
   }
   performance.mark("openbot:services.mcp-sign-in-file");
@@ -3920,7 +3920,7 @@ export async function createApplicationServices({
       { prefix: "", name: PASSWORD_MANAGER_BRANDS.onepassword, vault: onePasswordConnector },
       { prefix: "bitwarden:", name: PASSWORD_MANAGER_BRANDS.bitwarden, vault: bitwardenConnector },
       ...passwordManagers.routes(),
-      { prefix: OPENBOT_VAULT_LOGIN_PREFIX, name: "the OpenBot Vault", vault: vault.logins },
+      { prefix: OPENBOT_VAULT_LOGIN_PREFIX, name: "the LucidBot Vault", vault: vault.logins },
     ]),
     vaultItems: vault.items,
     linkWallet: linkAccount,
@@ -4256,7 +4256,7 @@ export async function createApplicationServices({
       instructions: agentInstructions,
     }),
   });
-  teardown.push(TEARDOWN_ORDER.openbotMcp, "the OpenBot MCP server", () => Effect.runPromise(openbotMcp.stop()));
+  teardown.push(TEARDOWN_ORDER.openbotMcp, "the LucidBot MCP server", () => Effect.runPromise(openbotMcp.stop()));
   const avatarPngRenderer = new AgentAvatarPngRenderer({
     resolveAvatar: (agentId) => service.resolveAvatar(agentId),
   });
@@ -6693,7 +6693,7 @@ export async function createApplicationServices({
     },
     preferences: voicePreferences,
     apiKeys: { elevenlabs: voiceApiKeys, groq: groqVoiceKeys },
-    spawnHost: () => spawnVoiceHost("voice-transcription-host.js", "OpenBot voice transcription"),
+    spawnHost: () => spawnVoiceHost("voice-transcription-host.js", "LucidBot voice transcription"),
     openStreamSocket: openScribeSocket,
     defaultLanguages: () => [voiceLocale()],
     autoInstall: {
@@ -6726,7 +6726,7 @@ export async function createApplicationServices({
     resourcesRoot: voiceResourcesRoot,
     modelDirectories: speechModelDirectories,
     preferences: speechPreferences,
-    spawnHost: () => spawnVoiceHost("voice-speech-host.js", "OpenBot speech"),
+    spawnHost: () => spawnVoiceHost("voice-speech-host.js", "LucidBot speech"),
     apiKeys: { elevenlabs: voiceApiKeys, xai: xaiSpeechKeys },
     modelFetch: voiceModelFetch,
     autoInstall: {
@@ -6854,7 +6854,7 @@ export async function createApplicationServices({
   const voiceServer = new VoiceServerService({ preferences: voiceServerPreferences, apiKeys: voiceServerKeys });
   voiceServer.on("settings", forwardVoiceServerSettings);
   if (app.isPackaged && updateMetadataAvailable && !isValidSemver(currentVersion)) {
-    logger.warn(`OpenBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
+    logger.warn(`LucidBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
   }
   let updateAdapter: UpdateAdapter = createDisabledUpdateAdapter();
   let updaterEnabled = updatesEnabled;
@@ -6902,7 +6902,7 @@ export async function createApplicationServices({
                   if (siblings.length === 0) return;
                   const list = siblings.map(({ pid, uid }) => `pid ${pid} (uid ${uid})`).join(", ");
                   logger.warn(
-                    `OpenBot update install refused: other OpenBot processes run from this application: ${list}`,
+                    `LucidBot update install refused: other LucidBot processes run from this application: ${list}`,
                   );
                 }),
               ),
@@ -7224,7 +7224,7 @@ export async function createApplicationServices({
     const setupPagePort = serverModeEnvironment?.setupPagePort ?? null;
     let setupPage: ServerSetupPage | null = null;
     if (setupPagePort !== null && installationMode !== "container") {
-      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the OpenBot container. The setup page did not start.");
+      logger.warn("OPENBOT_SETUP_PAGE_PORT works only in the LucidBot container. The setup page did not start.");
     } else if (setupPagePort !== null) {
       const page = new ServerSetupPage({
         port: setupPagePort,

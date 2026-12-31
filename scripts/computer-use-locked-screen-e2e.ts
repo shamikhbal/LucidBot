@@ -96,7 +96,7 @@ function disabledRefusal(tool: string, token: string): DynamicRecord {
   };
 }
 
-const OPEN_AGAIN = "open it again while OpenBot stays open";
+const OPEN_AGAIN = "open it again while LucidBot stays open";
 const NO_WINDOW = "No windows found for pid 7. Provide window_id.";
 const TOGGLE_BUTTON_CLICK = "click the toggle button once";
 const POSITION_CLICK = "call click once with the x,y of the control in that picture";
@@ -614,7 +614,7 @@ async function checkLegacyClicks(windows: LineClient, other: LineClient): Promis
   const check = async (name: string, client: LineClient, tool: string, args: DynamicRecord, refused: boolean) => {
     const answer = await client.call(tool, args);
     assert.equal(answer.ok, !refused, name);
-    assert.equal(JSON.stringify(answer).includes("background_unavailable: OpenBot sent nothing"), refused, name);
+    assert.equal(JSON.stringify(answer).includes("background_unavailable: LucidBot sent nothing"), refused, name);
     results.push({ name });
   };
   const click = (snapshot: string, more: DynamicRecord = {}) => ({

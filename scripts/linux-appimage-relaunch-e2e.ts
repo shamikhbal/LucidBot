@@ -497,7 +497,7 @@ try {
     }
     const instance = new ProbeUpdater(null, {
       version: "1.0.0",
-      name: "OpenBot",
+      name: "LucidBot",
       isPackaged: true,
       appUpdateConfigPath: join(root, "app-update.yml"),
       userDataPath: root,
@@ -542,8 +542,8 @@ try {
   {
     const xdgDataHome = join(root, "xdg-data");
     const launcher = appImageLauncherPath(xdgDataHome);
-    const oldAppImage = join(root, "OpenBot-1.0.0.AppImage");
-    const newAppImage = join(root, "OpenBot-1.1.0.AppImage");
+    const oldAppImage = join(root, "LucidBot-1.0.0.AppImage");
+    const newAppImage = join(root, "LucidBot-1.1.0.AppImage");
     await mkdir(dirname(launcher), { recursive: true });
     await writeFile(oldAppImage, "old");
     await writeFile(newAppImage, "new");

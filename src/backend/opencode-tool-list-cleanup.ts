@@ -157,7 +157,7 @@ export class OpenCodeToolListCleanup {
 function cleanupResult(message: unknown): OpenCodeToolListCleanupResult | null {
   const failure = getString(message, "failure");
   if (failure !== null) {
-    logger.warn("OpenBot could not remove OpenCode's old saved tool lists.", { failure });
+    logger.warn("LucidBot could not remove OpenCode's old saved tool lists.", { failure });
     return null;
   }
   const result = {
@@ -166,7 +166,7 @@ function cleanupResult(message: unknown): OpenCodeToolListCleanupResult | null {
     stopped: getString(message, "stopped"),
   };
   if (result.deleted > 0 || result.stopped === "busy")
-    logger.info("OpenBot cleaned OpenCode's old saved tool lists.", result);
+    logger.info("LucidBot cleaned OpenCode's old saved tool lists.", result);
   return result;
 }
 

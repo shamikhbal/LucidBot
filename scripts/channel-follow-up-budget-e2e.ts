@@ -972,7 +972,7 @@ try {
   });
   patchTask(swapped.channelId, swapped.rootId, { dependencies: [swapped.originalId, siblingId] });
   const asked = await give(swapped.channelId, swapped.turnId, reviewer, "Write the launch notes instead.");
-  assert.equal(asked.accepted, false, "OpenBot did not ask which failed subtask the new one replaces.");
+  assert.equal(asked.accepted, false, "LucidBot did not ask which failed subtask the new one replaces.");
   assert.ok(asked.reason.includes(swapped.originalId) && asked.reason.includes(FAILURE));
   assert.equal(taskById(swapped.channelId, swapped.rootId).assignmentCount, 1, "The question used a handoff.");
   const unknown = await give(swapped.channelId, swapped.turnId, reviewer, "Write the launch notes instead.", {
@@ -1025,12 +1025,12 @@ try {
   assert.equal(
     (await give(unrelated.channelId, unrelated.turnId, reviewer, "Check the price.")).accepted,
     false,
-    "OpenBot did not ask when the agent left out the failed subtask.",
+    "LucidBot did not ask when the agent left out the failed subtask.",
   );
   assert.equal(
     (await give(unrelated.channelId, unrelated.turnId, reviewer, "Check the price.")).accepted,
     true,
-    "OpenBot asked for the same failed subtask two times in one turn.",
+    "LucidBot asked for the same failed subtask two times in one turn.",
   );
   patchTask(unrelated.channelId, unrelated.rootId, { assignmentCount: CHANNEL_ASSIGNMENT_LIMIT });
   assert.equal((await give(unrelated.channelId, unrelated.turnId, writer, "One more part.")).accepted, false);

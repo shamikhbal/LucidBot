@@ -140,7 +140,7 @@ function typedRequest(message: string, name: string) {
   const text = message.replace(/^[¡¿]+/u, "");
   for (const start of [withoutGreeting(text), text]) {
     const address = start?.replace(/^@/u, "") ?? "";
-    for (const alias of [name.trim(), "OpenBot", "open bot"]) {
+    for (const alias of [name.trim(), "LucidBot", "lucid bot"]) {
       const request = afterName(address, alias);
       if (request && !longerWord.test(address.slice(alias.length))) return { request, mention: address !== start };
     }

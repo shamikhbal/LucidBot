@@ -277,7 +277,7 @@ function landingServers(): ServerSummary[] {
     landingLocalServer({ name: "Local", active: false, logoUrl: developmentLogoUrl }),
     {
       id: "team",
-      name: "OpenBot team",
+      name: "LucidBot team",
       logoUrl: productionLogoUrl,
       notificationsMuted: false,
       notificationsMutedUntil: null,

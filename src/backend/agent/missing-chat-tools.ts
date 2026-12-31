@@ -97,7 +97,7 @@ function notStarted(reason: string): [string, string, string] {
 function arrival(state: MissingChatTools["state"], waitsForBackground: boolean): [string, string, string] {
   if (state === "missing")
     return [
-      "A new message will probably not bring them. OpenBot does not know the reason; a setting of the AI provider on this computer can keep a server off.",
+      "A new message will probably not bring them. LucidBot does not know the reason; a setting of the AI provider on this computer can keep a server off.",
       "works in the test but its tools do not reach this chat",
       "that the reason is not known, and what you can do without it",
     ];
@@ -109,12 +109,12 @@ function arrival(state: MissingChatTools["state"], waitsForBackground: boolean):
     ];
   if (waitsForBackground)
     return [
-      "They come with the first message after your background work in this chat ends. This is not an OpenBot fault.",
+      "They come with the first message after your background work in this chat ends. This is not a LucidBot fault.",
       "is not in this chat yet",
       "say what still runs in the background, ask them to send the request again after it ends, or to ask you to stop it",
     ];
   return [
-    "They come with the next message in this chat. This is not an OpenBot fault.",
+    "They come with the next message in this chat. This is not a LucidBot fault.",
     "is not in this chat yet",
     "ask them to send the request again",
   ];

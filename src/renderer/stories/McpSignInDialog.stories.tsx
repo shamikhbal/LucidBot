@@ -94,5 +94,5 @@ export const LinkInPreparation: Story = {
 };
 
 export const RemoteHost: Story = {
-  args: { hostName: "OpenBot team" },
+  args: { hostName: "LucidBot team" },
 };

@@ -16,7 +16,7 @@ import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build/computer-use-chrome");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const TITLE = "OpenBot profile fixture";
+const TITLE = "LucidBot profile fixture";
 const MEMBER = "Signed in as Test Member";
 const SESSION = "profile-check";
 const READ_PAGE = { expression: "document.body.innerText", returnByValue: true };

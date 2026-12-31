@@ -386,7 +386,7 @@ const endProcess = Effect.fn("AcpConnection.endProcess")(function* (
   detachedHelper: DetachedHelperMatch | undefined,
 ) {
   const uncheckedHelpers = (cause: unknown) =>
-    logger.warn("OpenBot could not check the helper processes of a provider.", {
+    logger.warn("LucidBot could not check the helper processes of a provider.", {
       pid: child.pid,
       cause: toLogValue(cause),
     });

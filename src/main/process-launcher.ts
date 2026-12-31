@@ -30,7 +30,7 @@ export interface ProcessLauncherHost {
 
 export function forkProcessLauncherHost(hostPath = join(__dirname, "process-launcher-host.js")): ProcessLauncherHost {
   const child = utilityProcess.fork(hostPath, [], {
-    serviceName: "OpenBot process launcher",
+    serviceName: "LucidBot process launcher",
     stdio: "ignore",
   });
   return {

@@ -172,7 +172,7 @@ export class MacWindowRepair {
       return false;
     }
     this.#restarts.push(now);
-    logger.warn("The main window does not draw, so OpenBot restarts the GPU process.");
+    logger.warn("The main window does not draw, so LucidBot restarts the GPU process.");
     return true;
   }
 }

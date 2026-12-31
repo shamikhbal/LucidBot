@@ -17,7 +17,7 @@ import { AgentTables } from "./agent-tables";
 
 const HOST = resolve(import.meta.dirname, "agent-database-host.ts");
 const SCHEMA_VERSION = 1;
-const NEWER = "A newer version of OpenBot made the shared tables file";
+const NEWER = "A newer version of LucidBot made the shared tables file";
 
 let root = "";
 const children: ChildProcess[] = [];

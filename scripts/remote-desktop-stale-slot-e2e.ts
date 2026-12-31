@@ -81,7 +81,7 @@ function makeCertificate(directory: string): { cert: Buffer; key: Buffer } {
       "-days",
       "1",
       "-subj",
-      "/CN=OpenBot stale slot e2e",
+      "/CN=LucidBot stale slot e2e",
       "-keyout",
       join(directory, "fake-sunshine.key"),
       "-out",

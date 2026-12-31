@@ -117,7 +117,7 @@ export class ProviderSessions {
     const id = requiredStringColumn(row, "id");
     if (!this.#reportedUnknownProviders.has(id)) {
       this.#reportedUnknownProviders.add(id);
-      logger.warn("A provider session names a provider that OpenBot does not know, so OpenBot skips it.", {
+      logger.warn("A provider session names a provider that LucidBot does not know, so LucidBot skips it.", {
         providerSessionId: id,
       });
     }

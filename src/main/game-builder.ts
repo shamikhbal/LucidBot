@@ -44,7 +44,7 @@ const ENGINE_CHOICE_WAIT = "2 seconds";
 const ENGINE_CHOICE_CHECKS = 450;
 const ENGINE_LICENSE_FILE = "licenses/Godot.txt";
 const ENGINE_MISSING =
-  "OpenBot could not get the game engine. It needs an internet connection the first time. Tell the person to check the connection and ask you to try again.";
+  "LucidBot could not get the game engine. It needs an internet connection the first time. Tell the person to check the connection and ask you to try again.";
 const DISK_FULL =
   "This computer has no free disk space. Tell the person to delete some files they do not need and ask you to try again.";
 
@@ -295,7 +295,7 @@ export class GameBuilder implements GameBuildHost {
     const source = sourceHash(files);
     const current = yield* Effect.tryPromise({
       try: () => readTextFile(join(project.workspace, WEB_GAME_FILE)),
-      catch: () => failure("OpenBot could not read index.html."),
+      catch: () => failure("LucidBot could not read index.html."),
     });
     if (gamePageSource(current) === source) return [];
     const { page, issues } = yield* this.#inCopy(files, (copy) =>
@@ -318,7 +318,7 @@ export class GameBuilder implements GameBuildHost {
         "The game is too large. The pictures, sounds and 3D models together must be under about 16 MB. Use fewer or smaller files.",
       );
     yield* writeFileAtomically(join(project.workspace, WEB_GAME_FILE), page).pipe(
-      Effect.mapError(({ cause }) => fileFailure("OpenBot could not write index.html.")(cause)),
+      Effect.mapError(({ cause }) => fileFailure("LucidBot could not write index.html.")(cause)),
     );
     return issues;
   });
@@ -335,7 +335,7 @@ export class GameBuilder implements GameBuildHost {
     const files = yield* this.#sources(project);
     const license = yield* Effect.tryPromise({
       try: () => readFile(this.#engineLicense),
-      catch: () => failure("OpenBot could not read the license of the game engine."),
+      catch: () => failure("LucidBot could not read the license of the game engine."),
     });
     return yield* this.#inCopy(
       [...files.filter(({ path }) => path !== ENGINE_LICENSE_FILE), { path: ENGINE_LICENSE_FILE, bytes: license }],
@@ -377,7 +377,7 @@ export class GameBuilder implements GameBuildHost {
     Effect.tryPromise({
       try: () => gameSources(project),
       catch: () =>
-        failure("OpenBot could not read the game files. Wait until all file changes finish, then try again."),
+        failure("LucidBot could not read the game files. Wait until all file changes finish, then try again."),
     }).pipe(
       Effect.filterOrFail(hasStartScene, () =>
         failure("The game could not be built. Set run/main_scene in project.godot to a scene file that exists."),
@@ -402,7 +402,7 @@ export class GameBuilder implements GameBuildHost {
     Effect.acquireUseRelease(
       Effect.tryPromise({
         try: async () => realpath(await mkdtemp(join(tmpdir(), "openbot-game-"))),
-        catch: fileFailure("OpenBot could not make a temporary folder for the game."),
+        catch: fileFailure("LucidBot could not make a temporary folder for the game."),
       }),
       (root) =>
         Effect.gen(function* () {
@@ -419,7 +419,7 @@ export class GameBuilder implements GameBuildHost {
                 );
               }
             },
-            catch: fileFailure("OpenBot could not copy the game files."),
+            catch: fileFailure("LucidBot could not copy the game files."),
           });
           return yield* use(copy);
         }),

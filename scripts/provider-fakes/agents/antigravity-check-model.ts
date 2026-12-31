@@ -25,10 +25,10 @@ const efforts = new Map<string, string>();
 let sessions = 0;
 
 const ANSWERS = [
-  { kind: "finish-check", marker: "OpenBot finish check", answer: { verdict: "done" } },
+  { kind: "finish-check", marker: "LucidBot finish check", answer: { verdict: "done" } },
   { kind: "memory-review", marker: "You keep the long-term memory of the agent", answer: { operations: [] } },
   { kind: "follow-up", marker: "You prepare private follow-ups", answer: { items: [], resolved: [] } },
-  { kind: "thread-title", marker: "OpenBot thread title", answer: { title: "Garden notes" } },
+  { kind: "thread-title", marker: "LucidBot thread title", answer: { title: "Garden notes" } },
 ];
 
 function configOptions(sessionId: string) {

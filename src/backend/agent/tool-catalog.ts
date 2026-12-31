@@ -210,7 +210,7 @@ function dynamicTools(definitions: ReturnType<typeof toolDefinitions>) {
     {
       type: "namespace" as const,
       name: "openbot",
-      description: "OpenBot tools.",
+      description: "LucidBot tools.",
       tools: definitions.map((definition) => ({
         type: "function" as const,
         name: definition.name,
@@ -452,7 +452,7 @@ export const ANTIGRAVITY_DEFERRED_MCP_NOTE =
   'The tools of your MCP servers are not in this catalog. When one is not in your tool list, read its schema in <appDataDir>/mcp/<server>/<tool>.json and run it with openbot.tool_call: {"name":"<server>.<tool>","arguments":{...}}. When arguments have a list of objects or a key with a space, colon or parenthesis, send them as a JSON string.';
 
 export const RUNNER_DEFERRED_MCP_NOTE =
-  "The tools of your MCP servers run on the OpenBot computer. openbot.tool_search and openbot.tool_describe give them in appTools, with their input schemas. Run one with openbot.tool_call {name, arguments}.";
+  "The tools of your MCP servers run on the LucidBot computer. openbot.tool_search and openbot.tool_describe give them in appTools, with their input schemas. Run one with openbot.tool_call {name, arguments}.";
 
 function words(text: string): string[] {
   return text

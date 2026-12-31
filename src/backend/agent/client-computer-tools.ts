@@ -59,13 +59,13 @@ export interface ClientComputer {
 }
 
 const SHARING_STEPS =
-  "in the OpenBot desktop app on that computer, open the server that runs you, then Server settings > General > Your computer, and make sure that Share this computer with agents is on. The desktop app and this server must be version 0.90.0 or later. The web app and the phone app do not have this switch.";
+  "in the LucidBot desktop app on that computer, open the server that runs you, then Server settings > General > Your computer, and make sure that Share this computer with agents is on. The desktop app and this server must be version 0.90.0 or later. The web app and the phone app do not have this switch.";
 
 const NOT_REACHABLE_NOW = "This server cannot reach a computer of the person who sent this message now.";
 
-const CHECK_SHARING = `Sharing can be off for this server, or the computer can be offline or have OpenBot closed. Tell the person: ${SHARING_STEPS} If it is already on, they can try again in a minute.`;
+const CHECK_SHARING = `Sharing can be off for this server, or the computer can be offline or have LucidBot closed. Tell the person: ${SHARING_STEPS} If it is already on, they can try again in a minute.`;
 
-const WAIT_FIRST = `The computer can come back by itself. Tell the person only this: keep OpenBot open on that computer and try again in about a minute. Do not tell them to change a setting now. When a later message from them still does not reach that computer, tell them: ${SHARING_STEPS}`;
+const WAIT_FIRST = `The computer can come back by itself. Tell the person only this: keep LucidBot open on that computer and try again in about a minute. Do not tell them to change a setting now. When a later message from them still does not reach that computer, tell them: ${SHARING_STEPS}`;
 
 const SAME_COMPUTER =
   "That section does not show for a server that runs on the same computer, because its agents already run there: when the person means the computer that runs you, use your own shell, files and browser for it, with no sharing. When you do not know which computer they mean, ask. Do not try another way to reach another computer.";
@@ -76,17 +76,17 @@ const RECENT_LOSS_MS = 60_000;
 const SHOWN_LOST_COMPUTERS = 5;
 
 const UNKNOWN_REQUESTER =
-  "OpenBot does not know which person this work is for, so it cannot use a shared computer now, and sharing is not the cause. Tell the person to send the request again in a new message in the OpenBot app. Do not try another way to reach their computer.";
+  "LucidBot does not know which person this work is for, so it cannot use a shared computer now, and sharing is not the cause. Tell the person to send the request again in a new message in the LucidBot app. Do not try another way to reach their computer.";
 
 const SCRIPT_REQUESTER =
-  "A local script sent this message, not a person in the OpenBot app, so it cannot use a person's shared computer, and sharing is not the cause. When the request is about the computer that runs you, use your own shell, files and browser for it. When it is about another computer, tell the person to send the request to you in their own message in the OpenBot app. Do not tell them to change a setting, and do not try another way to reach that computer.";
+  "A local script sent this message, not a person in the LucidBot app, so it cannot use a person's shared computer, and sharing is not the cause. When the request is about the computer that runs you, use your own shell, files and browser for it. When it is about another computer, tell the person to send the request to you in their own message in the LucidBot app. Do not tell them to change a setting, and do not try another way to reach that computer.";
 
 const NOT_PERSON_TURN =
   "This turn cannot use the person's computer, and sharing is not the cause. A shared computer works only in a turn whose messages all come from the one person who shares it, and this turn did not come only from that person (for example, it also holds a message from another agent, a routine or another person). Tell the person to send the request again in their own message. Do not try another way to reach their computer.";
 
 const IN_CHANNEL = `${USER_COMPUTER_TOOL} does not work in a channel, because all members read it. Ask the person to send this request to you in your direct chat, where you can use the computer that they share. Do not try another way to reach their computer.`;
 
-const SENT_HERE = `The person sent this message from OpenBot on the computer that runs you, so you already run on that computer: use your own shell, files and browser for it, with no sharing. No other computer of theirs is shared with this server now. When they mean another computer, tell them: ${SHARING_STEPS} Do not try another way to reach that computer.`;
+const SENT_HERE = `The person sent this message from LucidBot on the computer that runs you, so you already run on that computer: use your own shell, files and browser for it, with no sharing. No other computer of theirs is shared with this server now. When they mean another computer, tell them: ${SHARING_STEPS} Do not try another way to reach that computer.`;
 
 const FAILURES: Record<Exclude<ClientComputerFailureCode, "not-shared" | "timeout">, string> = {
   denied: "The person denied this action on their computer. Do not try it again in another way; tell the person.",
@@ -95,7 +95,7 @@ const FAILURES: Record<Exclude<ClientComputerFailureCode, "not-shared" | "timeou
 };
 
 function noAnswer(name: string): string {
-  return `The person's computer "${name}" sent no answer in time. If it asked for approval, the request opened only on the screen of "${name}", not in this chat, and it closed after 2 minutes. Tell the person this: keep OpenBot open on "${name}", unlock it, and look at its screen for the request when you try again.`;
+  return `The person's computer "${name}" sent no answer in time. If it asked for approval, the request opened only on the screen of "${name}", not in this chat, and it closed after 2 minutes. Tell the person this: keep LucidBot open on "${name}", unlock it, and look at its screen for the request when you try again.`;
 }
 
 function lostAgo(lostAt: number, now: number): string {
@@ -329,7 +329,7 @@ function resultItems(result: ClientComputerResult): DynamicToolResult["contentIt
 }
 
 function profileAccessStep(computer: ClientComputerInfo): string {
-  return `OpenBot runs the driver on "${computer.name}", and its access to signed-in browser profiles is off there. Do not follow advice to stop or configure cua-driver or to run cua-driver grant, and do not try again yet. Ask the person to open the main OpenBot window on "${computer.name}" and turn on "${PROFILE_ACCESS_SWITCH}" in Settings > Computer Use. If that switch is not there, OpenBot on "${computer.name}" is older than version 0.93.0: ask the person to update it there in Settings > Updates. The switch is on by default after the update. Never turn it on yourself. When the person says that it is on, call list_windows again and then browser_prepare one more time.`;
+  return `LucidBot runs the driver on "${computer.name}", and its access to signed-in browser profiles is off there. Do not follow advice to stop or configure cua-driver or to run cua-driver grant, and do not try again yet. Ask the person to open the main LucidBot window on "${computer.name}" and turn on "${PROFILE_ACCESS_SWITCH}" in Settings > Computer Use. If that switch is not there, LucidBot on "${computer.name}" is older than version 0.93.0: ask the person to update it there in Settings > Updates. The switch is on by default after the update. Never turn it on yourself. When the person says that it is on, call list_windows again and then browser_prepare one more time.`;
 }
 
 function withProfileAccessStep(
@@ -373,14 +373,14 @@ const MACOS_COMPUTER_USE_TURN_NOTE =
   "Mac: ax_window_unresolved/window_never_read -> get_window_state(include_accessibility_tree:false, include_screenshot:true).";
 
 function computerUseMissing(computer: ClientComputerInfo): string {
-  return `Computer Use is not available on "${computer.name}". The person must update OpenBot on that computer and set up Computer Use there. You can still use the other actions.`;
+  return `Computer Use is not available on "${computer.name}". The person must update LucidBot on that computer and set up Computer Use there. You can still use the other actions.`;
 }
 
 const AFTER_COMPUTER_USE_STOP =
   "Your last action may have worked, and pictures and elements from before the stop are no longer valid: read the window again with get_window_state before you click, type or repeat an action.";
 
 function computerUseStopped(computer: ClientComputerInfo): string {
-  return `Computer Use stopped on "${computer.name}" and is not back yet. It worked there before, so do not ask the person to update OpenBot or to set it up again. Try once more in about 30 seconds. ${AFTER_COMPUTER_USE_STOP} If Computer Use is still off then, ask the person to open Settings > Computer Use in OpenBot on that computer, which starts it again or shows what is missing. You can still use the other actions.`;
+  return `Computer Use stopped on "${computer.name}" and is not back yet. It worked there before, so do not ask the person to update LucidBot or to set it up again. Try once more in about 30 seconds. ${AFTER_COMPUTER_USE_STOP} If Computer Use is still off then, ask the person to open Settings > Computer Use in LucidBot on that computer, which starts it again or shows what is missing. You can still use the other actions.`;
 }
 
 function computerUseBack(computer: ClientComputerInfo): string {

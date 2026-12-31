@@ -338,10 +338,10 @@ try {
     assert.equal(started, entry.sent, `${entry.name}: thread/start`);
     assert.equal(resumed, entry.sent, `${entry.name}: thread/resume`);
     assert.equal(asked > 0, entry.asked, `${entry.name}: the readiness request`);
-    assert.equal(requests("windowsSandbox/setupStart").length, 0, `${entry.name}: OpenBot started a setup`);
+    assert.equal(requests("windowsSandbox/setupStart").length, 0, `${entry.name}: LucidBot started a setup`);
     assert.ok(
       requests("config/batchWrite").every((params) => !JSON.stringify(params).includes("sandbox")),
-      `${entry.name}: OpenBot changed the sandbox in the Codex config`,
+      `${entry.name}: LucidBot changed the sandbox in the Codex config`,
     );
     result.passed = true;
   }
