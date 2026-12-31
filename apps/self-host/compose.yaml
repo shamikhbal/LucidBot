@@ -7,7 +7,7 @@ services:
       dockerfile: apps/self-host/Dockerfile
     restart: unless-stopped
     init: true
-    env_file: ${LUCIDBOT_ENV_FILE:?}
+    env_file: ${LUCIDBOT_SETTINGS:?}/account.env
     environment:
       MAIL_CATCHER_URL: http://mail:8025
       REMOTE_AUTH_WEBHOOK_URL: http://signal:8081/internal/auth-events
@@ -23,7 +23,7 @@ services:
       context: ../..
       dockerfile: remote/api/Dockerfile
     restart: unless-stopped
-    env_file: ${LUCIDBOT_ENV_FILE:?}
+    env_file: ${LUCIDBOT_SETTINGS:?}/signal.env
     environment:
       REMOTE_CONTROL_PLANE_URL: http://account:3100
       REMOTE_TICKET_JWKS_URL: http://account:3100/.well-known/jwks.json

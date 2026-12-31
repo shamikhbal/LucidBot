@@ -27,7 +27,8 @@ COPY apps/auth-api/package.json ./apps/auth-api/package.json
 COPY apps/auth-api/src/server/runtime-env.ts ./apps/auth-api/src/server/runtime-env.ts
 COPY apps/auth-api/migrations ./apps/auth-api/migrations
 COPY apps/auth-api/dist ./apps/auth-api/dist
-COPY apps/self-host ./apps/self-host
+COPY apps/self-host/package.json ./apps/self-host/package.json
+COPY apps/self-host/src ./apps/self-host/src
 RUN mkdir -p /data /backups && chown node:node /data /backups && chmod 700 /data /backups
 USER node
 ENV SELF_HOST_DATA=/data SELF_HOST_HOST=0.0.0.0 SELF_HOST_BACKUPS=/backups

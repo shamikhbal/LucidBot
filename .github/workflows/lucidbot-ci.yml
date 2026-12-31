@@ -75,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      LUCIDBOT_ENV_FILE: ${{ github.workspace }}/lucidbot.env
+      LUCIDBOT_SETTINGS: ${{ github.workspace }}/lucidbot-settings
       ACCOUNT_URL: http://127.0.0.1:3100
       SIGNAL_URL: ws://127.0.0.1:8081/v1/signal
       MAIL_CATCHER_URL: http://127.0.0.1:8025
@@ -89,7 +89,7 @@ jobs:
         with:
           install: ignore-scripts
       - run: bun run --cwd apps/self-host build
-      - run: node apps/self-host/src/create-env.ts "$LUCIDBOT_ENV_FILE" account.example.com signal.example.com "$CHECK_EMAIL"
+      - run: node apps/self-host/src/create-env.ts "$LUCIDBOT_SETTINGS" account.example.com signal.example.com "$CHECK_EMAIL"
       - run: docker compose -f apps/self-host/compose.yaml up --build --detach --wait
       - run: node apps/self-host/src/check.ts
       - name: Restore a backup and use the same session

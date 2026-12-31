@@ -81,6 +81,18 @@ assert.equal(health.status, 200, "The account service is not live.");
 const keys = await (await fetch(new URL("/.well-known/jwks.json", ACCOUNT_URL))).text();
 assert.doesNotMatch(keys, /"d"/u, "The public key list has a private key.");
 
+const browser = await fetch(new URL("/api/browser/email/start", ACCOUNT_URL), {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-Forwarded-Proto": "https",
+    "X-OpenBot-Browser": "1",
+    Origin: `https://${new URL(ACCOUNT_URL).host}`,
+  },
+  body: JSON.stringify({ email: `stranger-${randomUUID()}@example.com` }),
+});
+assert.match(await browser.text(), /invalid_email/u, "The service refuses a browser behind the HTTPS proxy.");
+
 const known = existsSync(CHECK_SESSION_FILE);
 const token = known ? readFileSync(CHECK_SESSION_FILE, "utf8") : await signIn();
 const me = await fetch(new URL("/v1/me", ACCOUNT_URL), { headers: { Authorization: `Bearer ${token}` } });

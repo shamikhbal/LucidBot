@@ -1,40 +1,58 @@
-import { copyFileSync, mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { backup, DatabaseSync } from "node:sqlite";
 
 const KEPT_BACKUPS = 14;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const TEMPORARY = /^v3\/(?:cache|ratelimit)\//u;
-const BACKUP_NAME = /^\d{4}-\d{2}-\d{2}T\d{6}Z$/u;
+const BACKUP_NAME = /^backup-(\d+)$/u;
 
-export async function backUp(data: string, backups: string, now = new Date()): Promise<string> {
-  const name = now
-    .toISOString()
-    .replaceAll(":", "")
-    .replace(/\.\d+Z$/u, "Z");
-  const target = join(backups, name);
-  const partial = `${target}.partial`;
-  const files = readdirSync(data, { recursive: true, withFileTypes: true })
+function storedFiles(data: string): string[] {
+  return readdirSync(data, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => relative(data, join(entry.parentPath, entry.name)))
     .filter((file) => !TEMPORARY.test(file));
-  const databases = files.filter((file) => file.endsWith(".sqlite"));
-  const blobs = files.filter((file) => !/\.sqlite(?:-shm|-wal)?$/u.test(file));
-  for (const file of files) mkdirSync(dirname(join(partial, file)), { recursive: true, mode: 0o700 });
-  for (const file of databases) {
-    const source = new DatabaseSync(join(data, file));
-    try {
-      await backup(source, join(partial, file));
-    } finally {
-      source.close();
+}
+
+function backupTimes(backups: string): number[] {
+  return readdirSync(backups)
+    .flatMap((name) => BACKUP_NAME.exec(name)?.[1] ?? [])
+    .map(Number)
+    .sort((first, second) => first - second);
+}
+
+export function backupIsDue(backups: string): boolean {
+  return Date.now() - (backupTimes(backups).at(-1) ?? 0) >= DAY_MS;
+}
+
+export async function backUp(data: string, backups: string): Promise<string> {
+  const target = join(backups, `backup-${Date.now()}`);
+  const partial = join(backups, "partial");
+  rmSync(partial, { recursive: true, force: true });
+  try {
+    for (const file of storedFiles(data).filter((name) => name.endsWith(".sqlite"))) {
+      mkdirSync(dirname(join(partial, file)), { recursive: true, mode: 0o700 });
+      const source = new DatabaseSync(join(data, file));
+      try {
+        await backup(source, join(partial, file));
+      } finally {
+        source.close();
+      }
     }
+    for (const file of storedFiles(data).filter((name) => !/\.sqlite(?:-shm|-wal)?$/u.test(name))) {
+      try {
+        cpSync(join(data, file), join(partial, file));
+      } catch (error) {
+        if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+      }
+    }
+    renameSync(partial, target);
+  } finally {
+    rmSync(partial, { recursive: true, force: true });
   }
-  for (const file of blobs) copyFileSync(join(data, file), join(partial, file));
-  renameSync(partial, target);
-  const old = readdirSync(backups)
-    .filter((entry) => BACKUP_NAME.test(entry))
-    .sort()
-    .slice(0, -KEPT_BACKUPS);
-  for (const entry of old) rmSync(join(backups, entry), { recursive: true });
+  for (const time of backupTimes(backups).slice(0, -KEPT_BACKUPS)) {
+    rmSync(join(backups, `backup-${time}`), { recursive: true });
+  }
   return target;
 }
 

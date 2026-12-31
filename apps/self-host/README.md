@@ -6,17 +6,17 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 
 ## Limits
 
-- Only the addresses in `SIGN_IN_ALLOWED_EMAILS` can sign in.
+- Only the addresses in `SIGN_IN_ALLOWED_EMAILS` can sign in. If you remove an address, its open sessions continue until that person signs out.
 - Sign-in codes go to the mail catcher on port 8025. Each person who can open it can sign in. Never make this port public.
 - There is no TURN server. If a direct connection fails, the apps use the encrypted relay in the Signal server.
-- Put an HTTPS proxy with WebSocket support before ports 3100 and 8081. The proxy must set `CF-Connecting-IP` and `X-Forwarded-For` to the address of the client.
+- Put an HTTPS proxy with WebSocket support before ports 3100 and 8081. The proxy must keep `Host`, set `X-Forwarded-Proto`, and set `CF-Connecting-IP` and `X-Forwarded-For` to the address of the client. Let only the proxy connect to these ports.
 
 ## Install
 
 1. Build the Worker on a computer with 4 GB of free memory: `bun install --frozen-lockfile --ignore-scripts`, then `bun run --cwd apps/self-host build`.
 2. Copy the repository and `apps/auth-api/dist` to the server.
-3. Make the settings file: `node apps/self-host/src/create-env.ts <file> <account host> <Signal host> <email,email>`. Keep this file private and keep a copy of it.
-4. Set `LUCIDBOT_ENV_FILE` to the full path of the settings file. Set `LUCIDBOT_BIND` to the IPv4 address that the proxy uses.
+3. Make the settings files: `node apps/self-host/src/create-env.ts <directory> <account host> <Signal host> <email,email>`. Keep these files private and keep a copy of them.
+4. Set `LUCIDBOT_SETTINGS` to the full path of the settings directory. Set `LUCIDBOT_BIND` to the IPv4 address that the proxy uses.
 5. Start: `docker compose -f apps/self-host/compose.yaml up --build --detach --wait`.
 
 ## Check
@@ -25,6 +25,6 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 
 ## Backups
 
-The account service saves a backup to `/backups` each day at 00:00 UTC and keeps 14. The backups are on the same disk, so copy them to a different computer. To save one now, run `node apps/self-host/src/backup.ts` in the `account` container.
+The account service saves a backup to `/backups` when the newest one is a day old, and keeps 14. The backups are on the same disk, so copy them to a different computer. To save one now, run `node apps/self-host/src/backup.ts` in the `account` container.
 
 To restore, stop `account`, replace the contents of `/data` with the contents of one backup, and start `account`.
