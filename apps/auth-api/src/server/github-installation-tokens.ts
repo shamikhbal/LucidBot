@@ -680,7 +680,7 @@ export class GitHubInstallationTokens {
         new GitHubInstallationTokensError(
           503,
           "github_app_unavailable",
-          "The OpenBot GitHub App key is not a PKCS #8 key.",
+          "The LucidBot GitHub App key is not a PKCS #8 key.",
         ),
     });
     const key = this.#key;
@@ -701,7 +701,7 @@ export class GitHubInstallationTokens {
         new GitHubInstallationTokensError(
           503,
           "github_app_unavailable",
-          "The OpenBot GitHub App could not sign a request.",
+          "The LucidBot GitHub App could not sign a request.",
         ),
     });
     this.#appToken = { jwt, expiresAt: expiresAtSeconds * 1000 };
@@ -779,7 +779,7 @@ export class GitHubInstallationTokens {
             ...init.headers,
             Accept: "application/vnd.github+json",
             Authorization: authorization,
-            "User-Agent": "OpenBot",
+            "User-Agent": "LucidBot",
             "X-GitHub-Api-Version": "2022-11-28",
             ...(cached ? { "If-None-Match": cached.etag } : {}),
           },
@@ -794,7 +794,7 @@ export class GitHubInstallationTokens {
         : new GitHubInstallationTokensError(
             503,
             "github_app_unavailable",
-            "GitHub refused the OpenBot GitHub App key.",
+            "GitHub refused the LucidBot GitHub App key.",
           );
     }
     if (cached && response.status === 304) {

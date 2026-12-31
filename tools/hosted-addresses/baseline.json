@@ -123,12 +123,6 @@
   "apps/auth-api/src/routes/oauth/mcp-client[.]json.ts": {
     "openbot.run": 3
   },
-  "apps/auth-api/src/routes/v1/contact.ts": {
-    "openbot.run": 1
-  },
-  "apps/auth-api/src/routes/v1/sites/reports.ts": {
-    "openbot.run": 1
-  },
   "apps/auth-api/src/server/avatar-storage.ts": {
     "api.openbot.run": 1
   },
@@ -154,9 +148,6 @@
     "openbot-hub": 1
   },
   "apps/auth-api/src/server/mail-domain.ts": {
-    "openbot.run": 1
-  },
-  "apps/auth-api/src/server/plugin-icon.ts": {
     "openbot.run": 1
   },
   "apps/auth-api/src/server/request-auth.ts": {

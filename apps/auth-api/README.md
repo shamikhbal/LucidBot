@@ -751,7 +751,7 @@ To deploy your own copy of this Worker with your own Signal, see
 host to Apple Push Notification service. The host seals the content for the phone, so the Worker
 cannot read it. The Worker checks the host credential and `LIVE_ACTIVITY_RATE_LIMITER`, makes the
 APNs payload itself, and stores and logs nothing. An update that shows an event that notifies the
-member has an `alert` with the sound of the phone and "OpenBot" as its only text (iOS shows the text
+member has an `alert` with the sound of the phone and "LucidBot" as its only text (iOS shows the text
 on Apple Watch only); a host cannot give the text.
 
 `POST /v2/remote/hosts/:hostId/android-live-update` forwards a sealed Android Live Update through
@@ -765,7 +765,7 @@ nothing.
 `POST /v2/remote/hosts/:hostId/notification` forwards a sealed iPhone notification in the same way.
 It has its own key in `LIVE_ACTIVITY_RATE_LIMITER`, and it sends nothing for a device session that
 has ended (`RemoteControlPlane.sessionOpen`), because the host does not learn about the end. The
-alert has "OpenBot" as its title and `mutable-content`; the app opens the sealed bytes. When the host
+alert has "LucidBot" as its title and `mutable-content`; the app opens the sealed bytes. When the host
 sends `fallbackBody` (a string of at most `NOTIFICATION_FALLBACK_BODY_LIMIT` characters) and the
 payload stays within 4,096 bytes, the alert also has it as its body, so a notification that the phone
 cannot open does not show an empty card.
