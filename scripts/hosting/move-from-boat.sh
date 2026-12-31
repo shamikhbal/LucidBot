@@ -15,10 +15,10 @@ UPDATER=/opt/OpenBot/hosted/openbot-hosted-update
 UPDATER_LOCK=/run/openbot-update.lock
 IMPORT_LOCK=/run/openbot-move-import.lock
 MACHINE_FAULT_STATUS=3
-DATABASE=$USER_HOME/.config/LucidBot/openbot.db
+DATABASE=$USER_HOME/.config/OpenBot/openbot.db
 CHECKED=(
   "$DATABASE"
-  "$USER_HOME/LucidBot/Shared/Data/agent-data.db"
+  "$USER_HOME/OpenBot/Shared/Data/agent-data.db"
   "$USER_HOME/.config/openbot-hosted/keyring-password"
   "$KEYRING_HOME/keyrings/login.keyring"
 )
@@ -40,14 +40,14 @@ for browser in $BROWSER_HOMES; do
   done
 done
 for cache in "${BROWSER_CACHES[@]}"; do
-  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/LucidBot/$cache"
-    "--exclude=./home/$SERVICE_USER/.config/LucidBot/Partitions/*/$cache")
+  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/OpenBot/$cache"
+    "--exclude=./home/$SERVICE_USER/.config/OpenBot/Partitions/*/$cache")
 done
 MANAGED_PROVIDERS="codex claude grok opencode antigravity cursor cline kimi devin copilot mistral pi muse"
-EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/LucidBot/provider-runtimes/.downloads"
-  "--exclude=./home/$SERVICE_USER/.config/LucidBot/kept-data")
+EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/OpenBot/provider-runtimes/.downloads"
+  "--exclude=./home/$SERVICE_USER/.config/OpenBot/kept-data")
 for provider in $MANAGED_PROVIDERS; do
-  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/LucidBot/provider-runtimes/$provider")
+  EXCLUDED+=("--exclude=./home/$SERVICE_USER/.config/OpenBot/provider-runtimes/$provider")
 done
 unset browser cache provider
 BASE_IMAGES=" c4ed68db-513f-4b6d-a61a-64b99b0c2a2c 5f37c910-7706-423d-b524-5c66b09885d2
@@ -641,7 +641,7 @@ offer() {
   stop_offer
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
   openbot_is_off || fail "OpenBot is enabled or runs on this machine. It is not a prepared pool server."
-  [ ! -e "$USER_HOME/.config/LucidBot" ] && [ ! -e "$USER_HOME/.config/openbot-hosted" ] &&
+  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$USER_HOME/.config/openbot-hosted" ] &&
     [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] && [ ! -e "$IMPORT_STATE" ] ||
     fail "This machine has the data of a server. It cannot take a new one."
   grep -q '^OPENBOT_AUTH_API_URL=https://' /opt/OpenBot/hosted/openbot.env ||
@@ -701,7 +701,7 @@ upgrade() {
   [ -f "$source/provision.sh" ] || fail "Run this file from a copy of scripts/hosting."
   stop_offer
   is_hosted_install || fail "This machine is not prepared. Run \"$0 prepare\" first."
-  [ ! -e "$USER_HOME/.config/LucidBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
+  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
     [ ! -e "$IMPORT_STATE" ] || fail "This machine has the data of a server. Do not upgrade it here."
   if openbot_runs; then fail "OpenBot runs. Stop it."; fi
   copy=$(mktemp -d /run/openbot-move.XXXXXX)
@@ -835,7 +835,7 @@ export_data() {
   fi
   id "$SERVICE_USER" >/dev/null 2>&1 || fail "This machine has no user $SERVICE_USER. It is not a boat sandbox."
   is_hosted_install || fail "This machine is not a hosted server of the user $SERVICE_USER."
-  [ -s "$USER_HOME/.config/LucidBot/openbot.db" ] || fail "The home of $SERVICE_USER has no OpenBot database."
+  [ -s "$USER_HOME/.config/OpenBot/openbot.db" ] || fail "The home of $SERVICE_USER has no OpenBot database."
   keyring_files_present || [ -s "$KEYRING_BACKUP/login.keyring" ] ||
     fail "The server keyring or its password file is missing. The server could not sign in after the move."
   local waited=0
@@ -1063,14 +1063,14 @@ add_node_command() {
   runuser -u "$SERVICE_USER" -- bash -c 'umask 022 && cat >"$1" && chmod 0755 "$1"' _ "$node" <<'EOF'
 #!/bin/bash
 # The move from boat added this command. It starts the Bun of OpenBot as Node.
-bun=$(printf '%s\n' "$HOME"/.config/LucidBot/provider-runtimes/bun/*/*/bin/bun | sort -V | tail -n 1)
+bun=$(printf '%s\n' "$HOME"/.config/OpenBot/provider-runtimes/bun/*/*/bin/bun | sort -V | tail -n 1)
 if [ ! -x "$bun" ]; then
   echo "node: OpenBot has not downloaded Bun. OpenBot downloads it when an MCP server is on." >&2
   exit 127
 fi
 exec -a node "$bun" "$@"
 EOF
-  if ! compgen -G "$USER_HOME/.config/LucidBot/provider-runtimes/bun/*/*/bin/bun" >/dev/null; then
+  if ! compgen -G "$USER_HOME/.config/OpenBot/provider-runtimes/bun/*/*/bin/bun" >/dev/null; then
     echo "The moved npm commands need Bun, and OpenBot did not download Bun in the sandbox. OpenBot downloads it when an MCP server is on."
   fi
 }
@@ -1158,7 +1158,7 @@ import_live() {
   openbot_is_off || fail "OpenBot is enabled or runs on this machine. It is not a prepared pool server."
   before=$(live_copy)
   if [ -z "$before" ]; then
-    [ ! -e "$IMPORT_STATE" ] && [ ! -e "$USER_HOME/.config/LucidBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] &&
+    [ ! -e "$IMPORT_STATE" ] && [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] &&
       [ ! -e "$KEYRING_BACKUP" ] || fail "This machine has the data of a server."
   fi
   rm -rf "$LIVE"
@@ -1194,7 +1194,7 @@ import_data() {
   openbot_is_off || fail "OpenBot is enabled or runs on this machine. It is not a prepared pool server."
   [ -n "$live" ] || [ ! -e "$IMPORT_STATE" ] ||
     fail "An import did not get to its start on this machine. Run \"$0 discard $(hostname)\", then run the import again."
-  { [ -n "$live" ] || [ ! -e "$USER_HOME/.config/LucidBot" ]; } && [ ! -e "$KEYRING_HOME/keyrings" ] &&
+  { [ -n "$live" ] || [ ! -e "$USER_HOME/.config/OpenBot" ]; } && [ ! -e "$KEYRING_HOME/keyrings" ] &&
     [ ! -e "$KEYRING_BACKUP" ] || fail "This machine has the data of a server."
   shift
   for folder in "$@"; do
@@ -1460,7 +1460,7 @@ update() {
     install_newest_release
     return
   fi
-  [ ! -e "$USER_HOME/.config/LucidBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
+  [ ! -e "$USER_HOME/.config/OpenBot" ] && [ ! -e "$KEYRING_HOME/keyrings" ] && [ ! -e "$KEYRING_BACKUP" ] &&
     [ ! -e "$IMPORT_STATE" ] || fail "This machine has the data of a server. Do not update it here."
   flock -n "$UPDATER_LOCK" true || fail "The OpenBot updater runs. Try again later."
   install_staged_release

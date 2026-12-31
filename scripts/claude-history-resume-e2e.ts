@@ -358,7 +358,7 @@ async function checkSavedIndex(): Promise<void> {
   mkdirSync(projectDirectory, { recursive: true });
   const transcript = join(projectDirectory, `${SESSION}.jsonl`);
   const savedIndex = join(root, "saved");
-  const savedIndexFile = join(savedIndex, "openbot-claude-history", `${SESSION}.sqlite`);
+  const savedIndexFile = join(savedIndex, "lucidbot-claude-history", `${SESSION}.sqlite`);
   let freshIndexes = 0;
   const read = async (indexDirectory: string, items: "none" | "full", signal?: AbortSignal) => {
     const fragments: ProviderHistoryFragment[] = [];
@@ -521,7 +521,11 @@ async function checkSavedIndex(): Promise<void> {
     writeFileSync(savedIndexFile, goodIndex.subarray(0, 8192));
     writeFileSync(`${savedIndexFile}-journal`, goodIndex.subarray(0, 4096));
     await matchesFreshIndex("cut index with a left journal");
-    assert.deepEqual(readdirSync(join(savedIndex, "openbot-claude-history")), [`${SESSION}.sqlite`], "no file is left");
+    assert.deepEqual(
+      readdirSync(join(savedIndex, "lucidbot-claude-history")),
+      [`${SESSION}.sqlite`],
+      "no file is left",
+    );
 
     truncateSync(transcript, Math.floor(readFileSync(transcript).length / 2));
     await matchesFreshIndex("truncated transcript");

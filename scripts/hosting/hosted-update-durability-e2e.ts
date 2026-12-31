@@ -115,7 +115,7 @@ interface CrashRecovery {
 
 function writeRelease(directory: string, version: string): void {
   mkdirSync(join(directory, "resources"), { recursive: true });
-  writeFileSync(join(directory, "lucidbot.desktop"), `[Desktop Entry]\nX-AppImage-Version=${version}\n`);
+  writeFileSync(join(directory, "openbot.desktop"), `[Desktop Entry]\nX-AppImage-Version=${version}\n`);
   writeFileSync(join(directory, "openbot"), Buffer.alloc(MEBIBYTE, version));
   writeFileSync(join(directory, "resources", "app.asar"), Buffer.alloc(MEBIBYTE, `asar-${version}`));
 }

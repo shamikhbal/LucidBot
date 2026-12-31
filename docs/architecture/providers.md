@@ -2495,22 +2495,22 @@ and `--app-data-dir` relative to the Gemini home (`antigravityArgv`). A relative
 `Failed to resolve GeminiDir ... must be an absolute path ... falling back to default`, and on
 Windows no relative path reaches another drive. OpenBot passes the account's `GEMINI_HOME` (default `~/.gemini`) and
 an app data folder (`src/backend/antigravity-app-data.ts`). An added account has its own `GEMINI_HOME` and
-uses `antigravity-acp`, the folder that 1.4 used. The default account uses `openbot-acp` in `~/.gemini`. Other
+uses `antigravity-acp`, the folder that 1.4 used. The default account uses `lucidbot-acp` in `~/.gemini`. Other
 tools that start `agy acp --app-data-dir antigravity-acp` use the Keychain in the shared folder, and the CLI
 moves tokens between the Keychain and the token file of that folder, so OpenBot's default account was signed
 out again and again (#23434). The first time a process resolves the Gemini CLI, which each start, sign-in and
 status check does before it starts the CLI, `prepareOwnAntigravityAppData` copies
-`~/.gemini/antigravity-acp` to `openbot-acp.copying-<pid>-<claim time>-<copy start time>` without `log` and `crashes`, and only files, folders
+`~/.gemini/antigravity-acp` to `lucidbot-acp.copying-<pid>-<claim time>-<copy start time>` without `log` and `crashes`, and only files, folders
 and links (Node `cp` refuses a socket or a pipe, so one would make each start fail the copy again), with a clone
 where the file system has one. When the shared folder is itself a link, it copies the folder that the link
-points to. Then it renames the copy to `openbot-acp`. The sessions and the sign-in come along, so chats resume
+points to. Then it renames the copy to `lucidbot-acp`. The sessions and the sign-in come along, so chats resume
 and the user stays signed in. Each process has its own staging folder, so two OpenBot processes on one home
-do not mix their copies; a rename that finds `openbot-acp` already there uses it, and a staging folder of a
+do not mix their copies; a rename that finds `lucidbot-acp` already there uses it, and a staging folder of a
 stopped process is taken over or removed. A failed copy is logged, and that process keeps the shared folder
 until it ends, so its start command, sandbox and usage reader use one folder; the next process tries again.
 A start waits at most 8 seconds for the copy (`COPY_WAIT_MS`), because the first provider start holds the
 other providers and the 10-second shutdown step (#40578). When the wait ends, that process keeps the shared
-folder and the copy continues in the background, but it does not become `openbot-acp` in that run: the CLI now
+folder and the copy continues in the background, but it does not become `lucidbot-acp` in that run: the CLI now
 writes in the shared folder. The next process takes over the partial copy, removes what changed or went away,
 copies only the rest, and then renames it. A file counts as unchanged when its size and time are equal and it
 was last written before the partial copy began, so a file that the CLI wrote during the copy is always copied
@@ -2521,11 +2521,11 @@ switch while it exists: a switch would hide the chats that the first process sti
 A process owns a staging folder only when it has the PID and started before the claim (`process-start-time.ts`),
 because after a restart another program can have that PID. The claim time is when that process made or took over
 the folder. The copy start time stays from the first process until the files are compared. For the name of
-0.96.0 to 0.96.4, `openbot-acp.copying-<pid>`, the claim time is the change time of the folder. When the system does not give
+0.96.0 to 0.96.4, `lucidbot-acp.copying-<pid>`, the claim time is the change time of the folder. When the system does not give
 the start time of the process, the owner counts as running.
 The copy uses `fs.promises.cp`, so the main process stays responsive; callers that come during the copy wait
 for the same copy, and the start command, sandbox and email reader only read the folder that it chose. The shared folder is not changed. With no shared folder, OpenBot makes an empty
-`openbot-acp`. CLI 1.5.24 reads its token file and writes its sessions in `openbot-acp` (checked on Linux).
+`lucidbot-acp`. CLI 1.5.24 reads its token file and writes its sessions in `lucidbot-acp` (checked on Linux).
 `scripts/antigravity-own-folder-e2e.ts` covers the copy, a new install, an added account, a slow copy that
 the next start finishes, a second OpenBot process, and a failed copy. On macOS the CLI keeps the Google token in one Keychain
 item (`gemini`/`antigravity`) that every account would share. With `WSL_DISTRO_NAME` set it keeps the
@@ -2933,7 +2933,7 @@ never `cursor`, which starts the Cursor editor.
 
 Sign in is an ACP `authenticate` call with `cursor_login`, in a separate process, as for Gemini.
 `CURSOR_API_KEY` in the environment also signs the CLI in. A confined Cursor process gets
-`CURSOR_CONFIG_DIR=~/.cursor/openbot-confined` (`cursorConfinedEnv`): the CLI writes
+`CURSOR_CONFIG_DIR=~/.cursor/lucidbot-confined` (`cursorConfinedEnv`): the CLI writes
 `cli-config.json` when a session starts and fails when it cannot, and that file also holds the
 user's permissions. `cursorStatePaths` lets it write `~/.cursor` and protects the user's settings,
 hooks, rules, MCP and permission files there and in the CLI config folder, and the

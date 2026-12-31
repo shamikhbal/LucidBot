@@ -3475,7 +3475,7 @@ starts the CLI's `acp` server as a local process. Prompts, attachments, and tool
 and the server sends them to Google. Connect opens Google's sign-in page in your browser. On this
 computer, Sign in saves a Gemini API key instead: OpenBot encrypts it in its existing provider
 credential store, gives it to the server as `GEMINI_API_KEY`, and redacts it from logs. The server
-sends the key to Google. The server keeps its login and session files in `~/.gemini/openbot-acp`, a folder that other tools do not
+sends the key to Google. The server keeps its login and session files in `~/.gemini/lucidbot-acp`, a folder that other tools do not
 use, or in `antigravity-acp` in `$GEMINI_HOME`. Once, when only the shared folder `~/.gemini/antigravity-acp` exists,
 OpenBot copies it there, without its logs and crash reports; the shared folder stays as it was. When
 the copy is slow or fails, a partial copy stays in `~/.gemini` until a later start of OpenBot finishes it. OpenBot leaves the

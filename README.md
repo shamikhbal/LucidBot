@@ -776,7 +776,7 @@ list of documents, text, data, and source files.
 - `~/.gemini` (or `$GEMINI_HOME`) — login and session history managed exclusively by the
   Antigravity CLI that Gemini uses.
 - `~/.cursor` — login and session history managed exclusively by the Cursor CLI. A confined Cursor
-  process keeps its settings in `~/.cursor/openbot-confined`, so it never changes yours.
+  process keeps its settings in `~/.cursor/lucidbot-confined`, so it never changes yours.
 - `~/.cline` (or `$CLINE_DIR`) — login and session history managed exclusively by the Cline CLI.
 - `~/.kimi-code` (or `$KIMI_CODE_HOME`) — Kimi Code 2.x settings, sign-in and sessions.
   Kimi CLI 1.x uses `~/.kimi` (or `$KIMI_SHARE_DIR`). See [Kimi data](PRIVACY.md#kimi).

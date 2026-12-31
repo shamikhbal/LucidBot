@@ -1,5 +1,7 @@
 appId: io.github.shamikhbal.lucidbot.desktop
 productName: LucidBot
+extraMetadata:
+  name: lucidbot
 copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
 protocols:
   - name: LucidBot invitations
@@ -168,6 +170,7 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
 linux:
+  executableName: openbot
   category: Development
   icon: build/icon-production.png
   synopsis: A local-first multi-agent desktop workspace.

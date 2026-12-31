@@ -2178,7 +2178,7 @@ export async function createApplicationServices({
   let mcpOAuthAuthority: McpOAuth | null = null;
   let mcpOAuthRedirect: Awaited<ReturnType<typeof startMcpOAuthRedirectServer>> | null = null;
   const mcpOAuthDeepLink = () =>
-    (process.platform === "linux" || app.isPackaged) && app.isDefaultProtocolClient("openbot")
+    (process.platform === "linux" || app.isPackaged) && app.isDefaultProtocolClient("lucidbot")
       ? MCP_OAUTH_REDIRECT_URL
       : undefined;
   const signInRelayClient = new SignInRelayClient({

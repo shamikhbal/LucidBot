@@ -20,7 +20,7 @@ export function discoveryFolder(agentId: string): string {
 
 function sharedFolder(agentId: string): string | null {
   const uid = process.getuid?.();
-  const root = join(tmpdir(), uid === undefined ? "openbot-discovery" : `openbot-discovery-${uid}`);
+  const root = join(tmpdir(), uid === undefined ? "lucidbot-discovery" : `lucidbot-discovery-${uid}`);
   const folder = join(root, agentId);
   try {
     if (!ownsFolder(root, uid) || !ownsFolder(folder, uid)) return null;
@@ -38,7 +38,7 @@ function ownsFolder(folder: string, uid: number | undefined): boolean {
 
 function processRoot(): string {
   if (privateRoot) return privateRoot;
-  const root = mkdtempSync(join(tmpdir(), "openbot-discovery-"));
+  const root = mkdtempSync(join(tmpdir(), "lucidbot-discovery-"));
   process.once("exit", () => removeFolder(root));
   privateRoot = root;
   return root;

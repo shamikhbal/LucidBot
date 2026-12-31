@@ -457,12 +457,12 @@ function desktopSurroundings(change: Partial<UnattendedInstallSurroundings> = {}
   desktopCount += 1;
   const folder = join(DESKTOP, String(desktopCount));
   const applications = join(folder, "Applications");
-  mkdirSync(join(applications, "OpenBot.app"), { recursive: true });
+  mkdirSync(join(applications, "LucidBot.app"), { recursive: true });
   return {
     recordPath: join(folder, "record.json"),
     platform: "darwin",
-    executablePath: join(applications, "OpenBot.app/Contents/MacOS/LucidBot"),
-    appBundlePath: join(applications, "OpenBot.app"),
+    executablePath: join(applications, "LucidBot.app/Contents/MacOS/LucidBot"),
+    appBundlePath: join(applications, "LucidBot.app"),
     appImagePath: undefined,
     windowsProgramsPath: undefined,
     dataPath: folder,
@@ -751,18 +751,18 @@ for (const reason of releaseRefusals) {
 const readOnly = desktopSurroundings();
 const readOnlyFolder = join(readOnly.dataPath, "Applications");
 const programs = join(DESKTOP, "Programs");
-mkdirSync(join(programs, "openbot"), { recursive: true });
+mkdirSync(join(programs, "lucidbot"), { recursive: true });
 const places: Record<string, [expected: AutomaticUpdateRefusal, surroundings: DesktopSurroundings]> = {
   macFolderNeedsPassword: ["needs_permission", readOnly],
   macTranslocated: [
     "install_location",
-    desktopSurroundings({ appBundlePath: "/private/var/folders/x/AppTranslocation/1/d/OpenBot.app" }),
+    desktopSurroundings({ appBundlePath: "/private/var/folders/x/AppTranslocation/1/d/LucidBot.app" }),
   ],
   windowsForAllUsers: [
     "install_location",
     desktopSurroundings({
       platform: "win32",
-      executablePath: join(DESKTOP, "Program Files/openbot/OpenBot.exe"),
+      executablePath: join(DESKTOP, "Program Files/lucidbot/LucidBot.exe"),
       windowsProgramsPath: programs,
     }),
   ],
@@ -790,7 +790,7 @@ try {
 const windowsUser = desktopApp(
   desktopSurroundings({
     platform: "win32",
-    executablePath: join(programs, "openbot/OpenBot.exe"),
+    executablePath: join(programs, "lucidbot/LucidBot.exe"),
     windowsProgramsPath: programs,
   }),
 );

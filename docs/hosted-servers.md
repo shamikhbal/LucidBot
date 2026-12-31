@@ -1170,7 +1170,7 @@ still holds.
 
 Agent processes (`AgentProcesses` in `src/main/server-memory.ts`):
 
-- Each provider process gets `OPENBOT_AGENT_PROCESS=1`, so every program that an agent starts has
+- Each provider process gets `LUCIDBOT_AGENT_PROCESS=1`, so every program that an agent starts has
   it too. A job that an agent detaches (`nohup`, `&`, a routine wake-up job), and the workers of a
   build whose parent the OOM killer stopped, leave main's tree: the kernel gives them to PID 1. The
   variable still finds them. Xvfb, D-Bus and the keyring start before main and do not have it.
