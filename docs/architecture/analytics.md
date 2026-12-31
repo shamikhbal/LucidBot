@@ -10,10 +10,9 @@ functions, so that merges from upstream stay small. Do not add a client that sen
 The website keeps typed functions that do nothing in `apps/auth-api/src/lib/analytics.ts`, for the same
 reason. The account service has no analytics client and no sales ledger.
 
-`rememberLandingFirstTouch` saves the first visit in `localStorage` (`@openbot/contracts/first-touch`
-owns the shape, the parser and the 90-day age). The web client sends it with `email/verify`.
-`AccountAttribution` (`src/server/account-attribution.ts`) checks it again and keeps the first value
-for each account in D1 `account_attribution`. It stays on your account server.
+The website does not save where a visitor came from. `AccountAttribution`
+(`src/server/account-attribution.ts`) still accepts a first visit that an older web client saved, and
+keeps it in D1 `account_attribution`. It stays on your account server.
 
 ## Resource sampling
 
