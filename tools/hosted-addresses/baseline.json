@@ -1258,9 +1258,6 @@
     "openbot-hub": 2
   },
   "src/backend/mcp-oauth-provider.ts": {
-    "openbot.run": 3
-  },
-  "src/backend/mcp-oauth-proxy.ts": {
     "openbot.run": 1
   },
   "src/main/account-service-access.ts": {
