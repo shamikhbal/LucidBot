@@ -1,36 +1,9 @@
 # Analytics
 
-## Mobile product analytics
-
-`apps/mobile/src/features/analytics` owns the React Native OpenPanel client, typed event allowlists,
-account-scoped operations, the local SecureStore preference, and foreground/connection events.
-Before session creation, it buffers at most 100 sanitized events in memory for 30 minutes from the
-first buffered event. The next account claims this buffer; identify precedes ordered delivery with
-original timestamps. Reconnects do not replay it. Expiry, opt-out, and process exit discard it.
-Account changes invalidate prior operation scopes; the anonymous-to-account transition retains the
-pairing scope so its completion can be recorded. Mobile uses a write-only client in the existing
-Openbot OpenPanel project shared with desktop and the website.
-Workspace command wrappers record outcomes once at the mobile caller; conversation availability is measured in
-the visible chat view, including cached reads, not from background broadcasts. The host remains the only source of turn lifecycle
-events. No Team API or database schema changes are required.
-
-Only native production builds with mobile write credentials initialize the client, after the
-preference is loaded. UI actions never await analytics transport. Account/consent generations
-reject late results; ordered identity changes preserve attribution of already accepted events.
-A final SDK filter replaces properties to remove SDK-added Android referrers and route paths.
-The SDK's optional persistent queue and screen tracking are not enabled. Configuration, event
-semantics and native verification steps are in [the mobile README](../../apps/mobile/README.md#openpanel-product-analytics).
-
-## Chrome extension analytics
-
-`apps/browser-extension/src/analytics.ts` owns the extension's events, their allowlists and the
-link preference. The side panel and the background service worker call it; the offscreen page does
-not, because it has no `chrome.storage`. Each event posts straight to the OpenPanel `/track` route
-with the public client ID, with no SDK and no queue, so a send never blocks a UI action and a failed
-send is dropped. The build sets `VITE_OPENBOT_ANALYTICS_URL`: OpenPanel for a production build
-against `https://api.openbot.run`, the loopback `OPENBOT_ANALYTICS_CAPTURE_URL` when that is set,
-and empty (no sends) otherwise. `scripts/browser-extension-e2e.ts` builds with a capture server and
-checks the event names, the surface, the opt-out and that no user content is sent.
+The desktop app, the local host, the web app, the mobile app and the browser extension send no
+analytics. Their call sites use typed functions that do nothing: `src/renderer/src/analytics.ts`,
+`apps/mobile/src/features/analytics` and `apps/browser-extension/src/analytics.ts`. Keep these
+functions, so that merges from upstream stay small. Do not add a client that sends.
 
 ## Website analytics
 
@@ -107,9 +80,6 @@ clean exit are written to the trace as `crash` spans at once, and counted at the
 utility process with the reason `killed` is neither: OpenBot stops these processes itself. An exit in
 the last minute before a quit is not counted: a stop signal can end the child processes before the
 main process starts its teardown. The trace still has it, after the `exit` span of that quit.
-When the process of an app window goes, `HostAnalytics.handleWindowGone` also sends `system_window_gone`
-10 seconds later, one time per start, when OpenBot does not quit in these seconds: the daily resource event comes too late for the
-[release health check](../RELEASING.md#release-health-after-publishing).
 
 `index.ts` writes one `exit` span and one line in `logs/main/main.log` when OpenBot starts to quit.
 The name is the first reason: `main_window_closed` (Windows and Linux, where closing the main
@@ -134,8 +104,7 @@ the next start, `RunMarker.start` reads the file before it writes the new one. A
 `quitting` or `quit_timeout` file is an unclean exit, except a quit for `update` or `session_end`
 and a run that saw the `powerMonitor` `shutdown` event. It counts the `.dmp` files in
 `crashDumps` with a time after that run's last sign of life, by name and time only, and compares
-that time with the boot time. `HostAnalytics` sends the result once as `system_unclean_exit` and
-keeps it in memory only. `bun run dev:stop` sends SIGKILL
+that time with the boot time. The main log gets one line about it. `bun run dev:stop` sends SIGKILL
 to the process group after 3 s, so a dev stop can count as `quitting`.
 
 `start-attempts.ts` keeps `openbot-start-attempts-v1.json` beside the run marker. It counts the
@@ -163,13 +132,11 @@ logs the loop and starts as before. `scripts/start-recovery-e2e.ts` forces crash
 The pure part (`resource-summary.ts`) keeps each day as sparse histograms with two significant digits,
 peaks and counters, so p95 stays exact enough without a sample list. The summary file holds the
 current day and the last closed day; it is written at most every 15 minutes, at a day change and at
-shutdown, and a damaged file starts a new day. `HostAnalytics.checkResources()` sends the closed day
-as `system_resources` and marks it handled in the file before the send, so a crash cannot send it
-twice. The file keeps the handled day for the diagnostics export until a newer day replaces it.
-Nothing leaves the process with a PID, a command or a path: the summary keys are group names,
-provider ids and reason words, and the analytics allowlist checks each value again. The day also
+shutdown, and a damaged file starts a new day. The file keeps
+the closed day for the diagnostics export until a newer day replaces it. The summary keys are group
+names, provider ids and reason words: no PID, command or path. The day also
 keeps the phase of the longest main-loop delay (`mainLoopPeak`, optional so older files still
-decode; the phase is any string in the file and the event drops a value outside its enum), and
+decode), and
 child exits by process type. A minute with a delay of 1 s or more writes a `stall` span to the
 trace.
 
@@ -188,22 +155,14 @@ sum would be too low. The renderer needs no channel or preload change.
 App windows (`src/renderer/src/renderer-timing.ts`) count long tasks and input delays with
 `PerformanceObserver` and send the counts at most once a minute over `app:report-renderer-timing`.
 The main handler decodes bounded counts only; `ResourceMonitor` buffers them and adds them to the day
-at the next sample. The same channel carries the main window's `workspaceReady` flag:
-`StartupTiming` (`src/main/startup-timing.ts`) reads the time on the main clock and sends one
-`system_startup` per main process from the `openbot:*` startup marks. It keeps the last start in
-`startup-history.json` to tell a cold start from a warm one. The time before Electron is ready has its
-own parts: `before_main_ms` (process creation to the main clock), `main_entry_ms` (`start.ts` runs),
-`main_loaded_ms` (`index.ts` and its imports are read and compiled), `system_certificates_ms` and
-`main_setup_ms`. Electron is ready only after the main module ended, so a static import in the main
+at the next sample. Electron is ready only after the main module ended, so a static import in the main
 process delays every start. Load a library that only one action needs with `import()`, as `AgentMeet`
 does with `meet-avatar.ts`. Turn timing comes from the drain
 scheduler and `TurnLifecycle`, which keep the queue pick, the provider start and the first output of
-each turn until `HostAnalytics` takes them at `turn-completed`.
+each turn until the turn ends.
 
 `RemoteConnectTrace` (`src/main/remote-connect-trace.ts`) times each connection to a remote host for
-the trace file and gives `HostAnalytics` one summary, sent as `system_remote_connect`: when an attempt
-makes its first request, and for the first failed attempt after a connection or a cancel. Later
-failures are counted in the next connection. An attempt is keyed by the id that `begin` returns, so
+the trace file. An attempt is keyed by the id that `begin` returns, so
 an old attempt that ends late does not change a newer one. The host id stays in memory and is never
 sent. The Signal home is the `signal` claim of the ticket (`signalHomeOf`), `entry` when there is
 no claim; the Signal address and the ticket are not sent. `RemoteServerManager` adds the time since its hosted start request. The account service times

@@ -814,7 +814,6 @@ try {
         chatWindowTarget: () => null,
         getAgentService: () => null,
         getHostService: () => null,
-        getHostAnalytics: () => null,
         getRemoteServerManager: () => manager,
         showMainWindow: () => undefined,
         getTranslate: () => translateFor("en"),

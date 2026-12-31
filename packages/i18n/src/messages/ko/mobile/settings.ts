@@ -312,10 +312,6 @@ export const messages = {
   "mobile.settings.notificationRules.saveFailedBody": "서버 연결을 확인하고 다시 시도해 주세요.",
   "mobile.settings.notificationRules.unsupported": "이 알림 설정을 쓰려면 이 서버의 OpenBot을 업데이트하세요.",
   "mobile.settings.privacy.title": "개인정보 보호 및 보안",
-  "mobile.settings.privacy.footer":
-    "이 휴대전화의 기능 사용 현황과 연결 결과는 항상 OpenBot 분석 서비스로 전송돼요. 켜짐: 계정 ID 및 이메일과 함께. 꺼짐: 임의의 설치 ID만 함께. 메시지 내용과 파일은 전송하지 않아요.",
-  "mobile.settings.privacy.analytics": "분석 데이터를 내 계정에 연결",
-  "mobile.settings.privacy.retry": "개인정보 설정 다시 저장",
   "mobile.settings.conversations.title": "대화",
   "mobile.settings.conversations.hiddenChats": "숨긴 채팅",
   "mobile.settings.conversations.largeFiles": "큰 파일 자동 다운로드",

@@ -447,7 +447,6 @@ Start one instance in this worktree before you run that check. These checks use 
 | `bun scripts/screen-assistant-e2e.ts` | The controller and driver client with a local test receiver |
 | `bun scripts/screen-assistant-upgrades-e2e.ts` | Model selection, the single-app lock, display changes and editor input |
 | `bun scripts/screen-assistant-voice-e2e.ts --allow-mutations` | First use and the voice controls with generated sound and a test transcriber |
-| `bun scripts/glide-analytics-e2e.ts` | Glide event fields and removal of private data with a test OpenPanel client |
 
 The [Glide Team API routes](architecture/computer-use.md#joined-servers) have separate checks
 in `scripts/team-api-routes-e2e.ts`.

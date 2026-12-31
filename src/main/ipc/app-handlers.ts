@@ -3,7 +3,6 @@ import { bugReportFormUrl } from "@openbot/contracts/feedback";
 import { HOSTED_SERVER_CONTACT_URL } from "@openbot/contracts/hosted-servers";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import {
-  type AnalyticsPreference,
   type AppInfo,
   type AppSetupState,
   type AppVariant,
@@ -17,7 +16,6 @@ import {
 } from "@openbot/contracts/ipc";
 import type { AppTranslate } from "@openbot/i18n";
 import { appLanguageOption } from "@openbot/i18n/languages";
-import { analyticsOnByDefault } from "@openbot/telemetry";
 import { Effect } from "effect";
 import { app, type BrowserWindow, type OpenDialogOptions, systemPreferences, type WebContents } from "electron";
 import { version as developmentVersion } from "../../../package.json";
@@ -26,7 +24,6 @@ import type { BrowserHost } from "../../backend/browser-host";
 import type { MailboxStore } from "../../backend/mailbox-store";
 import type { AgentDefaultsPreferenceStore } from "../agent-defaults-preference-store";
 import type { AgentMemoryLimitSetting } from "../agent-memory-limit-preference-store";
-import type { AnalyticsPreferenceService } from "../analytics-preference-service";
 import type { AppBehaviorService } from "../app-behavior-service";
 import type { AppearanceService } from "../appearance-service";
 import type { ApprovalAutomation } from "../approval-automation-store";
@@ -50,10 +47,8 @@ import type { RemoteSessionReusePreferenceStore } from "../remote-session-reuse-
 import { analyzeSetupHistory, setupHistoryPrompts } from "../setup-history";
 import { readSetupState, writeSetupState } from "../setup-store";
 import { systemHourCycle } from "../system-hour-cycle";
-import type { TelemetrySwitch } from "../telemetry-preference";
 import type { UpdateService } from "../update-service";
 import {
-  parseAnalyticsPreference,
   parseAppAppearancePreference,
   parseAppBehaviorPreferenceChange,
   parseAppInterfaceSizePreference,
@@ -69,7 +64,6 @@ import {
   parseRendererTimingReport,
   parseSetup,
   parseSetupHistoryProvider,
-  parseTelemetryPreference,
 } from "./app-inputs";
 import { stringPayload } from "./validation";
 
@@ -119,7 +113,6 @@ import { DOWNLOAD_URL } from "../download-url";
 import { drawsWithoutGpu } from "../gpu-compositing";
 import { openHttpLink } from "../message-link-relay";
 import type { ResourceMonitor } from "../resource-monitor";
-import type { StartupTiming } from "../startup-timing";
 import type { TraceFile } from "../trace-file";
 import {
   authorizedHandler,
@@ -135,7 +128,6 @@ export interface AppIpcDependencies {
   browser: BrowserHost;
   updater: UpdateService;
   setupFile: string;
-  analyticsPreferences: AnalyticsPreferenceService;
   approvalAutomation: ApprovalAutomation;
   busyMessageMode: BusyMessageModePreferenceStore;
   agentDefaults: AgentDefaultsPreferenceStore;
@@ -154,8 +146,6 @@ export interface AppIpcDependencies {
   interfaceSize: InterfaceSizeService;
   initializeAgent: () => Promise<void>;
   appVariant: AppVariant;
-  analyticsCaptureUrl: string | null;
-  telemetry: TelemetrySwitch;
   dynamicIslandAvailable: boolean;
   getMainWindow: () => BrowserWindow | null;
   isMainWindow: (sender: WebContents) => boolean;
@@ -165,7 +155,6 @@ export interface AppIpcDependencies {
   chatWindowTargets: () => ChatWindowTarget[];
   trace: TraceFile;
   resources: ResourceMonitor;
-  startup: StartupTiming | null;
 }
 
 export function appIpcHandlers({
@@ -174,7 +163,6 @@ export function appIpcHandlers({
   browser,
   updater,
   setupFile,
-  analyticsPreferences,
   approvalAutomation,
   busyMessageMode,
   agentDefaults,
@@ -193,8 +181,6 @@ export function appIpcHandlers({
   interfaceSize,
   initializeAgent,
   appVariant,
-  analyticsCaptureUrl,
-  telemetry,
   dynamicIslandAvailable,
   getMainWindow,
   isMainWindow,
@@ -204,7 +190,6 @@ export function appIpcHandlers({
   chatWindowTargets,
   trace,
   resources,
-  startup,
 }: AppIpcDependencies): Pick<IpcGroupHandlers, "app" | "maintenance"> {
   return {
     app: {
@@ -217,15 +202,11 @@ export function appIpcHandlers({
         const softwareRendering = drawsWithoutGpu();
         const hourCycle = systemHourCycle();
         const aboveAppsSupport = aboveAppsScreenSupport();
-        const { off: telemetryOff, installId: analyticsInstallId } = telemetry.state();
         return {
           name: app.getName(),
           version,
           platform,
           variant: appVariant,
-          ...(analyticsCaptureUrl ? { analyticsCaptureUrl } : {}),
-          ...(analyticsInstallId ? { analyticsInstallId } : {}),
-          ...(telemetryOff ? { telemetryOff } : {}),
           ...(softwareRendering ? { softwareRendering } : {}),
           ...(service.meetEnabled ? { meetEnabled: true } : {}),
           ...(hourCycle ? { hourCycle } : {}),
@@ -257,27 +238,8 @@ export function appIpcHandlers({
             ),
           ),
       ),
-      getAnalyticsPreference: handler(() =>
-        runCauseEffect(
-          readSetupState(setupFile).pipe(Effect.flatMap((setup) => analyticsPreferences.read(setup.completed))),
-        ),
-      ),
-      getAnalyticsDefault: handler(
-        (): AnalyticsPreference => ({
-          enabled:
-            analyticsPreferences.accountAnswer() ??
-            analyticsOnByDefault(app.getLocaleCountryCode(), Intl.DateTimeFormat().resolvedOptions().timeZone),
-        }),
-      ),
-      setAnalyticsPreference: payloadHandler(parseAnalyticsPreference, (parsed) =>
-        runCauseEffect(analyticsPreferences.set(parsed.enabled, parsed.chosen === true)),
-      ),
-      setTelemetryPreference: payloadHandler(parseTelemetryPreference, (parsed) =>
-        runCauseEffect(telemetry.set(parsed.off)),
-      ),
-      reportRendererTiming: eventPayloadHandler(parseRendererTimingReport, (event, report) => {
-        if (report.workspaceReady && isMainWindow(event.sender)) startup?.workspaceReady();
-        resources.observeRendererTiming(report, { contents: event.sender, mainWindow: isMainWindow(event.sender) });
+      reportRendererTiming: eventPayloadHandler(parseRendererTimingReport, (_event, report) => {
+        resources.observeRendererTiming(report);
       }),
       getApprovalAutomation: handler(() => approvalAutomation.current()),
       getBusyMessageModePreference: handler(() => busyMessageMode.get()),
@@ -326,8 +288,6 @@ export function appIpcHandlers({
         runCauseEffect(interfaceSize.set(parsed)),
       ),
       saveSetup: payloadHandler(parseSetup, async (input): Promise<AppSetupState> => {
-        const before = await runCauseEffect(readSetupState(setupFile));
-        await runCauseEffect(analyticsPreferences.saveDefault(before.completed));
         const state = await runCauseEffect(writeSetupState(setupFile, input));
         await runCauseEffect(
           service.setPreferredProvider(input.preferredProvider, input.preferredModel, input.preferredReasoningEffort),

@@ -129,7 +129,6 @@ export class MobileConnectionAnalytics {
     return (result: "succeeded" | "failed", stage: RemoteConnectionStage, reference: string | null = null) => {
       if (this.steps === steps) this.steps = null;
       if (result === "succeeded") {
-        this.analytics.retryReports();
         this.connected = true;
         this.everConnected = true;
       }

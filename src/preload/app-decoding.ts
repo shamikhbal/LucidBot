@@ -26,7 +26,6 @@ import {
   type AgentDefaults,
   type AgentMemoryLimitPreference,
   type AgentPictureRequest,
-  type AnalyticsPreference,
   type AppAppearancePreference,
   type AppBehaviorPreference,
   type AppFontFamily,
@@ -138,7 +137,6 @@ import {
   type SpeechDefaults,
   type SpeechModelStatus,
   type SpeechSettings,
-  type TelemetryPreference,
   UPDATE_PHASES,
   type UpdatePreference,
   type UpdateStatus,
@@ -192,25 +190,10 @@ import { preferredEffort } from "./agent-decoding";
 
 export function decodeAppInfo(value: unknown): AppInfo {
   const info = decodeRecord(value, "app info");
-  const {
-    platform,
-    variant,
-    analyticsCaptureUrl,
-    analyticsInstallId,
-    telemetryOff,
-    softwareRendering,
-    meetEnabled,
-    hourCycle,
-    aboveAppsSupport,
-    dynamicIslandUnavailable,
-  } = info;
+  const { platform, variant, softwareRendering, meetEnabled, hourCycle, aboveAppsSupport, dynamicIslandUnavailable } =
+    info;
   if (!isOneOf(["darwin", "win32", "linux"] as const, platform)) throw new Error("Invalid platform.");
   if (!isOneOf(["production", "dev", "preview"] as const, variant)) throw new Error("Invalid variant.");
-  if (analyticsCaptureUrl !== undefined && !isString(analyticsCaptureUrl))
-    throw new Error("Invalid analytics capture URL.");
-  if (analyticsInstallId !== undefined && !isString(analyticsInstallId))
-    throw new Error("Invalid analytics install ID.");
-  if (telemetryOff !== undefined && telemetryOff !== true) throw new Error("Invalid telemetry switch.");
   if (meetEnabled !== undefined && !isBoolean(meetEnabled)) throw new Error("Invalid Meet availability.");
   if (softwareRendering !== undefined && !isBoolean(softwareRendering))
     throw new Error("Invalid software rendering flag.");
@@ -227,9 +210,6 @@ export function decodeAppInfo(value: unknown): AppInfo {
     version: requiredString(info, "version"),
     platform,
     variant,
-    ...(analyticsCaptureUrl === undefined ? {} : { analyticsCaptureUrl }),
-    ...(analyticsInstallId === undefined ? {} : { analyticsInstallId }),
-    ...(telemetryOff === undefined ? {} : { telemetryOff }),
     ...(meetEnabled === undefined ? {} : { meetEnabled }),
     ...(softwareRendering === undefined ? {} : { softwareRendering }),
     ...(hourCycle === undefined ? {} : { hourCycle }),
@@ -309,14 +289,6 @@ export function decodeSetupAgents(value: unknown): SetupAgentSuggestions | null 
   if (new Set(agents.map((agent) => agent.name.toLowerCase())).size !== agents.length)
     throw new Error("Duplicate setup agent.");
   return { requests, agents };
-}
-
-export function decodeAnalyticsPreference(value: unknown): AnalyticsPreference {
-  return { enabled: requiredBoolean(decodeRecord(value, "analytics preference"), "enabled") };
-}
-
-export function decodeTelemetryPreference(value: unknown): TelemetryPreference {
-  return { off: requiredBoolean(decodeRecord(value, "telemetry preference"), "off") };
 }
 
 export const decodeApprovalAutomationPreference: (value: unknown) => ApprovalAutomationPreference = guardedDecoder(

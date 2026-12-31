@@ -15,7 +15,6 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import { ReducedMotionConfig, ReduceMotion } from "react-native-reanimated";
 import { useCSSVariable, useUniwind, withUniwind } from "uniwind";
 
-import { MobileAnalyticsLifecycle } from "@/features/analytics/lifecycle";
 import { markStartup } from "@/features/analytics/startup-timing";
 import { AppLockOverlay, useAppLockShown } from "@/features/app-lock/components/app-lock-overlay";
 import { installAppLock } from "@/features/app-lock/model/app-lock";
@@ -326,7 +325,6 @@ export default function RootLayout() {
               <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
               <BloubStageProvider>
                 <MobileSessionProvider>
-                  <MobileAnalyticsLifecycle />
                   {__DEV__ ? <DevelopmentConnectLinkHandler /> : null}
                   <AppLoadingOverlayProvider>
                     <RootNavigator />

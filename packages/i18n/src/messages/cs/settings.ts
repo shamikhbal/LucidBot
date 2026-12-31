@@ -317,7 +317,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Rychlé připojení k serverům",
   "settings.keepRemoteSessions.description":
     "Udržovat připojení k připojeným serverům mezi spuštěními. OpenBot se spustí zhruba o sekundu rychleji. Při ukončení OpenBot služba OpenBot připojení neuzavře.",
-  "settings.permissions.title": "Oprávnění",
   "settings.notifications.whatYouHear": "O čem dostáváte upozornění",
   "settings.notifications.allDevices": "Všechna moje zařízení",
   "settings.notificationMatrix.muteOptions": "Možnosti ztlumení pro {name}",
@@ -509,20 +508,8 @@ export const messages = {
   "settings.agentDock.agents.title": "Agenti na panelu",
   "settings.agentDock.agents.description": "Agenti serveru {server}. Každý server má vlastní panel.",
   "settings.agentDock.agents.empty": "Tento server zatím nemá žádné agenty.",
-  "settings.analytics.title": "Propojit analytiku s mým účtem",
-  "settings.analytics.description":
-    "Zapnuto: metadata o využití a spolehlivosti se posílají do vlastní analytiky OpenBot s ID vašeho účtu a e-mailem, spolu s weby, které vy a vaši agenti navštěvujete, využitím nástrojů a denním souhrnem nastavení. Vypnuto: posílají se jen základní údaje o využití, jako jsou tahy a počty tokenů, s náhodným ID instalace. Chaty, soubory a prompty se nikdy neodesílají.",
-  "settings.analytics.webDescription":
-    "Zapnuto: metadata o využití a spolehlivosti se posílají do vlastní analytiky OpenBot s ID vašeho účtu a e-mailem. Vypnuto: stejná metadata se posílají jen s náhodným ID instalace. Chaty, soubory a prompty se nikdy neodesílají. Toto nastavení platí pro tento prohlížeč.",
-  "settings.telemetryOff.title": "Vypnout veškerou telemetrii",
-  "settings.telemetryOff.description":
-    "Z této aplikace ani ze serveru na tomto počítači se nebudou odesílat žádná data o využití ani hlášení o chybách. OpenBot smaže náhodné ID instalace.",
-  "settings.telemetryOff.confirmTitle": "Vypnout veškerou telemetrii?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot zastaví veškerá data o využití a hlášení o chybách z této aplikace a ze serveru na tomto počítači. Když něco selže, neuvidíme to, takže chybu opravíme pomaleji.",
-  "settings.telemetryOff.confirm": "Vypnout",
   "settings.tab.general.title": "Obecné",
-  "settings.tab.general.description": "Vyberte, jak fungují chaty a co OpenBot sdílí.",
+  "settings.tab.general.chatsDescription": "Vyberte, jak fungují chaty.",
   "settings.tab.notifications.title": "Oznámení",
   "settings.tab.notifications.description": "Vyberte, jak vás OpenBot upozorňuje.",
   "settings.tab.voice.title": "Hlas",

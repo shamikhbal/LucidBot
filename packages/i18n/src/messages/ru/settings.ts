@@ -315,7 +315,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Ускоренное подключение к серверам",
   "settings.keepRemoteSessions.description":
     "Сохранять подключение к серверам, к которым вы присоединились, между запусками. OpenBot запускается примерно на секунду быстрее. Когда вы закрываете OpenBot, служба OpenBot не разрывает подключение.",
-  "settings.permissions.title": "Разрешения",
   "settings.notifications.whatYouHear": "О чём вы получаете уведомления",
   "settings.notifications.allDevices": "Все мои устройства",
   "settings.notificationMatrix.muteOptions": "Отключение уведомлений для {name}",
@@ -508,20 +507,8 @@ export const messages = {
   "settings.agentDock.agents.title": "Агенты в доке",
   "settings.agentDock.agents.description": "Агенты сервера {server}. У каждого сервера свой док.",
   "settings.agentDock.agents.empty": "На этом сервере пока нет агентов.",
-  "settings.analytics.title": "Связывать аналитику с моим аккаунтом",
-  "settings.analytics.description":
-    "Включено: метаданные об использовании и надёжности уходят в собственную аналитику OpenBot вместе с ID и адресом электронной почты вашего аккаунта, сайтами, которые посещаете вы и ваши агенты, использованием инструментов и ежедневной сводкой вашей настройки. Выключено: уходят только базовые данные об использовании, например число ходов и токенов, со случайным ID установки. Чаты, файлы и запросы никогда не отправляются.",
-  "settings.analytics.webDescription":
-    "Включено: метаданные об использовании и надёжности уходят в собственную аналитику OpenBot вместе с ID и адресом электронной почты вашего аккаунта. Выключено: те же метаданные уходят только со случайным ID установки. Чаты, файлы и запросы никогда не отправляются. Этот параметр действует для этого браузера.",
-  "settings.telemetryOff.title": "Отключить всю телеметрию",
-  "settings.telemetryOff.description":
-    "Это приложение и сервер на этом компьютере не отправляют данные об использовании и отчёты об ошибках. OpenBot удаляет случайный ID установки.",
-  "settings.telemetryOff.confirmTitle": "Отключить всю телеметрию?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot перестанет отправлять данные об использовании и отчёты об ошибках из этого приложения и с сервера на этом компьютере. Если что-то сломается, мы этого не увидим и исправим медленнее.",
-  "settings.telemetryOff.confirm": "Отключить",
   "settings.tab.general.title": "Общие",
-  "settings.tab.general.description": "Как работают чаты и чем делится OpenBot.",
+  "settings.tab.general.chatsDescription": "Как работают чаты.",
   "settings.tab.notifications.title": "Уведомления",
   "settings.tab.notifications.description": "Выберите, как OpenBot сообщает вам о событиях.",
   "settings.tab.voice.title": "Голос",

@@ -73,7 +73,6 @@ import { requestNotificationPermission, showRetainedNotification } from "./deskt
 import {
   developmentUserDataName,
   developmentWorktreeColor,
-  readAnalyticsCaptureUrl,
   readDevelopmentInstanceId,
   readDevelopmentProfile,
   readDevelopmentRemoteDebuggingPort,
@@ -329,7 +328,6 @@ const inviteLinkOptions = {
 const developmentRemoteDebuggingPort = !app.isPackaged
   ? readDevelopmentRemoteDebuggingPort(process.env.OPENBOT_DEV_REMOTE_DEBUGGING_PORT)
   : null;
-const analyticsCaptureUrl = !app.isPackaged ? readAnalyticsCaptureUrl(process.env.OPENBOT_ANALYTICS_CAPTURE_URL) : null;
 const disabledChromiumFeatures = [
   "FedCm",
   "WebRtcAllowInputVolumeAdjustment",
@@ -557,7 +555,6 @@ protocol.registerSchemesAsPrivileged([
 let services: ApplicationServices | null = null;
 let activeRemotePrincipalId: string | null = null;
 let centralAuthGeneration = 0;
-let activeAnalyticsPrincipalId: string | null = null;
 let previousCentralAuthStatus: CentralAuthState["status"] | null = null;
 const remoteAccountGate = Semaphore.makeUnsafe(1);
 let waitingPhoneHost: WaitingPhoneHost | null = null;
@@ -662,7 +659,6 @@ const {
   chatWindowTarget: (window) => windows.chatWindowTarget(window),
   getAgentService: () => services?.service ?? null,
   getHostService: () => services?.host ?? null,
-  getHostAnalytics: () => services?.analytics ?? null,
   getRemoteServerManager: () => services?.remoteServers ?? null,
   showMainWindow,
   getTranslate: () => services?.language.translate ?? translateFor("en"),
@@ -926,8 +922,6 @@ async function registerIpcHandlers(
     browserView,
     updater,
     setupFile,
-    analyticsPreferences,
-    telemetry,
     updatePreferenceFile,
     autoInstallByDefault,
     unsavedWork,
@@ -1049,13 +1043,11 @@ async function registerIpcHandlers(
     machineAlerts,
     trace,
     resourceMonitor,
-    startup,
     workflows,
     workflowGitHub,
     crm,
     email,
     routineResults,
-    analytics,
   }: ApplicationServices,
   ipcHandlersModule?: Promise<typeof import("./ipc/all-ipc-handlers")> | null,
 ): Promise<void> {
@@ -1162,7 +1154,6 @@ async function registerIpcHandlers(
       browser,
       updater,
       setupFile,
-      analyticsPreferences,
       approvalAutomation,
       busyMessageMode,
       agentDefaults,
@@ -1181,8 +1172,6 @@ async function registerIpcHandlers(
       interfaceSize,
       initializeAgent: () => runCauseEffect(agentInitialization.start()),
       appVariant,
-      analyticsCaptureUrl,
-      telemetry,
       dynamicIslandAvailable: dynamicIsland.available,
       getMainWindow: getDialogParent,
       isMainWindow: (sender) => {
@@ -1195,7 +1184,6 @@ async function registerIpcHandlers(
       chatWindowTargets: windows.chatWindowTargets,
       trace,
       resources: resourceMonitor,
-      startup,
     }),
     ...gameStudioIpcHandlers({
       service,
@@ -1246,7 +1234,6 @@ async function registerIpcHandlers(
         process.platform === "darwin" && systemPreferences.getMediaAccessStatus("screen") === "granted",
       openExternal: (url) => shell.openExternal(url),
       permissionHelp: computerUsePermissionHelp,
-      onPermissionReset: (report) => analytics.handlePermissionReset(report),
     }),
     ...macAutomationIpcHandlers({ platform: process.platform }),
     ...backgroundProcessIpcHandlers({
@@ -1711,14 +1698,6 @@ function forwardCentralAuth(state: CentralAuthState): void {
     previousCentralAuthStatus === "error" ||
     previousCentralAuthStatus === "signed_in";
   previousCentralAuthStatus = state.status;
-  if (state.status === "signed_in") {
-    if (activeAnalyticsPrincipalId && activeAnalyticsPrincipalId !== state.user.id) services?.analytics.clear();
-    activeAnalyticsPrincipalId = state.user.id;
-    services?.analyticsPreferences.followAccount(state.user);
-  } else if (state.status === "signed_out") {
-    if (activeAnalyticsPrincipalId) services?.analytics.clear();
-    activeAnalyticsPrincipalId = null;
-  }
   services?.host.unbindChangedAccount(state.status === "signed_in" ? state.user : null);
   sendCentralAuth(state);
   services?.remoteServers?.openSignedInAccount();
@@ -1765,7 +1744,6 @@ function forwardCentralAuth(state: CentralAuthState): void {
             host.unbindChangedAccount(null);
             return;
           }
-          services?.analytics.flushPending();
         }
         if (services?.remoteServers)
           yield* services.remoteServers
@@ -2065,7 +2043,6 @@ if (!hasSingleInstanceLock) {
         windows,
         appIconPath,
         appVariant,
-        analyticsCaptureUrl,
         developmentRemoteRole,
         developmentTestClientEnabled,
         hostedServer,
@@ -2074,7 +2051,6 @@ if (!hasSingleInstanceLock) {
         localServerChild,
         localServerControl,
         systemTimezone,
-        previousUncleanExit,
         dataFolderOpened: (path) => {
           openedDataFolder = path;
         },
@@ -2140,7 +2116,6 @@ if (!hasSingleInstanceLock) {
         teardown.push(0, "app archive watch", watchAppArchive(process.resourcesPath, built.language.translate));
       }
       const appliedAccount = built.appliedAccount;
-      activeAnalyticsPrincipalId = centralAuthPrincipalId(appliedAccount);
       activeRemotePrincipalId = centralAuthPrincipalId(appliedAccount);
       const currentAccount = built.centralAuth.getState();
       if (currentAccount.status === "signed_out" && built.remoteServers)
@@ -2150,8 +2125,6 @@ if (!hasSingleInstanceLock) {
         centralAuthPrincipalId(currentAccount) !== centralAuthPrincipalId(appliedAccount)
       ) {
         forwardCentralAuth(currentAccount);
-      } else if (currentAccount.status === "signed_in") {
-        built.analyticsPreferences.followAccount(currentAccount.user);
       }
       const {
         service,
@@ -2181,9 +2154,7 @@ if (!hasSingleInstanceLock) {
       let webhookAgentIds = new Set(service.listAgents().map((agent) => agent.id));
       const onAgentEvent = (event: AgentEvent): void => {
         trace.observeAgentEvent(event);
-        if (runsAsServer) {
-          built.analytics.handleAgentEvent(event);
-        } else {
+        if (!runsAsServer) {
           forwardAgentEvent(
             "local",
             event.type === "agent-tasks-changed"
@@ -2217,10 +2188,7 @@ if (!hasSingleInstanceLock) {
       service.on("event", onAgentEvent);
       const stopFollowUps = service.followUps.subscribe((memberId, event, posts) => {
         if (memberId !== host.channelActor().id) return;
-        if (runsAsServer) {
-          built.analytics.handleAgentEvent(event);
-          return;
-        }
+        if (runsAsServer) return;
         forwardAgentEvent(LOCAL_SERVER_ID, event);
         for (const post of posts)
           notifyAgentMessage(
@@ -2241,11 +2209,7 @@ if (!hasSingleInstanceLock) {
         store: built.requestReminderStore,
         remindPhones: (reminder) => host.remindPhones(reminder),
         remindComputer: (reminder) => void notifyRequestReminder(reminder).catch(() => undefined),
-        requestAnswered: (requestId) => built.analytics.handleRequestAnswered(requestId),
         logger,
-      });
-      const stopProactivity = service.followUps.observe((memberId, activity) => {
-        if (memberId === host.channelActor().id) built.analytics.handleProactivity(activity);
       });
       let webhookPrincipalId = built.webhookPrincipal();
       built.eventsRuntime.setAccountPrincipal(webhookPrincipalId);
@@ -2272,7 +2236,6 @@ if (!hasSingleInstanceLock) {
       teardown.push(0, "event service listeners", () => {
         stopFollowUps();
         stopRequestReminders();
-        stopProactivity();
         service.off("event", onAgentEvent);
         if (remoteServers) {
           remoteServers.off("agent", forwardAgentEvent);
@@ -2281,18 +2244,6 @@ if (!hasSingleInstanceLock) {
         built.centralAuth.off("changed", refreshWebhookRoutes);
         host.off("changed", onHostChanged);
       });
-      service.on("toolUsage", (usage) => built.analytics.handleToolUsage(usage));
-      service.on("workflowRun", (end) => built.analytics.handleWorkflowRun(end));
-      service.on("creditMedia", (report) => built.analytics.handleCreditMedia(report));
-      service.on("contextCompaction", (report) => built.analytics.handleContextCompaction(report));
-      built.browser.onSiteVisited((visit) => built.analytics.handleSiteVisit(visit));
-      const stopGlideAnalytics = built.screenAsk?.onGlideAnalytics({
-        onSession: (report) => built.analytics.handleGlideSession(report),
-        onRequest: (report) => built.analytics.handleGlideRequest(report),
-      });
-      if (stopGlideAnalytics) teardown.push(0, "glide analytics listener", stopGlideAnalytics);
-      const stopWisperAnalytics = built.wisper?.onSession((report) => built.analytics.handleWisperSession(report));
-      if (stopWisperAnalytics) teardown.push(0, "wisper analytics listener", stopWisperAnalytics);
       host.on("changed", onHostChanged);
       if (!runsAsServer) {
         service.on("liveVoice", forwardVoiceLiveEvent);
@@ -2426,7 +2377,6 @@ if (!hasSingleInstanceLock) {
         }
         if (!localServerChild) {
           startAttempts?.finished();
-          built.startup?.rendererLoaded();
           Effect.runFork(built.prewarmAgentDatabase);
         }
         const serverRoutineWake = new RoutineWake({
@@ -2622,7 +2572,6 @@ if (!hasSingleInstanceLock) {
       if (mainWindow) await (earlyRenderer ? earlyRenderer.loaded : windows.loadRenderer(mainWindow));
       performance.mark("openbot:renderer-loaded");
       startAttempts?.finished();
-      built.startup?.rendererLoaded();
       Effect.runFork(built.prewarmAgentDatabase);
       if (remoteServers) await Effect.runPromise(remoteServers.startEventConnections());
       screen.on("display-added", reconcileDynamicIsland);

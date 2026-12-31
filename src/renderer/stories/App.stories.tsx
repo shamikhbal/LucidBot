@@ -333,7 +333,6 @@ export const RemoteHostUpdate: Story = {
 
 const firstRun: MockOpenBotOptions = {
   setupState: { completed: false, preferredProvider: null, preferredModel: null },
-  analyticsPreference: { enabled: false },
   welcomeReply: (prompt) => prompt.split("\n\n").slice(1).join("\n\n") || currentText().t("onboarding.chat.title"),
   agents: [],
   servers: STORY_SERVERS.filter((server) => server.kind === "local"),
@@ -427,8 +426,6 @@ export const FirstRunWithAgents: Story = {
     <FirstRunPlayground
       options={{
         appInfo: { ...STORY_APP_INFO, platform: "linux" },
-        analyticsDefault: true,
-        analyticsPreference: { enabled: true },
         agents: MANY_AGENTS.map((agent, index) => (index === 0 ? { ...agent, name: "LucidBot" } : agent)),
       }}
     />

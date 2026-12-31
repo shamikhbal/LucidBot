@@ -97,11 +97,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot เปิด {name} ไม่สำเร็จ ตรวจสอบว่าคอมพิวเตอร์เครื่องนั้นเปิดอยู่และเปิด OpenBot ไว้ คุณเริ่มใหม่บนคอมพิวเตอร์เครื่องนี้ได้เช่นกัน",
   "onboarding.consent.notice": "เมื่อดำเนินการต่อ คุณยอมรับ{terms}และรับทราบ{privacy}",
-  "onboarding.consent.analyticsTitle": "ช่วยพัฒนา OpenBot ให้ดีขึ้น",
-  "onboarding.consent.analyticsDetail": "แชร์ข้อมูลการใช้งานพร้อมบัญชีของคุณ ไม่รวมแชทหรือไฟล์",
-  "onboarding.consent.thanksTitle": "ขอบคุณ ทีมงานติดค้างคุณหนึ่งครั้ง",
-  "onboarding.consent.thanksToast": "ขอบคุณที่ช่วยพัฒนา OpenBot ให้ดีขึ้น 💜",
-  "onboarding.consent.thanksToastDetail": "คุณเปลี่ยนตัวเลือกนี้ได้ทุกเมื่อในการตั้งค่า",
   "onboarding.consent.termsLink": "ข้อกำหนดการให้บริการ",
   "onboarding.consent.privacyLink": "นโยบายความเป็นส่วนตัว",
   "onboarding.opening": "กำลังเปิด OpenBot…",

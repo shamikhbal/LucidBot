@@ -1,5 +1,4 @@
 import { isNumber } from "@openbot/contracts/runtime-values";
-import { AppState } from "react-native";
 import { createListeners } from "@/shared/lib/listeners";
 
 declare global {
@@ -12,20 +11,8 @@ declare global {
 
 type StartupMark = "preferences" | "session" | "content";
 
-export interface StartupDurations {
-  preferences_ms?: number;
-  session_ms?: number;
-  content_ms?: number;
-}
-
-const STARTUP_LIMIT_MS = 10 * 60 * 1_000;
-let foregroundUntilContent = AppState.currentState !== "background";
 const marks = new Map<StartupMark, number>();
-const backgroundBeforeContent = AppState.addEventListener("change", (state) => {
-  if (state === "background") foregroundUntilContent = false;
-});
 const { subscribe, notify } = createListeners();
-let reported = false;
 
 function nativeStartTiming() {
   try {
@@ -40,15 +27,9 @@ export function appStartTime(): number | null {
   return isNumber(start) && Number.isFinite(start) && start > 0 ? start : null;
 }
 
-function since(start: number, at: number | null | undefined): number | undefined {
-  if (!isNumber(at) || !Number.isFinite(at) || at < start || at - start > STARTUP_LIMIT_MS) return undefined;
-  return Math.round(at - start);
-}
-
 export function markStartup(mark: StartupMark): void {
   if (marks.has(mark)) return;
   marks.set(mark, performance.now());
-  if (mark === "content") backgroundBeforeContent.remove();
   notify();
 }
 
@@ -56,17 +37,4 @@ export const subscribeStartup = subscribe;
 
 export function startupContentShown(): boolean {
   return marks.has("content");
-}
-
-export function takeStartupDurations(): StartupDurations | null {
-  if (reported || !marks.has("content")) return null;
-  reported = true;
-  if (!foregroundUntilContent) return null;
-  const start = appStartTime();
-  if (start === null) return null;
-  return {
-    preferences_ms: since(start, marks.get("preferences")),
-    session_ms: since(start, marks.get("session")),
-    content_ms: since(start, marks.get("content")),
-  };
 }

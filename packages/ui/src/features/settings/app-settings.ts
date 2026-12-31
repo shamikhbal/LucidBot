@@ -58,7 +58,6 @@ export interface GeneralSettingsValue {
   allowRemoteUpdates: boolean;
   autoInstallUpdates: boolean;
   earlyAccessUpdates: boolean;
-  productAnalytics: boolean;
 }
 
 export const DEFAULT_GENERAL_SETTINGS: GeneralSettingsValue = {
@@ -97,5 +96,4 @@ export const DEFAULT_GENERAL_SETTINGS: GeneralSettingsValue = {
   allowRemoteUpdates: true,
   autoInstallUpdates: false,
   earlyAccessUpdates: false,
-  productAnalytics: false,
 };

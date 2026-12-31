@@ -69,14 +69,6 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
       "Open links from chats, sign-in pages and billing pages in the LucidBot browser, the default browser of the computer, or another installed browser or command.",
     words: "links browser chrome safari default open url utm",
   },
-  "general.analytics": {
-    title: "Link analytics to my account",
-    place:
-      "Desktop app: Settings > General > Permissions. Web client: Settings > Preferences. Phone app: Settings > Privacy and security.",
-    about:
-      "Links analytics to your account ID and email on this device. When you turn it off, LucidBot still sends basic usage data with a random install ID. On the desktop app, Alt-clicking this row reveals Turn off all telemetry.",
-    words: "privacy data sharing telemetry tracking",
-  },
   "appearance.theme": {
     title: "Theme",
     place: `Desktop app: ${APP} > Appearance. ${WEB_PREFS}. On the phone app: Settings > Appearance.`,
@@ -910,16 +902,6 @@ function isUsagePageQuery(query: readonly string[]): boolean {
   return query.some((term) => USAGE_METRICS.includes(term)) && query.every((term) => USAGE_WORDS.includes(term));
 }
 
-function asksAboutDataPrivacy(query: readonly string[]): boolean {
-  return (
-    query.some((term) => hits(term, ["telemetry", "privacy"])) || (query.includes("data") && query.includes("sharing"))
-  );
-}
-
-function asksAboutAnalytics(query: readonly string[]): boolean {
-  return asksAboutDataPrivacy(query) || query.some((term) => hits(term, ["analytics", "tracking"]));
-}
-
 const VOICE_WORDS = terms("voice speech speak talk mic microphone listening");
 const VOICE_PAUSE_WORDS = terms(
   "pause silence silent quiet wait delay timeout duration detection cut cuts interrupt early soon finish split sentence auto",
@@ -933,7 +915,6 @@ function asksAboutVoicePause(query: readonly string[]): boolean {
 }
 
 const LIMITED_SETTINGS: Partial<Record<SettingLinkId, (query: readonly string[]) => boolean>> = {
-  "general.analytics": asksAboutAnalytics,
   "voice.meet-model": (query) => query.some((term) => hits(term, ["meet", "meeting"])),
   "voice.turn-pause": asksAboutVoicePause,
 };
@@ -1361,7 +1342,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     about:
       "Shows token counts and estimated costs for the selected server, with a breakdown by agent (each agent's settings also has a Usage row).",
     words: USAGE_WORDS.join(" "),
-    matchesQuery: (query) => isUsagePageQuery(query) || (query.includes("usage") && !asksAboutDataPrivacy(query)),
+    matchesQuery: (query) => isUsagePageQuery(query) || query.includes("usage"),
     shownBesideOthers: true,
   },
   {

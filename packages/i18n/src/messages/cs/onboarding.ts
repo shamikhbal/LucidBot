@@ -100,11 +100,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot nemohl otevřít {name}. Zkontrolujte, zda je počítač zapnutý a je na něm otevřený OpenBot. Můžete také začít znovu na tomto počítači.",
   "onboarding.consent.notice": "Pokračováním přijímáte {terms} a berete na vědomí {privacy}.",
-  "onboarding.consent.analyticsTitle": "Pomozte zlepšovat OpenBot",
-  "onboarding.consent.analyticsDetail": "Sdílejte údaje o používání se svým účtem. Nikdy chaty ani soubory.",
-  "onboarding.consent.thanksTitle": "Děkujeme! Tým vám děkuje za pomoc.",
-  "onboarding.consent.thanksToast": "Děkujeme, že pomáháte zlepšovat OpenBot 💜",
-  "onboarding.consent.thanksToastDetail": "Tuto volbu můžete kdykoli změnit v Nastavení.",
   "onboarding.consent.termsLink": "Podmínky služby",
   "onboarding.consent.privacyLink": "Zásady ochrany soukromí",
   "onboarding.opening": "Otevírání OpenBotu…",

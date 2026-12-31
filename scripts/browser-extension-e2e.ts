@@ -151,53 +151,7 @@ const xServer = Bun.serve({
 });
 const xBase = `http://127.0.0.1:${xServer.port}`;
 
-interface CapturedEvent {
-  type: string;
-  clientId: string | null;
-  name: string;
-  profileId: string;
-  surface: unknown;
-  generation: unknown;
-  platform: unknown;
-  raw: string;
-}
-const captured: CapturedEvent[] = [];
-const captureServer = Bun.serve({
-  hostname: "127.0.0.1",
-  port: 0,
-  async fetch(request) {
-    const cors = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Headers": "content-type, openpanel-client-id",
-    };
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    const raw = await request.text();
-    const body = JSON.parse(raw);
-    captured.push({
-      type: String(body.type),
-      clientId: request.headers.get("openpanel-client-id"),
-      name: String(body.payload?.name ?? ""),
-      profileId: String(body.payload?.profileId ?? ""),
-      surface: body.payload?.properties?.surface,
-      generation: body.payload?.properties?.event_schema_version,
-      platform: body.payload?.properties?.platform,
-      raw,
-    });
-    return new Response(null, { status: 202, headers: cors });
-  },
-});
-const ANALYTICS_CHOICE_KEY = "openbot.analytics.v1";
 const PANEL_X_STATUS = `chrome.runtime.sendMessage({ kind: "openbot-x-panel", action: "status" }).catch(() => null)`;
-async function capturedEvent(test: (event: CapturedEvent) => boolean, label: string): Promise<CapturedEvent> {
-  const deadline = Date.now() + UI_WAIT_MS;
-  for (;;) {
-    const found = captured.find(test);
-    if (found) return found;
-    if (Date.now() > deadline) throw new Error(`No analytics event: ${label}`);
-    await Bun.sleep(100);
-  }
-}
-
 interface Report {
   agentId: string;
   extensionId?: string;
@@ -248,13 +202,6 @@ interface Report {
   silentSignIn?: { signedIn: boolean; noWindow: boolean };
   xRestart?: { sentAfterRestart: boolean; deliveredBy: "start" | "panel"; twoDayOldKept: boolean; queueEmpty: boolean };
   signOut?: { signInShown: boolean };
-  analytics?: {
-    events: string[];
-    allExtensionSurface: boolean;
-    optOutLinked: boolean;
-    afterOptOutAnonymous: boolean;
-    leaks: string[];
-  };
   pageErrors: string[];
   screenshots: string[];
   passed: boolean;
@@ -269,7 +216,6 @@ const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], 
     ...process.env,
     VITE_OPENBOT_API_URL: authApi,
     VITE_OPENBOT_X_RULES_URL: `${xBase}/x-rules`,
-    OPENBOT_ANALYTICS_CAPTURE_URL: `http://127.0.0.1:${captureServer.port}`,
   },
   stdio: "inherit",
 });
@@ -391,7 +337,6 @@ try {
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker", { timeout: UI_WAIT_MS }));
   const extensionId = new URL(worker.url()).host;
   report.extensionId = extensionId;
-  await capturedEvent((event) => event.name === "extension_installed", "extension_installed");
   const agentName = await host.page.evaluate(async (id) => {
     const found = (await window.openbot.agent.listAgents()).find((candidate) => candidate.id === id);
     if (!found) throw new Error(`Unknown agent: ${id}`);
@@ -462,19 +407,6 @@ try {
   const agentButton = page.getByRole("button", { name: new RegExp(`^${RegExp.escape(agentName)}\\b`) }).first();
   await agentButton.waitFor({ timeout: UI_WAIT_MS });
   report.signIn = { invalidExtensionRefused: true, cancelShown: true, homeShowsServer: true, homeShowsAgent: true };
-  await worker.evaluate(`(async () => {
-    const session = (await chrome.storage.local.get("openbot.session.v1"))["openbot.session.v1"];
-    const response = await fetch(${JSON.stringify(`${authApi}/v1/me/analytics`)}, {
-      method: "PUT",
-      headers: { authorization: "Bearer " + session.token, "content-type": "application/json" },
-      body: JSON.stringify({ enabled: true, ageMs: 0 }),
-    });
-    if (!response.ok) throw new Error("The account did not save the analytics answer: " + response.status);
-    await chrome.storage.local.set({
-      "openbot.session.v1": { ...session, user: { ...session.user, analyticsEnabled: true } },
-      "${ANALYTICS_CHOICE_KEY}": { enabled: true, at: Date.now(), accountId: session.user.id },
-    });
-  })()`);
   await shot(page, "1-home");
 
   await agentButton.click();
@@ -1022,30 +954,9 @@ try {
   report.xQueue = { waitingShown: true, sentByRetry: true, queueEmpty: (await outbox()) === 0 };
   assert.ok(report.xQueue.queueEmpty, "The queue keeps a post that the server has.");
   await toHome(page);
-  const accountId = await page.evaluate<string>(
-    `chrome.storage.local.get("openbot.session.v1").then((items) => items["openbot.session.v1"].user.id)`,
-  );
-  await serverTitle.click();
-  await page.getByRole("menuitem", { name: english("extension.home.settings") }).click();
-  const analyticsSwitch = page.getByRole("switch", { name: english("settings.analytics.title") });
-  await analyticsSwitch.waitFor({ timeout: UI_WAIT_MS });
-  assert.ok(await analyticsSwitch.isChecked(), "Analytics is not linked at the start.");
-  await shot(page, "9a-settings-analytics-on");
-  await page.getByText(english("settings.analytics.title"), { exact: true }).click();
-  const optOut = await capturedEvent(
-    (event) => event.name === "analytics_preference_changed",
-    "analytics_preference_changed",
-  );
-  assert.ok(!(await analyticsSwitch.isChecked()), "The switch did not turn off.");
-  await shot(page, "9a-settings-analytics-off");
-  await toHome(page);
   await serverTitle.click();
   await page.getByRole("menuitem", { name: english("extension.home.signOut") }).click();
   await signInButton.waitFor({ timeout: UI_WAIT_MS });
-  const signedOut = await capturedEvent(
-    (event) => event.name === "account_sign_out" && captured.indexOf(event) > captured.indexOf(optOut),
-    "account_sign_out after the opt-out",
-  );
   const windows: string[] = [];
   const seeWindow = (opened: Page) => windows.push(opened.url());
   context.on("page", seeWindow);
@@ -1130,46 +1041,6 @@ try {
   await reopened.getByRole("button", { name: english("extension.signIn.withWeb") }).waitFor({ timeout: UI_WAIT_MS });
   report.signOut = { signInShown: true };
 
-  const tracks = captured.filter((event) => event.type === "track");
-  const names = [...new Set(tracks.map((event) => event.name))].sort();
-  const leaks = captured.flatMap((event) =>
-    [run, new URL(xBase).host, ...(event.type === "track" ? [email] : [])]
-      .filter((secret) => event.raw.includes(secret))
-      .map((secret) => `${event.type} ${event.name}: ${secret}`),
-  );
-  report.analytics = {
-    events: names,
-    allExtensionSurface: tracks.every(
-      (event) =>
-        event.clientId !== null &&
-        event.surface === "extension" &&
-        event.generation === 2 &&
-        event.platform === "chrome",
-    ),
-    optOutLinked: optOut.profileId === accountId,
-    afterOptOutAnonymous: signedOut.profileId.startsWith("install-"),
-    leaks,
-  };
-  for (const expected of [
-    "extension_installed",
-    "extension_opened",
-    "account_sign_in_completed",
-    "message_send",
-    "voice_transcription",
-    "folder_action",
-    "channel_action",
-    "agent_action",
-    "x_reply_action",
-    "browser_sharing_action",
-    "browser_sharing_ask",
-    "analytics_preference_changed",
-    "account_sign_out",
-  ])
-    assert.ok(names.includes(expected), `No ${expected} event: ${names.join(", ")}`);
-  assert.ok(report.analytics.allExtensionSurface, "An event has no extension surface.");
-  assert.ok(report.analytics.optOutLinked, "The opt-out event is not linked to the account.");
-  assert.ok(report.analytics.afterOptOutAnonymous, "An event after the opt-out has the account.");
-  assert.deepEqual(leaks, [], "An analytics event has user content.");
   assert.deepEqual(report.pageErrors, [], "The panel threw errors.");
   report.passed = true;
 } catch (error) {
@@ -1182,6 +1053,5 @@ try {
   await context.close().catch(() => undefined);
   rmSync(profile, { recursive: true, force: true });
   await xServer.stop(true);
-  await captureServer.stop(true);
   await host.close().catch(() => undefined);
 }

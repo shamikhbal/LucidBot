@@ -44,9 +44,7 @@ export function createRequestReminderStore(path: string): RequestReminderStore {
 
 interface LocalRequestSource {
   on(name: "event", listener: (event: AgentEvent) => void): unknown;
-  on(name: "requestAnswered", listener: (requestId: string | number) => void): unknown;
   off(name: "event", listener: (event: AgentEvent) => void): unknown;
-  off(name: "requestAnswered", listener: (requestId: string | number) => void): unknown;
   requestWaits(requestId: string | number): boolean;
   signInWaits: Pick<ProviderSignInWaits, "on" | "off">;
 }
@@ -67,7 +65,6 @@ export interface RequestReminderServiceOptions {
   store: Pick<RequestReminderStore, "get" | "set">;
   remindPhones(reminder: RequestReminder): void;
   remindComputer(reminder: RequestReminder): void;
-  requestAnswered(requestId: string | number): void;
   logger: { warn(message: string, ...values: unknown[]): void };
   every?: (intervalMs: number, run: () => void) => () => void;
   now?: () => number;
@@ -125,7 +122,6 @@ export function startRequestReminders(options: RequestReminderServiceOptions): (
   const signInSettled = (wait: ProviderSignInWait) =>
     reminders.settled(LOCAL_SERVER_ID, { type: "provider-sign-in-wait", ...wait });
   agents.on("event", observeLocal);
-  agents.on("requestAnswered", options.requestAnswered);
   agents.signInWaits.on("signInWait", signInWaits);
   agents.signInWaits.on("signInSettled", signInSettled);
   remoteServers?.on("agent", observeRemote);
@@ -133,7 +129,6 @@ export function startRequestReminders(options: RequestReminderServiceOptions): (
   remoteServers?.on("changed", keepServers);
   return () => {
     agents.off("event", observeLocal);
-    agents.off("requestAnswered", options.requestAnswered);
     agents.signInWaits.off("signInWait", signInWaits);
     agents.signInWaits.off("signInSettled", signInSettled);
     remoteServers?.off("agent", observeRemote);

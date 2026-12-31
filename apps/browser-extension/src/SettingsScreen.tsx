@@ -1,31 +1,17 @@
 import { ArrowLeft, ChevronDown, Globe2, SwitchField, Trash2 } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
-import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
-import { analyticsLinked, setAnalyticsLinked } from "./analytics";
+import { createSignal, createUniqueId, For, Show } from "solid-js";
 import { removeAllowedSite, setSharingEnabled, siteName, useAllowedSites, useSharingEnabled } from "./BrowserSharing";
-import { readSession } from "./extension-storage";
 import { iconAnimations, setIconAnimations } from "./icon-animations";
 
 interface SettingsScreenProps {
   canShare: boolean;
   onBack: () => void;
-  onAnalyticsChanged: (enabled: boolean) => void;
 }
 
 export function SettingsScreen(props: SettingsScreenProps) {
   const { t } = useText();
-  const [linked, setLinked] = createSignal<boolean | null>(null);
   const sharing = useSharingEnabled();
-  onSettled(() => {
-    void readSession()
-      .then(analyticsLinked)
-      .then(setLinked, () => setLinked(null));
-  });
-  async function changeAnalytics(enabled: boolean) {
-    setLinked(enabled);
-    await setAnalyticsLinked(enabled);
-    props.onAnalyticsChanged(enabled);
-  }
   return (
     <div class="ext-form-screen">
       <header class="ch-topbar">
@@ -44,15 +30,6 @@ export function SettingsScreen(props: SettingsScreenProps) {
               description={t("settings.iconAnimations.description")}
             />
           </div>
-          <Show when={linked() !== null}>
-            <div class="ext-settings-row">
-              <SwitchField
-                checked={linked() === true}
-                onChange={(enabled) => void changeAnalytics(enabled).catch(() => undefined)}
-                label={t("settings.analytics.title")}
-              />
-            </div>
-          </Show>
           <Show when={props.canShare}>
             <div class="ext-settings-row">
               <SwitchField

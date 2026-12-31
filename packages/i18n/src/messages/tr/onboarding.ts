@@ -102,11 +102,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot, {name} sunucusunu açamadı. O bilgisayarın açık olduğundan ve OpenBot'un orada çalıştığından emin olun. Bu bilgisayarda sıfırdan da başlayabilirsiniz.",
   "onboarding.consent.notice": "Devam ederek {terms}’nı kabul etmiş ve {privacy}’nı okumuş olursunuz.",
-  "onboarding.consent.analyticsTitle": "OpenBot'u geliştirmemize yardım edin",
-  "onboarding.consent.analyticsDetail": "Kullanımı hesabınızla paylaşın. Sohbetler ve dosyalar asla.",
-  "onboarding.consent.thanksTitle": "Teşekkürler! Ekip size bir iyilik borçlu.",
-  "onboarding.consent.thanksToast": "OpenBot'u geliştirmemize yardım ettiğiniz için teşekkürler 💜",
-  "onboarding.consent.thanksToastDetail": "Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.",
   "onboarding.consent.termsLink": "Hizmet Şartları",
   "onboarding.consent.privacyLink": "Gizlilik Politikası",
   "onboarding.opening": "OpenBot başlıyor…",

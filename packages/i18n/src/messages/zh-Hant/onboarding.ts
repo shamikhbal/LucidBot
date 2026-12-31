@@ -98,11 +98,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot 無法開啟 {name}。請確認那台電腦已開機，並且已開啟 OpenBot。你也可以在這台電腦上重新開始。",
   "onboarding.consent.notice": "繼續即表示你接受{terms}並已閱讀{privacy}。",
-  "onboarding.consent.analyticsTitle": "幫助改進 OpenBot",
-  "onboarding.consent.analyticsDetail": "與你的帳號共享使用情況。絕不傳送聊天或檔案。",
-  "onboarding.consent.thanksTitle": "謝謝你！團隊欠你一個人情。",
-  "onboarding.consent.thanksToast": "感謝你幫助改進 OpenBot 💜",
-  "onboarding.consent.thanksToastDetail": "你可以隨時在設定中更改。",
   "onboarding.consent.termsLink": "服務條款",
   "onboarding.consent.privacyLink": "隱私政策",
   "onboarding.opening": "OpenBot 啟動中…",

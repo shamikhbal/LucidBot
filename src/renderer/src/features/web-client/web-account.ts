@@ -18,8 +18,6 @@ import { errorMessage } from "./web-request-error";
 
 export interface WebAccountCalls {
   updateName: (name: string) => Promise<void>;
-  updateAnalytics: (enabled: boolean, ageMs: number) => Promise<boolean | null>;
-  recordAnalyticsRegion: () => Promise<void>;
   updateAvatar: (image: AvatarImageInput | null) => Promise<void>;
   setChatColor: (color: AvatarColor | null) => Promise<void>;
   setFollowUpPreferences: (preferences: FollowUpPreferences) => Promise<FollowUpPreferences>;
@@ -78,18 +76,6 @@ export function createWebAccountCalls(
     async updateName(name) {
       await request("v1/me/profile", { method: "PATCH", body: JSON.stringify({ name }) });
       await onAccountChanged();
-    },
-    async updateAnalytics(enabled, ageMs) {
-      const response = await request("v1/me/analytics", { method: "PUT", body: JSON.stringify({ enabled, ageMs }) });
-      const user = await response.json().catch(() => null);
-      await onAccountChanged();
-      return isDynamicRecord(user) && isBoolean(user.analyticsEnabled) ? user.analyticsEnabled : null;
-    },
-    async recordAnalyticsRegion() {
-      await request("v1/me/analytics", {
-        method: "POST",
-        body: JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
-      });
     },
     async updateAvatar(image) {
       await request(

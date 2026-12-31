@@ -356,10 +356,6 @@ export const messages = {
   "mobile.settings.notificationRules.saveFailedBody": "تحقق من الاتصال بالخادم وحاول مرة أخرى.",
   "mobile.settings.notificationRules.unsupported": "حدّث OpenBot على هذا الخادم لاستخدام إعدادات الإشعارات هذه.",
   "mobile.settings.privacy.title": "الخصوصية والأمان",
-  "mobile.settings.privacy.footer":
-    "يُرسل استخدام الميزات ونتائج الاتصال من هذا الهاتف دائمًا إلى تحليلات OpenBot. عند التشغيل: مع معرّف حسابك وبريدك الإلكتروني. عند الإيقاف: مع معرّف تثبيت عشوائي فقط. لا تُرسل محتويات الرسائل والملفات.",
-  "mobile.settings.privacy.analytics": "ربط التحليلات بحسابي",
-  "mobile.settings.privacy.retry": "إعادة محاولة حفظ إعداد الخصوصية",
   "mobile.settings.conversations.title": "المحادثات",
   "mobile.settings.conversations.hiddenChats": "الدردشات المخفية",
   "mobile.settings.conversations.largeFiles": "تنزيل الملفات الكبيرة تلقائيًا",

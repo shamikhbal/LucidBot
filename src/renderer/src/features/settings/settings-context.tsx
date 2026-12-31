@@ -20,7 +20,6 @@ import { createEffect, createSignal, flush, onSettled } from "solid-js";
 import { isActionSoundEnabled, readActionSoundTheme, setActionSoundChoice } from "../../action-sounds";
 import { actionToast } from "../../action-toast";
 import { readShowAgentSteps, setShowAgentSteps, useShowAgentSteps } from "../../agent-steps-preference";
-import { desktopAnalytics } from "../../analytics";
 import {
   readCompactMessageActions,
   setCompactMessageActions,
@@ -31,8 +30,6 @@ import { usePlatform } from "../../platform";
 import { readRestoreLastWorkspace, writeRestoreLastWorkspace } from "../../restore-workspace-preference";
 import { readSendShortcutMode, setSendShortcutMode, useSendShortcutMode } from "../../send-shortcut-preference";
 import { createSimpleContext } from "../../simple-context";
-import { useAuth } from "../account/account-context";
-import { useSetup } from "../onboarding/onboarding-context";
 import { mcpSignInRecord } from "../servers/mcp-servers";
 import { desktopMarketplaceCalls } from "./marketplace-calls";
 import { settingsPort } from "./settings-port";
@@ -45,8 +42,6 @@ interface AppSettingRowRequest {
   suggestedBy: SpotlightOptions | undefined;
   nonce: number;
 }
-
-const ANALYTICS_APP_VERSION_STORAGE_KEY = "openbot:analytics-app-version";
 
 function islandSettings(preference: DynamicIslandPreference) {
   return {
@@ -88,30 +83,10 @@ function showSaveFailure(error: unknown): void {
 
 type AppBehaviorSetting = Exclude<keyof AppBehaviorPreferenceChange, "keepAwakeOfferAnswered">;
 
-async function trackAppUpdated(fromVersion: string, toVersion: string): Promise<void> {
-  const analytics = desktopAnalytics.scope();
-  const automatic = await settingsPort()
-    .update.getStatus()
-    .then((status) => status.installedAutomatically === true)
-    .catch(() => false);
-  analytics.track("app_updated", {
-    from_version: fromVersion,
-    to_version: toVersion,
-    trigger: automatic ? "automatic" : "user",
-  });
-}
-
 const Settings = createSimpleContext({
   name: "Settings",
   init: () => {
     const platform = usePlatform();
-    const { appInfo, landingPreview } = platform;
-    const { centralAuth } = useAuth();
-    const { setupState } = useSetup();
-
-    const [analyticsPreferenceLoaded, setAnalyticsPreferenceLoaded] = createSignal<boolean | null>(null);
-    const [telemetryOffChange, setTelemetryOffChange] = createSignal<boolean | null>(null);
-    const telemetryOff = () => telemetryOffChange() ?? appInfo()?.telemetryOff === true;
     const [preferencesLoad, setPreferencesLoad] = createSignal<"loading" | "loaded" | "failed">("loading");
     const [skillsMarketplaceOpen, setSkillsMarketplaceOpen] = createSignal(false);
     const [builtInDisplayGeometry, setBuiltInDisplayGeometry] = createSignal<DynamicIslandGeometry | undefined>();
@@ -205,8 +180,6 @@ const Settings = createSimpleContext({
       autoApproveOverrides: {},
     });
     let appSettingsRestoreTarget: HTMLElement | null = null;
-    let analyticsOpened = false;
-    let analyticsVersionRecorded = false;
     let autoDownloadUpdatesChanged = false;
     let allowRemoteUpdatesChanged = false;
     let autoInstallUpdatesChanged = false;
@@ -219,46 +192,13 @@ const Settings = createSimpleContext({
     let externalLinkTargetChanged = false;
     const appBehaviorChanged = new Set<AppBehaviorSetting>();
 
-    createEffect(
-      () => ({
-        info: appInfo(),
-        setup: setupState(),
-        auth: centralAuth(),
-        analyticsEnabled: analyticsPreferenceLoaded(),
-      }),
-      ({ info, setup, auth, analyticsEnabled }) => {
-        if (analyticsEnabled === null) return;
-        if (landingPreview) return;
-        desktopAnalytics.setTrackingEnabled(analyticsEnabled);
-        desktopAnalytics.setUser(auth.status === "signed_in" ? auth.user : null);
-        if (!platform.appInfoLoadedFromHost() || !info || !setup || auth.status === "loading") return;
-        if (!desktopAnalytics.configure(info)) return;
-        if (!analyticsVersionRecorded) {
-          analyticsVersionRecorded = true;
-          try {
-            const previousVersion = window.localStorage.getItem(ANALYTICS_APP_VERSION_STORAGE_KEY);
-            if (previousVersion && previousVersion !== info.version) {
-              void trackAppUpdated(previousVersion, info.version);
-            }
-            window.localStorage.setItem(ANALYTICS_APP_VERSION_STORAGE_KEY, info.version);
-          } catch {}
-        }
-        if (analyticsOpened || platform.secondaryWindow) return;
-        analyticsOpened = true;
-        desktopAnalytics.track("desktop_app_opened", {
-          setup_completed: setup.completed,
-          signed_in: auth.status === "signed_in",
-        });
-      },
-    );
-
     let dynamicIslandSaveCount = 0;
 
     function setGeneralField<Key extends keyof GeneralSettingsValue>(key: Key, value: GeneralSettingsValue[Key]) {
       setGeneralSettings((current) => ({ ...current, [key]: value }));
     }
 
-    function updateGeneralSettings(value: GeneralSettingsValue, options: { analyticsChosen?: boolean } = {}): void {
+    function updateGeneralSettings(value: GeneralSettingsValue): void {
       const previous = generalSettings();
       function persistField<Key extends keyof GeneralSettingsValue, Response>(
         key: Key,
@@ -296,26 +236,6 @@ const Settings = createSimpleContext({
       }
       if (previous.soundFeedback !== value.soundFeedback || previous.soundTheme !== value.soundTheme) {
         setActionSoundChoice(value.soundFeedback ? value.soundTheme : "off");
-      }
-      if (previous.productAnalytics !== value.productAnalytics || options.analyticsChosen === true) {
-        desktopAnalytics.setTrackingEnabled(value.productAnalytics, { recordOptOut: true });
-        setAnalyticsPreferenceLoaded(value.productAnalytics);
-        void settingsPort()
-          .setAnalyticsPreference({
-            enabled: value.productAnalytics,
-            ...(options.analyticsChosen === false ? {} : { chosen: true }),
-          })
-          .then((preference) => {
-            desktopAnalytics.setTrackingEnabled(preference.enabled);
-            setAnalyticsPreferenceLoaded(preference.enabled);
-            setGeneralSettings((current) => ({ ...current, productAnalytics: preference.enabled }));
-          })
-          .catch((error: unknown) => {
-            desktopAnalytics.setTrackingEnabled(previous.productAnalytics);
-            setAnalyticsPreferenceLoaded(previous.productAnalytics);
-            setGeneralSettings((current) => ({ ...current, productAnalytics: previous.productAnalytics }));
-            showSaveFailure(error);
-          });
       }
       if (previous.autoDownloadUpdates !== value.autoDownloadUpdates) {
         autoDownloadUpdatesChanged = true;
@@ -483,37 +403,12 @@ const Settings = createSimpleContext({
       setMobileInstallRequest(null);
     }
 
-    function applyTelemetryOff(off: boolean): void {
-      setTelemetryOffChange(off);
-      if (off) {
-        desktopAnalytics.setTelemetryOff(true, null);
-        return;
-      }
-      void settingsPort()
-        .getAppInfo()
-        .then((info) => {
-          if (telemetryOff()) return;
-          desktopAnalytics.setTelemetryOff(false, info.analyticsInstallId ?? null);
-        })
-        .catch(() => undefined);
-    }
-
-    async function setTelemetryOff(off: boolean): Promise<void> {
-      const preference = await settingsPort().setTelemetryPreference({ off });
-      if (telemetryOffChange() !== preference.off) applyTelemetryOff(preference.off);
-    }
-
     onSettled(() => {
       const unsubscribe = settingsPort().onOpenSettings(() => openAppSettings());
       const unsubscribeUpdateSettings = settingsPort().onOpenUpdateSettings(() =>
         openAppSettings(undefined, "updates"),
       );
       const unsubscribeApprovals = settingsPort().onApprovalAutomation(setApprovalAutomation);
-      const unsubscribeAnalytics = settingsPort().onAnalyticsPreference(({ enabled }) => {
-        setAnalyticsPreferenceLoaded(enabled);
-        setGeneralSettings((current) => ({ ...current, productAnalytics: enabled }));
-      });
-      const unsubscribeTelemetry = settingsPort().onTelemetryPreference(({ off }) => applyTelemetryOff(off));
       const unsubscribeMemoryLimit = settingsPort().onAgentMemoryLimitPreference(({ limit }) => {
         agentMemoryLimitChanged = true;
         setGeneralSettings((current) => ({ ...current, agentMemoryLimit: limit }));
@@ -583,8 +478,6 @@ const Settings = createSimpleContext({
         unsubscribe();
         unsubscribeUpdateSettings();
         unsubscribeApprovals();
-        unsubscribeAnalytics();
-        unsubscribeTelemetry();
         unsubscribeMemoryLimit();
         unsubscribeUpdates();
         unsubscribeIsland();
@@ -595,21 +488,6 @@ const Settings = createSimpleContext({
     function loadPreferences(): void {
       setPreferencesLoad("loading");
       void Promise.allSettled([
-        settingsPort()
-          .getAnalyticsPreference()
-          .then(
-            (preference) => {
-              setAnalyticsPreferenceLoaded(preference.enabled);
-              setGeneralSettings((current) => ({ ...current, productAnalytics: preference.enabled }));
-            },
-            (error: unknown) => {
-              if (analyticsPreferenceLoaded() === null) {
-                setAnalyticsPreferenceLoaded(false);
-                setGeneralSettings((current) => ({ ...current, productAnalytics: false }));
-              }
-              throw error;
-            },
-          ),
         settingsPort()
           .update.getPreference()
           .then((preference) => {
@@ -732,8 +610,6 @@ const Settings = createSimpleContext({
     const openNotificationSettings = () => settingsPort().notifications.openSettings();
 
     return {
-      telemetryOff,
-      setTelemetryOff,
       preferencesLoadFailed: () => preferencesLoad() === "failed",
       reloadPreferences: loadPreferences,
       generalSettings,

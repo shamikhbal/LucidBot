@@ -81,7 +81,7 @@ import { createProfileActivityStore } from "./profile-activity-store";
 import { renderProfileShareImage } from "./profile-share-image";
 import { type AgentDockSettingsModel, SettingsAgentDockTab } from "./SettingsAgentDockTab";
 import { SettingsDynamicIslandTab } from "./SettingsDynamicIslandTab";
-import { SettingsGeneralTab, type TelemetrySwitchValue } from "./SettingsGeneralTab";
+import { SettingsGeneralTab } from "./SettingsGeneralTab";
 import { SettingsGlideTab } from "./SettingsGlideTab";
 import { SettingsKeyboardTab } from "./SettingsKeyboardTab";
 import { SettingsNotificationsTab } from "./SettingsNotificationsTab";
@@ -106,7 +106,6 @@ export interface SettingsModalProps {
   onValueChange: (value: GeneralSettingsValue) => void;
   preferencesLoadFailed?: boolean;
   onRetryPreferencesLoad?: () => void;
-  telemetry?: TelemetrySwitchValue | undefined;
   appInfo: AppInfo | null;
   chatWindow?: boolean;
   builtInDisplayGeometry?: DynamicIslandGeometry | undefined;
@@ -367,7 +366,6 @@ export function SettingsModal(props: SettingsModalProps) {
           </Show>
           <SettingsGeneralTab
             part="general"
-            telemetry={props.telemetry}
             value={props.value}
             variant={props.appInfo?.variant ?? "production"}
             platform={appPlatform()}

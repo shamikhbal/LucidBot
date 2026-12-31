@@ -260,7 +260,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "加快連線伺服器的速度",
   "settings.keepRemoteSessions.description":
     "在兩次啟動之間保持與你已加入的伺服器的連線。OpenBot 啟動會快約一秒。你退出 OpenBot 時，OpenBot 服務不會關閉該連線。",
-  "settings.permissions.title": "權限設定",
   "settings.notifications.whatYouHear": "你會收到哪些通知",
   "settings.notifications.allDevices": "我的所有裝置",
   "settings.notificationMatrix.muteOptions": "{name} 的靜音選項",
@@ -429,20 +428,8 @@ export const messages = {
   "settings.agentDock.agents.title": "停靠欄中的智慧體",
   "settings.agentDock.agents.description": "{server} 的智慧體。每台伺服器都有自己的停靠欄。",
   "settings.agentDock.agents.empty": "這台伺服器還沒有智慧體。",
-  "settings.analytics.title": "將分析資料關聯到我的帳號",
-  "settings.analytics.description":
-    "開啟：使用情況和可靠性後設資料連同你的帳號 ID 和電子郵件傳送到 OpenBot 自託管的分析服務，包括你和你的助手訪問的網站、工具使用情況和每日設定摘要。關閉：僅隨一個隨機安裝 ID 傳送基本使用情況，例如輪次和 token 數量。絕不傳送聊天、檔案和提示詞。",
-  "settings.analytics.webDescription":
-    "開啟：使用情況和可靠性後設資料會連同你的帳號 ID 和電子郵件傳送到 OpenBot 自託管的分析服務。關閉：相同的後設資料只會連同隨機的安裝 ID 傳送。聊天、檔案和提示詞絕不會被發送。此設定適用於目前瀏覽器。",
-  "settings.telemetryOff.title": "關閉所有遙測",
-  "settings.telemetryOff.description":
-    "此應用和這台電腦上的伺服器不會發送使用資料或錯誤報告。OpenBot 會刪除隨機安裝 ID。",
-  "settings.telemetryOff.confirmTitle": "關閉所有遙測？",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot 將停止從此應用和這台電腦上的伺服器傳送使用資料和錯誤報告。出現問題時我們無法看到，因此修復會更慢。",
-  "settings.telemetryOff.confirm": "關閉",
   "settings.tab.general.title": "常規",
-  "settings.tab.general.description": "選擇聊天的工作方式以及 OpenBot 共享的內容。",
+  "settings.tab.general.chatsDescription": "選擇聊天的工作方式。",
   "settings.tab.notifications.title": "通知提醒",
   "settings.tab.notifications.description": "選擇 OpenBot 如何提醒你。",
   "settings.tab.voice.title": "語音功能",

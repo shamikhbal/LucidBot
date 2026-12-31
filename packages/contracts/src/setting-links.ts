@@ -9,7 +9,6 @@ export const SETTING_LINK_SCOPES = {
   "general.acp-notes": "app",
   "general.compact-message-actions": "app",
   "general.external-links": "app",
-  "general.analytics": "app",
   "appearance.theme": "app",
   "appearance.language": "app",
   "appearance.interface-size": "app",

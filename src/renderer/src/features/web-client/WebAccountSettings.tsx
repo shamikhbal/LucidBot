@@ -60,7 +60,6 @@ import { setShowAgentSteps, useShowAgentSteps } from "../../agent-steps-preferen
 import { setChatBubbleStyle, useChatBubbleStyle } from "../../chat-bubble-style-preference";
 import { setCompactMessageActions, useCompactMessageActions } from "../../compact-message-actions-preference";
 import { playSoundChoice, readTaskSound, setTaskSound } from "../../completion-sound";
-import { webReportsEnabled } from "../../error-reports";
 import { useLayout } from "../../layout";
 import { linkSourceShown, setLinkSourceShown } from "../../link-source-preference";
 import { currentDevicePlatform, setSendShortcutMode, useSendShortcutMode } from "../../send-shortcut-preference";
@@ -78,7 +77,6 @@ import { PreferredLanguagesRow } from "../settings/VoiceLanguageRow";
 import { VoiceLanguagesDialog } from "../settings/VoiceLanguagesDialog";
 import type { UsagePort } from "../usage/usage-port";
 import type { WebAccountCalls } from "./web-account";
-import { sendWebAnalyticsChoice, setWebAnalyticsEnabled } from "./web-analytics";
 import { setWebChatBackground, useWebChatBackground } from "./web-chat-background";
 import {
   setWebGeminiLive,
@@ -161,7 +159,6 @@ export interface WebAccountSettingsProps {
 }
 
 export default function WebAccountSettings(props: WebAccountSettingsProps) {
-  const [reportsEnabled, setReportsEnabled] = createSignal(webReportsEnabled());
   const { t, errorMessage } = useText();
   const saveChatColor = (color: AvatarColor | null) =>
     void props.calls
@@ -532,22 +529,6 @@ export default function WebAccountSettings(props: WebAccountSettingsProps) {
                 data-settings-row="settings.voice.geminiLive.title"
                 label={t("settings.voice.geminiLive.title")}
                 description={t("settings.voice.geminiLive.serverDescription")}
-              />
-            </ItemGroup>
-          </SettingsSection>
-          <SettingsSection title={t("settings.analytics.title")}>
-            <ItemGroup class="settings-modal-card">
-              <SwitchField
-                checked={reportsEnabled()}
-                onChange={(value) => {
-                  setReportsEnabled(setWebAnalyticsEnabled(value));
-                  sendWebAnalyticsChoice(props.calls)
-                    .then(() => setReportsEnabled(webReportsEnabled()))
-                    .catch(() => undefined);
-                }}
-                data-settings-row="settings.analytics.title"
-                label={t("settings.analytics.title")}
-                description={t("settings.analytics.webDescription")}
               />
             </ItemGroup>
           </SettingsSection>

@@ -15,12 +15,11 @@ import {
   endSession,
   readAccount,
   SignInIssue,
-  sendAnalyticsAnswer,
   signInOutcome,
   startEmailSignIn,
   verifyEmailCode,
 } from "./account";
-import { identify, type SignInMethod, track } from "./analytics";
+import { type SignInMethod, track } from "./analytics";
 import { BrowserAsks } from "./BrowserSharing";
 import { ChannelScreen } from "./ChannelScreen";
 import { ChatScreen, SLIDE_MS } from "./ChatScreen";
@@ -95,7 +94,6 @@ export function App() {
     await saveSession(next);
     setSession(next);
     void track("account_sign_in_completed", { method, result: "succeeded" });
-    void identify(next);
   }
 
   async function checkSession() {
@@ -109,7 +107,6 @@ export function App() {
       return;
     }
     try {
-      await sendAnalyticsAnswer(saved);
       const user = await readAccount(saved.token);
       if (!user) {
         await clearSession();
@@ -121,7 +118,6 @@ export function App() {
       await saveSession(current);
       setSession(current);
       trackOpened(true);
-      void identify(current);
     } catch (error) {
       setConnectionBlock(error instanceof SignInIssue ? error.block : null);
       setLogin({
@@ -654,11 +650,7 @@ function ServerView(props: { session: ExtensionSession; onSignOut: () => void; o
                         <NewChannelScreen workspace={current()} onClose={back} onCreated={openChannel} />
                       </Match>
                       <Match when={shown.kind === "settings"}>
-                        <SettingsScreen
-                          canShare={canShare()}
-                          onBack={back}
-                          onAnalyticsChanged={() => void sendAnalyticsAnswer(props.session)}
-                        />
+                        <SettingsScreen canShare={canShare()} onBack={back} />
                       </Match>
                       <Match when={shown.kind === "new-folder"}>
                         <NewFolderScreen workspace={current()} onClose={back} onCreated={back} />

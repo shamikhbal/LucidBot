@@ -15,7 +15,7 @@ import { useText } from "@openbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, createUniqueId, onFlush, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
-import { AnalyticsConsentRow, ConsentNotice } from "./AnalyticsConsent";
+import { ConsentNotice } from "./AnalyticsConsent";
 import { FirstRunChat } from "./FirstRunChat";
 import { FirstRunExistingServers, type FirstRunServer, FirstRunTeam } from "./FirstRunExistingServers";
 import { FirstRunLaunch } from "./FirstRunLaunch";
@@ -48,7 +48,6 @@ export interface FirstRunFlowProps extends SetupProviderProps {
     journey: OnboardingJourney,
     answers?: FirstRunAnswers,
   ) => Promise<void>;
-  onAnalyticsChoice: (enabled: boolean, chosen: boolean) => void;
   onProviderStepShown?: () => void;
   logoVariant?: AppLogoVariant;
   existingServers?: readonly FirstRunServer[];
@@ -84,8 +83,6 @@ interface FirstRunState {
   saving: boolean;
   finishWhenReady: boolean;
   skipped: boolean;
-  analytics: boolean;
-  analyticsTouched: boolean;
   startNew: boolean;
   openingServer: string | null;
 }
@@ -113,20 +110,9 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
     saving: false,
     finishWhenReady: false,
     skipped: false,
-    analytics: false,
-    analyticsTouched: false,
     startNew: untrack(() => props.startedHere === true),
     openingServer: null,
   });
-  void onboardingPort()
-    .getAnalyticsDefault()
-    .catch(() => ({ enabled: false }))
-    .then(({ enabled }) =>
-      setState((current) => {
-        if (current.analyticsTouched) return;
-        current.analytics = enabled;
-      }),
-    );
   const providers = createSetupProviders(props, undefined, { includeFree: () => state.path !== "plan" });
   const next = createSetupNext(providers, { announce: () => !state.picked });
   const connectReasonId = createUniqueId();
@@ -242,7 +228,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
   }
 
   function choosePlan(choice: FirstRunPlan, continued: boolean): void {
-    if (!continued) props.onAnalyticsChoice(state.analytics, state.analyticsTouched);
     clearErrors();
     planBeforeSkip = undefined;
     if (choice === "free") {
@@ -296,7 +281,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
   function finishChat(profile?: FirstRunAnswers): void {
     if (busy()) return;
     answers = profile;
-    if (!profile && state.chatStep === "plan") props.onAnalyticsChoice(state.analytics, state.analyticsTouched);
     trackStep(profile ? "next" : "skipped");
     if (!profile && state.path !== "free" && !providers.selectedProviderConnected()) {
       planBeforeSkip =
@@ -384,7 +368,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
 
   async function openServer(server: FirstRunServer): Promise<void> {
     if (state.openingServer !== null || !props.onOpenServer) return;
-    props.onAnalyticsChoice(state.analytics, state.analyticsTouched);
     trackStep("next", "existing");
     setState((current) => {
       current.openingServer = server.id;
@@ -428,7 +411,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
 
   function joinServer(): void {
     if (busy() || state.openingServer !== null) return;
-    props.onAnalyticsChoice(state.analytics, state.analyticsTouched);
     trackStep("next", "join");
     clearErrors();
     setJoining(true);
@@ -655,23 +637,7 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
             },
             onChoose: choosePlan,
             onJoinServer: joinServer,
-            consent: () => (
-              <>
-                <AnalyticsConsentRow
-                  compact
-                  checked={state.analytics}
-                  disabled={busy()}
-                  agents={team.slice(2, 5)}
-                  onChange={(enabled) =>
-                    setState((current) => {
-                      current.analytics = enabled;
-                      current.analyticsTouched = true;
-                    })
-                  }
-                />
-                <ConsentNotice onOpenTerms={openTerms} onOpenPrivacy={openPrivacy} />
-              </>
-            ),
+            consent: () => <ConsentNotice onOpenTerms={openTerms} onOpenPrivacy={openPrivacy} />,
             actions: () => (
               <Show when={state.picked}>
                 <Button variant="ghost" disabled={busy()} onClick={showAllProviders}>

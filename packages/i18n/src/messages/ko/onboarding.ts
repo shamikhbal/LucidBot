@@ -98,11 +98,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot이 {name}을(를) 열 수 없습니다. 그 컴퓨터가 켜져 있고 OpenBot이 열려 있는지 확인하세요. 이 컴퓨터에서 새로 시작할 수도 있습니다.",
   "onboarding.consent.notice": "계속하면 {terms}에 동의하고 {privacy}을 확인한 것으로 간주됩니다.",
-  "onboarding.consent.analyticsTitle": "OpenBot 개선에 참여하기",
-  "onboarding.consent.analyticsDetail": "사용 현황을 계정과 공유해요. 채팅과 파일은 보내지 않아요.",
-  "onboarding.consent.thanksTitle": "고마워요! 팀이 신세를 졌어요.",
-  "onboarding.consent.thanksToast": "OpenBot 개선을 도와주셔서 고마워요 💜",
-  "onboarding.consent.thanksToastDetail": "설정에서 언제든지 바꿀 수 있어요.",
   "onboarding.consent.termsLink": "서비스 약관",
   "onboarding.consent.privacyLink": "개인정보 처리방침",
   "onboarding.opening": "OpenBot 여는 중…",

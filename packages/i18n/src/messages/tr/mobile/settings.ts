@@ -329,10 +329,6 @@ export const messages = {
   "mobile.settings.notificationRules.unsupported":
     "Bu bildirim ayarlarını kullanmak için bu sunucudaki OpenBot’u güncelle.",
   "mobile.settings.privacy.title": "Gizlilik ve güvenlik",
-  "mobile.settings.privacy.footer":
-    "Bu telefondaki özellik kullanımı ve bağlantı sonuçları her zaman OpenBot analitiğine gider. Açık: hesap kimliğiniz ve e-postanızla. Kapalı: yalnızca rastgele bir kurulum kimliğiyle. Mesaj içerikleri ve dosyalar gönderilmez.",
-  "mobile.settings.privacy.analytics": "Analizleri hesabıma bağla",
-  "mobile.settings.privacy.retry": "Gizlilik ayarını yeniden kaydet",
   "mobile.settings.conversations.title": "Konuşma ayarları",
   "mobile.settings.conversations.hiddenChats": "Saklanan sohbetler",
   "mobile.settings.conversations.largeFiles": "Büyük dosyaları otomatik indir",

@@ -1246,7 +1246,6 @@ async function publishFromExtraServer(account: Account) {
     trash: () => Promise.resolve(),
     log: { info: () => undefined, warn: () => undefined },
     platform: "linux",
-    telemetryOff: () => false,
     spawn: () => child,
   });
   const bridge = new LocalServerMarketplace(

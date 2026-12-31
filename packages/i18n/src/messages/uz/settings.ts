@@ -288,7 +288,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Serverlarga tezkor ulanish",
   "settings.keepRemoteSessions.description":
     "Ishga tushirishlar orasida qoʻshilgan serverlarga ulanishni saqlab turish. OpenBot taxminan bir soniya tezroq ochiladi. OpenBot dasturidan chiqqaningizda, OpenBot xizmati ulanishni yopmaydi.",
-  "settings.permissions.title": "Ruxsatlar",
   "settings.notifications.whatYouHear": "Nimalar haqida xabardor boʻlasiz",
   "settings.notifications.allDevices": "Barcha qurilmalarim",
   "settings.notificationMatrix.muteOptions": "{name} uchun ovozni oʻchirish parametrlari",
@@ -478,20 +477,8 @@ export const messages = {
   "settings.agentDock.agents.title": "Paneldagi agentlar",
   "settings.agentDock.agents.description": "{server} agentlari. Har bir serverning oʻz paneli bor.",
   "settings.agentDock.agents.empty": "Ushbu serverda hali agentlar yoʻq.",
-  "settings.analytics.title": "Tahlilni hisobimga bogʻlash",
-  "settings.analytics.description":
-    "Yoqiq: foydalanish va ishonchlilik metamaʼlumotlari hisob ID raqamingiz va elektron pochtangiz, siz va agentlaringiz tashrif buyuradigan veb-saytlar, vositalardan foydalanish hamda sozlamalaringizning kunlik xulosasi bilan OpenBot dasturining oʻz tahlil xizmatiga yuboriladi. Oʻchiq: faqat bosqichlar va tokenlar soni kabi asosiy foydalanish maʼlumotlari tasodifiy oʻrnatish ID raqami bilan yuboriladi. Chatlar, fayllar va soʻrovlar hech qachon yuborilmaydi.",
-  "settings.analytics.webDescription":
-    "Yoqiq: foydalanish va ishonchlilik metamaʼlumotlari hisob ID raqamingiz va elektron pochtangiz bilan OpenBot dasturining oʻz tahlil xizmatiga yuboriladi. Oʻchiq: xuddi shu metamaʼlumotlar faqat tasodifiy oʻrnatish ID raqami bilan yuboriladi. Chatlar, fayllar va soʻrovlar hech qachon yuborilmaydi. Bu sozlama ushbu brauzerga tatbiq etiladi.",
-  "settings.telemetryOff.title": "Barcha telemetriyani oʻchirish",
-  "settings.telemetryOff.description":
-    "Ushbu ilovadan ham, ushbu kompyuterdagi serverdan ham foydalanish maʼlumotlari yoki xato hisobotlari yuborilmaydi. OpenBot tasodifiy oʻrnatish ID raqamini oʻchiradi.",
-  "settings.telemetryOff.confirmTitle": "Barcha telemetriya oʻchirilsinmi?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot ushbu ilovadan va ushbu kompyuterdagi serverdan barcha foydalanish maʼlumotlari hamda xato hisobotlarini yuborishni toʻxtatadi. Biror narsa ishlamay qolganda biz uni koʻra olmaymiz, shuning uchun uni tezroq tuzatish qiyinlashadi.",
-  "settings.telemetryOff.confirm": "Oʻchirish",
   "settings.tab.general.title": "Umumiy",
-  "settings.tab.general.description": "Chatlar qanday ishlashi va OpenBot nimalarni ulashishini tanlang.",
+  "settings.tab.general.chatsDescription": "Chatlar qanday ishlashini tanlang.",
   "settings.tab.notifications.title": "Bildirishnomalar",
   "settings.tab.notifications.description": "OpenBot sizni qanday ogohlantirishini tanlang.",
   "settings.tab.voice.title": "Ovoz",

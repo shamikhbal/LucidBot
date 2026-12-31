@@ -51,7 +51,6 @@ import type { TokenCipher } from "../remote-server-store";
 import { isLocalDevelopmentApi } from "../remote-server-urls";
 import { type RemoteWorkflowError, remoteDecode } from "../remote-service-effects";
 import { fingerprint, validateServerName } from "../team-store";
-import { copyTelemetryPreference } from "../telemetry-preference";
 import type { DefaultServer, DefaultServerOwner } from "./default-server";
 import { LocalServerRegistry, type StoredLocalServer } from "./local-server-registry";
 import { allowedSiteRequest, isLocalServerSiteUrl, startedSiteUpload } from "./local-server-sites";
@@ -373,7 +372,6 @@ export interface LocalServersOptions {
   trash: (path: string) => Promise<void>;
   log: { info: (message: string) => void; warn: (message: string, detail?: unknown) => void };
   platform: NodeJS.Platform;
-  telemetryOff: () => boolean;
   spawn?: SpawnChild;
 }
 
@@ -686,10 +684,6 @@ export class LocalServers {
         entry.serverId && this.#published.has(entry.id) ? [entry.serverId] : [],
       ),
     );
-  }
-
-  setTelemetryOff(off: boolean): void {
-    for (const id of this.#running.keys()) this.#send(id, { type: "telemetry", off });
   }
 
   recheckComputerUse(): void {
@@ -1090,8 +1084,6 @@ export class LocalServers {
     yield* localIO(() => mkdir(paths.userData, { recursive: true, mode: 0o700 }));
     yield* localIO(() => mkdir(paths.agentRoot, { recursive: true }));
     const providerHomes = yield* ownProviderHomes(paths.userData);
-    const telemetryOff = this.#options.telemetryOff();
-    yield* copyTelemetryPreference(paths.userData, telemetryOff).pipe(toLocalServerFailure);
 
     const child = yield* localSync(() =>
       this.#spawn(
@@ -1106,7 +1098,6 @@ export class LocalServers {
     );
     const running: RunningChild = { child, siteUploads: new Set(), stopping: false };
     this.#running.set(entry.id, running);
-    if (this.#options.telemetryOff() !== telemetryOff) this.#send(entry.id, { type: "telemetry", off: !telemetryOff });
     const ready = Deferred.makeUnsafe<LocalServerReady, LocalServerFailure>();
     if (child.stdout)
       createInterface({ input: child.stdout }).on("line", (line) => {

@@ -79,7 +79,6 @@ import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
 import type { WorkflowNotice } from "../backend/workflows/workflows";
 import type { AgentPictureLookup } from "./agent-notification-pictures";
-import type { HostAnalytics } from "./analytics";
 import {
   closeRetainedNotification,
   desktopAgentEventLevel,
@@ -118,7 +117,6 @@ export interface RendererForwarderDependencies {
   chatWindowTarget: (window: BrowserWindow) => ChatWindowTarget | null;
   getAgentService: () => Pick<AgentService, "listAgents" | "listHiddenAgents"> | null;
   getHostService: () => HostService | null;
-  getHostAnalytics: () => HostAnalytics | null;
   getRemoteServerManager: () => Pick<
     RemoteServerManager,
     | "localServerGone"
@@ -184,7 +182,6 @@ export function createRendererForwarders({
   chatWindowTarget,
   getAgentService,
   getHostService,
-  getHostAnalytics,
   getRemoteServerManager,
   showMainWindow,
   getTranslate,
@@ -260,7 +257,6 @@ export function createRendererForwarders({
   }
 
   function forwardAgentEvent(serverId: string, event: AgentEvent, bufferedLive = false): void {
-    if (serverId === LOCAL_SERVER_ID) getHostAnalytics()?.handleAgentEvent(event);
     const window = getMainWindow();
     if (!window || window.isDestroyed()) return;
     const scoped = bufferedLive ? { serverId, event, bufferedLive } : { serverId, event };
@@ -829,7 +825,6 @@ export function createRendererForwarders({
       notification.on("click", () => {
         const current = getMainWindow();
         if (!current || current.isDestroyed()) return;
-        getHostAnalytics()?.handleRequestReminder("opened", "computer", reminder);
         showMainWindow(current);
         sendToRenderer(current, IPC_ENDPOINTS.notifications.opened, {
           serverId,
@@ -845,7 +840,6 @@ export function createRendererForwarders({
           trackChatNotification(serverId, { agentId: content.agentId }, notification);
       }
       showRetainedNotification(notification);
-      getHostAnalytics()?.handleRequestReminder("sent", "computer", reminder);
     } finally {
       if (!shown.notification) shownReminders.delete(shown);
     }

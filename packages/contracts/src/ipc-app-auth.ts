@@ -16,9 +16,6 @@ export interface AppInfo {
   version: string;
   platform: DesktopPlatform;
   variant: AppVariant;
-  analyticsCaptureUrl?: string;
-  analyticsInstallId?: string;
-  telemetryOff?: true;
   softwareRendering?: boolean;
   meetEnabled?: boolean;
   hourCycle?: HourCycle;
@@ -317,14 +314,6 @@ export interface SetupAgentSuggestions {
 
 export type HostDefaultProvider = Omit<AppSetupState, "completed">;
 
-export interface AnalyticsPreference {
-  enabled: boolean;
-}
-
-export interface TelemetryPreference {
-  off: boolean;
-}
-
 export const RENDERER_TIMING_LIMITS = {
   longTasks: 10_000,
   inputs: 100_000,
@@ -337,11 +326,6 @@ export interface RendererTimingReport {
   longTasks: number;
   inputs: number;
   inputDelaysMs: number[];
-}
-
-export interface SetAnalyticsPreferenceInput {
-  enabled: boolean;
-  chosen?: boolean;
 }
 
 export interface CentralAuthUser {

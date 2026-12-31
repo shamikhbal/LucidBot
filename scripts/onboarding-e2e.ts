@@ -9,7 +9,6 @@ import { appLanguageOption } from "@openbot/i18n/languages";
 import { ANDROID_PLAY_STORE_URL } from "@openbot/ui/features/mobile-app/android-play-store";
 import { IOS_APP_STORE_URL } from "@openbot/ui/features/mobile-app/ios-app-store";
 import { chromium, type Locator, type Page } from "playwright-core";
-import { z } from "zod";
 import {
   LEFT_PANEL_COLLAPSED_STORAGE_KEY,
   RAIL_PINS_CORRECTED_STORAGE_KEY,
@@ -88,10 +87,6 @@ function delayCodexHistory(page: Page) {
   });
 }
 const signInCode = (page: Page) => page.getByRole("img", { name: t("settings.mobileConnect.qrLabel") });
-const analyticsBox = (page: Page, checked: boolean) =>
-  page.getByRole("checkbox", { name: t("onboarding.consent.analyticsTitle"), exact: true, checked });
-const analyticsEnabled = (page: Page) =>
-  page.evaluate(async () => (await window.openbot.getAnalyticsPreference()).enabled);
 const customAnswer = (page: Page, question: string) =>
   page.getByRole("textbox", { name: t("prompt.question.customAnswerFor", { question }), exact: true });
 const firstQuestion = (page: Page, name?: string) =>
@@ -307,63 +302,6 @@ async function uncheckedSuggestions(page: Page) {
   assert.equal(await ideas.getByRole("checkbox").count(), 3);
   assert.equal(await ideas.getByRole("checkbox", { checked: true }).count(), 0);
   return ideas;
-}
-
-const CAPTURE_URL = "https://analytics-capture.invalid";
-const trackedEvent = z.object({
-  type: z.literal("track"),
-  payload: z.object({ name: z.string(), properties: z.record(z.string(), z.unknown()) }),
-});
-
-async function captureAnalytics(page: Page) {
-  const bodies: string[] = [];
-  page.on("request", (request) => {
-    const body = request.url().startsWith(CAPTURE_URL) ? request.postData() : null;
-    if (body) bodies.push(body);
-  });
-  await page.route(`${CAPTURE_URL}/**`, (route) =>
-    route.fulfill({
-      headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
-      json: {},
-    }),
-  );
-  await page.addInitScript((analyticsCaptureUrl) => {
-    let api: typeof window.openbot;
-    Object.defineProperty(window, "openbot", {
-      configurable: true,
-      get: () => api,
-      set: (next: typeof window.openbot) => {
-        const getAppInfo = next.getAppInfo;
-        next.getAppInfo = async () => ({
-          ...(await getAppInfo()),
-          analyticsCaptureUrl,
-          analyticsInstallId: "onboarding-e2e",
-        });
-        api = next;
-      },
-    });
-  }, CAPTURE_URL);
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await page.getByRole("heading", { name: t("onboarding.chat.title") }).waitFor();
-  const events = (name: string) =>
-    bodies.flatMap((body) => {
-      const event = trackedEvent.safeParse(JSON.parse(body)).data;
-      return event?.payload.name === name ? [event.payload.properties] : [];
-    });
-  const waitForEvent = async (name: string) => {
-    while (!events(name).length) await page.waitForRequest((request) => request.url().startsWith(CAPTURE_URL));
-  };
-  return { bodies, events, waitForEvent };
-}
-
-type CapturedAnalytics = Awaited<ReturnType<typeof captureAnalytics>>;
-
-async function setupAnswersEvent(analytics: CapturedAnalytics) {
-  await analytics.waitForEvent("onboarding_answers");
-  const sent = analytics.events("onboarding_answers");
-  assert.equal(sent.length, 1);
-  const { goals, goal_count, goal_typed, weekly, weekly_focus, agent_count, resumed } = sent[0] ?? {};
-  return { goals, goal_count, goal_typed, weekly, weekly_focus, agent_count, resumed };
 }
 
 async function subscription(page: Page) {
@@ -1150,28 +1088,6 @@ try {
     );
   });
 
-  await run(
-    "Change the analytics choice with the keyboard and label, then go back",
-    "new-workspace-mac",
-    async (page) => {
-      await analyticsBox(page, false).press("Space");
-      await analyticsBox(page, true).waitFor();
-      await analyticsBox(page, true).press("Space");
-      await analyticsBox(page, false).waitFor();
-      await page.getByText(t("onboarding.consent.analyticsTitle"), { exact: true }).click();
-      await analyticsBox(page, true).waitFor();
-      await free(page);
-      await goal(page, t("onboarding.chat.goals.shop.label")).waitFor();
-      assert.equal(await analyticsEnabled(page), true);
-      await button(page, t("common.back")).click();
-      await analyticsBox(page, true).uncheck();
-      await button(page, t("onboarding.chat.skip")).click();
-      await choice(page, t("onboarding.chat.resume")).waitFor();
-      assert.equal(await analyticsEnabled(page), false);
-    },
-    380,
-  );
-
   await run("Go back during an answer and keep the name for editing", "new-workspace", async (page) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const back = button(page, t("common.back"));
@@ -1196,18 +1112,6 @@ try {
     const history = page.getByRole("log");
     await history.getByText("Sam", { exact: true }).waitFor();
     assert.equal(await history.getByText("Alex", { exact: true }).count(), 0);
-  });
-
-  await run("Show the analytics checkbox when analytics is already on", "first-run-with-agents", async (page) => {
-    await analyticsBox(page, true).waitFor();
-    await button(page, t("onboarding.consent.termsLink")).click();
-    await button(page, t("onboarding.consent.privacyLink")).click();
-    await analyticsBox(page, true).uncheck();
-    await free(page);
-    await goal(page, t("onboarding.chat.goals.shop.label")).waitFor();
-    assert.equal(await analyticsEnabled(page), false);
-    await button(page, t("common.back")).click();
-    await analyticsBox(page, false).waitFor();
   });
 
   await run("Pin Email and send the first task with one click", "new-workspace-mac", async (page) => {
@@ -2132,16 +2036,6 @@ try {
     assert.equal(saved.stage, "declined");
     assert.ok(!("routineId" in saved) && !("task" in saved));
   }
-  async function morningEvents(page: Page, analytics: CapturedAnalytics, count: number) {
-    const sent = () => analytics.events("first_morning_action");
-    while (sent().length < count) await page.waitForRequest((request) => request.url().startsWith(CAPTURE_URL));
-    for (const { group, result, server_kind } of sent())
-      assert.deepEqual(
-        { group, result, server_kind },
-        { group: "treatment", result: "succeeded", server_kind: "local" },
-      );
-    return sent().map(({ action }) => action);
-  }
   async function finishFirstTask(page: Page) {
     await free(page);
     await answerProfile(page, t("onboarding.chat.goals.shop.label"));
@@ -2162,7 +2056,6 @@ try {
     "Repeat the first task each morning with one click, change it to weekly, then undo it",
     "new-workspace-with-morning-offer",
     async (page) => {
-      const analytics = await captureAnalytics(page);
       const main = await finishFirstTask(page);
       await page.screenshot({ path: resolve(out, "morning-offer.png") });
       await select(page, t("onboarding.chat.morning.yes"));
@@ -2187,14 +2080,6 @@ try {
       await notifyQuestion(page).waitFor();
       assert.deepEqual(await morningRoutines(page, main.id), []);
       await checkDeclinedMorning(page);
-      assert.deepEqual(await morningEvents(page, analytics, 5), [
-        "eligible",
-        "offered",
-        "accepted",
-        "changed_weekly",
-        "undone",
-      ]);
-      assert.ok(!analytics.bodies.some((body) => body.includes(t("onboarding.chat.goals.shop.starter"))));
     },
   );
 
@@ -2220,7 +2105,6 @@ try {
     "Keep the morning task and see its first result in the chat",
     "new-workspace-with-morning-offer",
     async (page) => {
-      const analytics = await captureAnalytics(page);
       await page.evaluate(() => {
         window.openbot.auth.listMobileConnectedDevices = async () => {
           throw new Error("The account service did not answer.");
@@ -2237,7 +2121,6 @@ try {
       await notifyQuestion(page).waitFor();
       const [routine] = await morningRoutines(page, main.id);
       assert.ok(routine);
-      assert.deepEqual(await morningEvents(page, analytics, 4), ["eligible", "offered", "accepted", "phone"]);
       await page.evaluate(
         async ({ agentId, routineId }) => {
           const { agent } = window.openbot;
@@ -2257,7 +2140,7 @@ try {
         },
         { agentId: main.id, routineId: routine.id },
       );
-      assert.deepEqual((await morningEvents(page, analytics, 6)).slice(4), ["run_finished", "opened"]);
+      await page.waitForFunction(() => localStorage.getItem("openbot:first-morning") === null);
       assert.equal((await morningRoutines(page, main.id)).length, 1);
     },
   );
@@ -2427,76 +2310,6 @@ try {
     await open(page);
     assert.equal((await checkChat(page, t("onboarding.chat.goals.customers.label"))).id, main.id);
     assert.ok(!(await read()).text.includes(before));
-  });
-  await run("Send the setup answers to analytics without the typed task or the name", "new-workspace", async (page) => {
-    const analytics = await captureAnalytics(page);
-    const typed = "Find a birthday card for my sister";
-    await free(page);
-    await customAnswer(page, t("onboarding.chat.work.question")).fill(typed);
-    await answerProfile(page, t("onboarding.chat.goals.shop.label"), t("onboarding.chat.goals.report.label"));
-    await extras(page, t("onboarding.chat.shop.stock"));
-    const ideas = await uncheckedSuggestions(page);
-    await ideas.getByRole("checkbox").first().check();
-    await open(page);
-    await composer(page).waitFor();
-    assert.deepEqual(await setupAnswersEvent(analytics), {
-      goals: ["shop", "report"],
-      goal_count: 2,
-      goal_typed: true,
-      weekly: "offered",
-      weekly_focus: "shop",
-      agent_count: 1,
-      resumed: false,
-    });
-    assert.equal(analytics.events("onboarding_completed").length, 1);
-    assert.equal((await roster(page)).length, 2);
-    assert.deepEqual(
-      analytics.events("agent_action").map(({ action, in_setup, result, server_kind }) => ({
-        action,
-        in_setup,
-        result,
-        server_kind,
-      })),
-      Array.from({ length: 2 }, () => ({
-        action: "create",
-        in_setup: true,
-        result: "succeeded",
-        server_kind: "local",
-      })),
-    );
-    for (const text of [typed, "Alex", t("onboarding.chat.shop.stock")])
-      assert.ok(!analytics.bodies.some((body) => body.includes(text)), `Analytics contains "${text}".`);
-  });
-
-  await run("Send the setup answers once after a skip and a resume", "new-workspace", async (page) => {
-    const analytics = await captureAnalytics(page);
-    const typed = "Water the plants in the office";
-    await button(page, t("onboarding.chat.skip")).click();
-    const resume = choice(page, t("onboarding.chat.resume"));
-    await resume.waitFor();
-    await analytics.waitForEvent("onboarding_completed");
-    assert.equal(analytics.events("onboarding_answers").length, 0);
-    await resume.click();
-    await answerProfile(page);
-    await weeklyQuestion(page).waitFor();
-    const field = customAnswer(page, t("onboarding.chat.weekly.question"));
-    await field.fill(typed);
-    await field.press("Enter");
-    await choosePhone(page);
-    await uncheckedSuggestions(page);
-    await open(page);
-    await composer(page).waitFor();
-    assert.deepEqual(await setupAnswersEvent(analytics), {
-      goals: [],
-      goal_count: 0,
-      goal_typed: false,
-      weekly: "typed",
-      weekly_focus: undefined,
-      agent_count: 0,
-      resumed: true,
-    });
-    assert.equal(analytics.events("onboarding_completed").length, 1);
-    assert.ok(!analytics.bodies.some((body) => body.includes(typed) || body.includes("Alex")));
   });
   assert.ok(scenario > 0, "No scenario matches --only.");
   report.passed = report.failures.length === 0;

@@ -474,7 +474,6 @@ export async function revokeMobileAccountSession(session: MobileSession, target:
 type MobileProfileFieldChange = { name: string } | { avatar: { bytes: Uint8Array; mimeType: AvatarMimeType } | null };
 export type MobileProfileChange =
   | MobileProfileFieldChange
-  | { analyticsEnabled: boolean; ageMs: number }
   | { followUpPreferences: FollowUpPreferences }
   | { chatColor: AvatarColor | null };
 
@@ -485,34 +484,14 @@ export function updateMobileProfile(
 ): Promise<MobileSession> {
   return serializeMobileProfile(async () => {
     const updated =
-      "analyticsEnabled" in change
-        ? await writeMobileAnalytics(session, change.analyticsEnabled, change.ageMs)
-        : "followUpPreferences" in change
-          ? await writeMobileFollowUpPreferences(session, change.followUpPreferences)
-          : "chatColor" in change
-            ? await writeMobileChatColor(session, change.chatColor)
-            : await writeMobileProfile(session, change);
+      "followUpPreferences" in change
+        ? await writeMobileFollowUpPreferences(session, change.followUpPreferences)
+        : "chatColor" in change
+          ? await writeMobileChatColor(session, change.chatColor)
+          : await writeMobileProfile(session, change);
     onUpdated?.(updated);
     return updated;
   });
-}
-
-async function writeMobileAnalytics(session: MobileSession, enabled: boolean, ageMs: number): Promise<MobileSession> {
-  const { response, body } = await withRequestTimeout(async (signal) => {
-    const request = await fetchMobileAccount(session, "/v1/me/analytics", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ enabled, ageMs }),
-      signal,
-    });
-    return { response: request, body: await readResponseBody(request, signal) };
-  });
-  await checkMobileAuthorization(response, session);
-  if (!response.ok) {
-    if (response.status === 429) throw new Error(currentText().t("mobile.auth.error.tooManyChanges"));
-    throw new Error(currentText().t("mobile.auth.error.profileSaveFailed"));
-  }
-  return saveUpdatedUser(session, body);
 }
 
 async function writeMobileFollowUpPreferences(
@@ -545,19 +524,6 @@ export async function requestComputerLinkEmail(session: MobileSession): Promise<
   await checkMobileAuthorization(response, session);
   if (response.ok) return "sent";
   return response.status === 429 ? "rate_limited" : "failed";
-}
-
-export async function recordMobileAnalyticsRegion(session: MobileSession): Promise<void> {
-  const response = await withRequestTimeout((signal) =>
-    fetchMobileAccount(session, "/v1/me/analytics", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
-      signal,
-    }),
-  );
-  await checkMobileAuthorization(response, session);
-  if (!response.ok) throw new Error(currentText().t("mobile.auth.error.profileSaveFailed"));
 }
 
 async function writeMobileChatColor(session: MobileSession, chatColor: AvatarColor | null): Promise<MobileSession> {

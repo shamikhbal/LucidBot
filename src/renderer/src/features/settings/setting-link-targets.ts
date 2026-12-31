@@ -25,7 +25,6 @@ const TARGETS: Record<Exclude<AppSettingLinkId, "island.show">, AppSettingLinkTa
   "general.acp-notes": { tab: "general", row: "settings.showAcpNotes.title" },
   "general.compact-message-actions": { tab: "general", row: "settings.compactMessageActions.title" },
   "general.external-links": { tab: "general", row: "settings.externalLinks.title" },
-  "general.analytics": { tab: "general", row: "settings.analytics.title" },
   "appearance.theme": { tab: "appearance", row: "settings.appearance.theme.title" },
   "appearance.language": { tab: "appearance", row: "settings.language.title" },
   "appearance.interface-size": { tab: "appearance", row: "settings.interfaceSize.title" },

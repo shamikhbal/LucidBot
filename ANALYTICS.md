@@ -1,5 +1,10 @@
 # Product analytics
 
+> LucidBot removed product analytics from the desktop app, the local host, the web app, the mobile app
+> and the browser extension. They send no product events, no error reports and no install ID.
+> This document describes the events of the upstream app, and the events that the account service can
+> still send when it has OpenPanel keys.
+
 OpenBot uses a self-hosted OpenPanel project for production product analytics. This document is the
 contract for event meaning, attribution, privacy, and reporting. Changes to an event name, property,
 or success definition require an analytics schema version bump and corresponding test updates.
