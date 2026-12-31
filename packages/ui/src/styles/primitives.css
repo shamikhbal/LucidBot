@@ -2130,12 +2130,12 @@ html.ui-textarea-resizing {
 }
 
 .ui-plush-eye {
-  transform-origin: 35.6% 48.1%;
+  transform-origin: 41% 53%;
   transition: scale var(--openbot-duration-overlay) var(--openbot-ease-out);
 }
 
 .ui-plush-eye[data-side="right"] {
-  transform-origin: 64.4% 48.1%;
+  transform-origin: 68% 36%;
 }
 
 .ui-plush-mascot[data-face="wide"] .ui-plush-eye {

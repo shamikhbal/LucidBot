@@ -2,9 +2,9 @@ import type { SkillCategory } from "@openbot/contracts/ipc";
 import { Button, Heading, Plus, Text } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
 import { createEffect, For, Match, Show, Switch, untrack } from "solid-js";
+import { PlushMascot } from "../../plush-loader";
 import { AgentLibrary, agentFromSource } from "./MarketplaceAgents";
 import { AppRow } from "./MarketplaceCards";
-import { MarketplaceNoMatchPlush } from "./MarketplaceNoMatchPlush";
 import { MissingNotice } from "./MarketplaceParts";
 import { GroupHead, MarketplaceSearch, SkillLibrary } from "./MarketplaceSkills";
 import { CATEGORY_LABELS } from "./marketplace-listing";
@@ -50,7 +50,9 @@ function NoMatch(props: {
   const others = () => MARKETPLACE_TABS.filter((tab) => tab !== props.tab && props.counts()[tab] > 0);
   return (
     <div class="marketplace-empty">
-      <MarketplaceNoMatchPlush />
+      <span class="marketplace-empty-plush">
+        <PlushMascot />
+      </span>
       <Text as="p" variant="body-sm" tone="muted">
         {props.filtered ? t("marketplace.noMatch.filters") : searching() ? t(NO_MATCH[props.tab]) : t(EMPTY[props.tab])}
       </Text>

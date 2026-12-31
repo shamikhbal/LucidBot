@@ -1,18 +1,13 @@
 # LucidBot
 
+<img src="apps/auth-api/public/icon-192x192.png" alt="LucidBot icon: a crescent moon and a star" width="96">
+
 LucidBot is an independent fork of [OpenBot](https://github.com/openbot-hub/openbot). It is not
 affiliated with OpenBot, and the OpenBot project does not endorse it. The goal is an app that you
 host fully yourself. It is for noncommercial use only: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 LucidBot has no releases yet. It uses its own name, app ID, folders and ports, so it can run beside
 OpenBot. The text below comes from OpenBot. Its download, demo and service links go to OpenBot.
-
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="apps/auth-api/public/email/logo-felt-light.png">
-    <img src="apps/auth-api/public/email/logo-felt-dark.png" alt="OpenBot" width="216">
-  </picture>
-</h1>
 
 <p align="center">
   <strong>Run a team of AI agents on your computer.</strong><br>

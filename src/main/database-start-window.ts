@@ -3,9 +3,9 @@ import { localeDirection } from "@openbot/i18n";
 import ballLilac from "@openbot/ui/assets/plush/ball-lilac.webp?inline";
 import ballMint from "@openbot/ui/assets/plush/ball-mint.webp?inline";
 import ballPink from "@openbot/ui/assets/plush/ball-pink.webp?inline";
-import bodyLilac from "@openbot/ui/assets/plush/body-lilac.webp?inline";
-import eyeLeft from "@openbot/ui/assets/plush/eye-left.webp?inline";
-import eyeRight from "@openbot/ui/assets/plush/eye-right.webp?inline";
+import bodyBlue from "@openbot/ui/assets/plush/body-blue.webp?inline";
+import moon from "@openbot/ui/assets/plush/moon.webp?inline";
+import star from "@openbot/ui/assets/plush/star.webp?inline";
 import { Effect } from "effect";
 import { BrowserWindow, nativeTheme } from "electron";
 import type { DatabaseReadProgress } from "../backend/agent-data/agent-database-protocol";
@@ -193,8 +193,8 @@ img { display: block; width: 100%; -webkit-user-drag: none; }
 .plush { display: flex; flex-direction: column; align-items: center; gap: 25px; }
 .mascot { position: relative; width: 84px; transform-origin: 50% 100%; }
 .eyes, .eyes img { position: absolute; inset: 0; }
-.eyes img { transform-origin: 35.6% 48.1%; }
-.eyes img + img { transform-origin: 64.4% 48.1%; }
+.eyes img { transform-origin: 41% 53%; }
+.eyes img + img { transform-origin: 68% 36%; }
 .balls { display: flex; gap: 7px; }
 .balls img { width: 17px; transform-origin: 50% 100%; }
 .progress { width: 100%; }
@@ -225,7 +225,7 @@ img { display: block; width: 100%; -webkit-user-drag: none; }
 <body>
 <main>
 <div class="plush" aria-hidden="true">
-<div class="mascot"><img src="${bodyLilac}" alt=""><div class="eyes"><img src="${eyeLeft}" alt=""><img src="${eyeRight}" alt=""></div></div>
+<div class="mascot"><img src="${bodyBlue}" alt=""><div class="eyes"><img src="${moon}" alt=""><img src="${star}" alt=""></div></div>
 <div class="balls"><img src="${ballLilac}" alt=""><img src="${ballMint}" alt=""><img src="${ballPink}" alt=""></div>
 </div>
 <div><h1>${title}</h1><p>${body}</p></div>

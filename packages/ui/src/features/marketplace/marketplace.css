@@ -615,19 +615,9 @@ body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wiz
 }
 
 .marketplace-empty-plush {
+  --ui-plush-size: 96px;
   display: block;
-  width: 160px;
-  aspect-ratio: 1;
   pointer-events: none;
-  user-select: none;
-}
-
-.marketplace-empty-plush > img,
-.marketplace-empty-plush > video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .marketplace-empty > p {
