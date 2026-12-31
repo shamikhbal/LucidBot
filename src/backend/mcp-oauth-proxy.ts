@@ -1011,7 +1011,7 @@ function clientInfo(client: McpOAuthProxyClient, agentKey: string | null): Clien
     name: "openbot",
     title: name ? `${name} (LucidBot)` : "LucidBot",
     version: client.version,
-    websiteUrl: "https://openbot.run",
+    websiteUrl: "https://github.com/shamikhbal/LucidBot",
   };
 }
 

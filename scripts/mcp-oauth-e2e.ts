@@ -1345,7 +1345,7 @@ async function proxyCases(auth: Awaited<ReturnType<typeof startAuthorizationServ
       name: "openbot",
       title,
       version: "9.9.9-e2e",
-      websiteUrl: "https://openbot.run",
+      websiteUrl: "https://github.com/shamikhbal/LucidBot",
     });
     assert.deepEqual(resource.clients.at(-1), openbotClient("LucidBot"));
     assert.ok(upstream.every((hit) => !/bot/iu.test(hit.userAgent ?? "")));

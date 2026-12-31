@@ -45,11 +45,16 @@ const OWN_MESSAGE_PAUSE_MS = 10 * 60_000;
 
 let groupFailures: ReadonlySet<string> | undefined;
 
+function ownNames(text: string): string[] {
+  return [productText(text, "en"), productText(text, "de")];
+}
+
 export function isWhatsAppGroupFailure(text: string): boolean {
   groupFailures ??= new Set(
     TRANSLATED_LOCALES.map((locale) => sourceTranslateOnce(locale)("status.messaging.whatsappGroupFailed")),
   );
-  return groupFailures.has(productText(text.trim(), "en"));
+  const failures = groupFailures;
+  return ownNames(text.trim()).some((named) => failures.has(named));
 }
 
 export function isFailureNoticeId(id: string): boolean {
@@ -120,17 +125,19 @@ let known: ReturnType<typeof openBotPosts> | undefined;
 export function isOtherOpenBotPost(text: string): boolean {
   known ??= openBotPosts();
   const { posts, menus, named } = known;
-  const trimmed = productText(text.trim(), "en");
   return (
     OLD_SPACER.test(text) ||
-    (trimmed.startsWith(GROUP_FAILURE_PREFIX) && trimmed.includes("\n")) ||
-    posts.has(trimmed) ||
-    named.some(
-      ({ start, end }) =>
-        trimmed.length > start.length + end.length && trimmed.startsWith(start) && trimmed.endsWith(end),
-    ) ||
-    chatFailureReason(trimmed) !== null ||
-    menus.some((menu) => trimmed.endsWith(menu))
+    ownNames(text.trim()).some(
+      (trimmed) =>
+        (trimmed.startsWith(GROUP_FAILURE_PREFIX) && trimmed.includes("\n")) ||
+        posts.has(trimmed) ||
+        named.some(
+          ({ start, end }) =>
+            trimmed.length > start.length + end.length && trimmed.startsWith(start) && trimmed.endsWith(end),
+        ) ||
+        chatFailureReason(trimmed) !== null ||
+        menus.some((menu) => trimmed.endsWith(menu)),
+    )
   );
 }
 

@@ -67,6 +67,8 @@ describe("chatFailureReason for a chat that does not fit", () => {
         expect(post).toContain("OpenBot");
         expect(isOtherOpenBotPost(post), locale).toBe(true);
       }
+    const german = localizeSourceText(sourceText("error.provider.runtimeFilesNotInstalled"), "de");
+    expect(isOtherOpenBotPost(german.replaceAll("LucidBot", "OpenBot"))).toBe(true);
     expect(isOtherOpenBotPost("OpenBot · Family · 10:15\nThe answer failed.")).toBe(true);
   });
 });
