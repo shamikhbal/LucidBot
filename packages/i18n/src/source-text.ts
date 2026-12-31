@@ -1,3 +1,4 @@
+import { type Message, productText } from "./message";
 import { source as en } from "./messages/en/source";
 import type { SourceMessages } from "./source-english";
 import { sourceMatcher } from "./source-matcher";
@@ -18,10 +19,13 @@ export function matchingSourceKeys(text: string): readonly string[] {
   return sourceMatcher.matchingKeys(text);
 }
 
-const templates: Readonly<Record<string, string | Readonly<Record<string, string>>>> = en;
+const templates: Readonly<Record<string, Message>> = en;
 
 export function isFixedSourceText(text: string): boolean {
-  return matchingSourceKeys(text).some((key) => templates[key] === text);
+  return matchingSourceKeys(text).some((key) => {
+    const message = templates[key];
+    return typeof message === "string" && productText(message, "en") === text;
+  });
 }
 
 export function isPoolSignInText(text: string): boolean {

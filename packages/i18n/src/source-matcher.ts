@@ -1,5 +1,11 @@
 import type { TranslatedLocale } from "./locale";
-import { createTranslatorCache, type Message, type MessageCatalog, type PartialTranslation } from "./message";
+import {
+  createTranslatorCache,
+  type Message,
+  type MessageCatalog,
+  type PartialTranslation,
+  productText,
+} from "./message";
 import { source as en } from "./messages/en/source";
 
 interface SourceMatcher {
@@ -23,9 +29,9 @@ function escapeRegExp(text: string): string {
 }
 
 function forms(message: Message): readonly string[] {
-  if (typeof message === "string") return [message];
-  return [message.zero, message.one, message.two, message.few, message.many, message.other].filter(
-    (form): form is string => form !== undefined,
+  if (typeof message === "string") return [productText(message, "en")];
+  return [message.zero, message.one, message.two, message.few, message.many, message.other].flatMap((form) =>
+    form === undefined ? [] : [productText(form, "en")],
   );
 }
 
