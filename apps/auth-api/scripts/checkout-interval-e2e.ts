@@ -21,21 +21,11 @@ import {
 } from "@openbot/contracts/license";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { plugin } from "bun";
-import { Effect } from "effect";
-import { BillingSales } from "../src/server/billing-sales";
 import { defaultCheckoutInterval, parseCheckoutIntervalMode } from "../src/server/checkout-interval";
-import { SalesAnalyticsDelivery } from "../src/server/sales-analytics-delivery";
 import { requireWorkerBindings } from "../src/server/types";
 import { createChecks, reportChecks } from "./e2e-checks";
 import { createFileRoute, shimRouteHandler } from "./file-route-shim";
 import { sqliteD1 } from "./sqlite-d1";
-
-interface TrackedAction {
-  accountId: string;
-  action: string;
-  interval: string;
-  defaultInterval: string;
-}
 
 const app = resolve(import.meta.dirname, "..");
 const out = resolve(app, "../../.openbot-build/checkout-interval");
@@ -43,7 +33,6 @@ const origin = "https://account.openbot.test";
 const now = Date.now();
 const { checks, check } = createChecks();
 const pending: Promise<unknown>[] = [];
-const tracked: TrackedAction[] = [];
 const sessions: URLSearchParams[] = [];
 const unexpected: string[] = [];
 const originalFetch = globalThis.fetch;
@@ -81,19 +70,6 @@ const prices = [
 async function fakeFetch(input: string | URL | Request, init?: RequestInit) {
   const url = new URL(String(input));
   const method = init?.method ?? "GET";
-  if (url.pathname.endsWith("/track")) {
-    const body = JSON.parse(String(init?.body));
-    if (isDynamicRecord(body) && isDynamicRecord(body.payload) && isDynamicRecord(body.payload.properties)) {
-      const { action, interval, default_interval: defaultInterval } = body.payload.properties;
-      tracked.push({
-        accountId: String(body.payload.profileId),
-        action: String(action),
-        interval: String(interval),
-        defaultInterval: String(defaultInterval),
-      });
-    }
-    return Response.json({});
-  }
   if (url.origin !== "https://api.stripe.com") {
     unexpected.push(`${method} ${url.origin}${url.pathname}`);
     return Response.json({}, { status: 404 });
@@ -162,8 +138,6 @@ const env = {
   BOAT_API_KEY: "test-boat-key",
   BOAT_WEBHOOK_SECRET: randomBytes(32).toString("base64url"),
   HOSTED_SERVER_TEMPLATE: "test-template",
-  OPENPANEL_CLIENT_ID: "test-client",
-  OPENPANEL_CLIENT_SECRET: "test-client-secret",
 };
 plugin({
   name: "checkout-interval-worker",
@@ -229,18 +203,6 @@ async function shownDefaults(account: Account) {
 const allAre = (value: BillingInterval, shown: Awaited<ReturnType<typeof shownDefaults>>) =>
   Object.values(shown).every((entry) => entry === value);
 
-async function deliveredCheckouts(accountId: string) {
-  const sales = {
-    database: sqliteD1(database),
-    clientId: "test-client",
-    clientSecret: "test-client-secret",
-    fetch: fakeFetch,
-  };
-  await Effect.runPromise(new BillingSales(sales).processPending());
-  await Effect.runPromise(new SalesAnalyticsDelivery(sales).drain());
-  return tracked.filter((event) => event.accountId === accountId && event.action === "checkout_started");
-}
-
 function accountOf(interval: BillingInterval, name: string): Account {
   for (let index = 0; ; index += 1) {
     const id = `${name}-${index}`;
@@ -290,16 +252,11 @@ try {
         currency: "eur",
         entryPoint: "pricing_page",
       });
-      const events = await deliveredCheckouts(buyer.id);
       const price = sessions[before]?.get("line_items[0][price]");
       check(
         `A server order that names ${chosen} keeps it when the default is ${interval}`,
-        created.status === 201 &&
-          price === `price_server_standard_${chosen}` &&
-          events.length === 1 &&
-          events[0]?.interval === chosen &&
-          events[0]?.defaultInterval === interval,
-        { status: created.status, price, events },
+        created.status === 201 && price === `price_server_standard_${chosen}`,
+        { status: created.status, price },
       );
 
       const licensee = accountOf(interval, `license-${interval}-${chosen}`);
@@ -310,16 +267,11 @@ try {
         currency: "eur",
         interval: chosen,
       });
-      const licenseEvents = await deliveredCheckouts(licensee.id);
       const licensePrice = sessions[licenseBefore]?.get("line_items[0][price]");
       check(
         `A license order that names ${chosen} keeps it when the default is ${interval}`,
-        checkout.status === 200 &&
-          licensePrice === `price_license_starter_${chosen}` &&
-          licenseEvents.length === 1 &&
-          licenseEvents[0]?.interval === chosen &&
-          licenseEvents[0]?.defaultInterval === interval,
-        { status: checkout.status, licensePrice, licenseEvents },
+        checkout.status === 200 && licensePrice === `price_license_starter_${chosen}`,
+        { status: checkout.status, licensePrice },
       );
     }
   }

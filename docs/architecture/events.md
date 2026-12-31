@@ -145,9 +145,7 @@ option as a `WebhookDeliveryReport`: owner kind, format, result, ignored reason,
 handle time and, for a request with a valid signature, the delivery age. No code uses it now.
 The report has no route ID, delivery ID, secret, event type or body. A request that Signal refuses
 before the host does not reach it: Signal counts its answers by status and its waits for the host in
-`/metrics` (`openbot_remote_webhook_*`), and the capacity reporter sends the change of each 5 minutes
-in `signal_capacity`. See
-[ANALYTICS.md](../../ANALYTICS.md).
+`/metrics` (`openbot_remote_webhook_*`).
 
 ### Workflow webhook triggers
 

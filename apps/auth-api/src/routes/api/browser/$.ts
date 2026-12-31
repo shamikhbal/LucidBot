@@ -5,7 +5,6 @@ import type { RemoteControlPlane } from "../../../server/remote-control-plane";
 import {
   enforceMarketplaceMutationRateLimit,
   hostedServerErrorResponse,
-  requestAccountAttribution,
   requestAccountDeletion,
   requestAuthService,
   requestAvatarBucket,
@@ -46,7 +45,6 @@ function handle({ request }: { request: Request }) {
     inviteEmailDelivery: requestTeamInviteEmailDelivery,
     ownerTransferEmailDelivery: requestOwnerTransferEmailDelivery,
     schedule,
-    attribution: requestAccountAttribution,
     billing: requestBillingService,
     referrals: requestReferrals,
     accountDeletion: requestAccountDeletion,

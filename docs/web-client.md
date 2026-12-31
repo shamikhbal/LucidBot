@@ -46,8 +46,7 @@ mock. The separate web preview implements the browser runtime with that same moc
 
 ## Behavior and limits
 
-- `/api/browser/*` exposes only email start/verify, session read/logout, checkout attribution
-  (`checkout-attribution`), host list, owned host removal, host logo read,
+- `/api/browser/*` exposes only email start/verify, session read/logout, host list, owned host removal, host logo read,
   session start/ticket/end, invitation preview/accept and email, host member and invite
   administration, and the account's display name, avatar, and session list/revoke
   (`v1/me/profile`, `v1/me/avatar`, `v1/me/sessions`), and billing (`v1/me/billing`,

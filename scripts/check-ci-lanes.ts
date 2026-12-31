@@ -34,7 +34,6 @@ const LANES = {
   remote: ["scripts/signal-security-e2e.ts", "remote/api/src/index.ts"],
   api_tests: [
     ...testFiles("apps/auth-api/test"),
-    "apps/auth-api/scripts/billing-snapshot-e2e.ts",
     "apps/auth-api/scripts/credits-e2e.ts",
     "apps/auth-api/scripts/session-ticket-replica-e2e.ts",
     "apps/auth-api/scripts/access-token-revoke-e2e.ts",

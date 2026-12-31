@@ -47,7 +47,7 @@ export async function readGitHub(url: string, what: string): Promise<string> {
   try {
     response = await fetch(url, {
       headers: {
-        "User-Agent": "openbot-release-health",
+        "User-Agent": "openbot-release-rollout",
         ...(api ? { Accept: "application/vnd.github+json" } : {}),
         ...(api && token ? { Authorization: `Bearer ${token}` } : {}),
       },

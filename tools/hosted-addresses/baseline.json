@@ -6,9 +6,6 @@
   "apps/auth-api/public/robots.txt": {
     "openbot.run": 1
   },
-  "apps/auth-api/scripts/billing-history-backfill.ts": {
-    "analytics.openbot.run": 1
-  },
   "apps/auth-api/scripts/billing-object-e2e.ts": {
     "openbot.run": 1
   },
@@ -28,9 +25,6 @@
   "apps/auth-api/scripts/configured-server-checkout-e2e.ts": {
     "openbot.run": 1
   },
-  "apps/auth-api/scripts/cookie-consent-e2e.ts": {
-    "internal9671.workers.dev": 1
-  },
   "apps/auth-api/scripts/d1-request-session-e2e.ts": {
     "report.openbot.site": 1
   },
@@ -39,9 +33,6 @@
   },
   "apps/auth-api/scripts/host-list-copy-e2e.ts": {
     "remix-site.openbot.site": 1
-  },
-  "apps/auth-api/scripts/hosted-operator-pool-e2e.ts": {
-    "analytics.openbot.run": 1
   },
   "apps/auth-api/scripts/hosted-pool-refill-e2e.ts": {
     "api.openbot.run": 2
@@ -60,9 +51,6 @@
   },
   "apps/auth-api/scripts/probe-sources.ts": {
     "openbot.run": 1
-  },
-  "apps/auth-api/scripts/purchase-alert-e2e.ts": {
-    "analytics.openbot.run": 1
   },
   "apps/auth-api/scripts/session-feed-shared-worker.ts": {
     "openbot.run": 1
@@ -99,15 +87,11 @@
     "openbot-hub": 1
   },
   "apps/auth-api/src/content/privacy-policy.tsx": {
-    "openbot.run": 8
+    "openbot.run": 7
   },
   "apps/auth-api/src/content/terms.tsx": {
     "openbot.run": 5,
     "openbot.site": 2
-  },
-  "apps/auth-api/src/lib/analytics.ts": {
-    "analytics.openbot.run": 1,
-    "openbot.run": 1
   },
   "apps/auth-api/src/lib/contact.ts": {
     "openbot.run": 1
@@ -121,10 +105,6 @@
     "openbot-hub": 10,
     "openbot.run": 4,
     "status.openbot.run": 1
-  },
-  "apps/auth-api/src/lib/marketing-tags.ts": {
-    "openbot.run": 1,
-    "www.openbot.run": 1
   },
   "apps/auth-api/src/lib/near-sign-csp.ts": {
     "nearintents.openbot.run": 1
@@ -151,9 +131,6 @@
   },
   "apps/auth-api/src/routes/v1/sites/reports.ts": {
     "openbot.run": 1
-  },
-  "apps/auth-api/src/server/account-analytics.ts": {
-    "analytics.openbot.run": 1
   },
   "apps/auth-api/src/server/avatar-storage.ts": {
     "api.openbot.run": 1
@@ -190,9 +167,6 @@
   },
   "apps/auth-api/src/server/request-auth.ts": {
     "openbot.site": 1
-  },
-  "apps/auth-api/src/server/sales-analytics-delivery.ts": {
-    "analytics.openbot.run": 1
   },
   "apps/auth-api/src/server/session-cache.ts": {
     "openbot.run": 1
@@ -478,7 +452,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ar/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/cs/billing.ts": {
@@ -508,7 +481,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/cs/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/de/billing.ts": {
@@ -538,7 +510,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/de/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/en/billing.ts": {
@@ -568,7 +539,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/en/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/es/billing.ts": {
@@ -598,7 +568,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/es/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/fr/billing.ts": {
@@ -628,7 +597,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/fr/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/he/billing.ts": {
@@ -658,7 +626,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/he/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/id/billing.ts": {
@@ -688,7 +655,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/id/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/it/billing.ts": {
@@ -718,7 +684,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/it/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ja/billing.ts": {
@@ -748,7 +713,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ja/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ko/billing.ts": {
@@ -778,7 +742,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ko/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/nl/billing.ts": {
@@ -808,7 +771,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/nl/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/pl/billing.ts": {
@@ -838,7 +800,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/pl/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/pt/billing.ts": {
@@ -868,7 +829,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/pt/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ru/billing.ts": {
@@ -898,7 +858,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/ru/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/th/billing.ts": {
@@ -928,7 +887,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/th/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/tr/billing.ts": {
@@ -958,7 +916,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/tr/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/uz/billing.ts": {
@@ -988,7 +945,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/uz/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/zh-Hant/billing.ts": {
@@ -1018,7 +974,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/zh-Hant/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/i18n/src/messages/zh/billing.ts": {
@@ -1048,7 +1003,6 @@
     "openbot.site": 1
   },
   "packages/i18n/src/messages/zh/sitePage.ts": {
-    "openbot.run": 1,
     "openbot.site": 1
   },
   "packages/logging/src/identifiers.ts": {
@@ -1083,9 +1037,6 @@
     "signal.openbot.run": 1,
     "turn.openbot.run": 1
   },
-  "remote/api/src/capacity-report.ts": {
-    "analytics.openbot.run": 1
-  },
   "remote/nginx/hooks.openbot.run.conf": {
     "hooks.openbot.run": 1,
     "signal.openbot.run": 2
@@ -1108,9 +1059,6 @@
   },
   "scripts/android-apk-release.ts": {
     "openbot.run": 2
-  },
-  "scripts/backfill-openpanel-identities.ts": {
-    "analytics.openbot.run": 1
   },
   "scripts/build-plugin-catalog.ts": {
     "openbot.run": 1
@@ -1192,9 +1140,6 @@
   },
   "scripts/norbiai-review-case-prs.json": {
     "openbot.run": 13
-  },
-  "scripts/openpanel.ts": {
-    "analytics.openbot.run": 1
   },
   "scripts/pool-operator/setup.sh": {
     "openbot-hub": 1

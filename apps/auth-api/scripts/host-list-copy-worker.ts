@@ -12,7 +12,6 @@ import { RemoteControlPlane } from "../src/server/remote-control-plane";
 import {
   enforceMarketplaceMutationRateLimit,
   hostedServerErrorResponse,
-  requestAccountAttribution,
   requestAccountDeletion,
   requestAuthService,
   requestAvatarBucket,
@@ -203,7 +202,6 @@ const hostList = createWorkerHandler((request) => {
       inviteEmailDelivery: requestTeamInviteEmailDelivery,
       ownerTransferEmailDelivery: requestOwnerTransferEmailDelivery,
       schedule,
-      attribution: requestAccountAttribution,
       billing: requestBillingService,
       referrals: requestReferrals,
       accountDeletion: requestAccountDeletion,

@@ -180,9 +180,7 @@ running worker to the ports of another one.
 
 `remote/scripts/signal-workers.lib.sh` reads `SIGNAL_WORKERS` and refuses a bad ID, a bad name, an
 ID two times, the ID of the main process, and more than 24 workers. The workers use the coturn and
-the certificate of the machine. The capacity report reads the metrics of each worker and sends
-`signal_workers`, `signal_workers_up`, `signal_worker_sockets`, `signal_worker_peer_connections`,
-`signal_worker_cpu_core_pct_max` and `signal_worker_event_loop_lag_max_ms`.
+the certificate of the machine.
 
 ### Add workers to a machine
 
@@ -205,8 +203,7 @@ does.
    `default_server`, so that an unknown name still goes to the main process. Check both with
    `nginx -T`. Check `worker_connections` for the new socket count (see
    [Limits of one home](#limits-of-one-home)).
-5. Start each worker with `signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue`,
-   and recreate `capacity-report`. Check `/health/ready` on each new name.
+5. Start each worker with `signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue`. Check `/health/ready` on each new name.
 6. Account service, in one deploy: add each worker to `REMOTE_SIGNAL_HOMES`
    (`us2=wss://signal-us2.openbot.run/v1/signal`), its webhook URL to `REMOTE_AUTH_WEBHOOK_URLS`
    (`https://signal-us2.openbot.run/internal/auth-events`), and the place of the machine to
@@ -237,8 +234,6 @@ does.
 - `bun run test:signal-ingress-any-home` checks that a worker on the entry machine is never the
   entry, refuses a ticket of the entry, takes webhooks that the entry forwards, and never calls
   Discord. It also checks that the entry refuses a ticket of the worker.
-- `bun scripts/signal-capacity-report-smoke.ts` checks the worker metrics of the capacity report
-  and the nginx blocks of `signal-workers-nginx.sh`.
 
 ## Other risks
 

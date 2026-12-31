@@ -451,8 +451,7 @@ allocations of one relay: 16384-65535 gives 49,152 ports, and `total-quota` (40,
 A browser allocates for each network interface and for each TURN URL (UDP, TCP and TLS), on both
 peers, also when the connection does not use the relay. Production had about 4 allocations for each
 peer connection. When the relay is full, coturn refuses each new allocation with 486, and every
-connection that needs a relay fails. The `signal_capacity` analytics event shows the allocations of
-each relay every 5 minutes. coturn `simple-log` does not log the 486, so the log cannot show when the
+connection that needs a relay fails. coturn `simple-log` does not log the 486, so the log cannot show when the
 relay became full. Use `/health/turn` (503 `turn_full`) or `turn_total_allocations` on
 `127.0.0.1:9641/metrics`.
 

@@ -7,7 +7,7 @@ import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
 import { accessTokenLifetimeMs, isAccessToken } from "./access-tokens";
-import { type AccountAnalytics, createAccountAnalytics } from "./account-analytics";
+import { type AccountAnalytics, NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { AccountAttribution } from "./account-attribution";
 import type { AccountDeletion } from "./account-deletion";
 import { createAccountDeletion } from "./account-deletion-runtime";
@@ -121,23 +121,7 @@ import type { VisitorComputerLinkServices } from "./visitor-computer-link";
 import { WatchSessionStoreError, WatchSessions } from "./watch-sessions";
 
 function accountAnalytics(bindings: WorkerBindings): AccountAnalytics {
-  const analytics = createAccountAnalytics({
-    clientId: bindings.OPENPANEL_CLIENT_ID,
-    clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-    fetch: (input, init) => fetch(input, init),
-    schedule,
-    database: bindings.DB,
-  });
-  return withAccountLiveCredits(analytics, bindings, schedule);
-}
-
-export function requestAccountAnalytics(): AccountAnalytics {
-  return accountAnalytics(requireWorkerBindings(env));
-}
-
-export function requestAccountAttribution(): AccountAttribution {
-  const bindings = requireWorkerBindings(env);
-  return new AccountAttribution({ database: bindings.DB, analytics: accountAnalytics(bindings) });
+  return withAccountLiveCredits(NO_ACCOUNT_ANALYTICS, bindings, schedule);
 }
 
 const authServices = new WeakMap<

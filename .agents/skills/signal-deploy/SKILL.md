@@ -252,22 +252,11 @@ Report the results of steps 1 to 3 and get approval. Then follow "Deployment pro
   `remote-api` with `--build-arg OPENBOT_SOURCE_COMMIT=<tag commit>`, and sends the image through
   this computer to the other homes (`docker save | docker load`). It then compares a hash of the
   image layers and configuration on each home with the build home, and the commit in the image. It
-  stops at the first home that is different: do not deploy that home. It also tags the image as
-  `openbot-remote-capacity-report`. It changes no running container. Get the deploy approval before
+  stops at the first home that is different: do not deploy that home. It changes no running container. Get the deploy approval before
   you run it.
 - The slots, the workers and `remote-api` use the image name `openbot-remote-remote-api`, so one
-  image serves them all. `capacity-report` must get the new image too: when it stays old, it can fail
-  to read the metrics of the slots, and the TURN and Signal reports in OpenPanel go to 0 (2026-11-29
-  to 2026-11-30 on 4 homes).
+  image serves them all.
 - Run the Compose commands with `-p openbot-remote` and `--no-build`.
-- After the start or the handoff below, recreate the reporter. It has no sockets, so this needs no
-  handoff:
-
-  ```sh
-  remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
-    docker compose -p openbot-remote -f remote/compose.yaml up -d --no-build --no-deps --force-recreate capacity-report
-  ```
-
 - On a **single** home, start only `remote-api` as the document says.
 - On a **slots** home, do not run `up` for a slot that runs: that recreates it and closes its sockets
   without a handoff. Run the handoff script instead:
@@ -292,9 +281,6 @@ Report the results of steps 1 to 3 and get approval. Then follow "Deployment pro
 
 ## 5. Verify
 
-- `docker exec openbot-remote-capacity-report-1 sha256sum src/capacity-report.ts` matches
-  `remote/api/src/capacity-report.ts` of the tag, and `docker logs openbot-remote-capacity-report-1`
-  shows no `Capacity report failed.` 1 minute after the start.
 - `docker inspect openbot-remote-remote-api-1 --format '{{.Image}} {{.State.Health.Status}}'` shows
   the new image and `healthy`. On a slots home, inspect the running slot
   (`openbot-remote-remote-api-blue-1` or `openbot-remote-remote-api-green-1`), and check that the
@@ -331,8 +317,8 @@ If a check fails, use the rollback commands of the deployment document with the 
 Keep that image until the developer confirms the device checks of the deployment document.
 
 On a slots home, roll back with a handoff: tag `openbot-remote-api:before-<tag>` as
-`openbot-remote-remote-api` and as `openbot-remote-capacity-report`, then run the handoff script
-again, and recreate the reporter. This works only when the
+`openbot-remote-remote-api`, then run the handoff script
+again. This works only when the
 `before-<tag>` image has the handoff (this change or later). For an older image, a rollback is a cold
 restart: stop the running slot, then start `remote-api` with the old image.
 
@@ -364,8 +350,6 @@ remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys
   docker compose -p openbot-remote -f remote/compose.yaml stop remote-api
 remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
   docker compose -p openbot-remote -f remote/compose.yaml --profile slots up -d --no-build --no-deps remote-api-blue
-remote/bin/dotenvx run --overload -f remote/.env.production -fk remote/.env.keys -- \
-  docker compose -p openbot-remote -f remote/compose.yaml up -d --no-build --no-deps --force-recreate capacity-report
 ```
 
 Then check `/health/ready` on the public name of the home, the gauge and

@@ -43,7 +43,6 @@ import {
   stripeFailure,
   stripeRequest,
 } from "./billing-errors";
-import { isBillingHistoryLifecycleAction } from "./billing-history";
 import {
   type BillingPurchase,
   hasLateCancelReason,
@@ -52,7 +51,6 @@ import {
   reportPurchase,
   subscriptionEnd,
 } from "./billing-purchase";
-import type { BillingSales } from "./billing-sales";
 import type { CheckoutTax } from "./billing-tax";
 import type { LicenseEmailInput } from "./email-templates";
 import {
@@ -181,7 +179,6 @@ export interface LicenseServiceOptions {
   referralCoupon: (userId: string) => Effect.Effect<string | null, BillingError | BillingOperationError>;
   keptReferralCoupon: (subscriptionId: string) => Effect.Effect<string | null, BillingError | BillingOperationError>;
   analytics: AccountAnalytics;
-  sales: BillingSales | null;
   onLicenseChanged?: (userId: string) => Effect.Effect<void, RemoteFailure>;
   onSeatChanged?: (userId: string) => Effect.Effect<void, RemoteFailure>;
   onPersonRemoved?: (
@@ -207,7 +204,6 @@ export class LicenseService {
   readonly #referralCoupon: LicenseServiceOptions["referralCoupon"];
   readonly #keptReferralCoupon: LicenseServiceOptions["keptReferralCoupon"];
   readonly #analytics: AccountAnalytics;
-  readonly #sales: BillingSales | null;
   readonly #trialEnd: number | null;
   readonly #defaultInterval: LicenseServiceOptions["defaultInterval"];
   readonly #checkoutTax: LicenseServiceOptions["checkoutTax"];
@@ -232,7 +228,6 @@ export class LicenseService {
     this.#referralCoupon = options.referralCoupon;
     this.#keptReferralCoupon = options.keptReferralCoupon;
     this.#analytics = options.analytics;
-    this.#sales = options.sales;
     this.#onLicenseChanged = options.onLicenseChanged ?? null;
     this.#onSeatChanged = options.onSeatChanged ?? null;
     this.#onPersonRemoved = options.onPersonRemoved ?? null;
@@ -403,8 +398,7 @@ export class LicenseService {
         return yield* licenseExists();
       }
       if (kept.id !== session.id && ordered) return yield* licenseExists();
-      if (kept.id === session.id)
-        yield* this.#checkoutStarted(user.id, session.id, plan, request.users, request.currency);
+      if (kept.id === session.id) this.#checkoutStarted(user.id, plan, request.users, request.currency);
       return kept.url ?? session.url;
     },
     (operation) => operation.pipe(Effect.provide(this.#layer)),
@@ -1144,26 +1138,6 @@ export class LicenseService {
           ...(change.endReason ? { endReason: change.endReason, beforeFirstPayment: neverPaid } : {}),
           ...(change.action === "cancel_scheduled" ? { cancelFeedback: subscriptionCancelFeedback(subscription) } : {}),
         });
-        if (this.#sales && isBillingHistoryLifecycleAction(change.action))
-          yield* this.#sales
-            .lifecycle({
-              subscriptionId: subscription.id,
-              userId: ownerId,
-              action: change.action,
-              product: "license",
-              users,
-              interval: plan.interval,
-              currency,
-              amount: licensePeriodAmount(plan, users, currency),
-              status,
-              periodEnd,
-              cancelAtPeriodEnd,
-              direction: change.direction ?? null,
-              ...(reactivated === undefined ? {} : { reactivated }),
-              ...(change.endReason ? { endReason: change.endReason, beforeFirstPayment: neverPaid } : {}),
-              changedAt: readAt,
-            })
-            .pipe(Effect.catch(() => Effect.sync(() => console.warn("billing: billing history change was not saved"))));
       }
       const cancelFeedback = subscriptionCancelFeedback(subscription);
       let event: PurchaseEvent | null = change ? purchaseEvent(change.action) : null;
@@ -1339,43 +1313,18 @@ export class LicenseService {
     (operation) => operation.pipe(Effect.provide(this.#layer)),
   ).bind(this);
 
-  readonly #checkoutStarted = Effect.fn("LicenseService.checkoutStarted")(function* (
-    this: LicenseService,
-    userId: string,
-    sessionId: string,
-    plan: LicensePlan,
-    users: number,
-    currency: BillingCurrency,
-  ): Effect.fn.Return<void, never, LicenseDependencies> {
-    const dependencies = yield* LicenseDependencies;
-    const amount = licensePeriodAmount(plan, users, currency);
-    const defaultInterval = this.#defaultInterval(userId);
-    if (!this.#sales) {
-      this.#analytics.track(userId, {
-        name: "billing_action",
-        action: "checkout_started",
-        product: "license",
-        users,
-        interval: plan.interval,
-        defaultInterval,
-        currency,
-        amount,
-      });
-      return;
-    }
-    yield* this.#sales
-      .licenseCheckout({
-        sessionId,
-        userId,
-        users,
-        interval: plan.interval,
-        defaultInterval,
-        currency,
-        amount,
-        createdAt: dependencies.now(),
-      })
-      .pipe(Effect.catch(() => Effect.sync(() => console.warn("billing: license checkout fact was not saved"))));
-  });
+  #checkoutStarted(userId: string, plan: LicensePlan, users: number, currency: BillingCurrency): void {
+    this.#analytics.track(userId, {
+      name: "billing_action",
+      action: "checkout_started",
+      product: "license",
+      users,
+      interval: plan.interval,
+      defaultInterval: this.#defaultInterval(userId),
+      currency,
+      amount: licensePeriodAmount(plan, users, currency),
+    });
+  }
 
   readonly #openLicense = Effect.fn("LicenseService.openLicense")(function* (
     this: LicenseService,

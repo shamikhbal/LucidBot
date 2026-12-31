@@ -427,7 +427,6 @@ Reads that use `hostD1DisplayReads`:
 
 | File | Read | Why 3 minutes of lag is harmless |
 | --- | --- | --- |
-| `routes/v1/me/server-usage.ts` | `SERVER_USAGE_HOST_SQL` in `recordServerUsage` (the host exists, its owner, and hosted or not) | It only selects one analytics event (`server_usage_day`) for a closed day. No D1 write, no access decision and no repair follows. With an old row, the event of a host that is less than 3 minutes old is not sent, or the event of a server that changed its owner or its hosting in the last 3 minutes goes to the old owner or has the old kind. |
 
 Reads that stay on `hostD1` (the main D1), with the reason:
 
@@ -442,7 +441,7 @@ Reads that stay on `hostD1` (the main D1), with the reason:
 | `license-service.ts` (`getState`), `license-seats.ts` | The assigned seats gate the next seat, and a person must see a new seat at once. |
 | `account-deletion.ts` | The paid server counts block the deletion. |
 | `company-sign-in.ts` | SCIM and company sign-in decisions. |
-| `hosted-server-service.ts`, `hosted-pool-snapshot.ts`, the hosted site service and its cron cleanup | Lifecycle, pool and site decisions that write after the read. |
+| `hosted-server-service.ts`, the hosted site service and its cron cleanup | Lifecycle, pool and site decisions that write after the read. |
 
 The copy is settled when `host_d1_state.synced_at` is less than 3 minutes old and all 23 tables have
 the phase `done` in `host_d1_backfill` at the state epoch. `d1SplitSettled` in `d1-split-reads.ts`
@@ -746,13 +745,11 @@ These statements read one database now. The host part reads `dependencies.hosts`
 | `credit-spending.ts` | `spendAccess` | `remote_memberships`, `remote_hosts` | `users` | The host check and the account check run in parallel. The host check also decides if a server can use the owner's paid credits. A server wallet makes only the host check. |
 | `credit-codes.ts`, `credit-service.ts` | `redeemCreditCode`, `#fulfil` | `remote_memberships` | `users` | The account read and the membership read run in parallel. No membership read without a server. |
 | `license-seats.ts` | `sweepLicenseSeats` | `remote_hosts`, `remote_memberships` | `licenses`, `license_seats`, `users` | Only for licenses from before the seats. The waiting licenses, then the people of the buyer's servers on the host database, then one batch on the main D1. The delete of the seats of ended licenses uses only the main D1. |
-| `server-usage.ts` | `recordServerUsage` | `remote_hosts` | `users` | The host read and the owner read run in parallel. No usage is recorded when one row is missing or analytics is off. |
 | `account-deletion.ts` | `blockers` | `hosted_servers`, `remote_hosts`, `custom_server_offers` | `billing_subscriptions`, `licenses` | The paid plans read (`ACCOUNT_DELETION_PAID_PLANS_SQL`) on the main D1 and the host batch (`ACCOUNT_DELETION_PAID_SERVERS_SQL` and the shared servers) run in parallel. The paid count is the sum of the two counts. |
 | `billing-service.ts` | `getState` (`serverPlanRows`) | `hosted_servers`, `remote_hosts`, `remote_owner_transfers`, plan moves | `billing_subscriptions` | The subscriptions of the account, then one host read of their servers with `json_each`. The code sorts the rows as the SQL did: names with no value last, then the ASCII name without case, then `updated_at` from new to old. No host read with no subscription. |
 | `billing-service.ts` | `buyStorage`, `#planChangeTarget` (`ownedHostedServer`) | `hosted_servers` | `billing_subscriptions` | The subscription read gives the server, then the host read checks the owner, the operator machine and the storage tier. |
 | `billing-service.ts` | `#firstPlanStarted` | `hosted_servers` | `users` | The email read and the server name read run in parallel. The email goes only when both rows exist. |
 | `company-sign-in.ts` | `scimUser` | `company_sign_in_domains`, `company_sign_in_users` | `users` | The user read (by id or by email), then one host read of the domain and the managed user. No user, or an email outside the domains, gives no user. |
-| `hosted-pool-snapshot.ts` | `readHostedPool` | `operator_hosts`, `hosted_servers` | `billing_subscriptions` | The machines and their servers, then one `billing_subscriptions` read grouped by server with `json_each`. No plan read when no machine has a server. |
 | `hosted-server-service.ts` | `create` (unpaid reuse), `tick` (plan changes, abandoned unpaid servers, ended plans) | `hosted_servers` | `billing_subscriptions` | `pickHostedRows`: the candidates on the host database, then the plan facts of their servers (open and entitled) on the main D1, then the full rows of the picked servers. The code keeps the order and the limit of the SQL. No main read with no candidate. |
 | `hosted-server-service.ts` | `reportActivity` (the read when the lifecycle write changes nothing) | `hosted_servers` | `auth_sessions` | The account session read by token hash, then the server read by `auth_session_id`. |
 | `hosted-site-server.ts`, `billing-entitlement.ts` | `resolveHostedSiteBucket`, `adoptUnlinkedHostedSites` (`entitledServerIds`, which replaces `serverPlanEntitledSql`) | `remote_hosts`, `hosted_servers`, `remote_owner_transfers` | `billing_subscriptions` (main), `server_site_limits`, `hosted_sites` (Apps D1) | Each environment now uses the path that production uses with Apps D1 on: the custom limit on Apps D1, then the server check on the host database. The entitled subscriptions of the user's servers on the main D1, then the accepted transfers on the host database only for a subscription that another user pays. The adopt reads the host first, then writes Apps D1. |

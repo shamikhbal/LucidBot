@@ -176,28 +176,6 @@ services:
       timeout: 5s
       retries: 3
 
-  capacity-report:
-    build: *remote-api-build
-    restart: on-failure
-    network_mode: host
-    entrypoint: ["bun", "src/capacity-report.ts"]
-    depends_on:
-      - remote-api
-      - coturn
-    environment:
-      OPENPANEL_CLIENT_ID: ${OPENPANEL_CLIENT_ID:-}
-      OPENPANEL_CLIENT_SECRET: ${OPENPANEL_CLIENT_SECRET:-}
-      REMOTE_METRICS_TOKEN: ${REMOTE_METRICS_TOKEN:?REMOTE_METRICS_TOKEN is required}
-      SIGNAL_METRICS_URL: ${SIGNAL_METRICS_URL:-http://127.0.0.1:9642/metrics,http://127.0.0.1:9643/metrics}
-      SIGNAL_WORKERS: ${SIGNAL_WORKERS:-}
-      SIGNAL_WORKER_HEALTH_PORT_BASE: ${SIGNAL_WORKER_HEALTH_PORT_BASE:-9650}
-      TURN_DOMAIN: ${TURN_DOMAIN}
-    healthcheck:
-      disable: true
-    read_only: true
-    tmpfs: *remote-api-tmpfs
-    security_opt: *remote-api-security
-
 volumes:
   acme-data:
   remote-api-state:

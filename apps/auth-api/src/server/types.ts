@@ -10,7 +10,6 @@ import type { HostCopySink } from "./host-copy-sink-object";
 import { hostD1Main } from "./host-d1";
 import type { HostState } from "./host-state-object";
 import { observedD1 } from "./observed-d1";
-import { observedObjectBindings } from "./observed-objects";
 import type { SmtpContactMessage, SmtpFailure, SmtpLicenseMessage, SmtpWelcomeMessage } from "./smtp-email-delivery";
 import type { TruthCounterSink } from "./truth-counter-sink-object";
 
@@ -184,8 +183,6 @@ export interface WorkerBindings {
   CONTABO_API_USER?: string;
   CONTABO_API_PASSWORD?: string;
   CONTABO_POOL_AUTH_API_URL?: string;
-  OPENPANEL_CLIENT_ID?: string;
-  OPENPANEL_CLIENT_SECRET?: string;
   GITHUB_APP_CLIENT_ID?: string;
   GITHUB_APP_PRIVATE_KEY?: string;
   FEEDBACK_WITHDRAWN_REPOSITORY?: string;
@@ -247,7 +244,7 @@ export function requireWorkerBindings(value: unknown): WorkerBindings {
   }
   const known = observedBindings.get(value);
   if (known) return known;
-  const observed = observedObjectBindings({ ...value, DB: hostD1Main({ ...value, DB: observedD1(value.DB) }) });
+  const observed = { ...value, DB: hostD1Main({ ...value, DB: observedD1(value.DB) }) };
   observedBindings.set(value, observed);
   return observed;
 }

@@ -116,10 +116,6 @@ function plannedSecrets(): WorkerSecret[] {
     secrets.push(...plannedTestAllowList());
     secrets.push(...plannedOptionalSecret("HOSTED_SERVERS_DEVELOPER_KEY"));
   }
-  if (!cloudflareEnvironment) {
-    secrets.push(plannedSecret("OPENPANEL_CLIENT_ID"));
-    secrets.push(plannedSecret("OPENPANEL_CLIENT_SECRET"));
-  }
   secrets.push(...plannedSecretSet("APNS_PRIVATE_KEY", "APNS_KEY_ID"));
   secrets.push(...plannedOptionalSecret("FCM_SERVICE_ACCOUNT"));
   secrets.push(...plannedOptionalSecret("NEAR_INTENTS_PARTNER_KEY"));

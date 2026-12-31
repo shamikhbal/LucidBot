@@ -1,6 +1,6 @@
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
-import { createAccountAnalytics } from "../src/server/account-analytics";
+import type { AccountAnalytics, AccountAnalyticsEvent } from "../src/server/account-analytics";
 import { HostedServerService } from "../src/server/hosted-server-service";
 import { migratedDatabase } from "../test/sqlite-d1";
 import { createChecks, reportChecks } from "./e2e-checks";
@@ -85,19 +85,9 @@ async function run() {
     }
     return Response.json({ ok: true });
   };
-  const events: { name: string; properties: { action?: string; reason?: string } }[] = [];
+  const events: AccountAnalyticsEvent[] = [];
   const work: Promise<void>[] = [];
-  const analytics = createAccountAnalytics({
-    clientId: "client",
-    clientSecret: "secret",
-    fetch: async (_input, init) => {
-      const body = JSON.parse(String(init.body));
-      events.push({ name: body.payload.name, properties: body.payload.properties });
-      return new Response(null, { status: 200 });
-    },
-    schedule: (send) => work.push(Effect.runPromise(send)),
-    database: sqliteD1(database),
-  });
+  const analytics: AccountAnalytics = { track: (_accountId, event) => events.push(event) };
   const service = new HostedServerService(
     { DB: sqliteD1(database), HOSTED_SERVERS_ENABLED: "true", BOAT_API_KEY: "boat-key" },
     {
@@ -154,12 +144,9 @@ async function run() {
     woken,
   );
   check(
-    "analytics gets the wake with the reason retention",
+    "the operator events have the wake with the reason retention",
     events.some(
-      (event) =>
-        event.name === "hosted_server_action" &&
-        event.properties.action === "woken" &&
-        event.properties.reason === "retention",
+      (event) => event.name === "hosted_server_action" && event.action === "woken" && event.reason === "retention",
     ),
     events,
   );
@@ -179,8 +166,8 @@ async function run() {
     { calls, row: row("due") },
   );
   check(
-    "analytics gets the idle stop",
-    events.some((event) => event.properties.action === "idle_stopped"),
+    "the operator events have the idle stop",
+    events.some((event) => event.name === "hosted_server_action" && event.action === "idle_stopped"),
     events,
   );
 

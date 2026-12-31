@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/solid-router";
-import { openCookiePreferences } from "../lib/cookie-consent";
 
 const PRIVACY_EMAIL = "privacy@openbot.run";
 
@@ -822,12 +821,6 @@ export function PrivacyPolicy() {
         identifier. These settings do not affect the processing of information necessary for authentication, security,
         payments, subscriptions, hosted server management, or other essential operational purposes.
       </p>
-      <p>
-        In addition to its self-hosted product analytics, OpenBot uses Google Analytics 4 (GA4), implemented through
-        Google Tag, for website analytics purposes, and Meta Pixel for advertising and marketing purposes. These
-        technologies operate independently of OpenBot's product analytics and are subject to the user's respective
-        cookie consent preferences, as described in the Use of Cookies section of this Privacy Policy.
-      </p>
 
       <h2>Data Security</h2>
       <p>
@@ -1104,50 +1097,6 @@ export function PrivacyPolicy() {
         When you choose a language on the <code>openbot.run</code> website, the website saves that choice in the{" "}
         <code>openbot_lang</code> cookie for one year, so that the next pages open in the same language. The cookie
         holds only the language code. To remove it, clear the site data of <code>openbot.run</code>.
-      </p>
-      <p>
-        OpenBot also uses the <code>openbot_consent</code> cookie to store the user's cookie consent preferences for 180
-        days.
-      </p>
-      <p>
-        OpenBot uses Google Analytics 4 (GA4), implemented through Google Tag and provided by Google Ireland Limited /
-        Google LLC, to measure website traffic, user engagement, and website performance. This technology may collect
-        information about visited pages, website interactions, online identifiers, browser and device information,
-        approximate geographic location, and referral sources. Google Analytics and associated analytics cookies are
-        activated only after the user has provided prior consent. Further information is available in the Google Privacy
-        Policy.
-      </p>
-      <p>
-        OpenBot also uses Meta Pixel, a tracking technology provided by Meta Platforms Ireland Limited, for advertising
-        purposes, including measuring campaign effectiveness, tracking conversions, and optimising advertising
-        performance. This technology may collect and transmit to Meta technical data, including IP addresses, browser
-        and device information, online identifiers, and information about users' interactions with the website. Meta
-        Pixel and associated marketing cookies are activated only after the user has provided prior consent. Users may
-        refuse or withdraw their consent at any time through the cookie settings without affecting access to the core
-        functionality of the Services. Further information is available in the Meta Privacy Policy.
-      </p>
-      <p>
-        Analytics and marketing cookies are disabled by default. No analytics or marketing requests are transmitted to
-        Google or Meta through these technologies before the user's consent is obtained.
-      </p>
-      <p>
-        Google Analytics and Meta Pixel operate exclusively on publicly accessible pages of <code>openbot.run</code> and
-        are not used in the desktop application, mobile applications, Chrome extension, <code>/app</code> web client, or
-        private authentication, invitation, and callback pages.
-      </p>
-      <p>
-        Users may refuse or withdraw their consent to analytics and marketing cookies at any time through the cookie
-        consent banner or the cookie settings available in the website footer, without affecting access to the core
-        functionality of the Services.
-      </p>
-      <p>
-        <button
-          type="button"
-          class="landing-button landing-button-secondary landing-button-sm privacy-cookies-button"
-          onClick={openCookiePreferences}
-        >
-          Manage cookie settings
-        </button>
       </p>
 
       <h2>Children's Privacy</h2>

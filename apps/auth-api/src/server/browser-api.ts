@@ -30,7 +30,7 @@ import { isReferralCode } from "@openbot/contracts/referral";
 import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Cause, Effect } from "effect";
-import { type AccountAttribution, requestFirstTouch } from "./account-attribution";
+import { requestFirstTouch } from "./account-attribution";
 import type { AccountDeletion } from "./account-deletion";
 import {
   type AuthService,
@@ -134,7 +134,6 @@ export interface BrowserApiServices {
   inviteEmailDelivery: () => TeamInviteEmailDelivery | null;
   ownerTransferEmailDelivery: () => OwnerTransferEmailDelivery | null;
   schedule: (work: Effect.Effect<void>) => void;
-  attribution: () => Pick<AccountAttribution, "recordCheckout">;
   billing: () => Pick<
     BillingService,
     | "getState"
@@ -340,17 +339,6 @@ const handleBrowserOperation = Effect.fn("BrowserApi.handleOperation")(function*
         }),
         refuseWith(CompanySignInError),
       );
-  }
-  if (path === "checkout-attribution" && request.method === "POST") {
-    const body = yield* readJsonObject(request);
-    const firstTouch = requestFirstTouch(body.firstTouch);
-    if (isString(body.sessionId) && firstTouch) {
-      yield* services
-        .attribution()
-        .recordCheckout(body.sessionId, firstTouch)
-        .pipe(Effect.catch(() => Effect.sync(() => console.warn("Account attribution save failed."))));
-    }
-    return json({ accepted: true });
   }
   const token = browserSessionToken(request);
   const [, encodedTicketSessionId] = /^v2\/remote\/sessions\/([^/]+)\/ticket$/u.exec(path) ?? [];

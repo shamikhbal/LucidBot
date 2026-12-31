@@ -2,7 +2,6 @@
 set -eu
 
 image=openbot-remote-remote-api
-report_image=openbot-remote-capacity-report
 releases=/opt/openbot/releases
 
 fail() {
@@ -61,14 +60,12 @@ ssh "$build_home" "cd '$release' && remote/bin/dotenvx run --overload -f remote/
 
 expected="$(printf '%s\n' "$describe_image" | ssh "$build_home" sh -eu)"
 [ "${expected#* }" = "$commit" ] || fail "The image on $build_home has OPENBOT_SOURCE_COMMIT ${expected#* }, not $commit."
-ssh "$build_home" "docker image tag $image $report_image"
 printf '%s: content %s commit %s\n' "$build_home" "${expected% *}" "$commit"
 
 for home in "$@"; do
   ssh "$build_home" "docker save $image | gzip -1" | ssh "$home" "gunzip | docker load >/dev/null"
   loaded="$(printf '%s\n' "$describe_image" | ssh "$home" sh -eu)"
   [ "$loaded" = "$expected" ] || fail "$home has content ${loaded% *} commit ${loaded#* }, not the image of $build_home. Do not deploy $home."
-  ssh "$home" "docker image tag $image $report_image"
   printf '%s: content %s commit %s\n' "$home" "${loaded% *}" "$commit"
 done
 printf 'Each home has the same image. No running container changed.\n'

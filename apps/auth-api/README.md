@@ -64,7 +64,7 @@ code, so nobody can read a code back from the database. `--max-redemptions <m>` 
 accounts redeem the same code, one time each (default 1). The credits are free credits that end
 `--grant-days` days after the redemption (default 365). An account can redeem each code one time and
 any number of different codes. `--count` makes up to 1000 codes in one run. `--campaign` (lower-case
-letters, digits and dashes) groups codes in `list` and in the OpenPanel Credits dashboard. `--out`
+letters, digits and dashes) groups codes in `list`. `--out`
 writes the codes to a new CSV file with mode 0600 instead of the terminal. `disable` stops a code;
 credits that accounts already redeemed stay.
 
@@ -149,11 +149,8 @@ scenario creates a real boat VM. Then, from the
 repository root:
 
 ```bash
-bun scripts/stripe-flows-e2e.ts --api http://127.0.0.1:<port> [--sales-facts] [scenario ...]
+bun scripts/stripe-flows-e2e.ts --api http://127.0.0.1:<port> [scenario ...]
 ```
-
-The sales fact checks run only with `--sales-facts`. Pass it when the Worker has an OpenPanel client: a
-payment with no sales fact then fails the scenario. Without the flag the report shows `SKIP`.
 
 The `promotion-link` scenario makes a coupon with two promotion codes in the sandbox and checks the
 Checkout pages of a discount link (`?promo=CODE`): an active code is applied, and a code that does not
@@ -424,11 +421,6 @@ For a deployed Worker, `bun run api:deploy` decrypts `.env.production`. It sends
 `wrangler secret put` through standard input, and `GITHUB_APP_PRIVATE_KEY` when it is set. It then
 builds and deploys the Worker. Production deployment preserves `HOSTED_SERVER_TEMPLATE`; the
 desktop release workflow owns that setting. Test deployment can still set its own template.
-
-Production also requires `OPENPANEL_CLIENT_ID` and `OPENPANEL_CLIENT_SECRET` from an OpenPanel
-write-only server client. Keep both in the encrypted `.env.production` for local deployment and in
-the `cloudflare-production` GitHub Environment for CI. Both deployment paths check these values
-before remote changes. Test deployments do not send account analytics.
 
 `GITHUB_APP_PRIVATE_KEY` is the OpenBot GitHub App's private key as a PKCS #8 PEM. GitHub gives a
 PKCS #1 key; convert it with `openssl pkcs8 -topk8 -nocrypt -in <key>.pem`. With the key, the

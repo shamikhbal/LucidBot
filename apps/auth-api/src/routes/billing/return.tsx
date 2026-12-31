@@ -1,5 +1,4 @@
 import { AppLogo } from "@openbot/brand";
-import { readFirstTouch } from "@openbot/contracts/first-touch";
 import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
 import { createFileRoute } from "@tanstack/solid-router";
 import { onSettled, Show } from "solid-js";
@@ -29,36 +28,16 @@ export const Route = createFileRoute("/billing/return")({
   component: BillingReturn,
 });
 
-function sendCheckoutAttribution(): void {
-  const url = new URL(window.location.href);
-  const sessionId = url.searchParams.get("checkout");
-  if (!sessionId) return;
-  url.searchParams.delete("checkout");
-  window.history.replaceState(window.history.state, "", url);
-  const firstTouch = readFirstTouch(() => window.localStorage, Date.now());
-  if (!firstTouch) return;
-  void fetch("/api/browser/checkout-attribution", {
-    method: "POST",
-    credentials: "same-origin",
-    cache: "no-store",
-    keepalive: true,
-    referrerPolicy: "same-origin",
-    headers: { "Content-Type": "application/json", "X-OpenBot-Browser": "1" },
-    body: JSON.stringify({ sessionId, firstTouch }),
-  }).catch(() => undefined);
-}
-
 function BillingReturn() {
   const search = Route.useSearch();
   const page = Route.useLoaderData();
   const text = () => page().text;
-  onSettled(() => {
-    sendCheckoutAttribution();
-    return landingAnalytics.startBillingReturn(document, window.location.hostname, {
+  onSettled(() =>
+    landingAnalytics.startBillingReturn(document, window.location.hostname, {
       cancelled: search().cancelled === true,
       kind: search().kind,
-    });
-  });
+    }),
+  );
   return (
     <TransactionalPage titleId="billing-return-title" lang={page().lang}>
       <AppLogo variant="production" class="join-card-logo" />

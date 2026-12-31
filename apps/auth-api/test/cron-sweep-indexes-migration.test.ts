@@ -6,7 +6,6 @@ import {
   PRUNE_SITE_OPERATION_RECEIPTS_SQL,
   UNSYNCED_SITES_SQL,
 } from "../src/server/hosted-site-service";
-import { READY_EVENTS_SQL, RECOVER_EXPIRED_CLAIMS_SQL } from "../src/server/sales-analytics-delivery";
 
 const databases: DatabaseSync[] = [];
 
@@ -30,13 +29,6 @@ function migratedTo(lastExclusive: string): DatabaseSync {
 const migration = readFileSync(new URL("../migrations/0071_cron_sweep_indexes.sql", import.meta.url), "utf8");
 
 const TABLES = ["site_operation_receipts", "site_creation_events", "hosted_sites", "billing_analytics_events"];
-
-const RELEASED_READY = `SELECT source_key, profile_id, event_name, properties_json, event_timestamp, attempts,
-    '' AS claim_token
-  FROM billing_analytics_events
-  WHERE status = 'pending' OR (status = 'rejected' AND next_attempt_at > 0 AND next_attempt_at <= ? AND attempts < ?)
-  ORDER BY created_at ASC LIMIT ?`;
-const READY_PARAMETERS = [100, 3, 50] as const;
 
 function seed(database: DatabaseSync) {
   database.exec(`
@@ -81,13 +73,10 @@ describe("cron sweep indexes migration", () => {
     const database = migratedTo("0071");
     seed(database);
     const before = TABLES.map((table) => rows(database, table));
-    const releasedReady = database.prepare(RELEASED_READY).all(...READY_PARAMETERS);
 
     database.exec(migration);
 
     expect(TABLES.map((table) => rows(database, table))).toEqual(before);
-    expect(database.prepare(READY_EVENTS_SQL).all(...READY_PARAMETERS)).toEqual(releasedReady);
-    expect(releasedReady.map((row) => row.source_key)).toEqual(["rejected-due", "pending"]);
 
     const receipts = plan(database, PRUNE_SITE_OPERATION_RECEIPTS_SQL);
     expect(receipts).toContain("site_operation_receipts_created_at");
@@ -95,12 +84,8 @@ describe("cron sweep indexes migration", () => {
     expect(events).toContain("site_creation_events_created_at");
     const unsynced = plan(database, UNSYNCED_SITES_SQL);
     expect(unsynced).toContain("hosted_sites_route_unsynced");
-    const claims = plan(database, RECOVER_EXPIRED_CLAIMS_SQL);
-    expect(claims).toContain("billing_analytics_events_sending");
-    const ready = plan(database, READY_EVENTS_SQL);
-    expect(ready).toContain("billing_analytics_events_ready");
     expect(unsynced).not.toContain("TEMP B-TREE");
-    for (const sweep of [receipts, events, unsynced, claims, ready]) expect(sweep).not.toMatch(/^SCAN \w+$/m);
+    for (const sweep of [receipts, events, unsynced]) expect(sweep).not.toMatch(/^SCAN \w+$/m);
 
     expect(database.prepare(PRUNE_SITE_OPERATION_RECEIPTS_SQL).run(50).changes).toBe(1);
     expect(database.prepare(PRUNE_SITE_CREATION_EVENTS_SQL).run(50).changes).toBe(1);

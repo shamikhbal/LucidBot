@@ -4,7 +4,6 @@ import { CREDIT_MEDIA_INPUTS_LIMIT_BYTES, CREDIT_MEDIA_REQUEST_PART } from "@ope
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect, Result } from "effect";
-import { createAccountAnalytics } from "../src/server/account-analytics";
 import { BillingError, type BillingOperationError } from "../src/server/billing-errors";
 import {
   type CreditMediaPayer,
@@ -460,25 +459,11 @@ async function gatewayFlow() {
   addModels(database);
   let clock = 1_000_000;
   const upstream = routedGateway();
-  const tracked: DynamicRecord[] = [];
-  const sends: Promise<void>[] = [];
-  const analytics = createAccountAnalytics({
-    clientId: "openpanel-test",
-    clientSecret: "openpanel-test-secret",
-    fetch: async (_input, init) => {
-      const body = JSON.parse(String(init.body));
-      if (isDynamicRecord(body) && body.type === "track" && isDynamicRecord(body.payload)) tracked.push(body.payload);
-      return Response.json({});
-    },
-    schedule: (effect) => sends.push(Effect.runPromise(effect)),
-    database: sqliteD1(database),
-  });
   const service = new CreditMediaService({
     database: sqliteD1(database),
     billing: sqliteD1(database),
     gateway: new HttpMediaGateway(upstream.fetch),
     now: () => clock,
-    analytics,
   });
   const offline = new CreditMediaService({
     database: sqliteD1(database),
@@ -997,70 +982,6 @@ async function gatewayFlow() {
     .all();
   check("no wallet has fewer credits than zero or than its holds", negative.length === 0, negative);
   check("only completed generations have a charge in the ledger", ledgerSpends().length === 2, ledgerSpends());
-  await Promise.all(sends.splice(0));
-  const sent = (profileId: string, expected: Readonly<Record<string, string | number | boolean>>) =>
-    tracked.filter(
-      (event) =>
-        event.profileId === profileId &&
-        isDynamicRecord(event.properties) &&
-        Object.entries(expected).every(
-          ([key, value]) => isDynamicRecord(event.properties) && event.properties[key] === value,
-        ),
-    );
-  check(
-    "a generation sends its model, kind, resolution, duration and audio to analytics, and a server job counts for the server owner",
-    sent(OWNER, {
-      action: "media_started",
-      wallet: "personal",
-      model_id: "video-one",
-      kind: "video",
-      credits: 155,
-      resolution: "1080p",
-      duration_seconds: 10,
-      audio: true,
-    }).length === 1 &&
-      sent(OWNER, { action: "media_released", model_id: "video-one", credits: 155, outcome: "failed" }).length === 1 &&
-      sent(OWNER, { action: "media_charged", wallet: "server", model_id: "video-one", kind: "video", credits: 35 })
-        .length === 1 &&
-      sent(OWNER, {
-        action: "media_released",
-        wallet: "server",
-        model_id: "image-one",
-        kind: "image",
-        outcome: "failed",
-      }).length === 1 &&
-      sent(OWNER, { action: "media_released", model_id: "video-one", outcome: "failed", reason: "unknown" }).length ===
-        2 &&
-      sent(OWNER, { action: "media_released", wallet: "personal", outcome: "refused", reason: "content_policy" })
-        .length === 2 &&
-      sent(OWNER, { action: "media_released", wallet: "server", outcome: "refused", reason: "content_policy" })
-        .length === 1 &&
-      sent(OWNER, { action: "media_released", wallet: "server", outcome: "failed", reason: "no_output" }).length ===
-        1 &&
-      sent(OWNER, { action: "media_released", outcome: "refused", reason: "upstream_said_no" }).length === 3 &&
-      sent(OWNER, { action: "media_released", outcome: "failed", reason: "not_found" }).length >= 1 &&
-      tracked.every(
-        (event) =>
-          !isDynamicRecord(event.properties) ||
-          event.properties.action === "media_released" ||
-          event.properties.reason === undefined,
-      ) &&
-      tracked.every(
-        (event) => event.name === "credit_action" && (event.profileId === OWNER || event.profileId === OUTSIDER),
-      ),
-    tracked,
-  );
-  const sentText = JSON.stringify(tracked);
-  const jobIds = database
-    .prepare("SELECT job_id, provider_job_id FROM credit_holds")
-    .all()
-    .flatMap((row) => [row.job_id, row.provider_job_id].filter((id) => typeof id === "string"));
-  check(
-    "generation analytics never send a prompt, a job, a server, an upstream or the gateway address",
-    tracked.length > 0 &&
-      [SERVER_ID, "media-gateway", "lighthouse", "router", ...jobIds].every((value) => !sentText.includes(value)),
-    tracked.length,
-  );
   check(
     "logs never show a prompt or the gateway address",
     logs.length > 0 && logs.every((line) => !line.includes("lighthouse") && !line.includes("media-gateway")),

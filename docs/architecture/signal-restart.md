@@ -22,8 +22,7 @@ The slots share the volume `remote-api-state` at `/var/lib/openbot-signal` (mode
 The containers stay `read_only`, with `tmpfs` and `no-new-privileges`. `stop_grace_period` is 1080 s.
 
 coturn and acme do not change: coturn already uses host networking, and acme writes the same volume.
-Nginx keeps `proxy_pass http://127.0.0.1:8081`. The capacity report reads the metrics of each slot
-(`SIGNAL_METRICS_URL` is a comma list) and uses the first that answers.
+Nginx keeps `proxy_pass http://127.0.0.1:8081`.
 
 A home moves from single to slots with one cold restart, with developer approval. The
 [signal-deploy skill](../../.agents/skills/signal-deploy/SKILL.md) step 6 gives the commands.
