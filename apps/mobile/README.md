@@ -430,7 +430,7 @@ chat on screen is not marked as read. A refresh sends no connection analytics.
   number of servers that loaded, or why the run did nothing (`Background refresh skipped: ...`). On
   iOS, the device log (subsystem `io.github.shamikhbal.lucidbot.mobile`, category `BackgroundRefresh`) shows when iOS
   started the task and when it ended.
-- Test on a device. iOS has no background tasks in the Simulator. Attach Xcode to `OpenBot`, put
+- Test on a device. iOS has no background tasks in the Simulator. Attach Xcode to `LucidBot`, put
   the app in the background and pause it. Select a thread that is not the main thread
   (`thread select <n>`): on the main thread the command does not return. Then run
   `e -l objc -- @import Foundation`, `e -l objc -- @import BackgroundTasks` and
