@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 
 object WearPreferences {
-  private const val NAME = "run.openbot.mobile.watch"
+  private const val NAME = "io.github.shamikhbal.lucidbot.mobile.watch"
 
   @Volatile private var shared: SharedPreferences? = null
 

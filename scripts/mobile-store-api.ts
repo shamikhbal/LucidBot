@@ -1,7 +1,7 @@
 import { createSign, sign } from "node:crypto";
 import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 
-export const MOBILE_APP_ID = "run.openbot.mobile";
+export const MOBILE_APP_ID = "io.github.shamikhbal.lucidbot.mobile";
 const APPLE_API = "https://api.appstoreconnect.apple.com";
 const GOOGLE_API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
 const GOOGLE_SCOPE = "https://www.googleapis.com/auth/androidpublisher";

@@ -84,7 +84,7 @@ struct OpenBotComplication: Widget {
     ) { entry in
       ComplicationView(data: entry.data)
     }
-    .configurationDisplayName(Text(verbatim: "OpenBot"))
+    .configurationDisplayName(Text(verbatim: "LucidBot"))
     .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular])
   }
 }

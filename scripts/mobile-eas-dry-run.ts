@@ -131,7 +131,7 @@ async function asBuildPlugin(encodedInput: string): Promise<number> {
     const stoppedAtIosCompile = isIosBuild(input) && existsSync(join(ios, "Gymfile"));
     if (code !== 0 && !stoppedAtIosCompile) return code;
     if (!isIosBuild(input)) return 0;
-    const project = join(ios, "OpenBot.xcodeproj");
+    const project = join(ios, "LucidBot.xcodeproj");
     if (!existsSync(project)) throw new Error(`The dry run made no iOS project at ${project}.`);
     const problems = await checkSigning(input, project);
     for (const problem of problems) process.stdout.write(`::error::${problem}\n`);

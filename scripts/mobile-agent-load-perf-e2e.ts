@@ -11,7 +11,7 @@ import { option } from "./script-arguments";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "mobile-agent-load-perf");
-const APP_IDS = new Set(["run.openbot.mobile", "run.openbot.mobile.dev"]);
+const APP_IDS = new Set(["io.github.shamikhbal.lucidbot.mobile", "io.github.shamikhbal.lucidbot.mobile.dev"]);
 const PROBE = "__openbotWorkload";
 const READY_TIMEOUT_MS = 180_000;
 const CALL_TIMEOUT_MS = 300_000;

@@ -9,7 +9,7 @@ import { option } from "./script-arguments";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".openbot-build", "mobile-screen-open");
-const APP_ID = "run.openbot.mobile";
+const APP_ID = "io.github.shamikhbal.lucidbot.mobile";
 const PROBE = "__openbotScreenOpen";
 const DEFAULT_RUNS = 10;
 const PROBE_TIMEOUT_MS = 120_000;

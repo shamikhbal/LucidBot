@@ -11,7 +11,7 @@ import { type DevInstanceRecord, readDevInstanceRecords, selectDevInstance } fro
 import { isSameWorktree } from "./dev-automation/stack-registry";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const MOBILE_BUNDLE_ID = "run.openbot.mobile";
+const MOBILE_BUNDLE_ID = "io.github.shamikhbal.lucidbot.mobile";
 const DEFAULT_METRO_PORT = 8081;
 const DESKTOP_TIMEOUT_MS = 5 * 60_000;
 const BUILD_TIMEOUT_MS = 80 * 60_000;
@@ -203,9 +203,9 @@ async function selectSimulator(requested: string | null): Promise<string> {
     } catch {}
   }
   const [udid, ...extra] = withApp;
-  if (!udid) throw new Error("No booted simulator has OpenBot installed. Run without --pair-only to build it.");
+  if (!udid) throw new Error("No booted simulator has LucidBot installed. Run without --pair-only to build it.");
   if (extra.length > 0) {
-    throw new Error(`Several booted simulators have OpenBot. Pass --simulator=<udid>: ${withApp.join(", ")}`);
+    throw new Error(`Several booted simulators have LucidBot. Pass --simulator=<udid>: ${withApp.join(", ")}`);
   }
   return udid;
 }

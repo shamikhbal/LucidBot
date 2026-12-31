@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit
 
 class WearRefreshWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
   companion object {
-    const val NAME = "run.openbot.mobile.watch.refresh"
+    const val NAME = "io.github.shamikhbal.lucidbot.mobile.watch.refresh"
     const val INTERVAL_MINUTES = 15L
 
     fun schedule(context: Context) {

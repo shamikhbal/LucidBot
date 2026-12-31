@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { TRANSLATED_LOCALES, type TranslatedLocale } from "@openbot/i18n";
+import { productText } from "@openbot/i18n/message";
 import { type AppMobileMessages, mobileTranslateFor } from "@openbot/i18n/mobile";
 
 type KeyOfEnglishText = {
@@ -60,7 +61,7 @@ export function nativeNames(locale: TranslatedLocale): ReadonlyMap<string, strin
   const message = iosPlaceholder("message");
   return new Map(
     Object.entries(NATIVE_NAMES).map(([english, key]) => [
-      english.replace("{message}", message),
+      productText(english, "en").replace("{message}", message),
       key === "mobile.settings.shortcuts.message.summary" ? translate(key, { message }) : translate(key),
     ]),
   );

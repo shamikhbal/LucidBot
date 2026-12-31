@@ -2,7 +2,7 @@
   "fill-specializations": [
     {
       "value": {
-        "linear-gradient": ["display-p3:0.86726,0.73451,1.00000,1.00000", "display-p3:0.66522,0.56340,0.76704,1.00000"],
+        "linear-gradient": ["display-p3:0.53835,0.70557,0.90541,1.00000", "display-p3:0.44518,0.58345,0.74871,1.00000"],
         "orientation": {
           "start": {
             "x": 0.5,
@@ -72,7 +72,7 @@
           "name": "eyes",
           "opacity": 1,
           "position": {
-            "scale": 0.21,
+            "scale": 0.42667,
             "translation-in-points": [0, 0]
           }
         }
