@@ -780,7 +780,7 @@ try {
       "shows the work of the agent's own chat",
       (props) => props.mode === "working" && props.tapUrl !== side.tapUrl,
     );
-    assert.equal(chat.tapUrl, `openbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`);
+    assert.equal(chat.tapUrl, `lucidbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`);
     state.workTurn = null;
     return { side: side.tapUrl, chat: chat.tapUrl };
   });
@@ -812,7 +812,7 @@ try {
     resetLiveActivityActions();
     const openedTargets: (OutsideTarget | null)[] = [];
     const chatOpened: boolean[] = [];
-    const link = `openbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT, thread: SIDE_THREAD })}`;
+    const link = `lucidbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT, thread: SIDE_THREAD })}`;
     assert.equal(liveActivityRoute(link, true), `/chat/${AGENT}?serverId=${SERVER}`);
     const stop = setLiveActivityNavigator((opened, routeOpenedChat) => {
       openedTargets.push(opened);
@@ -823,7 +823,7 @@ try {
     assert.equal(liveActivityRoute(link, false), null);
     assert.deepEqual(openedTargets, [target(SIDE_THREAD), target(SIDE_THREAD)]);
     assert.deepEqual(chatOpened, [true, false]);
-    const plain = `openbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`;
+    const plain = `lucidbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`;
     assert.equal(liveActivityRoute(plain, true), `/chat/${AGENT}?serverId=${SERVER}`);
     assert.equal(liveActivityRoute(plain, false), null);
     assert.deepEqual(openedTargets.at(-1), target(null));

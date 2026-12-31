@@ -914,7 +914,7 @@ again with backoff (10 s to 1 min, with ±25 % jitter) and then publishes the ho
 ## Watchdog
 
 Before it starts OpenBot, `openbot-hosted-server` starts itself again with `--watchdog` in the
-background. Main rewrites `~/.config/OpenBot/openbot-run-marker-v1.json` every 60 s from its event
+background. Main rewrites `~/.config/LucidBot/openbot-run-marker-v1.json` every 60 s from its event
 loop (`src/main/run-marker.ts`). The watchdog reads the file every 30 s. When the content does not
 change in 20 reads (10 minutes) after it changed once in this run, the watchdog logs "OpenBot did not
 update its heartbeat for 600 seconds" and sends `SIGKILL` to the process in
@@ -961,7 +961,7 @@ The watchdog does not see a main thread that runs but whose agent setup never fi
 continues, and no agent or provider starts. On a hosted server, main checks the agent setup 15 minutes
 after the start (`src/main/stuck-setup-restart.ts`). When the setup still runs, main writes the
 kernel boot ID (`/proc/sys/kernel/random/boot_id`) to
-`~/.config/OpenBot/openbot-stuck-setup-restart-v1.json`, logs "Agent setup did not finish after
+`~/.config/LucidBot/openbot-stuck-setup-restart-v1.json`, logs "Agent setup did not finish after
 15m", and quits with exit code 0. `Restart=always` starts it again 10 s later. The Docker entrypoint
 does not run in hosted mode, so this check is not there. Main does not restart:
 
@@ -2173,7 +2173,7 @@ still uses the sandbox. The downtime is the export, the copy, the import and the
    The command sets `/run/openbot-pre-stop`, stops `openbot.service`, and archives, with numeric
    owners, the home of `user` and `/srv/openbot-hosted`. The home has each provider sign-in, API key
    and MCP server. The archive does not have the provider CLIs that OpenBot downloaded
-   (`~/.config/OpenBot/provider-runtimes`, but `bun` stays) or the caches: at start, a hosted server
+   (`~/.config/LucidBot/provider-runtimes`, but `bun` stays) or the caches: at start, a hosted server
    downloads the CLI of each provider that an agent uses. The archive also has what the customer installed
    outside the home, and not what the boat image has (the lists at the top of the script, from image
    `c4ed68db` and `5f37c910`):

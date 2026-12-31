@@ -60,7 +60,7 @@ const CHAT_LINKS: DashboardSnapshot = {
           "| Decision | Due | Chat |",
           "| --- | --- | --- |",
           "| Approve the Q4 launch email | Today | [Chief](https://openbot.run/app?chat=local&chatAgent=chief) |",
-          "| Pick two of the five pricing sources | Tomorrow | [Pricing sources](openbot://chat/local/research?thread=pricing) |",
+          "| Pick two of the five pricing sources | Tomorrow | [Pricing sources](lucidbot://chat/local/research?thread=pricing) |",
           "| Send the follow-up to Northwind | Friday | <https://openbot.run/app?chat=local&chatAgent=sales> |",
           "| Read the notes of a deleted agent | Friday | [Notes](https://openbot.run/app?chat=local&chatAgent=deleted) |",
         ].join("\n"),

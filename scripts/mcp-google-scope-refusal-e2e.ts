@@ -183,7 +183,7 @@ assert.ok(google, "the OpenBot Google sign-in app is available");
 const oauth = new McpOAuth({
   storage: memoryOAuthStorage(records),
   openExternal: async (url) => void opened.push(url),
-  redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+  redirectUrl: "http://127.0.0.1:28617/mcp-auth",
   googleSignIn: google,
 });
 

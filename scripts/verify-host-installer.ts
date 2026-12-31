@@ -92,8 +92,14 @@ export async function verifyHostPayload(expanded: string, version: string): Prom
   for (const [source, destination] of [
     ["openbot-host", "/usr/local/bin/openbot-host"],
     ["openbot-relaunch.sh", `${HOST_MANAGER_DIRECTORY}/openbot-relaunch.sh`],
-    ["app.openbot.host-manager.plist", "/Library/LaunchDaemons/app.openbot.host-manager.plist"],
-    ["app.openbot.desktop.relaunch.plist", "/Library/LaunchAgents/app.openbot.desktop.relaunch.plist"],
+    [
+      "io.github.shamikhbal.lucidbot.host-manager.plist",
+      "/Library/LaunchDaemons/io.github.shamikhbal.lucidbot.host-manager.plist",
+    ],
+    [
+      "io.github.shamikhbal.lucidbot.desktop.relaunch.plist",
+      "/Library/LaunchAgents/io.github.shamikhbal.lucidbot.desktop.relaunch.plist",
+    ],
   ] as const) {
     if (
       (await readFile(join(root, destination), "utf8")) !==

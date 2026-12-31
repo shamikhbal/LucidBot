@@ -20,11 +20,11 @@ computer of the user who signs in. A sign-in uses one of these kinds:
 
 | Kind | Example | On this computer | On a joined server |
 | --- | --- | --- | --- |
-| Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28417 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. The exception is the servers in `CALLBACK_PATH_MCP_SERVERS` (New Relic, #17755, and Spacemail, #13076), matched by resource and issuer: their sign-in page refuses `/mcp-auth`, so OpenBot registers `/callback` for them on every sign-in and does not use the hosted return address or the deep link, which that page also refuses. The web client, the phone app and a desktop client older than 0.70.0 then ask the user to paste the address. The servers in `LOCALHOST_FIRST_MCP_SERVERS` (Typeform, eToro and Gojiberry, #36832), matched the same way, get `http://localhost:<port>` on every try, and `127.0.0.1` only when the registration refuses `localhost`: a firewall in front of their sign-in page answers 403 to an address with `127.0.0.1`, after the registration was accepted, so OpenBot does not see the refusal. Their path and the hosted return address do not change. They do not use the deep link, which the Gojiberry page refuses. A new sign-in replaces a client that lists only `127.0.0.1`; the saved tokens stay until it finishes. The listener takes `127.0.0.1` and, when the computer has it, `::1`, because a browser can try IPv6 first for `localhost`. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
+| Loopback callback | URL MCP servers (`McpOAuth`), Codex browser sign-in, a page that an agent's CLI prints | The page sends the browser to `http://127.0.0.1:<port>/...`. The MCP listener uses port 28617 and takes the paths `/mcp-auth` and `/callback` ([`mcp-oauth-redirect-server.ts`](../../src/main/mcp-oauth-redirect-server.ts)). A sign-in on this computer registers `/callback` first: New Relic accepts a loopback page only on a common path such as `/callback` (#13216). A client that never finished a sign-in at `/mcp-auth` registers again. A sign-in that another computer opens (relay or live view) keeps `/mcp-auth`, because clients older than 0.70.0 take only that path. The exception is the servers in `CALLBACK_PATH_MCP_SERVERS` (New Relic, #17755, and Spacemail, #13076), matched by resource and issuer: their sign-in page refuses `/mcp-auth`, so OpenBot registers `/callback` for them on every sign-in and does not use the hosted return address or the deep link, which that page also refuses. The web client, the phone app and a desktop client older than 0.70.0 then ask the user to paste the address. The servers in `LOCALHOST_FIRST_MCP_SERVERS` (Typeform, eToro and Gojiberry, #36832), matched the same way, get `http://localhost:<port>` on every try, and `127.0.0.1` only when the registration refuses `localhost`: a firewall in front of their sign-in page answers 403 to an address with `127.0.0.1`, after the registration was accepted, so OpenBot does not see the refusal. Their path and the hosted return address do not change. They do not use the deep link, which the Gojiberry page refuses. A new sign-in replaces a client that lists only `127.0.0.1`; the saved tokens stay until it finishes. The listener takes `127.0.0.1` and, when the computer has it, `::1`, because a browser can try IPv6 first for `localhost`. A server that refuses one path at registration gets the other. | The [callback relay](#remote-sign-in-the-callback-relay) (`sign-in-relay-v1`). MCP on an older host: the host's live view (`mcp-sign-in-v1`). |
 | Device code | Codex (`codex-device`), Grok, Cline, Kimi, Muse, the GitHub connector | The user types a short code on the provider's page. Nothing comes back to OpenBot. | The host starts it and the client shows the code (`providers-v1` to `providers-v5`; Kimi `providers-v8` only). Muse: the relay opens its device page with no callback. GitHub: `connectors-v1`. |
 | Pasted code | Claude on Linux (`cli` / `paste`), Cursor (`cli` / `link`) | The page shows a code, and the user pastes it into OpenBot. | The host starts it and the client takes the code (`providers-v3` to `providers-v5`). |
 | CLI-owned browser login | Claude (`auth login`), Codex, Gemini (`acp-authenticate`) | The provider's CLI opens the browser and takes its own callback. | The relay (`provider/start`): the host captures the page, and the client sends the callback query to the CLI's listener on the host. Grok, Cursor and Cline: a code kind. Mistral: the host takes the page from Vibe (`acp-delegated`) and the client shows it as a link (`providers-v8` with `mistral-code-sign-in-v1`). |
-| Deep link | Slack, Discord (`openbot://slack-workspace`, `openbot://discord-guild`), MCP fallback (`openbot://mcp-auth`) | A hosted page ends in an `openbot://` link, which reaches only the computer that opened it. | Slack and Discord: `connectors-v1`. The client sends the sealed grant on to the host that started the install. The browser client gets the grant from a return page of its own origin (`web-messaging-install.ts`). |
+| Deep link | Slack, Discord (`lucidbot://slack-workspace`, `lucidbot://discord-guild`), MCP fallback (`lucidbot://mcp-auth`) | A hosted page ends in an `lucidbot://` link, which reaches only the computer that opened it. | Slack and Discord: `connectors-v1`. The client sends the sealed grant on to the host that started the install. The browser client gets the grant from a return page of its own origin (`web-messaging-install.ts`). |
 | Terminal | Pi | OpenBot opens the CLI in a terminal on the host ([`provider-terminal-login.ts`](../../src/backend/provider-terminal-login.ts)). | Sign in on the host. |
 | Key or local session | API keys, 1Password, Bitwarden, Proton Pass | The user types a key or gives a CLI session. Proton Pass also signs in on Proton's web page. | Keys go to the host over the encrypted channel. Vault approval stays on the host. A Bitwarden session key works only on the computer that made it; a joined server gets an API key and the master password. Proton Pass: `password-managers-v1`; the client opens the host's sign-in page. |
 
@@ -220,8 +220,8 @@ three start routes, and `provider-account-relay-v1` and `-v2` add one more each.
 | `link/start` | A sign-in page that an agent of the host printed in its conversation | It replays the query to the loopback address of that page. |
 | `provider-account/start` | An account after the first of Codex or Claude (`PROVIDER_ACCOUNT_RELAY_PROVIDERS`), new or signed out. The separate capability `provider-account-relay-v1` adds this route ([`provider-account-relay-v1.ts`](../../packages/contracts/src/team-protocol/provider-account-relay-v1.ts)) | It replays the query to the loopback listener of the account's CLI on the host, as for `provider/start`. |
 | `provider-account/v2/start` | An account after the first of Codex, Claude or Gemini (`PROVIDER_ACCOUNT_RELAY_V2_PROVIDERS`), new or signed out. The separate capability `provider-account-relay-v2` adds this route ([`provider-account-relay-v2.ts`](../../packages/contracts/src/team-protocol/provider-account-relay-v2.ts)). A host advertises it with v1, and a client uses the newest one that the host advertises | As for `provider-account/start`. |
-| `mcp/start-return` | As `mcp/start`, with `client` `web` or `app`. The separate capability `sign-in-relay-return-v1` adds this route ([`sign-in-relay-return-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-return-v1.ts)). The web client and the phone app send it. The host registers the hosted return address `https://openbot.run/mcp-sign-in/web` or `/mcp-sign-in/app` ([`mcp-sign-in-return.ts`](../../packages/contracts/src/mcp-sign-in-return.ts)) first, with the same fallback as the deep link: a server that refuses it at registration gets the loopback addresses, and the client shows the paste field. The host takes the site from its account service address (`api.openbot.run` gives `https://openbot.run`). A development stack uses its local API for the web page and the Mobile Connect API address (`OPENBOT_MOBILE_AUTH_API_URL`, a private network address) for the app address, so a real phone can reach it. The development LAN guard (`apps/auth-api/dev-network-access.ts`) lets a phone reach `/mcp-sign-in/app` only. The MCP sign-in waits 10 minutes, as long as a relay flow | The web page gives `{state, query}` to the web client tab of the same browser on the `openbot:mcp-sign-in` `BroadcastChannel`; with no tab, it shows the address to copy. The app address answers 303 to `openbot://mcp-sign-in?<query>`, which the phone's auth session takes. The client sends the query with `complete`; the host gives the code to `McpOAuth`. |
-| `mcp/start-deep-link` | As `mcp/start`. The separate capability `sign-in-relay-deep-link-v1` adds this route ([`sign-in-relay-deep-link-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-deep-link-v1.ts)). A desktop client sends it only while its operating system opens `openbot://` in OpenBot. After two sign-ins of the same address got no grant back on `127.0.0.1` and on `localhost`, the host registers `openbot://mcp-auth`, because some firewalls block a page that returns to a loopback name (#9209). TradingView refuses that link at registration, so the servers in `RELAY_RETURN_MCP_SERVERS` return through `https://openbot.run/oauth/mcp-callback` from the first sign-in (#16846). For the servers in `HIDDEN_FRAME_RETURN_MCP_SERVERS` (Octoparse, #19918), one sign-in with no grant is enough | The client takes the callback from `openbot://mcp-auth` by `state` and sends it with `complete`; the host gives the code to `McpOAuth`. |
+| `mcp/start-return` | As `mcp/start`, with `client` `web` or `app`. The separate capability `sign-in-relay-return-v1` adds this route ([`sign-in-relay-return-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-return-v1.ts)). The web client and the phone app send it. The host registers the hosted return address `https://openbot.run/mcp-sign-in/web` or `/mcp-sign-in/app` ([`mcp-sign-in-return.ts`](../../packages/contracts/src/mcp-sign-in-return.ts)) first, with the same fallback as the deep link: a server that refuses it at registration gets the loopback addresses, and the client shows the paste field. The host takes the site from its account service address (`api.openbot.run` gives `https://openbot.run`). A development stack uses its local API for the web page and the Mobile Connect API address (`OPENBOT_MOBILE_AUTH_API_URL`, a private network address) for the app address, so a real phone can reach it. The development LAN guard (`apps/auth-api/dev-network-access.ts`) lets a phone reach `/mcp-sign-in/app` only. The MCP sign-in waits 10 minutes, as long as a relay flow | The web page gives `{state, query}` to the web client tab of the same browser on the `openbot:mcp-sign-in` `BroadcastChannel`; with no tab, it shows the address to copy. The app address answers 303 to `lucidbot://mcp-sign-in?<query>`, which the phone's auth session takes. The client sends the query with `complete`; the host gives the code to `McpOAuth`. |
+| `mcp/start-deep-link` | As `mcp/start`. The separate capability `sign-in-relay-deep-link-v1` adds this route ([`sign-in-relay-deep-link-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-deep-link-v1.ts)). A desktop client sends it only while its operating system opens `lucidbot://` in OpenBot. After two sign-ins of the same address got no grant back on `127.0.0.1` and on `localhost`, the host registers `lucidbot://mcp-auth`, because some firewalls block a page that returns to a loopback name (#9209). TradingView refuses that link at registration, so the servers in `RELAY_RETURN_MCP_SERVERS` return through `https://openbot.run/oauth/mcp-callback` from the first sign-in (#16846). For the servers in `HIDDEN_FRAME_RETURN_MCP_SERVERS` (Octoparse, #19918), one sign-in with no grant is enough | The client takes the callback from `lucidbot://mcp-auth` by `state` and sends it with `complete`; the host gives the code to `McpOAuth`. |
 
 ### Sequence
 
@@ -236,7 +236,7 @@ POST status {flowId}     ---------------------> SignInRelayHost.status
 Read port, path and state from authorizeUrl
 (refuse a page with no state)
 Listen on that port (or use the own
-MCP listener on 28417 /mcp-auth, by state)
+MCP listener on 28617 /mcp-auth, by state)
 Show the page's host name; the user clicks
 "Open sign-in page" (https only)
         ... the user signs in ...
@@ -270,9 +270,9 @@ POST complete {flowId, query} ----------------> check state, give code to McpOAu
 
 The client tries these, in this order:
 
-1. **Its own MCP listener.** The callback names port 28417 and path `/mcp-auth`, and the client's
+1. **Its own MCP listener.** The callback names port 28617 and path `/mcp-auth`, and the client's
    own MCP grant listener has that port. The listener gives a `state` that no local sign-in started
-   to `SignInRelayClient.deliver`. The `openbot://mcp-auth` link does the same.
+   to `SignInRelayClient.deliver`. The `lucidbot://mcp-auth` link does the same.
 2. **The exact port.** The client binds `127.0.0.1:<port>` for the time of the sign-in with
    `listenLoopbackExact`. It never takes another port, because the page sends the browser to the
    host's port.
@@ -284,13 +284,13 @@ The client tries these, in this order:
 The phone app listens too, when the page's `redirect_uri` is a loopback address with a `state` (Google
 and Outlook apps, and hosts with no `sign-in-relay-return-v1`). `modules/sign-in-return` binds
 `127.0.0.1:<port>` for the time of the sign-in, and the page opens in an auth session. The listener
-answers one GET with that exact path and `state` with a 303 to `openbot://mcp-sign-in?<query>`, which
+answers one GET with that exact path and `state` with a 303 to `lucidbot://mcp-sign-in?<query>`, which
 the auth session takes as it does for the hosted return. It refuses all other requests and logs
 nothing. The app starts it again when it comes back to the foreground, because iOS can close the
 socket of a suspended app. The phone uses the external browser and the paste field when the binary has
 no such module, the port is in use, or the user closes the session. When the operating system refuses
 the auth session, the app clears it and opens the page in the external browser: the hosted return then
-arrives as the `openbot://mcp-sign-in` link, and a loopback return uses the paste field. The support
+arrives as the `lucidbot://mcp-sign-in` link, and a loopback return uses the paste field. The support
 log gets only the error code, because the error text can hold the page address. Meta Ads returns through
 `openbot.run/oauth/mcp-callback`, so it keeps the paste field. `bun run test:mobile-sign-in-return`
 drives the Swift file on macOS, and the Kotlin file with `--kotlinc=<path>`.
@@ -477,13 +477,13 @@ A server with no `registration_endpoint` that sets `client_id_metadata_document_
 OpenBot's client metadata document (CIMD, SEP-991) as the `client_id`:
 `https://openbot.run/oauth/mcp-client.json`, which `apps/auth-api` serves
 ([`mcp-client[.]json.ts`](../../apps/auth-api/src/routes/oauth/mcp-client%5B.%5Djson.ts)). Its
-`redirect_uris` holds `http://127.0.0.1:28417/mcp-auth` and the two hosted return addresses
+`redirect_uris` holds `http://127.0.0.1:28617/mcp-auth` and the two hosted return addresses
 (`/mcp-sign-in/app` and `/mcp-sign-in/web`). ElevenLabs refuses a document that also lists a custom
-scheme such as `openbot://mcp-auth` (#5748). For a sign-in from the phone app or the web client, the
+scheme such as `lucidbot://mcp-auth` (#5748). For a sign-in from the phone app or the web client, the
 host reads the document first. It uses the hosted address only when the document lists it. If the
 read fails or takes more than 3 seconds, it uses the loopback address and the client shows the paste
 field (#36330). `scripts/mcp-sign-in-hosted-return-e2e.ts` checks these cases. A server that
-offers registration keeps it. ElevenLabs accepts only the document. When port 28417 is in use, the
+offers registration keeps it. ElevenLabs accepts only the document. When port 28617 is in use, the
 loopback address has another port, and a server that compares ports refuses it.
 
 The exception to "a server that offers registration keeps it" is `HOSTED_RETURN_DOCUMENT_MCP_SERVERS`
@@ -496,7 +496,7 @@ registers. If the document cannot be read or does not list the hosted address, t
 Do not use the document first for all servers: Canva and others list support for it and refuse the
 hosted address. `scripts/mcp-sign-in-client-refused-e2e.ts` checks these cases.
 
-Canva (#37979) answers a registration with 201 for the hosted address and for `openbot://mcp-auth`,
+Canva (#37979) answers a registration with 201 for the hosted address and for `lucidbot://mcp-auth`,
 but its sign-in page then answers `Invalid redirect URI.` OpenBot does not see that refusal, so the
 fallback of a refused registration does not start. The servers in `LOOPBACK_ONLY_MCP_SERVERS`,
 matched by resource and issuer, get only the loopback addresses, which Canva accepts. The phone app
@@ -543,9 +543,9 @@ metadata, and the token goes to the server that asked for it. Meta Ads (`https:/
 loopback too. Its client is the OpenBot Meta app 1139966428441871, with no secret. Its redirect is
 `https://openbot.run/oauth/mcp-callback`
 ([`mcp-callback.ts`](../../apps/auth-api/src/routes/oauth/mcp-callback.ts)), which answers 302 to
-`http://127.0.0.1:28417/mcp-auth` with the query unchanged. So the grant still arrives at the MCP
+`http://127.0.0.1:28617/mcp-auth` with the query unchanged. So the grant still arrives at the MCP
 listener of the computer where the browser runs, and a joined server uses the
-[callback relay](#remote-sign-in-the-callback-relay) as before. The relay always names port 28417:
+[callback relay](#remote-sign-in-the-callback-relay) as before. The relay always names port 28617:
 when another program holds that port, the sign-in cannot finish. A sign-in app that the admin saves
 replaces the built-in client, but it keeps the built-in client's redirect: Meta refuses the loopback
 address for every app (#13663). The "Sign-in app" section shows that redirect as its callback URL.
@@ -563,11 +563,11 @@ not ask for a new sign-in. After Meta approves one more permission, add it to `s
 that the admin saves does not use this list.
 
 TradingView registers clients, but it accepts neither a loopback address on its sign-in page nor
-`openbot://` at registration. `RELAY_RETURN_MCP_SERVERS` gives it the same `openbot.run` redirect with a
+`lucidbot://` at registration. `RELAY_RETURN_MCP_SERVERS` gives it the same `openbot.run` redirect with a
 client that OpenBot registers. NoCFO is in the same list, because its firewall answers 403 to each
 registration, sign-in page and token request that names a loopback address. Found is in the list too, because
 its registration accepts only `https` return addresses. The dialog of a joined server shows that OpenBot waits for the browser
-only when the listener of that computer has port 28417, and always takes a pasted address.
+only when the listener of that computer has port 28617, and always takes a pasted address.
 When the page returns to a loopback address, or through this redirect, and OpenBot cannot receive it, the
 dialog shows the paste steps and says that the last page does not load (`signInPageReturnsToLoopback`).
 
@@ -722,7 +722,7 @@ excludes these REST calls. Both tools refuse requests from external chats.
 A server that does not register OpenBot by itself needs a **sign-in app**: an OAuth app that the
 admin registers with the provider. The user enters its client ID in the "Sign-in app" section of the
 MCP server ([`McpSignInAppSection.tsx`](../../src/renderer/src/features/servers/McpSignInAppSection.tsx)).
-The callback URL is `http://127.0.0.1:28417/mcp-auth`. On a joined server, the host keeps the app
+The callback URL is `http://127.0.0.1:28617/mcp-auth`. On a joined server, the host keeps the app
 (`mcp-sign-in-app-v1`).
 
 **Worked example: Linear** (`marketplace/plugin-catalog/plugins/linear/plugin.json`):
@@ -744,7 +744,7 @@ The callback URL is `http://127.0.0.1:28417/mcp-auth`. On a joined server, the h
 ],
 ```
 
-On this computer, Connect opens Linear's page in the browser and the grant comes back on port 28417.
+On this computer, Connect opens Linear's page in the browser and the grant comes back on port 28617.
 On a joined server with `sign-in-relay-v1`, the Marketplace installs the app on the host, and the
 page opens in this computer's browser through the relay.
 
@@ -795,7 +795,7 @@ and work or school Microsoft 365 accounts without requiring a Copilot license:
   `{tenantid}`, `common`, `organizations`, and `consumers` issuers, and omits the RFC 8707
   `resource` parameter on Entra v2 requests (Entra v2 rejects `resource` alongside v2 scopes).
 - OpenBot ships its own public Entra Client ID (`178534fd-cf75-4eec-9579-fdfe51ae459a`, redirect
-  `http://127.0.0.1:28417/mcp-auth`, with `OPENBOT_MICROSOFT_CLIENT_ID` as an env override) for
+  `http://127.0.0.1:28617/mcp-auth`, with `OPENBOT_MICROSOFT_CLIENT_ID` as an env override) for
   one-click sign-in. In a locked-down tenant, an owner or admin can still save their own Entra
   Client ID in the server's "Sign-in app" section, and OpenBot supplies the required Microsoft
   Graph scopes automatically.
@@ -845,8 +845,8 @@ state on each of them.
 | Connector | Service | Sign-in | Contract |
 | --- | --- | --- | --- |
 | GitHub | [`github-connector-service.ts`](../../src/main/github-connector-service.ts), `github-device-flow.ts` | Device flow of a GitHub App with only the public client ID | `ipc-github-connector.ts`; joined server: `connectors-v1` GitHub routes |
-| Slack | `src/backend/messaging/slack/` | Hosted OAuth in the account Worker, which ends in `openbot://slack-workspace` with a sealed grant | `slack-workspace-grant.ts`, `ipc-messaging.ts` |
-| Discord | `src/backend/messaging/discord/` | The same, with `openbot://discord-guild` | `discord-guild-grant.ts`, `ipc-messaging.ts` |
+| Slack | `src/backend/messaging/slack/` | Hosted OAuth in the account Worker, which ends in `lucidbot://slack-workspace` with a sealed grant | `slack-workspace-grant.ts`, `ipc-messaging.ts` |
+| Discord | `src/backend/messaging/discord/` | The same, with `lucidbot://discord-guild` | `discord-guild-grant.ts`, `ipc-messaging.ts` |
 | Telegram | `src/backend/messaging/telegram/` | A one-use link code in a `t.me` link. No OAuth | `telegram-app.ts`, `ipc-messaging.ts` |
 | 1Password | [`onepassword-connector-service.ts`](../../src/main/onepassword-connector-service.ts) | The user's `op` session creates a read-only service account, or the user pastes a token | `ipc-onepassword-connector.ts`; joined server: `onepassword-connector-v1` (token only) |
 | Bitwarden | [`bitwarden-connector-service.ts`](../../src/main/bitwarden-connector-service.ts) | A `bw` session key, kept in memory only; a joined server signs in with an API key and the master password | `ipc-bitwarden-connector.ts`; joined server: `bitwarden-connector-v1` |
@@ -860,7 +860,7 @@ To add a connector:
 2. Add the service in `src/main/<name>-connector-service.ts`. Keep its secret in encrypted storage,
    and call `registerSecretValue` on every token before the first log line.
 3. Prefer a device code: it works on any computer and through any joined server. A deep link
-   (`openbot://...`) reaches only the computer that opened the page. Add its kind to
+   (`lucidbot://...`) reaches only the computer that opened the page. Add its kind to
    [`deep-link-router.ts`](../../src/main/deep-link-router.ts), and keep a grant out of the renderer.
 4. Add the id to `CONNECTOR_IDS` and its entry to `CONNECTORS` in
    [`connectors.ts`](../../packages/ui/src/features/connectors/connectors.ts). Its value is the
@@ -894,7 +894,7 @@ and Telegram:
 - **GitHub**: the host runs the device flow. The client shows `userCode` and opens
   `verificationUri`. The host sees the sign-in by itself.
 - **Slack and Discord**: the host answers the install page and a `nonce`, and opens nothing. The
-  client opens the page. The install ends in an `openbot://` link on the client, with a grant that is
+  client opens the page. The install ends in an `lucidbot://` link on the client, with a grant that is
   sealed to a one-use key of the host. `RelayedMessagingInstalls`
   ([`relayed-messaging-installs.ts`](../../src/main/relayed-messaging-installs.ts)) sends the grant
   with `messagingComplete` only to the server whose install this computer opened, and only once. The
@@ -1150,7 +1150,7 @@ agent processes never get the partner key, the grant token or a signature.
   unfreeze, auto-pay, a vote on a payment) opens `/near/sign` of the account service in the system
   browser ([`near-wallet-signing.ts`](../../src/main/near-wallet-signing.ts)). The request is in the
   URL fragment, which no server gets. The page returns the signature with
-  `openbot://near-signature?nonce=…&data=…`; a development build uses a loopback listener. Main takes
+  `lucidbot://near-signature?nonce=…&data=…`; a development build uses a loopback listener. Main takes
   only the result of the one waiting nonce (32 random bytes, used once) and checks its shape and the
   passkey key type.
 - **Paused state.** Pause marks the wallet paused on the host first, so payments stop at once, then
@@ -1164,7 +1164,7 @@ agent processes never get the partner key, the grant token or a signature.
   with `NearMemberSigning`: the host does not open its own browser, and the route answers when the
   signing page is ready (or after 60 s). The client then asks `signing-page` and opens it in its own
   browser:
-  - **Desktop client:** `returnTo: "app"`. The page returns `openbot://near-signature`, and
+  - **Desktop client:** `returnTo: "app"`. The page returns `lucidbot://near-signature`, and
     [`relayed-near-signatures.ts`](../../src/main/relayed-near-signatures.ts) sends it to the server
     that gave that nonce.
   - **Web client:** `returnTo: "web"`. The page opens `/near/signed` on the OpenBot site, which gives
@@ -1231,7 +1231,7 @@ Team API adapters stay while a release in the support window speaks them (see [T
    own profile (see [README.md: Commands](../../README.md#commands)). Join the app from the second
    client as an admin. Add a URL MCP server with OAuth on the host, and press Sign in on the client.
    The page must open in the client's browser, and the host must show the server as signed in.
-2. Paste fallback: hold port 28417 on the client with another program, and sign in again. The dialog
+2. Paste fallback: hold port 28617 on the client with another program, and sign in again. The dialog
    asks for the address. Paste the address from the browser. The host must sign in.
 3. Browser client: open `/app` and sign in to the same server. The dialog shows "Open sign-in page"
    and the paste field.

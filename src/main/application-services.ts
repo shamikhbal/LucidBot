@@ -888,7 +888,7 @@ const KEPT_WORKSPACE_FILES = [
 ] as const;
 const HERMES_IMPORT_LINKS_FILE = "openbot-hermes-imports-v1.json";
 
-const PACKAGED_BUNDLE_IDENTIFIER = "app.openbot.desktop";
+const PACKAGED_BUNDLE_IDENTIFIER = "io.github.shamikhbal.lucidbot.desktop";
 const DEVELOPMENT_BUNDLE_IDENTIFIER = "com.github.Electron";
 
 const TEARDOWN_ORDER = {
@@ -2210,7 +2210,7 @@ export async function createApplicationServices({
       },
     }).catch((error: unknown) => {
       logger.warn(
-        "OpenBot could not listen for MCP sign-ins on this machine, so the openbot:// link is used instead. Servers that refuse it cannot be signed in to:",
+        "OpenBot could not listen for MCP sign-ins on this machine, so the lucidbot:// link is used instead. Servers that refuse it cannot be signed in to:",
         toLogValue(error),
       );
       return null;
@@ -6430,7 +6430,7 @@ export async function createApplicationServices({
           },
           registryPath: join(app.getPath("userData"), LOCAL_SERVERS_FILE),
           userDataRoot: join(app.getPath("userData"), "local-servers"),
-          agentRoot: join(homedir(), "OpenBot", "Servers"),
+          agentRoot: join(homedir(), "LucidBot", "Servers"),
           runtimeRoot: providerRuntimesRoot,
           cipher: safeStorageCipher("error.app.macSecureStorageUnavailable"),
           remoteServers,

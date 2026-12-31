@@ -1,7 +1,7 @@
 import Foundation
 import Network
 
-private let appReturn = "openbot://mcp-sign-in"
+private let appReturn = "lucidbot://mcp-sign-in"
 private let maxHeadBytes = 16 * 1024
 private let maxPeers = 8
 private let readTimeout: TimeInterval = 10

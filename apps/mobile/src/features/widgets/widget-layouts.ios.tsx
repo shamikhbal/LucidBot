@@ -236,7 +236,7 @@ function openBotWidget(props: WidgetProps, environment: WidgetEnvironment<AgentC
   );
   const updated = () => line(props.updated, "caption2", secondary);
 
-  if (!props?.kind) return root("openbot://widget", [symbol("bubble.left.fill", secondary, 28)]);
+  if (!props?.kind) return root("lucidbot://widget", [symbol("bubble.left.fill", secondary, 28)]);
   if (props.notice) {
     if (family === "accessoryInline") return <Text modifiers={[bare]}>{props.notice.title}</Text>;
     if (family === "accessoryCircular") {

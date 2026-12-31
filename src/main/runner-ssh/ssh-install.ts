@@ -14,7 +14,7 @@ const PROBE_MARK = "openbot-probe";
 const PROBE = `
 if [ "$(uname -s 2>/dev/null)" = Linux ] && [ -d /run/systemd/system ]; then system=linux; else system=other; fi
 if [ "$(id -u)" -eq 0 ]; then admin=root; elif sudo -n true 2>/dev/null; then admin=sudo; else admin=none; fi
-if [ -x /usr/local/bin/openbot ] || [ -d /Applications/OpenBot.app ] || [ -d "$HOME/Applications/OpenBot.app" ]; then openbot=installed; else openbot=none; fi
+if [ -x /usr/local/bin/openbot ] || [ -d /Applications/LucidBot.app ] || [ -d "$HOME/Applications/LucidBot.app" ]; then openbot=installed; else openbot=none; fi
 signed=no
 if [ $admin = none ]; then signed=unknown; fi
 if [ -x /usr/local/bin/openbot ]; then

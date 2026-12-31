@@ -123,7 +123,7 @@ On Ubuntu 23.10 or newer and on Debian 13, unprivileged user namespaces are rest
 and OpenBot exits during launch until you install an AppArmor profile:
 
 ```bash
-sudo install -m 0644 build/linux/openbot.apparmor /etc/apparmor.d/openbot
+sudo install -m 0644 build/linux/openbot.apparmor /etc/apparmor.d/lucidbot
 sudo systemctl reload apparmor
 ```
 
@@ -132,27 +132,27 @@ path in the profile if you keep the AppImage outside the usual locations. Do not
 `--no-sandbox`: that removes the boundary between a renderer and the rest of the computer.
 
 At each start of a release build (the AppImage, or an extracted AppImage), OpenBot writes
-`~/.local/share/applications/openbot.desktop` and
-`~/.local/share/icons/hicolor/256x256/apps/openbot.png`, and makes the entry the `openbot://` handler with `xdg-mime` (the `x-scheme-handler/openbot` line in
-`~/.config/mimeapps.list`). An AppImage also writes the link `~/.local/share/openbot/OpenBot.AppImage`
+`~/.local/share/applications/lucidbot.desktop` and
+`~/.local/share/icons/hicolor/256x256/apps/lucidbot.png`, and makes the entry the `lucidbot://` handler with `xdg-mime` (the `x-scheme-handler/lucidbot` line in
+`~/.config/mimeapps.list`). An AppImage also writes the link `~/.local/share/lucidbot/LucidBot.AppImage`
 to its own file, and the entry starts that link. An update moves the link to the new AppImage, so
 the launcher path stays the same and the app menu opens the new version without a new sign-in.
 An extracted AppImage keeps an entry that starts another installed copy.
 When the AppImage file name has no version, such as the `openbot.appimage` of Gear Lever, and no other launcher starts it,
 the entry also has `TryExec` and `X-AppImage-Version`, so Gear Lever lists OpenBot. Launch options that you set in Gear
 Lever do not stay, because OpenBot writes the entry again at its next start.
-This lets an `openbot://` link - an invitation, or a plugin listing - open the app and gives the
+This lets a `lucidbot://` link - an invitation, or a plugin listing - open the app and gives the
 launcher an icon that stays after the app exits. The icon has the color from Settings > Appearance >
-Logo color. The entry names the icon `openbot`, so an icon theme
-can replace it. Delete the two files, the `~/.local/share/openbot` folder,
-`~/.local/share/icons/openbot.png` from earlier versions, and the `mimeapps.list` line to undo it.
+Logo color. The entry names the icon `lucidbot`, so an icon theme
+can replace it. Delete the two files, the `~/.local/share/lucidbot` folder,
+`~/.local/share/icons/lucidbot.png` from earlier versions, and the `mimeapps.list` line to undo it.
 A Nix install writes no entry, because the entry of its package starts OpenBot and opens the links.
 OpenBot also deletes the entry that an earlier version wrote there for a program in `/nix/store`.
 
 #### Theme palette files
 
 OpenBot reads each `<name>.json` file in the `themes` folder of its data folder
-(`~/.config/OpenBot/themes/` on Linux) and lists it under Settings > Appearance > Theme. Another
+(`~/.config/LucidBot/themes/` on Linux) and lists it under Settings > Appearance > Theme. Another
 program, such as an Omarchy theme script, can write the file. OpenBot follows each change to the
 file with no restart. Replace the file with a rename, so that OpenBot never reads half of it:
 
@@ -424,7 +424,7 @@ lists from the main checkout when they are missing, installs dependencies, migra
 and seeds the isolated profile. Set it as the worktree setup command of your agent harness.
 
 On macOS, a worktree's `node_modules` uses almost no new disk space. Bun clones packages from its
-cache, and the root `postinstall` clones Electron from `~/Library/Caches/OpenBot/electron-dist`.
+cache, and the root `postinstall` clones Electron from `~/Library/Caches/LucidBot/electron-dist`.
 `du` still shows the full size of each clone.
 The first install of an Electron version extracts it once and saves it there. Delete the directory
 to clear the cache; an entry that nobody used for 30 days is removed by the next save.
@@ -503,7 +503,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run preview` | Preview the built Electron client with the green preview icon. It runs the real app on the shared `OpenBot Dev` profile and applies the migrations of this checkout to its database, and `main` then cannot open that database. Do not run it from a branch that adds a migration; use Storybook or `bun run dev` to see that UI. |
 | `bun run mobile:go` | Start the mobile app in Expo Go and clear the Metro cache. When the branch name ends in `-<number>`, such as `mobile-triage-12555`, Expo Go shows the server as `Issue #12555`; on other branches it shows the branch name. Expo Go shows only one server for each name, so each worktree gets its own name and the servers of all worktrees show. Set `OPENBOT_EXPO_SESSION_NAME` to use a different name. |
 | `bun mobile:ios` | Build and launch the iOS simulator app without RocketSim. |
-| `bun run dev:remote <ssh host> [issue number \| branch \| worktree path]` | Run the desktop dev app on this computer with the code of a worktree on another computer, for example a Mac on the same Tailscale network. With no worktree argument, it lists the open T3 Code threads of that host that have a worktree, as `WORKTREE_NAME | THREAD_TITLE` (read-only from `~/.t3/userdata/statev2.sqlite` on the host; the worktrees by branch when it cannot read them), and you choose one with ↑/↓ and Enter. Otherwise it finds the worktree on that host whose branch ends with `-<issue number>`, or that has the given branch (`--root=<folder>`, default `~/.t3/worktrees/openbot`). It fetches the commit over SSH into a local mirror worktree in the OpenBot cache folder (`~/Library/Caches/OpenBot/dev-remote/<host>/<name>` on macOS, `$XDG_CACHE_HOME/openbot/dev-remote` or `~/.cache/openbot/dev-remote` on Linux; also in `git worktree list`), copies the uncommitted files with `rsync` (without the files that git ignores on either computer), installs the dependencies and applies the migrations, and starts `bun run dev app --foreground` there. A file watcher on the host syncs each later change, so HMR shows the edits of the agent on the host. Do not edit the mirror: the next sync replaces it. Each mirror has its own dev profile. Ctrl+C stops the app and the sync. `--dry-run` shows the worktree and the mirror only. Mirrors stay after a stop, so the next start is fast. `bun run dev:remote <ssh host> --prune` removes each mirror of that host whose worktree no longer exists there: the mirror worktree, its `refs/dev-remote/<host>/<name>` ref and its dev profile. It checks the exact remote path that each mirror recorded, skips a mirror with no record or whose dev app runs, and removes nothing when it cannot reach the host; with `--dry-run` it only lists them. |
+| `bun run dev:remote <ssh host> [issue number \| branch \| worktree path]` | Run the desktop dev app on this computer with the code of a worktree on another computer, for example a Mac on the same Tailscale network. With no worktree argument, it lists the open T3 Code threads of that host that have a worktree, as `WORKTREE_NAME | THREAD_TITLE` (read-only from `~/.t3/userdata/statev2.sqlite` on the host; the worktrees by branch when it cannot read them), and you choose one with ↑/↓ and Enter. Otherwise it finds the worktree on that host whose branch ends with `-<issue number>`, or that has the given branch (`--root=<folder>`, default `~/.t3/worktrees/openbot`). It fetches the commit over SSH into a local mirror worktree in the OpenBot cache folder (`~/Library/Caches/LucidBot/dev-remote/<host>/<name>` on macOS, `$XDG_CACHE_HOME/openbot/dev-remote` or `~/.cache/openbot/dev-remote` on Linux; also in `git worktree list`), copies the uncommitted files with `rsync` (without the files that git ignores on either computer), installs the dependencies and applies the migrations, and starts `bun run dev app --foreground` there. A file watcher on the host syncs each later change, so HMR shows the edits of the agent on the host. Do not edit the mirror: the next sync replaces it. Each mirror has its own dev profile. Ctrl+C stops the app and the sync. `--dry-run` shows the worktree and the mirror only. Mirrors stay after a stop, so the next start is fast. `bun run dev:remote <ssh host> --prune` removes each mirror of that host whose worktree no longer exists there: the mirror worktree, its `refs/dev-remote/<host>/<name>` ref and its dev profile. It checks the exact remote path that each mirror recorded, skips a mirror with no record or whose dev app runs, and removes nothing when it cannot reach the host; with `--dry-run` it only lists them. |
 | `bun run mobile:simulator:slim [udid]` | Stop about 50 Apple services and the wallpaper processes of the booted iOS simulator that the app does not use, such as News, Mail and Siri suggestions. This saves about 3 GB of memory until the simulator shuts down. Directly after a boot it takes about 1 minute, because it waits until the simulator is quiet. |
 | `bun run dev:mobile` | Build and launch the iOS simulator app, then start or reuse this worktree's `bun run dev` stack, and pair them without a QR scan. The desktop issues a Mobile Connect ticket over CDP, and `simctl openurl` opens the link in the development build, which accepts only loopback or private-network account services. Other arguments go to `bun mobile:ios`. `--pair-only` pairs an app that already runs; `--simulator=<udid>` chooses which of several booted simulators to pair; the build installs on the simulator that Expo chooses, so also pass `--device=<udid>` or boot only one simulator. `--tunnel` starts the dev stack with `--tunnel`. `--release` builds the Release configuration without Metro and pairs after the install; with `--release` or `--tunnel`, tap Connect in the simulator app to pair it. It stops when the Metro port is already in use, because another worktree's Metro would serve the same app id; pass `--port=<n>` then. |
 | `bun run mobile:ios:build:local` | Build a production iOS `.ipa` locally for upload with Transporter. See [TestFlight setup](apps/mobile/README.md#local-testflight-build). |
@@ -539,7 +539,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run dev:test-client` | Start the Auth API, Signal service, local instance, and an isolated second client for team testing. |
 | `bun run dev:seed` | Replace only the app development profile with durable showcase data. `--if-missing` keeps an existing profile, which is how `bun run dev` seeds a first start. `--scale=agents:N,messages:M,channels:C,channelMessages:K,attachments:A` adds generated agents, chat history, channel history and large images to the showcase data, for memory and CPU measurements. |
 | `bun run dev:reset` | Delete the local app, test-client, and legacy host development state. It refuses while a dev app has one of these profiles open. |
-| `bun run dev:status` | Print, as JSON, every dev stack and dev app instance live on this machine: services, ports, pids, which of them belong to this worktree, and which are orphaned - a supervisor that is gone with its children still holding the ports. Each recorded process carries the state a stop command acts on: `live`, `gone` with `groupLive` for a survivor of a dead leader, and `unverified` for a pid this machine cannot date. `registryDirectory` is the directory it read: `~/Library/Caches/OpenBot/dev` on macOS, `$XDG_RUNTIME_DIR/openbot-dev` (else `~/.cache/openbot/dev`) on Linux, `%LOCALAPPDATA%\OpenBot\openbot-dev-instances` on Windows, or `OPENBOT_DEV_REGISTRY_DIR` when set. It does not depend on `TMPDIR`. |
+| `bun run dev:status` | Print, as JSON, every dev stack and dev app instance live on this machine: services, ports, pids, which of them belong to this worktree, and which are orphaned - a supervisor that is gone with its children still holding the ports. Each recorded process carries the state a stop command acts on: `live`, `gone` with `groupLive` for a survivor of a dead leader, and `unverified` for a pid this machine cannot date. `registryDirectory` is the directory it read: `~/Library/Caches/LucidBot/dev` on macOS, `$XDG_RUNTIME_DIR/openbot-dev` (else `~/.cache/openbot/dev`) on Linux, `%LOCALAPPDATA%\LucidBot\openbot-dev-instances` on Windows, or `OPENBOT_DEV_REGISTRY_DIR` when set. It does not depend on `TMPDIR`. |
 | `bun run dev:wait` | Wait until the dev stacks of this worktree are usable, then print their ports and instances as JSON. Usable means that the API, Signal and Storybook reply, and that the app window shows its controls. Name services to wait for only these, for example `bun run dev:wait storybook` (`api`, `remote`, `app`, `test-client`, `storybook`). It exits with code 1 and the cause when a service or the stack stopped, when no stack starts in 15 seconds, or at the limit (`--timeout=<ms>`, default 110000, maximum 115000). Read-only. |
 | `bun run dev:verify` | Print a stable JSON verification plan for this worktree: `ready`/`reasons` for safe checks, setup state, changed files and affected surfaces, nearby tests, runtime state, `qa.required`/`qa.ready`/`qa.reasons`, the renderer QA loop, safe `runnableCommands`, and all suggested `commands`. Add `--run` to execute only the safe non-mutating checks in the plan. Renderer QA follows `snapshot → action with --wait-for → snapshot → screenshot` when appearance matters. |
 | `bun run dev:extension` | Open Chrome for Testing with the browser extension for this worktree's running `bun run dev` stack: it builds the extension for the stack's Auth API, loads it in a profile of its own (`.openbot-build/dev-extension-chrome`), and signs the side panel in to the dev host's account. Chrome stays open. Run it again after an extension change: it rebuilds the extension and reloads it in the open Chrome. `--fresh` starts with an empty profile, `--signed-out` leaves the side panel signed out, `--email=<address>` signs in another account, and `--browser=<path>` names the browser (default: Playwright's Chromium; branded Chrome does not load an unpacked extension from the command line). |
@@ -663,7 +663,7 @@ The normal `check` command is offline and uses a fake App Server. Manual smoke s
 signed-in subscription and must not run in CI.
 
 Local agents run with the providers' unrestricted execution modes. Each agent starts in its own
-persistent `~/OpenBot/Agents/<agent-id>` workspace and also receives `~/OpenBot/Shared`; routine command
+persistent `~/LucidBot/Agents/<agent-id>` workspace and also receives `~/LucidBot/Shared`; routine command
 and filesystem work in both locations runs without OpenBot adding another permission boundary.
 Because these modes are intentionally unrestricted, they also permit host access outside those
 directories when the provider and operating system allow it.
@@ -754,19 +754,19 @@ list of documents, text, data, and source files.
 
 ## Local data and network boundaries
 
-- `~/OpenBot/Agents/<agent-id>` — one working directory per agent. A profile written before the
-  bot-to-agent rename holds them under `~/OpenBot/Bots`; the app moves them on first launch, and a
+- `~/LucidBot/Agents/<agent-id>` — one working directory per agent. A profile written before the
+  bot-to-agent rename holds them under `~/LucidBot/Bots`; the app moves them on first launch, and a
   workspace whose move could not run stays readable where it is.
-- `~/OpenBot/Shared` — files intentionally shared between agents.
-- `~/OpenBot/Shared/Transfers` — managed message snapshots and generated files. Each transfer has
+- `~/LucidBot/Shared` — files intentionally shared between agents.
+- `~/LucidBot/Shared/Transfers` — managed message snapshots and generated files. Each transfer has
   an `.openbot-transfer.json` manifest with ownership, recipients, size, and SHA-256 metadata.
-- `~/OpenBot/Opened` — copies of chat files that were opened in another app, with the saved changes.
-- `~/OpenBot/Downloads` — embedded-browser downloads.
+- `~/LucidBot/Opened` — copies of chat files that were opened in another app, with the saved changes.
+- `~/LucidBot/Downloads` — embedded-browser downloads.
 - Electron `userData/openbot.db` — the canonical OpenBot event log and projections for agents,
   conversations, provider session bindings, queues, reactions, and attachment indexes.
 - Electron `userData/legacy-backup-v1` — unchanged copies of imported `bots.json` and
   `mailbox.json` files, when these files existed before the SQLite migration.
-- `~/Library/Application Support/OpenBot/provider-runtimes` — the provider CLIs OpenBot downloads
+- `~/Library/Application Support/LucidBot/provider-runtimes` — the provider CLIs OpenBot downloads
   and pins. One store for the whole computer, outside any one profile, so every development profile
   and the packaged app read the same download. `--user-data-dir` keeps the store in that directory
   instead, so an explicitly named profile stays self-contained.

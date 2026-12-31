@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type CpuProfile, isProfileFrame, isProfileStack, summarizeCpuProfile } from "./main-loop-profile";
 
-const APP = "/Users/alice/Applications/OpenBot.app/Contents/Resources/app.asar";
+const APP = "/Users/alice/Applications/LucidBot.app/Contents/Resources/app.asar";
 
 function profile(frames: { functionName: string; url: string; lineNumber?: number }[]): CpuProfile {
   const nodes = [
@@ -59,7 +59,7 @@ describe("summarizeCpuProfile", () => {
   it("replaces other code and unsafe names with a fixed label", () => {
     const summary = summarizeCpuProfile(
       profile([
-        { functionName: "secretPlugin", url: "file:///Users/alice/OpenBot/Bots/acme/tool.js" },
+        { functionName: "secretPlugin", url: "file:///Users/alice/LucidBot/Bots/acme/tool.js" },
         { functionName: "run", url: "https://alice:hunter2@example.com/app.js?token=sk-live-abcdefgh1234" },
         { functionName: "", url: "" },
         { functionName: "token=sk-live-abcdefgh1234", url: `file://${APP}/out/main/index.js` },

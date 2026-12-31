@@ -81,7 +81,7 @@ export interface LiveActivityViewInput {
   planStep?: (agentId: string, turnId: string) => { current: number; total: number } | null;
 }
 
-export const LIVE_ACTIVITY_URL = "openbot://live-activity";
+export const LIVE_ACTIVITY_URL = "lucidbot://live-activity";
 export const LIVE_ACTIVITY_LIST_URL = `${LIVE_ACTIVITY_URL}?list=1`;
 const THREAD_PARAM = "thread";
 

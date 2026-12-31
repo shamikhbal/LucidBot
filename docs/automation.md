@@ -22,7 +22,7 @@ long-job; curl -sS -X POST "$(cat "$OPENBOT_AUTOMATION/url")/v1/agents/<agentId>
 Use `openbot-cli` to call the API from a terminal. Install Node 18 or later. Find the command
 in the OpenBot application resources.
 
-- On macOS, use `/Applications/OpenBot.app/Contents/Resources/cli/openbot-cli.mjs`.
+- On macOS, use `/Applications/LucidBot.app/Contents/Resources/cli/openbot-cli.mjs`.
 - On Linux, find `resources/cli/openbot-cli.mjs` in the installation folder. For an AppImage,
   copy this file out of the image first.
 - On Windows, find `resources\cli\openbot-cli.mjs` in the installation folder. The default
@@ -33,7 +33,7 @@ Use the last example only if you want to delete that routine.
 
 ```sh
 run_openbot_cli() {
-  node /Applications/OpenBot.app/Contents/Resources/cli/openbot-cli.mjs "$@"
+  node /Applications/LucidBot.app/Contents/Resources/cli/openbot-cli.mjs "$@"
 }
 run_openbot_cli list
 run_openbot_cli run "Ada" "Check the test results and list the failures." --wait
@@ -149,9 +149,9 @@ OpenBot quits, OpenBot stops listening and deletes the files.
 
 `<userData>` is the OpenBot application data folder:
 
-- macOS: `~/Library/Application Support/OpenBot`
-- Linux: `~/.config/OpenBot`
-- Windows: `%APPDATA%\OpenBot`
+- macOS: `~/Library/Application Support/LucidBot`
+- Linux: `~/.config/LucidBot`
+- Windows: `%APPDATA%\LucidBot`
 
 A server that you add with **New server on this computer** has its own `<userData>`:
 `local-servers/<server ID>` in the folder above.
@@ -551,8 +551,8 @@ Routine runs and routine creations have no retry key; retrying one can do it twi
 
 ```powershell
 Invoke-RestMethod -Method Post `
-  -Uri ((Get-Content -Raw "$env:APPDATA\OpenBot\automation\url").Trim() + '/v1/agents/<agentId>/routines/<routineId>/run') `
-  -Headers @{ Authorization = 'Bearer ' + (Get-Content -Raw "$env:APPDATA\OpenBot\automation\token").Trim() } `
+  -Uri ((Get-Content -Raw "$env:APPDATA\LucidBot\automation\url").Trim() + '/v1/agents/<agentId>/routines/<routineId>/run') `
+  -Headers @{ Authorization = 'Bearer ' + (Get-Content -Raw "$env:APPDATA\LucidBot\automation\token").Trim() } `
   -ContentType 'application/json' -Body '{"payload":"long-job ended"}'
 ```
 

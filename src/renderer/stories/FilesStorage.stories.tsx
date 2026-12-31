@@ -127,7 +127,7 @@ export const StorageError: Story = {
       args={{
         ...overviewArgs(),
         state: "error",
-        error: "OpenBot could not read ~/OpenBot/Agents. Check the folder permissions and try again.",
+        error: "OpenBot could not read ~/LucidBot/Agents. Check the folder permissions and try again.",
         scannedAt: null,
         breakdown: [],
         agentUsage: [],

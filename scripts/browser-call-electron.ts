@@ -145,11 +145,11 @@ async function open(host: BrowserHost, origin: string, listener?: TestChat) {
 let speechHost: Electron.UtilityProcess | undefined;
 async function transcribe(raw: unknown) {
   assert(raw instanceof ArrayBuffer && raw.byteLength > 0 && raw.byteLength < 400000);
-  const runtime = "/Applications/OpenBot.app/Contents/Resources/voice/runtime";
+  const runtime = "/Applications/LucidBot.app/Contents/Resources/voice/runtime";
   const request: VoiceTranscriptionRequest = {
     id: 1,
     engine: "nemo-transducer",
-    modelDirectory: join(homedir(), "Library/Application Support/OpenBot/runtimes/parakeet-tdt-0.6b-v3-int8"),
+    modelDirectory: join(homedir(), "Library/Application Support/LucidBot/runtimes/parakeet-tdt-0.6b-v3-int8"),
     addonPath: join(runtime, "sherpa-onnx.node"),
     speechDetector: join(runtime, "silero_vad_v5.onnx"),
     sessionConfig: "no-arena.cfg",

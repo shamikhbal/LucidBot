@@ -1075,7 +1075,7 @@ try {
   assert.equal(docsListed?.usesSavedKey, undefined);
   assert.equal(crmListed?.forYou, true, "A server with no selected agents goes to every agent.");
 
-  const linkUrls = ["http://127.0.0.1:28418/link/host-peer/mcp", "https://example.com/link/host-peer/mcp"];
+  const linkUrls = ["http://127.0.0.1:28618/link/host-peer/mcp", "https://example.com/link/host-peer/mcp"];
   for (const [index, url] of linkUrls.entries())
     store.save({ ...(row("crm") ?? crm), id: "", name: `Link ${index}`, url, headers: [] });
   const linksListed = await call("list tells which server is a linked OpenBot server", "list_mcp_servers", {});
@@ -1525,7 +1525,7 @@ try {
       clear: (resource) => Effect.sync(() => void records.delete(resource)),
     },
     openExternal: async (address) => openedPage.resolve(new URL(address)),
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     signInTimeoutMs: 20_000,
   });
   const pendingChats = new Map<string, number>();

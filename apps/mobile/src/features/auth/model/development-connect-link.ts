@@ -9,7 +9,7 @@ let pendingLink: string | null = null;
 const { subscribe, notify } = createListeners();
 
 function isMobileConnectLink(value: string): boolean {
-  return /^openbot:\/\/mobile-connect(?:[/?#]|$)/iu.test(value.trim());
+  return /^lucidbot:\/\/mobile-connect(?:[/?#]|$)/iu.test(value.trim());
 }
 
 function readDevelopmentConnectLink(value: string, development: boolean): string | null {

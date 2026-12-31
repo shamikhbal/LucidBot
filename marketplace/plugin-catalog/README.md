@@ -384,7 +384,7 @@ the server's MCP servers settings and selects Sign in.
 
 Troubleshooting:
 
-- The sign-in page refuses the redirect address: another program uses port 28417, so OpenBot
+- The sign-in page refuses the redirect address: another program uses port 28617, so OpenBot
   listens on another port that the document does not list. Close that program and restart OpenBot.
 
 ## Sunra
@@ -504,7 +504,7 @@ HubSpot's remote server, `https://mcp.hubspot.com/`, is not in the listing. Its 
 has no registration endpoint and no client metadata document, and its token endpoint needs a client
 secret (`client_secret_post`), so the smoke refuses a `link` flow. A user who wants it creates an MCP
 connector in HubSpot (Development > MCP Connectors) with the callback URL
-`http://127.0.0.1:28417/mcp-auth`, adds `https://mcp.hubspot.com/` in the MCP servers settings, enters
+`http://127.0.0.1:28617/mcp-auth`, adds `https://mcp.hubspot.com/` in the MCP servers settings, enters
 the connector in the Sign-in app section, and selects Sign in.
 
 Troubleshooting:

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/solid-router";
 
-const LOOPBACK_REDIRECT_URL = "http://127.0.0.1:28417/mcp-auth";
+const LOOPBACK_REDIRECT_URL = "http://127.0.0.1:28617/mcp-auth";
 
 function mcpCallbackResponse({ request }: { request: Request }): Response {
   const { search } = new URL(request.url);

@@ -422,7 +422,7 @@ async function interruptedReply(): Promise<void> {
 async function serversOnThisComputer(): Promise<void> {
   const home = mkdtempSync(join(root, "home-"));
   const settings = process.platform === "darwin" ? join(home, "Library", "Application Support") : home;
-  const data = join(settings, "OpenBot");
+  const data = join(settings, "LucidBot");
   const folder = (id: string) => join(data, "local-servers", id, "automation");
   const environment = { OPENBOT_AUTOMATION_DIR: "", HOME: home, XDG_CONFIG_HOME: home, APPDATA: home };
   const run = (...args: string[]) => cliIn(environment, args);

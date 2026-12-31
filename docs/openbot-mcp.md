@@ -129,7 +129,7 @@ When one account owns two or more servers, the owner or an admin of those server
 
 ## Use the local command instead
 
-1. Open the agent's workspace. The folder name under `~/OpenBot/Agents/` is the agent ID.
+1. Open the agent's workspace. The folder name under `~/LucidBot/Agents/` is the agent ID.
    Use the ID, including `agent-`, even if you have renamed the agent.
 2. Run the following command as the user who runs OpenBot. Use Node 18 or later. Replace
    `agent-EXAMPLE` with that ID. You can give more IDs after the first.
@@ -143,7 +143,7 @@ When one account owns two or more servers, the owner or an admin of those server
    task even if you set a higher concurrency limit.
 
    On an installed Mac, use
-   `/Applications/OpenBot.app/Contents/Resources/cli/openbot-mcp.mjs`.
+   `/Applications/LucidBot.app/Contents/Resources/cli/openbot-mcp.mjs`.
    On Linux and Windows use `resources/cli/openbot-mcp.mjs` in the installation.
    Give each client a different name. Use up to 48 letters, digits or hyphens.
 3. Restart the receiving OpenBot after the first grant. Copy the printed stdio configuration
@@ -153,8 +153,8 @@ When one account owns two or more servers, the owner or an admin of those server
    If the list is empty, check the IDs, profile and visibility.
 
 The helper uses the `mcp` directory in the OpenBot profile. This is
-`~/Library/Application Support/OpenBot/mcp` on macOS, `%APPDATA%\OpenBot\mcp` on Windows
-and `$XDG_CONFIG_HOME/OpenBot/mcp` (usually `~/.config/OpenBot/mcp`) on Linux. For a custom
+`~/Library/Application Support/LucidBot/mcp` on macOS, `%APPDATA%\LucidBot\mcp` on Windows
+and `$XDG_CONFIG_HOME/OpenBot/mcp` (usually `~/.config/LucidBot/mcp`) on Linux. For a custom
 profile, set `OPENBOT_MCP_DIR` to its absolute `mcp` directory when you run the helper.
 
 ## Other connections
@@ -170,7 +170,7 @@ agents that need it. OpenBot reserves the name `openbot` for its built-in tools.
   forwarding and interactive access for this key. Verify B's host key. On A use the stdio
   command `ssh` and arguments `-T`, `-o`, `BatchMode=yes`, and the configured SSH host alias.
   The remote command must write only MCP messages to stdout. B keeps its token.
-- **Streamable HTTP.** A client on B can use `http://127.0.0.1:28418/mcp`. Configure its
+- **Streamable HTTP.** A client on B can use `http://127.0.0.1:28618/mcp`. Configure its
   secret store to supply the contents of `mcp/clients/peer-a` as a bearer token in the
   Authorization header. The endpoint accepts POST with the exact loopback host and port.
   It rejects browser Origin headers. Set `OPENBOT_MCP_PORT` before the first grant to choose

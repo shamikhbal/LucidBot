@@ -15,7 +15,7 @@ async function authorizationPages(scope?: string) {
   const navigations: URL[] = [];
   const auth = new McpOAuth({
     signInTimeoutMs: 2000,
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     openExternal: async (target) => {
       navigations.push(new URL(target));
     },

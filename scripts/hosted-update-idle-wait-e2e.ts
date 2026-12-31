@@ -461,7 +461,7 @@ function desktopSurroundings(change: Partial<UnattendedInstallSurroundings> = {}
   return {
     recordPath: join(folder, "record.json"),
     platform: "darwin",
-    executablePath: join(applications, "OpenBot.app/Contents/MacOS/OpenBot"),
+    executablePath: join(applications, "OpenBot.app/Contents/MacOS/LucidBot"),
     appBundlePath: join(applications, "OpenBot.app"),
     appImagePath: undefined,
     windowsProgramsPath: undefined,

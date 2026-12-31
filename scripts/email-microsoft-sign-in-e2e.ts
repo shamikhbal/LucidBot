@@ -418,7 +418,7 @@ try {
 
   await step("a callback with a wrong state is refused, and a cancelled sign-in saves no mailbox", async () => {
     const flow = await Effect.runPromise(service.startSignIn({ address: ADDRESS }));
-    assert.equal(new URL(flow.pageUrl).searchParams.get("redirect_uri"), "http://127.0.0.1:28417/mcp-auth");
+    assert.equal(new URL(flow.pageUrl).searchParams.get("redirect_uri"), "http://127.0.0.1:28617/mcp-auth");
     const callback = microsoft.browse(flow.pageUrl) ?? "";
     const code = new URL(callback).searchParams.get("code") ?? "";
     assert.equal(flow.receive(new URLSearchParams({ code, state: "wrong" })), false);

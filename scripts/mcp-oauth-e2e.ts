@@ -44,7 +44,7 @@ import { freePort } from "./free-port";
 import { asTransport, json, mcpServerConfig } from "./mcp-e2e-support";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-oauth-e2e");
-const REDIRECT_URL = "http://127.0.0.1:28417/mcp-auth";
+const REDIRECT_URL = "http://127.0.0.1:28617/mcp-auth";
 const DEADLINE_MS = 10_000;
 const REPLAY_GRACE_MS = 3_000;
 const SLOW_CODE_ANSWER_MS = 21_000;

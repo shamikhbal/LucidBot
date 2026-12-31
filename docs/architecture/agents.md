@@ -4182,7 +4182,7 @@ client does not show it; the phone shows it for a joined server. App preferences
 the providers that are off belong to the app, not to a server, so they are not in the file.
 
 The file has `openbot-transfer.json` at its root, `agents/<key>/` folders (`avatar.<ext>`,
-`skills/<slug>/` and `workspace/`), and `shared/` for `~/OpenBot/Shared`. The manifest is
+`skills/<slug>/` and `workspace/`), and `shared/` for `~/LucidBot/Shared`. The manifest is
 `{ format: "openbot-instance-transfer", version: 1, source, agents, settings, shared, signedIn }`.
 `src/main/instance-transfer-manifest.ts` writes and reads it with Effect `Schema`; it is a contract
 between app versions, so add only optional fields and raise `version` for a change of meaning. A file
@@ -4287,7 +4287,7 @@ the thread. `packages/contracts/src/chat-links.ts` makes and reads both forms:
 - `https://openbot.run/app?chat=<serverId>&chatAgent=<agentId>&chatThread=<taskId>` opens the web
   client. The web client of a local development stack copies its own origin; the desktop app always
   copies `openbot.run`.
-- `openbot://chat/<serverId>/<agentId>?thread=<taskId>` opens the desktop app. The server ID `local`
+- `lucidbot://chat/<serverId>/<agentId>?thread=<taskId>` opens the desktop app. The server ID `local`
   names this computer, so a computer with no server identity has only this form.
 
 A link gives no access and sends nothing. The person must be a member of the server and must see the
@@ -4296,7 +4296,7 @@ agent.
 - "Copy link" and "Copy app link" are in More in the right-click menu of an agent, in the
   right-click menu of a thread in the sidebar, and in the menu of a thread tab
   (`CopyChatLinkItems`).
-- The desktop gets an `openbot://chat/...` link from the OS (`deep-link-router.ts`, the `chatLinks` IPC
+- The desktop gets an `lucidbot://chat/...` link from the OS (`deep-link-router.ts`, the `chatLinks` IPC
   group). The web client reads the link from the address at start, removes it from the address, and
   opens it after sign-in. A company sign-in leaves the page, so the link waits in `sessionStorage`
   for up to 10 minutes (`web-chat-link.ts`). A click on an `https://openbot.run/app?chat=...` link in a chat opens the
@@ -4307,12 +4307,12 @@ agent.
 - Agents get the web form (`src/backend/agent/app-links.ts`). `start_task` returns the `chatLink` of its thread, and
   `list_agents` returns one `chatLink` pattern with `AGENT_ID` and `TASK_ID` in the place of the IDs, so a script can
   make the links of a card. The web form also opens from a chat reply and from an HTML Dashboard page, where the
-  `openbot://` form does not. A host with no server identity gives no link.
+  `lucidbot://` form does not. A host with no server identity gives no link.
 - The client selects the server, waits until its agents are loaded, and then opens the chat
   (`chat-link-requests.ts`). A request ends when the user opens another chat or server, or after 10 minutes,
   so a hosted server has time to wake up. A link with no thread opens the main chat. A link to an archived thread
   shows it and does not restore it.
-- The phone app gets an `openbot://chat/...` link from the OS (`+native-intent.tsx`, `incoming-links.ts`).
+- The phone app gets an `lucidbot://chat/...` link from the OS (`+native-intent.tsx`, `incoming-links.ts`).
   `ChatLinkScreen` selects the server and opens the chat or the thread when the phone has a saved copy of
   the agent or the server is online. When the phone is signed out, the link opens after sign-in. The phone
   refuses the server ID `local`, because it cannot know which computer made the link. It does not open the
@@ -4343,7 +4343,7 @@ shapes in both styles and checks this. The Worker accepts only a PNG of that siz
 as the page's `og:image`, so a post on X shows the agent. `openbot.run/agents/<id>` is a public
 card page, tinted with the avatar colour. The Bloub library uses browser-only APIs when its module
 loads, so the page loads the avatar and its colour in the browser after hydration. Its button opens
-`openbot://agents/<id>`, the third renderer link kind in
+`lucidbot://agents/<id>`, the third renderer link kind in
 `src/main/deep-link-router.ts`. The app then shows the template in `AgentTemplateInstallDialog`;
 like a plugin link, the link itself installs nothing. The page's fallback line also links
 `/app?agent=<id>`, where the browser client shows the same preview. In the same way, the invitation

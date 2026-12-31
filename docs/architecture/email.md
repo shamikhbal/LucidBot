@@ -174,7 +174,7 @@ adapter: Graph only sends, and only when SMTP is off.
 
 - `email-microsoft.ts` has the authorize page, the token requests and the token cache. It uses the
   public Entra client of the Outlook apps (`MICROSOFT_CLIENT_ID`) with PKCE, and the loopback address
-  `http://127.0.0.1:28417/mcp-auth`. It asks for `IMAP.AccessAsUser.All`, `SMTP.Send` and the Graph scope
+  `http://127.0.0.1:28617/mcp-auth`. It asks for `IMAP.AccessAsUser.All`, `SMTP.Send` and the Graph scope
   `Mail.Send`. Microsoft gives a token for one resource at a time, so each resource has its own refresh.
 - The host makes the page (`EmailService.startSignIn`), keeps the PKCE verifier and redeems the code. A
   client only opens the page and returns the callback, so it never sees a token.
@@ -539,7 +539,7 @@ brackets. `packages/contracts/src/email-links.ts` makes and reads both forms:
 
 - `https://openbot.run/app?email=<serverId>&emailAccount=<accountId>&emailMessage=<Message-ID>`
   opens the web client. A local development stack uses its own Auth API origin.
-- `openbot://email/<serverId>/<accountId>?message=<Message-ID>` opens the desktop app.
+- `lucidbot://email/<serverId>/<accountId>?message=<Message-ID>` opens the desktop app.
 
 A link gives no access. The person must be a member of the server, and the mailbox must be one that
 their client sees.
@@ -558,7 +558,7 @@ their client sees.
   the copy in all mail: a phone app from before this field shows a thread in Drafts as an empty page.
 - The client goes to the folder of the thread, loads the list and opens the thread. When the thread
   is older than the first page, the client adds it to the list.
-- The desktop gets an `openbot://email/...` link from the OS (`deep-link-router.ts`, the
+- The desktop gets an `lucidbot://email/...` link from the OS (`deep-link-router.ts`, the
   `emailLinks` IPC group). Inside the app, a click on an `https://openbot.run/app?email=...` link in
   a chat opens the email in the app, on the desktop and in the web client. On the host computer, the
   global server ID maps to the `local` server.

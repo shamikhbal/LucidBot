@@ -306,7 +306,7 @@ async function checkLongReplyPreviews() {
     assert.ok(saved().length <= AGENT_RUNTIME_TEXT_LIMIT);
     return markdownPreviewText(saved());
   };
-  const path = "C:\\Users\\someone\\OpenBot\\Agents\\writer\\workspace\\projects\\website\\docs\\AGENTS.md";
+  const path = "C:\\Users\\someone\\LucidBot\\Agents\\writer\\workspace\\projects\\website\\docs\\AGENTS.md";
   const intro =
     "I updated the instructions so the agent runs the checks before each commit and says which check failed.";
   const link = `[AGENTS.md](${path})`;

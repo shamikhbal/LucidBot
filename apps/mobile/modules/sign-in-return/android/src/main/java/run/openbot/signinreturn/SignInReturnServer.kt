@@ -10,7 +10,7 @@ import java.net.URLDecoder
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
-private const val APP_RETURN = "openbot://mcp-sign-in"
+private const val APP_RETURN = "lucidbot://mcp-sign-in"
 private const val MAX_HEAD_BYTES = 16 * 1024
 private const val MAX_PEERS = 8
 private const val READ_TIMEOUT_MS = 10_000L

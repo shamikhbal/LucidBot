@@ -52,7 +52,7 @@ export function createWebAppEmailUrl(link: EmailLink, origin: string = OPENBOT_A
 
 export function createOpenBotEmailUrl(link: EmailLink): string {
   const params = new URLSearchParams({ [APP_MESSAGE_PARAM]: assertedBare(link) });
-  return `openbot://${OPENBOT_EMAIL_LINK_HOST}/${link.serverId}/${link.accountId}?${params.toString()}`;
+  return `lucidbot://${OPENBOT_EMAIL_LINK_HOST}/${link.serverId}/${link.accountId}?${params.toString()}`;
 }
 
 export function emailLinkFromWebAppSearch(search: string): EmailLink | null {
@@ -84,7 +84,7 @@ export function parseOpenBotEmailUrl(value: string): EmailLink | null {
   } catch {
     return null;
   }
-  if (url.protocol !== "openbot:" || url.hostname !== OPENBOT_EMAIL_LINK_HOST || url.hash !== "") return null;
+  if (url.protocol !== "lucidbot:" || url.hostname !== OPENBOT_EMAIL_LINK_HOST || url.hash !== "") return null;
   const [serverId, accountId, ...extra] = url.pathname.replace(/^\//u, "").split("/");
   if (serverId === undefined || accountId === undefined || extra.length > 0) return null;
   return emailLinkOf(serverId, accountId, url.searchParams.get(APP_MESSAGE_PARAM));

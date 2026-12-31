@@ -83,7 +83,7 @@ async function check(directory: string) {
     const endpoints = z
       .object({ authorization_endpoint: z.string(), token_endpoint: z.string() })
       .parse(await (await fetch(`${origin}/.well-known/oauth-authorization-server`)).json());
-    const redirect = "http://127.0.0.1:28417/callback";
+    const redirect = "http://127.0.0.1:28617/callback";
     assert.throws(() => remote.register("http://example.org/callback", grant));
     const firstApproval = remote.register(redirect, grant);
     const verifier = randomBytes(32).toString("base64url");

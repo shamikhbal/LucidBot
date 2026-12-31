@@ -285,7 +285,7 @@ function runLocal(command: string, args: string[], cwd: string, failure: string)
 }
 
 function mirrorRoot(): string {
-  if (process.platform === "darwin") return join(homedir(), "Library", "Caches", "OpenBot", "dev-remote");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Caches", "LucidBot", "dev-remote");
   const cache = process.env.XDG_CACHE_HOME?.trim();
   return join(cache && isAbsolute(cache) ? cache : join(homedir(), ".cache"), "openbot", "dev-remote");
 }

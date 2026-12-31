@@ -83,14 +83,14 @@ export class RunnerPaths {
   readonly #runnerName: string;
 
   constructor(home: MachineRoot, runner: MachineRoot) {
-    this.toRunner = pathTranslator(home, runner, ["~/OpenBot"]);
+    this.toRunner = pathTranslator(home, runner, ["~/LucidBot"]);
     this.toHome = pathTranslator(runner, home, []);
     this.#homeName = lastPart(home.root);
     this.#runnerName = lastPart(runner.root);
   }
 
   lineToRunner(line: string): string {
-    return line.includes(this.#homeName) || line.includes("~/OpenBot") ? translateLine(line, this.toRunner) : line;
+    return line.includes(this.#homeName) || line.includes("~/LucidBot") ? translateLine(line, this.toRunner) : line;
   }
 
   lineToHome(line: string): string {

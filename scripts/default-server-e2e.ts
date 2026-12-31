@@ -141,7 +141,7 @@ let permitted = false;
 let user = owner;
 const actions = { team, user: () => user, agents: () => [agent], busy: () => !permitted };
 const leftId = "agent-6f0c9a51-3f0d-4a55-9a0e-0f1f6b1f7c11";
-const leftFolder = join(home, "OpenBot", "Agents", leftId);
+const leftFolder = join(home, "LucidBot", "Agents", leftId);
 async function deletedServerWithLeftFolder(name: string, whileDeleted?: () => Promise<void>) {
   const profile = join(root, name);
   const removal = join(profile, "agent-folder-removals", `${leftId}.json`);
@@ -201,7 +201,7 @@ function localService(state: DefaultServer, options: Partial<ConstructorParamete
     },
     registryPath: join(userData, LOCAL_SERVERS_FILE),
     userDataRoot: join(userData, "local-servers"),
-    agentRoot: join(home, "OpenBot", "Servers"),
+    agentRoot: join(home, "LucidBot", "Servers"),
     runtimeRoot: join(userData, "provider-runtimes"),
     cipher,
     remoteServers: original,

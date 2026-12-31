@@ -6,8 +6,8 @@ import { Effect } from "effect";
 
 const logger = createOpenBotLogger("linux-appimage-launcher");
 
-const LAUNCHER_DIRECTORY_NAME = "openbot";
-const LAUNCHER_FILE_NAME = "OpenBot.AppImage";
+const LAUNCHER_DIRECTORY_NAME = "lucidbot";
+const LAUNCHER_FILE_NAME = "LucidBot.AppImage";
 
 export function userDataDirectory(options: { environment: NodeJS.ProcessEnv }): string {
   return options.environment.XDG_DATA_HOME?.trim() || join(homedir(), ".local", "share");

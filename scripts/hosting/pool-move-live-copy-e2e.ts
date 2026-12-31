@@ -28,7 +28,7 @@ install -d -m 0755 /opt/OpenBot/hosted /opt/OpenBot/app /srv/openbot-hosted /roo
 chown user:user /srv/openbot-hosted
 chmod 0700 /srv/openbot-hosted
 printf 'user\\n' >/opt/OpenBot/hosted/service-user
-printf 'X-AppImage-Version=1.2.3\\n' >/opt/OpenBot/app/openbot.desktop
+printf 'X-AppImage-Version=1.2.3\\n' >/opt/OpenBot/app/lucidbot.desktop
 install -m 0755 /e2e/systemctl /usr/local/sbin/systemctl
 cp -a /e2e/hosting/. /root/openbot-hosting/
 chmod -R go-rwx /root
@@ -43,10 +43,10 @@ echo '5 4 * * * true' | crontab -u user -
 runuser -u user -- bash -euo pipefail <<'USER'
 umask 022
 cd /home/user
-mkdir -p .local/bin .config/OpenBot .config/openbot-hosted OpenBot/Shared/Data /srv/openbot-hosted/keyrings
+mkdir -p .local/bin .config/LucidBot .config/openbot-hosted LucidBot/Shared/Data /srv/openbot-hosted/keyrings
 printf secret >.config/openbot-hosted/keyring-password
 printf keyring >/srv/openbot-hosted/keyrings/login.keyring
-for db in .config/OpenBot/openbot.db OpenBot/Shared/Data/agent-data.db; do
+for db in .config/LucidBot/openbot.db LucidBot/Shared/Data/agent-data.db; do
   python3 - "$db" <<'PY'
 import sqlite3, sys
 db = sqlite3.connect(sys.argv[1])
@@ -97,7 +97,7 @@ USER
 
 const PROGRAM = `import mmap, os, sqlite3, time
 os.chdir("/home/user")
-databases = [sqlite3.connect(path) for path in (".config/OpenBot/openbot.db", "OpenBot/Shared/Data/agent-data.db")]
+databases = [sqlite3.connect(path) for path in (".config/LucidBot/openbot.db", "LucidBot/Shared/Data/agent-data.db")]
 mapped = open("work/change/mapped.bin", "r+b")
 view = mmap.mmap(mapped.fileno(), 0)
 count = 0
@@ -226,7 +226,7 @@ function refused(name: string, script: string, message: string) {
   check(name, result.status !== 0 && result.stderr.includes(message), result);
 }
 
-const HOME_IS_NEW = `[ ! -e /home/user/work ] && [ ! -e /home/user/.config/OpenBot ] && [ ! -e /var/lib/openbot-move-import ] && [ ! -e /var/lib/openbot-move-live ]`;
+const HOME_IS_NEW = `[ ! -e /home/user/work ] && [ ! -e /home/user/.config/LucidBot ] && [ ! -e /var/lib/openbot-move-import ] && [ ! -e /var/lib/openbot-move-live ]`;
 
 let failure: unknown;
 try {
@@ -339,7 +339,7 @@ RUN (userdel --remove ubuntu || true) && useradd --create-home --shell /bin/bash
   });
   const databases = exec(
     TARGET,
-    `for db in .config/OpenBot/openbot.db OpenBot/Shared/Data/agent-data.db; do
+    `for db in .config/LucidBot/openbot.db LucidBot/Shared/Data/agent-data.db; do
 runuser -u user -- python3 -c 'import sqlite3, sys; print(sqlite3.connect("/home/user/" + sys.argv[1]).execute("PRAGMA integrity_check").fetchone()[0])' "$db"; done`,
   );
   check("the databases are complete", databases.stdout === "ok\nok\n", databases);
@@ -360,7 +360,7 @@ runuser -u user -- python3 -c 'import sqlite3, sys; print(sqlite3.connect("/home
   must(
     exec(
       TARGET,
-      `sum=$(sha256sum /home/user/.config/OpenBot/openbot.db | cut -d' ' -f1)
+      `sum=$(sha256sum /home/user/.config/LucidBot/openbot.db | cut -d' ' -f1)
 sed -i "s/^database=.*/database=$sum/" /var/lib/openbot-move-import
 ${MOVE} discard "$(hostname)" && ${HOME_IS_NEW}`,
     ),

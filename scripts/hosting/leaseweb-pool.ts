@@ -482,7 +482,7 @@ echo "version=$v"
 echo "user=$(cat /opt/OpenBot/hosted/service-user 2>/dev/null || true)"
 echo "ids=$(id -u user 2>/dev/null || true):$(id -g user 2>/dev/null || true)"
 echo "enabled=$(systemctl is-enabled openbot.service 2>/dev/null || true)"
-if [ -e /home/user/.config/OpenBot ] || [ -e /home/user/.config/openbot-hosted ] || [ -e /srv/openbot-hosted/keyrings ] || [ -e /srv/openbot-keyring ]; then echo data=yes; else echo data=no; fi
+if [ -e /home/user/.config/LucidBot ] || [ -e /home/user/.config/openbot-hosted ] || [ -e /srv/openbot-hosted/keyrings ] || [ -e /srv/openbot-keyring ]; then echo data=yes; else echo data=no; fi
 echo "hostkey=$(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
 echo "authapi=$(sed -n 's/^OPENBOT_AUTH_API_URL=//p' /opt/OpenBot/hosted/openbot.env 2>/dev/null | head -n 1)"
 if [ -e /etc/openbot/bootstrapped ]; then echo bootstrap=yes; else echo bootstrap=no; fi`;
@@ -497,7 +497,7 @@ if [ -n "$user" ] && command -v openbot >/dev/null && systemctl is-active --quie
   echo "account=$(sed -n 's/^Account: //p' <<<"$status" | head -n 1)"
   echo "server=$(sed -n 's/^Server: //p' <<<"$status" | head -n 1)"
   home=$(getent passwd "$user" | cut -d: -f6)
-  echo "hosts=$(grep -o '"serverId": *"[^"]*"' "$home/.config/OpenBot/openbot-team-server-v2.json" 2>/dev/null |
+  echo "hosts=$(grep -o '"serverId": *"[^"]*"' "$home/.config/LucidBot/openbot-team-server-v2.json" 2>/dev/null |
     sed 's/.*"\\([^"]*\\)"$/\\1/' | paste -sd, -)"
 fi`;
 

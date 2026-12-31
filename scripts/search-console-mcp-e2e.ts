@@ -244,7 +244,7 @@ await check("sign-in-asks-only-to-read-and-a-call-renews-an-expired-token", asyn
   const pages: URL[] = [];
   const oauth = new McpOAuth({
     storage,
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     lookup: () => Effect.succeed(["142.250.1.1"]),
     googleSignIn: {
       clientId: CLIENT_ID,

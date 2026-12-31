@@ -266,7 +266,7 @@ async function localCase(
 ): Promise<CaseResult> {
   const server = await fakeServer();
   const browser = fakeBrowser();
-  const setup = newOAuth(browser, "http://127.0.0.1:28417/mcp-auth");
+  const setup = newOAuth(browser, "http://127.0.0.1:28617/mcp-auth");
   const authority = {
     accessToken: (url: string) => setup.oauth.accessToken(url),
     signIn: (url: string) => setup.oauth.signIn(url),
@@ -313,7 +313,7 @@ async function localCase(
 async function settledWhileRegistering(name: string): Promise<CaseResult> {
   const server = await fakeServer();
   const browser = fakeBrowser();
-  const setup = newOAuth(browser, "http://127.0.0.1:28417/mcp-auth");
+  const setup = newOAuth(browser, "http://127.0.0.1:28617/mcp-auth");
   const authority = {
     accessToken: (url: string) => setup.oauth.accessToken(url),
     signIn: (url: string) => setup.oauth.signIn(url),

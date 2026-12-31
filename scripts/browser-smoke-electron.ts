@@ -866,7 +866,7 @@ async function main(): Promise<void> {
   const temporaryRoot = configuredRoot ?? (await mkdtemp(join(tmpdir(), "openbot-browser-smoke-")));
   const userDataPath = join(temporaryRoot, "user-data");
   await mkdir(userDataPath, { recursive: true });
-  app.setName("OpenBot");
+  app.setName("LucidBot");
   app.setPath("userData", userDataPath);
   app.setPath("sessionData", userDataPath);
   app.on("render-process-gone", (_event, contents, details) => {

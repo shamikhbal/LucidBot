@@ -366,7 +366,7 @@ origin. It reads the servers in the app's order, the agents with their avatar pi
 and the localized text that `ShareExtensionSync` writes to the App Group, and the session from a
 keychain group that only the app and the extension share. The app donates `INSendMessageIntent`
 for each agent it sends to, with its avatar, so the share sheet offers those agents first. With no data, the app lock on, a share that one message cannot hold, or a failed send that the
-user gives to the app, the extension opens `openbot://expo-sharing` as before. Android always uses that
+user gives to the app, the extension opens `lucidbot://expo-sharing` as before. Android always uses that
 path. The share waits in native storage through sign-in. The share
 sheet moves its files into the app cache, the user chooses an agent or a channel, and that chat's composer gets the
 text and files, which follow the attachment rules above. The phone reads the response headers of a
@@ -374,7 +374,7 @@ shared link; a link to an image of at most 10 MB is downloaded and comes as a fi
 new joins without removing existing members.
 iOS associates `https://openbot.run/join` and `https://openbot.run/agents/*` with `run.openbot.mobile`. Changes to associated
 domains require a new native app build and deployment of the website association file. Android
-continues to open HTTPS invitations in the browser, whose button opens `openbot://join`. Enabling
+continues to open HTTPS invitations in the browser, whose button opens `lucidbot://join`. Enabling
 verified Android App Links requires the release app-signing certificate's SHA-256 fingerprint,
 `/.well-known/assetlinks.json`, and a matching verified `/join` intent filter. No certificate
 fingerprint is stored in this repository yet.

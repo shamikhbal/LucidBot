@@ -32,7 +32,7 @@ import { waitForSignalReady } from "./signal-e2e-support";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/mcp-google-broker-e2e");
 const SERVER_URL = "https://calendarmcp.googleapis.com/mcp/v1";
-const REDIRECT_URL = "http://127.0.0.1:28417/mcp-auth";
+const REDIRECT_URL = "http://127.0.0.1:28617/mcp-auth";
 const CLIENT_ID = "123456789012-e2ebroker.apps.googleusercontent.com";
 const CLIENT_SECRET = `GOCSPX-${randomBytes(18).toString("base64url")}`;
 const CODE = `4/0e2e-${randomBytes(12).toString("base64url")}`;

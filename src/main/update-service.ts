@@ -109,7 +109,7 @@ const PRESERVED_APPIMAGE_BOOLEAN_FLAGS = new Set([
   "--force-renderer-accessibility",
 ]);
 
-const DEEP_LINK_SCHEME = /^openbot:/iu;
+const DEEP_LINK_SCHEME = /^lucidbot:/iu;
 
 export function preservedAppImageLaunchArgs(argv: readonly string[]): string[] {
   const preserved: string[] = [];

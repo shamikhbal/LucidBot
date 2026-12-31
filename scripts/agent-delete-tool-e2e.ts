@@ -571,7 +571,7 @@ try {
   );
 
   const removals = join(userData, "agent-folder-removals");
-  const agentFolder = (agentId: string) => join(home, "OpenBot", "Agents", agentId);
+  const agentFolder = (agentId: string) => join(home, "LucidBot", "Agents", agentId);
   const keptFile = join(agentFolder(chief.id), "keep.txt");
   const goneIds = [`agent-${randomUUID()}`, `agent-${randomUUID()}`];
   mkdirSync(removals, { recursive: true });

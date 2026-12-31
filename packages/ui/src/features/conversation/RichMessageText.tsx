@@ -116,7 +116,7 @@ export function isPlainRichText(
   if (body.length === 0) return true;
   if (body.includes("@") && (agents.length > 0 || body.includes("@["))) return false;
   if (body.includes("://")) return false;
-  if (body.includes("Shared") && (body.includes("Shared/") || body.includes("Shared\\") || body.includes("OpenBot")))
+  if (body.includes("Shared") && (body.includes("Shared/") || body.includes("Shared\\") || body.includes("LucidBot")))
     return false;
   if (citations && citations.length > 0 && body.includes("[")) return false;
   if (attachments && attachments.length > 0) {

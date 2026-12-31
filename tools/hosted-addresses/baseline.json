@@ -373,9 +373,6 @@
   "apps/web/wrangler.jsonc": {
     "openbot.run": 1
   },
-  "build/entitlements.mac.plist": {
-    "openbot.run": 1
-  },
   "docker/Dockerfile": {
     "nightly-labs/openbot": 1
   },
@@ -394,9 +391,6 @@
   "docker/umbrel/openbot/umbrel-app.yml": {
     "openbot-hub": 2,
     "openbot.run": 3
-  },
-  "electron-builder.yml": {
-    "openbot-hub": 1
   },
   "native-runtime.lock.json": {
     "openbot-hub": 1

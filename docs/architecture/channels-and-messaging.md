@@ -329,7 +329,7 @@ conversation are ongoing notifications that ask Android to promote them
 and on the lock screen. Older versions show them as ongoing notifications. `LiveUpdates.kt` in
 `apps/mobile/modules/android-notifications` builds them from the same props as the iOS widget:
 the title and the detail as big text, the rows or the unread agents as lines, the compact text as the
-status bar chip (`setShortCriticalText`), and up to three buttons, each an `openbot://` link that
+status bar chip (`setShortCriticalText`), and up to three buttons, each an `lucidbot://` link that
 `+native-intent.tsx` reads as on iOS. Text that the widget shows as Markdown shows as plain text.
 `agent-live-activity.android.ts` and `voice-call-activity.android.ts` give `use-live-activity.ts` and
 `VoiceCallActivitySync` the same interface as the iOS loaders, so the publish, dismissal and restart
@@ -1171,7 +1171,7 @@ the answer. Every answer comes from OpenBot.
   key. The Worker exchanges the code at `/v2/slack/callback`, because the app's client secret lives
   there. It links the workspace to the host in D1 (`slack_workspace_routes`: team, host, account; no
   token) and seals the bot token to the host key (`@openbot/contracts/slack-workspace-grant`). The
-  page `/slack/connect` opens `openbot://slack-workspace`. Only the account that linked a workspace
+  page `/slack/connect` opens `lucidbot://slack-workspace`. Only the account that linked a workspace
   can move it to another of its hosts; another account gets `slack_workspace_taken`.
 - **Events.** Slack posts every workspace's events and button presses to one URL,
   `https://hooks.openbot.run/v1/slack/events` (the development app: `signal.openbot.run`). Signal checks Slack's signature with the app's
@@ -1445,7 +1445,7 @@ the token and does the platform work for the hosts:
 
 - **Install.** As for Slack: `POST /v2/discord/authorize`, `/v2/discord/callback` (scope `bot`, the
   Worker exchanges the code, revokes the user token it gets, and links the guild in D1
-  `discord_guild_routes`), the page `/discord/connect` and `openbot://discord-guild`. The sealed grant
+  `discord_guild_routes`), the page `/discord/connect` and `lucidbot://discord-guild`. The sealed grant
   (`@openbot/contracts/discord-guild-grant`, on `host-grant.ts`) names the guild and holds no token.
   Another account gets `discord_guild_taken`.
 - **Install result.** For Slack and Discord, main sends `messaging:install-finished` (platform, server

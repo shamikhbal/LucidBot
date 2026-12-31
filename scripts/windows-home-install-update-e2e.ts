@@ -11,7 +11,7 @@ const logger = createOpenBotLogger("windows-home-install-update-e2e");
 
 if (process.platform !== "win32") throw new Error("This test drives the Windows installers and must run on Windows.");
 if (process.env.GITHUB_ACTIONS !== "true") {
-  throw new Error("This test deletes %USERPROFILE%\\OpenBot and runs only on a GitHub Actions runner.");
+  throw new Error("This test deletes %USERPROFILE%\\LucidBot and runs only on a GitHub Actions runner.");
 }
 
 const [earlierInstallerArgument, newInstallerArgument] = process.argv.slice(2);
@@ -23,14 +23,14 @@ const newInstaller = resolve(newInstallerArgument);
 const localAppData = process.env.LOCALAPPDATA;
 if (!localAppData) throw new Error("LOCALAPPDATA is not set.");
 
-const homeFolder = join(homedir(), "OpenBot");
-const defaultFolder = join(localAppData, "Programs", "OpenBot");
-const nestedFolder = join(defaultFolder, "OpenBot");
+const homeFolder = join(homedir(), "LucidBot");
+const defaultFolder = join(localAppData, "Programs", "LucidBot");
+const nestedFolder = join(defaultFolder, "LucidBot");
 const chosenFolderName = "openbot-install-e2e";
 const chosenFolder = `C:\\${chosenFolderName}`;
 const uninstallKey = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
 const runKey = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-const loginItemName = "app.openbot.desktop";
+const loginItemName = "io.github.shamikhbal.lucidbot.desktop";
 const reportPath = resolve(".openbot-build/windows-home-install-update-e2e.json");
 const installerLimitMs = 5 * 60_000;
 const longPathLength = 250;
@@ -231,7 +231,7 @@ function registration(): Registration {
     $entry = $null
     if (Test-Path ${uninstallKey}) {
       $entry = Get-ChildItem ${uninstallKey} | Get-ItemProperty |
-        Where-Object { $_.DisplayName -like 'OpenBot*' } | Select-Object -First 1
+        Where-Object { $_.DisplayName -like 'LucidBot*' } | Select-Object -First 1
     }
     $location = $null
     if ($entry) { $location = (Get-ItemProperty -LiteralPath "HKCU:\\Software\\$($entry.PSChildName)" -ErrorAction SilentlyContinue).InstallLocation }
@@ -271,7 +271,7 @@ function removeRegistration(): void {
   const keys = powershell(`
     if (Test-Path ${uninstallKey}) {
       Get-ChildItem ${uninstallKey} | Get-ItemProperty |
-        Where-Object { $_.DisplayName -like 'OpenBot*' } | ForEach-Object { $_.PSChildName }
+        Where-Object { $_.DisplayName -like 'LucidBot*' } | ForEach-Object { $_.PSChildName }
     }`);
   for (const key of keys.split(/\r?\n/u).filter(Boolean)) {
     powershell(`Remove-Item -LiteralPath "${uninstallKey}\\${key}" -Recurse -Force -ErrorAction SilentlyContinue
@@ -577,7 +577,7 @@ async function updateRepairsAFolderWithoutBackslash(visible = false): Promise<vo
   const damagedFolder = `C:${chosenFolderName}`;
   powershell(`
     $entry = Get-ChildItem ${uninstallKey} | Get-ItemProperty |
-      Where-Object { $_.DisplayName -like 'OpenBot*' } | Select-Object -First 1
+      Where-Object { $_.DisplayName -like 'LucidBot*' } | Select-Object -First 1
     Set-ItemProperty -LiteralPath $entry.PSPath -Name UninstallString -Value '"${damagedFolder}\\Uninstall OpenBot.exe" /currentuser'
     Set-ItemProperty -LiteralPath "HKCU:\\Software\\$($entry.PSChildName)" -Name InstallLocation -Value '${damagedFolder}'`);
   check(registration().installLocation === damagedFolder, "The registry does not hold the damaged folder.");

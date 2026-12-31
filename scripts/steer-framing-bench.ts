@@ -15,7 +15,7 @@ type Provider = Extract<AgentProviderId, "claude" | "codex">;
 type Event = { at: number; kind: "tool" | "text"; detail: string };
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/steer-framing-bench");
-const RUNTIMES = join(homedir(), "Library/Application Support/OpenBot/provider-runtimes");
+const RUNTIMES = join(homedir(), "Library/Application Support/LucidBot/provider-runtimes");
 const CLI_OVERRIDES: Record<Provider, string | undefined> = {
   claude: process.env.STEER_BENCH_CLAUDE,
   codex: process.env.STEER_BENCH_CODEX,

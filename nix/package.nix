@@ -70,8 +70,8 @@ let
       '';
       extraBwrapArgs = [ ''"''${sshConfigMount[@]}"'' ];
       extraInstallCommands = ''
-        install -Dm444 ${contents}/openbot.desktop $out/share/applications/openbot.desktop
-        substituteInPlace $out/share/applications/openbot.desktop \
+        install -Dm444 ${contents}/lucidbot.desktop $out/share/applications/lucidbot.desktop
+        substituteInPlace $out/share/applications/lucidbot.desktop \
           --replace-fail 'Exec=AppRun' 'Exec=openbot'
         # The AppImage has only a 1600x1600 icon, a size that no icon theme lists.
         install -Dm444 ${contents}/openbot.png $out/share/pixmaps/openbot.png
@@ -102,7 +102,7 @@ let
       runHook preInstall
       mkdir -p $out/Applications
       cp -R OpenBot.app $out/Applications/
-      makeWrapper $out/Applications/OpenBot.app/Contents/MacOS/OpenBot $out/bin/openbot
+      makeWrapper $out/Applications/LucidBot.app/Contents/MacOS/LucidBot $out/bin/openbot
       runHook postInstall
     '';
   };

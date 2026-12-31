@@ -263,7 +263,10 @@ export function macHostAdminOperations(): HostAdminOperations {
           continue;
         } // Logged-out users load the global Aqua agent at next GUI login.
         try {
-          await command("/bin/launchctl", ["print", `gui/${tenant.uid}/app.openbot.desktop.relaunch`]);
+          await command("/bin/launchctl", [
+            "print",
+            `gui/${tenant.uid}/io.github.shamikhbal.lucidbot.desktop.relaunch`,
+          ]);
         } catch {
           await command("/bin/launchctl", ["bootstrap", `gui/${tenant.uid}`, HOST_AGENT_PLIST]);
         }
@@ -318,7 +321,7 @@ export function macHostAdminOperations(): HostAdminOperations {
       await verifyNoWriteAcl(join(ROOT, "state.json"));
     },
     verifyDaemon: async () => {
-      const output = await command("/bin/launchctl", ["print", "system/app.openbot.host-manager"]);
+      const output = await command("/bin/launchctl", ["print", "system/io.github.shamikhbal.lucidbot.host-manager"]);
       if (!/^\s*state = running\s*$/m.test(output) || !/^\s*pid = \d+\s*$/m.test(output))
         throw new Error("Host daemon is not running.");
     },

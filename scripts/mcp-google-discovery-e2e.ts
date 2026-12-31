@@ -11,7 +11,7 @@ import { McpOAuth, type McpOAuthRecord, secureOAuthFetch } from "../src/backend/
 
 const gmail = "https://gmailmcp.googleapis.com/mcp/v1";
 const issuer = "https://accounts.google.com";
-const redirectUrl = "http://127.0.0.1:28417/mcp-auth";
+const redirectUrl = "http://127.0.0.1:28617/mcp-auth";
 const lookup = () => Effect.succeed(["192.0.2.1"]);
 const cases = [
   "missing issuer metadata",

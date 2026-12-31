@@ -191,7 +191,7 @@ function openBotWidget(
       </Row>
     </Column>
   );
-  if (!props?.kind) return root("openbot://widget", [dot(secondary, 24)]);
+  if (!props?.kind) return root("lucidbot://widget", [dot(secondary, 24)]);
   if (props.notice) {
     return root(props.homeUrl, [
       <Column key="notice">

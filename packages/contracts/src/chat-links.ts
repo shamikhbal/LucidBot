@@ -38,7 +38,7 @@ export function createWebAppChatUrl(link: ChatLink, origin: string = OPENBOT_AGE
 export function createOpenBotChatUrl(link: ChatLink): string {
   assertChatLink(link);
   const query = link.threadId === null ? "" : `?${new URLSearchParams({ [APP_THREAD_PARAM]: link.threadId })}`;
-  return `openbot://${OPENBOT_CHAT_LINK_HOST}/${link.serverId}/${link.agentId}${query}`;
+  return `lucidbot://${OPENBOT_CHAT_LINK_HOST}/${link.serverId}/${link.agentId}${query}`;
 }
 
 export function chatLinkFromWebAppSearch(search: string): ChatLink | null {
@@ -69,7 +69,7 @@ export function parseOpenBotChatUrl(value: string): ChatLink | null {
   } catch {
     return null;
   }
-  if (url.protocol !== "openbot:" || url.hostname !== OPENBOT_CHAT_LINK_HOST || url.hash !== "") return null;
+  if (url.protocol !== "lucidbot:" || url.hostname !== OPENBOT_CHAT_LINK_HOST || url.hash !== "") return null;
   const [serverId, agentId, ...extra] = url.pathname.replace(/^\//u, "").split("/");
   if (serverId === undefined || agentId === undefined || extra.length > 0) return null;
   return chatLinkFromParts(serverId, agentId, url.searchParams.get(APP_THREAD_PARAM));

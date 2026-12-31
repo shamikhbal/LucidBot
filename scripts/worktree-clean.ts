@@ -48,7 +48,7 @@ const LARGE_BUILD_FOLDER_KIB = KIB_PER_GIB;
 const PARALLEL_READS = 4;
 const MOUNT_FOLDERS = ["/Volumes", "/mnt", "/media"];
 const HEADS_PER_QUERY = 15;
-const PROFILE_NAME = /^OpenBot Dev(?: Test Client)? (wt-[a-f0-9]{64})$/u;
+const PROFILE_NAME = /^LucidBot Dev(?: Test Client)? (wt-[a-f0-9]{64})$/u;
 const ENVIRONMENT_FILE = /(^|\/)(\.env(\..+)?|\.dev\.vars(\..+)?)$/u;
 const REGENERATED = [
   /(^|\/)(node_modules|out|out-[^/]+|dist|coverage|\.wrangler|\.expo|\.openbot|\.openbot-build|\.playwright-mcp)\/?$/u,

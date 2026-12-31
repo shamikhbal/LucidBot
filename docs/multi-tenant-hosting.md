@@ -1,7 +1,7 @@
 # Multi-tenant hosting on one Mac
 
 Use one native macOS **Standard user** and one OpenBot instance per tenant. The shared
-application is `/Applications/OpenBot.app`. Client connections use the existing Team API,
+application is `/Applications/LucidBot.app`. Client connections use the existing Team API,
 WebRTC, and the operator's STUN/TURN infrastructure. No VM or Docker is involved.
 
 This setup protects tenant files through macOS ownership and permissions. It does **not**
@@ -17,8 +17,8 @@ owner is that tenant, mode `0700`, and no ACL that grants another tenant access.
 metadata without opening tenant content. Do not share writable groups or grant Full Disk Access
 or administrator rights to tenants. Do not enable shared folders for tenant content.
 
-The home boundary protects `~/OpenBot`, OpenBot's database and browser profiles under
-`~/Library/Application Support/OpenBot`, `.codex`, `.claude`, credentials, and conversations.
+The home boundary protects `~/LucidBot`, OpenBot's database and browser profiles under
+`~/Library/Application Support/LucidBot`, `.codex`, `.claude`, credentials, and conversations.
 A tenant can deliberately share its own files; that is outside the private-account policy.
 
 The application and all its real contents must be root-owned with no group/public write bits
@@ -38,7 +38,7 @@ runtime's salted hash file format, so plaintext passwords do not appear in proce
 
 ## Host Manager boundary
 
-A standalone compiled helper runs as the root LaunchDaemon `app.openbot.host-manager`.
+A standalone compiled helper runs as the root LaunchDaemon `io.github.shamikhbal.lucidbot.host-manager`.
 Its entry point is `scripts/host-manager.ts`. It owns only these functions:
 
 1. Read the admin configuration and non-sensitive tenant status.
@@ -58,7 +58,7 @@ The retired application is removed after verification; it is never used for auto
 The helper itself is updated separately by an administrator, not by a tenant or downloaded code.
 
 ```text
-/Library/Application Support/OpenBot/HostManager/    root:wheel 0755
+/Library/Application Support/LucidBot/HostManager/    root:wheel 0755
   config.json       root:wheel 0644; managed flag and registered numeric UIDs
   state.json        root:wheel 0644; phase, cycle, version, timestamp, error
   host-manager      root:wheel 0755; compiled daemon
@@ -275,6 +275,6 @@ This is not replaced by tests that run under one UID:
 - Confirm fresh health reports for the new version. Disable and re-enable management and verify
   that unmanaged mode never requests automatic tenant shutdown.
 
-The development computer used for this change has no `/Applications/OpenBot.app`, no native
+The development computer used for this change has no `/Applications/LucidBot.app`, no native
 Remote Desktop runtime artifact, and no two-tenant acceptance setup. Actual signing assessment,
 DMG installation, cross-UID permissions, and Aqua relaunch still require this target-host run.
