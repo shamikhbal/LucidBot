@@ -9,7 +9,7 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 - Only the addresses in `SIGN_IN_ALLOWED_EMAILS` can sign in. If you remove an address, its open sessions continue until that person signs out.
 - Sign-in codes go to the mail catcher on port 8025. Each person who can open it can sign in. Never make this port public.
 - There is no TURN server. If a direct connection fails, the apps use the encrypted relay in the Signal server.
-- Put an HTTPS proxy with WebSocket support before ports 3100 and 8081. The proxy must keep `Host`, set `X-Forwarded-Proto`, and set `CF-Connecting-IP` and `X-Forwarded-For` to the address of the client. Let only the proxy connect to these ports.
+- Put an HTTPS proxy with WebSocket support before ports 3100 and 8081. The service answers only for the account host name in `ACCOUNT_HOST`. The proxy must keep `Host`, set `X-Forwarded-Proto`, and set `CF-Connecting-IP` and `X-Forwarded-For` to the address of the client. Let only the proxy connect to these ports.
 
 ## Install
 

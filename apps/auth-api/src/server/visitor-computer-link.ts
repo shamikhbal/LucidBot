@@ -43,6 +43,7 @@ export const sendVisitorComputerLink = Effect.fn("VisitorComputerLink.send")(fun
   services: VisitorComputerLinkServices,
   input: DynamicRecord,
   sourceIp: string,
+  siteOrigin: string,
 ) {
   if (!(yield* services.allowSourceIp(`visitor-link:ip:${sourceIp}`))) {
     return yield* linkRateLimited(SOURCE_IP_RETRY_AFTER_SECONDS);
@@ -79,7 +80,7 @@ export const sendVisitorComputerLink = Effect.fn("VisitorComputerLink.send")(fun
     Effect.tapError(() => services.mailGuard.releaseComputerLink(email, now)),
   );
   if (admission.kind === "suppressed") return;
-  yield* delivery.send({ email, audience: body.audience, campaign: linkCampaign(body.utm) }).pipe(
+  yield* delivery.send({ email, siteOrigin, audience: body.audience, campaign: linkCampaign(body.utm) }).pipe(
     Effect.tapError((error) =>
       isEmailDeliveryFailure(error) && AMBIGUOUS_DELIVERY_ERRORS.has(error.message)
         ? Effect.void
