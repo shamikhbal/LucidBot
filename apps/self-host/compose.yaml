@@ -1,0 +1,58 @@
+name: lucidbot
+
+services:
+  account:
+    build:
+      context: ../..
+      dockerfile: apps/self-host/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: ${LUCIDBOT_ENV_FILE:?}
+    environment:
+      MAIL_CATCHER_URL: http://mail:8025
+      REMOTE_AUTH_WEBHOOK_URL: http://signal:8081/internal/auth-events
+    ports:
+      - ${LUCIDBOT_BIND:-127.0.0.1}:3100:3100
+    volumes:
+      - account:/data
+      - backups:/backups
+    mem_limit: 1500m
+
+  signal:
+    build:
+      context: ../..
+      dockerfile: remote/api/Dockerfile
+    restart: unless-stopped
+    env_file: ${LUCIDBOT_ENV_FILE:?}
+    environment:
+      REMOTE_CONTROL_PLANE_URL: http://account:3100
+      REMOTE_TICKET_JWKS_URL: http://account:3100/.well-known/jwks.json
+      REMOTE_TLS_DISABLED: "true"
+      REMOTE_TRUST_PROXY: "true"
+      REMOTE_STATE_DIR: /var/lib/openbot-signal
+    ports:
+      - ${LUCIDBOT_BIND:-127.0.0.1}:8081:8081
+    volumes:
+      - signal:/var/lib/openbot-signal
+    depends_on:
+      account:
+        condition: service_healthy
+    mem_limit: 512m
+
+  mail:
+    image: axllent/mailpit:v1.35.1
+    restart: unless-stopped
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 200
+    ports:
+      - 127.0.0.1:8025:8025
+    volumes:
+      - mail:/data
+    mem_limit: 128m
+
+volumes:
+  account:
+  backups:
+  signal:
+  mail:

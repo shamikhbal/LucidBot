@@ -71,7 +71,7 @@ import { type HumanCheckDependencies, HumanCheckError } from "./human-check";
 import { JsonBodyError } from "./json-body";
 import type { ApnsRelaySender } from "./live-activity-relay";
 import { LiveAppCreditsService } from "./live-app-credits";
-import { acceptEveryMailDomain, createMailDomainCheck } from "./mail-domain";
+import { mailCheckFor } from "./mail-domain";
 import { humanChecksConfigured, mailGuardFor } from "./mail-guard";
 import { MarketplaceQueryError } from "./marketplace-pagination";
 import {
@@ -193,7 +193,7 @@ function buildAuthService(bindings: WorkerBindings): AuthService {
       new CompanySignInService(bindings, { hostTruth: hostD1WriteTruth(bindings) })
         .usesCompanySignIn(email)
         .pipe(Effect.mapError(() => new AuthOperationError({ message: "Account operation failed." }))),
-    receivesMail: exposeDevelopmentCode ? undefined : createMailDomainCheck(),
+    receivesMail: mailCheckFor(bindings),
     mailGuard: mailGuardFor(bindings),
     sourceIpAllowances: sourceIpAllowances(bindings),
   });
@@ -796,7 +796,7 @@ export function requestVisitorComputerLinkServices(): VisitorComputerLinkService
   return {
     ...requestContactMessageServices(),
     mailGuard: mailGuardFor(bindings),
-    receivesMail: bindings.AUTH_EXPOSE_DEVELOPMENT_CODE === "true" ? acceptEveryMailDomain : createMailDomainCheck(),
+    receivesMail: mailCheckFor(bindings),
     delivery: () => createAudienceLinkEmailDelivery(bindings, accountAnalytics(bindings)),
   };
 }

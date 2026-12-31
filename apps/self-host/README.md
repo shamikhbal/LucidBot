@@ -1,0 +1,30 @@
+# Self-hosted account service
+
+This directory runs the LucidBot account service, the Signal server and a mail catcher on one computer. No paid cloud account is necessary.
+
+The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the built Worker with Miniflare and keeps its database, files and live state as local files in `/data`. Cloudflare calls the local storage of Miniflare experimental, so keep the backups.
+
+## Limits
+
+- Only the addresses in `SIGN_IN_ALLOWED_EMAILS` can sign in.
+- Sign-in codes go to the mail catcher on port 8025. Each person who can open it can sign in. Never make this port public.
+- There is no TURN server. If a direct connection fails, the apps use the encrypted relay in the Signal server.
+- Put an HTTPS proxy with WebSocket support before ports 3100 and 8081. The proxy must set `CF-Connecting-IP` and `X-Forwarded-For` to the address of the client.
+
+## Install
+
+1. Build the Worker on a computer with 4 GB of free memory: `bun install --frozen-lockfile --ignore-scripts`, then `bun run --cwd apps/self-host build`.
+2. Copy the repository and `apps/auth-api/dist` to the server.
+3. Make the settings file: `node apps/self-host/src/create-env.ts <file> <account host> <Signal host> <email,email>`. Keep this file private and keep a copy of it.
+4. Set `LUCIDBOT_ENV_FILE` to the full path of the settings file. Set `LUCIDBOT_BIND` to the IPv4 address that the proxy uses.
+5. Start: `docker compose -f apps/self-host/compose.yaml up --build --detach --wait`.
+
+## Check
+
+`src/check.ts` signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
+
+## Backups
+
+The account service saves a backup to `/backups` each day at 00:00 UTC and keeps 14. The backups are on the same disk, so copy them to a different computer. To save one now, run `node apps/self-host/src/backup.ts` in the `account` container.
+
+To restore, stop `account`, replace the contents of `/data` with the contents of one backup, and start `account`.
