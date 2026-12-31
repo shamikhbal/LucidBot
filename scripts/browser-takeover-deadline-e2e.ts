@@ -2184,7 +2184,7 @@ try {
       assert.doesNotMatch(cancelled.user ?? "", /I’m done|press the button/u, "a cancelled step has a wrong claim");
       assert.match(cancelled.next ?? "", /^The user selected Cancel\. Do not call submit_secret/u);
       const notReady = await userEnds("turn-cancelled-button", false, "cancel", SUBMIT_BUTTON_NOT_READY);
-      assert.match(notReady.user ?? "", /OpenBot did not press the button\..*does not prove that nothing was sent/u);
+      assert.match(notReady.user ?? "", /LucidBot did not press the button\..*does not prove that nothing was sent/u);
 
       const { requestId } = await stoppedFill(limited, "turn-limit-moved", true);
       tabMoved = true;
@@ -2198,7 +2198,7 @@ try {
       await runCauseEffect(limited.respondToBrowserTakeover({ requestId: lateStop.requestId, decision: "cancel" }));
       assert.equal(releasedAnswers.length, late + 2, "the late cancel did not reach the agent once");
       const lateCancel = releasedAnswers.at(-1) ?? "";
-      assert.match(lateCancel, /OpenBot did not press the button\..*the tab moved to another page/u);
+      assert.match(lateCancel, /LucidBot did not press the button\..*the tab moved to another page/u);
       assert.doesNotMatch(lateCancel, /I’m done|"next"/u, "a late cancel was reported as finished");
       assert(
         !JSON.stringify([moved, stayed, cleared, loading, cancelled, notReady, lateAnswer, lateCancel]).includes(
@@ -3124,7 +3124,7 @@ try {
 
     failure = "A page text that LucidBot does not know: hunter2";
     const unknown = await submit("stopped-2");
-    assert.match(unknown.secureInput ?? "", /OpenBot did not recognize the cause\./u);
+    assert.match(unknown.secureInput ?? "", /LucidBot did not recognize the cause\./u);
     assert.doesNotMatch(JSON.stringify(unknown), /hunter2/u, "text of the page reached the agent");
     await respond("cancel");
     const cancelled = await submit("stopped-2");
@@ -3572,7 +3572,7 @@ try {
         "routine-failed-fill",
         Effect.fail(browserFailure("The secure field changed before LucidBot could enter the value.")),
       );
-      assert.match(failed.next ?? "", /OpenBot did not recognize the cause\./u, "an unknown cause gave no reason");
+      assert.match(failed.next ?? "", /LucidBot did not recognize the cause\./u, "an unknown cause gave no reason");
       const covered = await failedFill(
         "routine-covered-submit",
         Effect.fail(

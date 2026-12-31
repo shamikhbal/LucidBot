@@ -948,7 +948,7 @@ try {
   );
   assert.equal(taskSignIn.result.status, "ask_requester");
   assert.deepEqual(taskSignIn.signInCards, [row("calendar")?.id]);
-  assert.match(taskSignIn.result.next ?? "", /OpenBot put the Sign in card in your main chat/u);
+  assert.match(taskSignIn.result.next ?? "", /LucidBot put the Sign in card in your main chat/u);
   assert.doesNotMatch(taskSignIn.result.next ?? "", /A Sign in card is in this conversation/u);
 
   const key = await call("add a server that needs a key", "save_mcp_server", { name: "crm", url: servers.key.url });
@@ -1646,7 +1646,7 @@ try {
     githubTools,
   );
   assert.equal(githubTested.success, false);
-  assert.match(githubTested.result.error ?? "", /part of OpenBot/u);
+  assert.match(githubTested.result.error ?? "", /part of LucidBot/u);
   const githubRemoved = await call(
     "the GitHub connection is not removed",
     "remove_mcp_server",

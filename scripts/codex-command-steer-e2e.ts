@@ -420,7 +420,7 @@ function modelOutput(input: { type?: string; output?: unknown }[]) {
     case 19: {
       const history = JSON.stringify(input);
       assert.equal(history.split(CELL_STATUS).length, 2);
-      assert.doesNotMatch(history, /OpenBot interrupted only the wait/u);
+      assert.doesNotMatch(history, /LucidBot interrupted only the wait/u);
       if (nativeWait) assert.ok(history.includes(`WAITING ${processId}`));
       const cell = /Script running with cell ID (\d+)/u.exec(history);
       assert.ok(cell);

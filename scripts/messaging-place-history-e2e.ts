@@ -775,7 +775,7 @@ try {
         { threadId: "thread-own-chat-e2e", turnId: "turn-own-chat-e2e" },
       );
       assert.equal(post.success, false, "A post with a LucidBot message ID as replyTo was sent.");
-      assert.match(String(post.result.error), /OpenBot message ID/u);
+      assert.match(String(post.result.error), /LucidBot message ID/u);
       assert.deepEqual(post.requests, [], "The refused post reached Discord.");
       return { followUp: originOf(followUp), refusedPost: post.result };
     });

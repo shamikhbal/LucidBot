@@ -729,7 +729,7 @@ try {
       assert.doesNotMatch(answer.next, /before you answer/, query);
     } else {
       assert.equal(answer.status, "shown");
-      assert.match(answer.setting.place, /OpenBot Settings > Voice/);
+      assert.match(answer.setting.place, /LucidBot Settings > Voice/);
       assert.match(answer.setting.place, /Settings > Voice > Conversation > Pause before sending/);
       assert.match(answer.setting.details, /0\.1 to 10 seconds, 1\.5 by default/);
       assert.match(answer.setting.details, /next voice conversation/);

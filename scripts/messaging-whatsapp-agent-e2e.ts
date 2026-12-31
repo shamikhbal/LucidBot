@@ -882,7 +882,7 @@ try {
       return boot(async ({ agents, mailbox }) => {
         assert.ok(received(agents, "wamid.voice-at-stop"), "The voice message was lost at the stop.");
         const texts = queuedTexts(agents, mailbox).join("\n");
-        assert.match(texts, /OpenBot stopped before it was ready/);
+        assert.match(texts, /LucidBot stopped before it was ready/);
         assert.ok(texts.includes("And this too"), "The text that waited for the voice message was lost at the stop.");
         clearQueue(agents, mailbox);
         return { stopMs, texts };

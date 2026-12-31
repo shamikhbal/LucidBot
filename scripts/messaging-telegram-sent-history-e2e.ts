@@ -634,7 +634,7 @@ try {
         const answer = await read({ filesOf: id });
         assert.equal(answer.success, false, JSON.stringify(answer.result));
         assert.doesNotMatch(String(answer.result.error), /has no files/u);
-        assert.match(String(answer.result.error), /OpenBot sent the message.+Telegram accepted/u);
+        assert.match(String(answer.result.error), /LucidBot sent the message.+Telegram accepted/u);
         answers.push(answer.result);
       }
       const namesake = { from: { id: 6, is_bot: false, first_name: "LucidBot" }, text: "Files: clip.mp4" };

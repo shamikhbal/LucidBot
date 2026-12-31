@@ -316,7 +316,7 @@ const SCENARIOS: Scenario[] = [
     answerAfterMs: LATE_MS,
     lockFolder: true,
     files: ["video.mp4"],
-    text: /OpenBot could not delete it/u,
+    text: /LucidBot could not delete it/u,
   },
   {
     name: "deny a slow file after 15 s",
