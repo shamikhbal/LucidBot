@@ -1,0 +1,1329 @@
+{
+  "apps/auth-api/.env.example": {
+    "openbot.run": 4,
+    "signal.openbot.run": 2
+  },
+  "apps/auth-api/public/robots.txt": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/billing-history-backfill.ts": {
+    "analytics.openbot.run": 1
+  },
+  "apps/auth-api/scripts/billing-object-e2e.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/catalog-site-reads-e2e.ts": {
+    "openbot.site": 1,
+    "report.openbot.site": 1
+  },
+  "apps/auth-api/scripts/cloud-authorization-e2e.ts": {
+    "demo.openbot.site": 1,
+    "openbot.run": 3,
+    "openbot.site": 1
+  },
+  "apps/auth-api/scripts/cloudflare-frontends-e2e.ts": {
+    "api.openbot.run": 5,
+    "openbot.run": 19
+  },
+  "apps/auth-api/scripts/configured-server-checkout-e2e.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/d1-request-session-e2e.ts": {
+    "report.openbot.site": 1
+  },
+  "apps/auth-api/scripts/host-d1-dual-write-e2e.ts": {
+    "api.openbot.run": 5
+  },
+  "apps/auth-api/scripts/host-list-copy-e2e.ts": {
+    "remix-site.openbot.site": 1
+  },
+  "apps/auth-api/scripts/hosted-operator-pool-e2e.ts": {
+    "analytics.openbot.run": 1
+  },
+  "apps/auth-api/scripts/hosted-pool-refill-e2e.ts": {
+    "api.openbot.run": 2
+  },
+  "apps/auth-api/scripts/keep-previous-assets.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/mail-bounce-guard-e2e.ts": {
+    "openbot.run": 3
+  },
+  "apps/auth-api/scripts/mail-domain-guard-e2e.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/payment-reminder-e2e.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/probe-sources.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/purchase-alert-e2e.ts": {
+    "analytics.openbot.run": 1
+  },
+  "apps/auth-api/scripts/session-feed-shared-worker.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/site-social-cards-e2e.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/scripts/studio-apps-e2e.ts": {
+    "fox.openbot.site": 1,
+    "openbot.site": 1
+  },
+  "apps/auth-api/src/components/report-site/ReportSitePage.tsx": {
+    "example.openbot.site": 1
+  },
+  "apps/auth-api/src/content/cla.tsx": {
+    "openbot.run": 2
+  },
+  "apps/auth-api/src/content/commercial-license.tsx": {
+    "openbot.run": 5
+  },
+  "apps/auth-api/src/content/compare/best-ai-agent-apps.ts": {
+    "openbot-hub": 1
+  },
+  "apps/auth-api/src/content/guides/import-hermes-agents.tsx": {
+    "openbot-hub": 2
+  },
+  "apps/auth-api/src/content/guides/install-openbot-vps.tsx": {
+    "openbot-hub": 3
+  },
+  "apps/auth-api/src/content/guides/is-openbot-open-source.tsx": {
+    "openbot-hub": 1
+  },
+  "apps/auth-api/src/content/privacy-policy.tsx": {
+    "openbot.run": 8
+  },
+  "apps/auth-api/src/content/terms.tsx": {
+    "openbot.run": 5,
+    "openbot.site": 2
+  },
+  "apps/auth-api/src/lib/analytics.ts": {
+    "analytics.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/lib/contact.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/lib/download-pages.ts": {
+    "openbot-hub": 1,
+    "openbot.run": 3
+  },
+  "apps/auth-api/src/lib/landing-links.ts": {
+    "discord.openbot.run": 1,
+    "openbot-hub": 10,
+    "openbot.run": 4,
+    "status.openbot.run": 1
+  },
+  "apps/auth-api/src/lib/marketing-tags.ts": {
+    "openbot.run": 1,
+    "www.openbot.run": 1
+  },
+  "apps/auth-api/src/lib/near-sign-csp.ts": {
+    "nearintents.openbot.run": 1
+  },
+  "apps/auth-api/src/lib/near-sign-request.ts": {
+    "nearintents.openbot.run": 1
+  },
+  "apps/auth-api/src/lib/site-metadata.ts": {
+    "api.openbot.run": 1,
+    "openbot-hub": 1,
+    "openbot.run": 2
+  },
+  "apps/auth-api/src/routes/guides/$slug.tsx": {
+    "openbot-hub": 1
+  },
+  "apps/auth-api/src/routes/oauth/mcp-client[.]json.ts": {
+    "openbot.run": 3
+  },
+  "apps/auth-api/src/routes/v1/computer-link.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/routes/v1/contact.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/routes/v1/sites/reports.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/account-analytics.ts": {
+    "analytics.openbot.run": 1
+  },
+  "apps/auth-api/src/server/avatar-storage.ts": {
+    "api.openbot.run": 1
+  },
+  "apps/auth-api/src/server/contabo-pool-user-data.ts": {
+    "openbot-hub": 1
+  },
+  "apps/auth-api/src/server/d1-split-pop-cache.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/email-templates.ts": {
+    "openbot.run": 4
+  },
+  "apps/auth-api/src/server/github-response-cache.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/hosted-site-records.ts": {
+    "openbot.site": 1
+  },
+  "apps/auth-api/src/server/hosted-site-service.ts": {
+    "openbot.site": 1
+  },
+  "apps/auth-api/src/server/kamil-emails.ts": {
+    "openbot.run": 3
+  },
+  "apps/auth-api/src/server/latest-download.ts": {
+    "openbot-hub": 1
+  },
+  "apps/auth-api/src/server/mail-domain.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/plugin-icon.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/request-auth.ts": {
+    "openbot.site": 1
+  },
+  "apps/auth-api/src/server/sales-analytics-delivery.ts": {
+    "analytics.openbot.run": 1
+  },
+  "apps/auth-api/src/server/session-cache.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/session-directory.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/skill-preview-cache.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/smtp-email-delivery.ts": {
+    "openbot.run": 2
+  },
+  "apps/auth-api/src/server/ticket-truth.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/truth-answer-cache.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/truth-local-cache.ts": {
+    "openbot.run": 1
+  },
+  "apps/auth-api/src/server/worker-handler.ts": {
+    "openbot.site": 1
+  },
+  "apps/auth-api/wrangler.jsonc": {
+    "api.openbot.run": 2,
+    "nearintents.openbot.run": 1,
+    "openbot.run": 22,
+    "signal-au.openbot.run": 2,
+    "signal-br.openbot.run": 2,
+    "signal-jp.openbot.run": 2,
+    "signal-sfo.openbot.run": 2,
+    "signal-sg.openbot.run": 2,
+    "signal-us.openbot.run": 2,
+    "signal.openbot.run": 4,
+    "signal1.openbot.run": 2,
+    "signal2.openbot.run": 2,
+    "www.openbot.run": 1
+  },
+  "apps/browser-extension/vite.config.ts": {
+    "analytics.openbot.run": 1,
+    "api.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "apps/landing/wrangler.jsonc": {
+    "openbot.run": 15
+  },
+  "apps/mobile-updates/wrangler.jsonc": {
+    "updates.openbot.run": 1
+  },
+  "apps/mobile/CAMERA-PERFORMANCE.md": {
+    "openbot-hub": 2
+  },
+  "apps/mobile/app.json": {
+    "openbot.run": 1,
+    "updates.openbot.run": 1
+  },
+  "apps/mobile/modules/app-icon/ios/OpenBotAppIcon.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/app-lock/ios/OpenBotAppLock.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/background-refresh/ios/OpenBotBackgroundRefresh.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/browser-keys/ios/OpenBotBrowserKeys.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/car-play/ios/OpenBotCarPlay.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/composer-paste/ios/OpenBotComposerPaste.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/health/ios/OpenBotHealth.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/push-keys/ios/OpenBotPushKeys.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/quick-actions/ios/OpenBotQuickActions.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/remote-viewer-proxy/ios/OpenBotRemoteViewerProxy.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/renderer-teardown/ios/OpenBotRendererTeardown.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/share-extension/ios/OpenBotShareExtension.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/share-files/ios/OpenBotShareFiles.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/shortcuts/ios/OpenBotShortcuts.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/sign-in-return/ios/OpenBotSignInReturn.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/speech/ios/OpenBotSpeech.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/storefront/ios/OpenBotStorefront.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/theme-snapshot/ios/OpenBotThemeSnapshot.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/modules/watch/ios/OpenBotWatch.podspec": {
+    "openbot.run": 1
+  },
+  "apps/mobile/src/features/analytics/mobile-analytics.ts": {
+    "analytics.openbot.run": 1
+  },
+  "apps/mobile/src/features/app-update/model/app-update.ts": {
+    "openbot.run": 2
+  },
+  "apps/mobile/src/features/links/model/incoming-links.ts": {
+    "openbot.run": 1
+  },
+  "apps/mobile/src/features/quick-actions/model/share-app.ts": {
+    "openbot.run": 1
+  },
+  "apps/mobile/src/features/servers/screens/add-server-screen.tsx": {
+    "openbot.run": 1
+  },
+  "apps/mobile/src/features/settings/screens/about-settings-screen.tsx": {
+    "openbot.run": 2
+  },
+  "apps/mobile/src/features/settings/screens/support-settings-screen.tsx": {
+    "discord.openbot.run": 1
+  },
+  "apps/obsidian-plugin/manifest.json": {
+    "openbot.run": 1
+  },
+  "apps/site-router/src/index.ts": {
+    "openbot.site": 1
+  },
+  "apps/site-router/wrangler.jsonc": {
+    "openbot.run": 1,
+    "openbot.site": 4
+  },
+  "apps/slack-app/LAUNCH.md": {
+    "api.openbot.run": 1,
+    "signal.openbot.run": 3
+  },
+  "apps/slack-app/development/manifest.json": {
+    "signal.openbot.run": 2
+  },
+  "apps/slack-app/production/manifest.json": {
+    "api.openbot.run": 1,
+    "hooks.openbot.run": 2
+  },
+  "apps/status/index.html": {
+    "openbot-hub": 1
+  },
+  "apps/status/scripts/notify.ts": {
+    "status.openbot.run": 1
+  },
+  "apps/status/scripts/update.ts": {
+    "api.openbot.run": 1,
+    "openbot-hub": 2,
+    "signal.openbot.run": 1,
+    "status.openbot.run": 1
+  },
+  "apps/status/src/StatusPage.tsx": {
+    "openbot-hub": 1,
+    "openbot.run": 2
+  },
+  "apps/status/src/status-fixture.ts": {
+    "openbot-hub": 1
+  },
+  "apps/web/wrangler.jsonc": {
+    "openbot.run": 1
+  },
+  "build/entitlements.mac.plist": {
+    "openbot.run": 1
+  },
+  "docker/compose.yaml": {
+    "openbot-hub": 1
+  },
+  "docker/instances/compose.yaml": {
+    "openbot-hub": 1
+  },
+  "docker/umbrel/openbot/docker-compose.yml": {
+    "openbot-hub": 1
+  },
+  "docker/umbrel/openbot/umbrel-app.yml": {
+    "openbot-hub": 2,
+    "openbot.run": 3
+  },
+  "electron-builder.yml": {
+    "openbot-hub": 1
+  },
+  "nix/package.nix": {
+    "openbot-hub": 3
+  },
+  "package.json": {
+    "openbot-hub": 3
+  },
+  "packages/contracts/src/agent-template-links.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/artifact-links.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/credits.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/feedback.ts": {
+    "openbot-hub": 2
+  },
+  "packages/contracts/src/game-studio.ts": {
+    "play.openbot.site": 1
+  },
+  "packages/contracts/src/hosted-servers.ts": {
+    "openbot-hub": 1,
+    "openbot.run": 1
+  },
+  "packages/contracts/src/invite-links.ts": {
+    "api.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/contracts/src/ipc-agent-import.ts": {
+    "openbot-hub": 1
+  },
+  "packages/contracts/src/ipc-conversation-events.ts": {
+    "openbot.site": 2
+  },
+  "packages/contracts/src/live-app-client.ts": {
+    "openbot.site": 1
+  },
+  "packages/contracts/src/marketplace-links.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/mcp-install-links.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/mcp-sign-in-return.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/outlook-mcp.ts": {
+    "openbot.run": 2
+  },
+  "packages/contracts/src/plugin-links.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/search-console-mcp.ts": {
+    "openbot.run": 1
+  },
+  "packages/contracts/src/team-protocol/near-wallet-v1.ts": {
+    "nearintents.openbot.run": 1
+  },
+  "packages/i18n/src/messages/ar/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ar/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ar/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/ar/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ar/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/ar/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ar/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/ar/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ar/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/cs/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/cs/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/cs/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/cs/extension.ts": {
+    "openbot.run": 4
+  },
+  "packages/i18n/src/messages/cs/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/cs/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/cs/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/cs/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/cs/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/de/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/de/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/de/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/de/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/de/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/de/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/de/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/de/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/de/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/en/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/en/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/en/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/en/extension.ts": {
+    "openbot.run": 4
+  },
+  "packages/i18n/src/messages/en/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/en/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/en/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/en/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/en/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/es/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/es/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/es/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/es/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/es/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/es/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/es/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/es/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/es/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/fr/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/fr/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/fr/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/fr/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/fr/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/fr/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/fr/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/fr/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/fr/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/he/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/he/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/he/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/he/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/he/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/he/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/he/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/he/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/he/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/id/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/id/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/id/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/id/extension.ts": {
+    "openbot.run": 4
+  },
+  "packages/i18n/src/messages/id/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/id/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/id/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/id/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/id/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/it/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/it/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/it/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/it/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/it/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/it/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/it/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/it/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/it/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ja/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ja/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ja/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/ja/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ja/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/ja/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ja/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/ja/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ja/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ko/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ko/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ko/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/ko/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ko/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/ko/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ko/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/ko/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ko/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/nl/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/nl/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/nl/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/nl/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/nl/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/nl/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/nl/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/nl/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/nl/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/pl/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pl/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pl/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/pl/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pl/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/pl/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pl/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/pl/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/pl/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/pt/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pt/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pt/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/pt/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pt/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/pt/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pt/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/pt/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/pt/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ru/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ru/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ru/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/ru/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ru/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/ru/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ru/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/ru/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/ru/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/th/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/th/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/th/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/th/extension.ts": {
+    "openbot.run": 4
+  },
+  "packages/i18n/src/messages/th/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/th/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/th/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/th/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/th/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/tr/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/tr/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/tr/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/tr/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/tr/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/tr/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/tr/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/tr/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/tr/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/uz/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/uz/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/uz/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/uz/extension.ts": {
+    "openbot.run": 4
+  },
+  "packages/i18n/src/messages/uz/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/uz/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/uz/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/uz/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/uz/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/zh-Hant/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/zh-Hant/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/zh/billing.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh/error/backend.ts": {
+    "hooks.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh/error/update.ts": {
+    "openbot.run": 3
+  },
+  "packages/i18n/src/messages/zh/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh/mobile/server.ts": {
+    "openbot-hub": 1
+  },
+  "packages/i18n/src/messages/zh/onboarding.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh/routine.ts": {
+    "hooks.openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh/server.ts": {
+    "openbot-hub": 1,
+    "openbot.site": 1
+  },
+  "packages/i18n/src/messages/zh/sitePage.ts": {
+    "openbot.run": 1,
+    "openbot.site": 1
+  },
+  "packages/logging/src/identifiers.ts": {
+    "openbot.run": 2
+  },
+  "packages/team-client/src/ice-diagnostics.ts": {
+    "openbot.run": 2
+  },
+  "packages/team-client/src/remote-directory.ts": {
+    "api.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "packages/telemetry/src/transport.ts": {
+    "analytics.openbot.run": 1
+  },
+  "packages/ui/src/features/servers/JoinServerDialog.tsx": {
+    "openbot.run": 1
+  },
+  "packages/ui/src/features/social-follow/social-networks.ts": {
+    "openbot.run": 3
+  },
+  "packages/ui/src/features/wrapped/WrappedDialog.tsx": {
+    "openbot.run": 2
+  },
+  "remote/.env.example": {
+    "api.openbot.run": 2,
+    "hooks.openbot.run": 1,
+    "openbot.run": 1,
+    "signal.openbot.run": 1,
+    "turn.openbot.run": 1
+  },
+  "remote/.env.production": {
+    "api.openbot.run": 2,
+    "openbot.run": 1,
+    "signal.openbot.run": 1,
+    "turn.openbot.run": 1
+  },
+  "remote/api/src/capacity-report.ts": {
+    "analytics.openbot.run": 1
+  },
+  "remote/nginx/hooks.openbot.run.conf": {
+    "hooks.openbot.run": 1,
+    "signal.openbot.run": 2
+  },
+  "remote/nginx/openbot-remote-cert-changed": {
+    "signal.openbot.run": 1
+  },
+  "remote/nginx/openbot-remote-nginx-reload.path": {
+    "signal.openbot.run": 1
+  },
+  "remote/nginx/signal.openbot.run.conf": {
+    "signal.openbot.run": 4,
+    "signal2.openbot.run": 3
+  },
+  "resources/managed-skills/openbot-site-hosting/SKILL.md": {
+    "openbot.site": 1
+  },
+  "scripts/hosting/fleet-watch-e2e.ts": {
+    "signal-us.openbot.run": 1,
+    "signal1.openbot.run": 1
+  },
+  "scripts/hosting/leaseweb-bootstrap-e2e.ts": {
+    "openbot.run": 1
+  },
+  "scripts/hosting/leaseweb-client.ts": {
+    "openbot-hub": 3
+  },
+  "scripts/hosting/leaseweb-pool.ts": {
+    "api.openbot.run": 1
+  },
+  "scripts/hosting/openbot": {
+    "openbot-hub": 1,
+    "openbot.run": 1
+  },
+  "scripts/hosting/openbot-container": {
+    "openbot-hub": 1
+  },
+  "scripts/hosting/openbot-hosted-update": {
+    "openbot-hub": 1
+  },
+  "scripts/hosting/release-boat-template.sh": {
+    "api.openbot.run": 1
+  },
+  "scripts/hosting/setup-account-server.ts": {
+    "api.openbot.run": 1
+  },
+  "scripts/install-server.sh": {
+    "openbot-hub": 2,
+    "openbot.run": 1
+  },
+  "src/backend/agent/connection-check.ts": {
+    "openbot.run": 1
+  },
+  "src/backend/agent/hosted-site-coordinator.ts": {
+    "openbot.site": 2
+  },
+  "src/backend/agent/hosted-site-events.ts": {
+    "openbot.site": 1
+  },
+  "src/backend/agent/openbot-tool-router.ts": {
+    "openbot-hub": 4,
+    "openbot.run": 4
+  },
+  "src/backend/agent/setting-links.ts": {
+    "openbot.run": 16,
+    "openbot.site": 1
+  },
+  "src/backend/agent/tool-guidance.ts": {
+    "openbot-hub": 2
+  },
+  "src/backend/mcp-oauth-provider.ts": {
+    "openbot.run": 3
+  },
+  "src/backend/mcp-oauth-proxy.ts": {
+    "openbot.run": 1
+  },
+  "src/main/account-service-access.ts": {
+    "api.openbot.run": 1
+  },
+  "src/main/analytics.ts": {
+    "analytics.openbot.run": 1
+  },
+  "src/main/content-security-policy.ts": {
+    "analytics.openbot.run": 1,
+    "openbot.run": 2,
+    "openbot.site": 1
+  },
+  "src/main/download-url.ts": {
+    "openbot-hub": 1,
+    "openbot.run": 1
+  },
+  "src/main/host-release-service.ts": {
+    "openbot-hub": 1
+  },
+  "src/main/ipc/app-handlers.ts": {
+    "discord.openbot.run": 1,
+    "openbot-hub": 2,
+    "openbot.run": 7
+  },
+  "src/main/missing-data-question.ts": {
+    "openbot-hub": 1
+  },
+  "src/main/newer-database-recovery.ts": {
+    "openbot-hub": 2
+  },
+  "src/main/provider-runtime-releases.ts": {
+    "openbot-hub": 2
+  },
+  "src/main/routine-feed-ics.ts": {
+    "routines.openbot.run": 1
+  },
+  "src/renderer/src/analytics.ts": {
+    "analytics.openbot.run": 1,
+    "openbot.run": 1
+  },
+  "src/renderer/src/error-reports.ts": {
+    "openbot.run": 1
+  },
+  "src/renderer/src/features/conversation/social-follow-prompt.tsx": {
+    "openbot.run": 1
+  },
+  "src/renderer/src/features/onboarding/FirstRunFlow.tsx": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/server-setup/ServerSetupScreen.tsx": {
+    "openbot.run": 1
+  },
+  "src/renderer/src/features/servers/AddServerOverlay.tsx": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/settings/marketplace-plugin-catalog.ts": {
+    "openbot.run": 269
+  },
+  "src/renderer/src/features/updates/WhatsNewOverlay.tsx": {
+    "openbot.run": 1
+  },
+  "src/renderer/src/features/updates/whats-new-releases.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/ar.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/cs.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/de.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/es.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/fr.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/he.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/id.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/it.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/ja.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/ko.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/nl.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/pl.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/pt.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/ru.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/th.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/tr.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/uz.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/zh-Hant.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/updates/whats-new/zh.json": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/features/web-client/web-provider-admin.ts": {
+    "discord.openbot.run": 1,
+    "openbot.run": 2
+  },
+  "src/renderer/src/preview/fixtures.ts": {
+    "design-review.openbot.site": 2,
+    "launch-notes.openbot.site": 2,
+    "old-form.openbot.site": 2,
+    "openbot.run": 8,
+    "planning-poker-9c1e.openbot.site": 3,
+    "rocket-timer-4f2a.openbot.site": 3
+  },
+  "src/renderer/src/preview/mock-auth.ts": {
+    "2fapi.openbot.run": 2,
+    "api.openbot.run": 2
+  },
+  "src/renderer/src/preview/mock-dashboard-pages.ts": {
+    "openbot.run": 2
+  },
+  "src/renderer/src/preview/mock-dashboard.ts": {
+    "openbot.run": 1
+  },
+  "src/renderer/src/preview/mock-openbot.ts": {
+    "openbot.site": 1
+  },
+  "src/renderer/src/preview/mock-referral.ts": {
+    "openbot.run": 1
+  },
+  "src/renderer/src/preview/mock-studio-explore.ts": {
+    "-4f2a.openbot.site": 1,
+    "openbot.site": 1
+  },
+  "src/renderer/src/preview/mock-team.ts": {
+    "openbot.run": 1,
+    "story-host.openbot.run": 1
+  },
+  "src/renderer/src/preview/mock-workflows.ts": {
+    "hooks.openbot.run": 1
+  },
+  "src/renderer/stories/file-previews.ts": {
+    "openbot.run": 3
+  },
+  "src/renderer/stories/fixtures.ts": {
+    "openbot.run": 1
+  },
+  "src/renderer/stories/workflow-story-data.tsx": {
+    "hooks.openbot.run": 1
+  }
+}
