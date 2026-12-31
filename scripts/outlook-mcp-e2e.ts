@@ -738,7 +738,7 @@ async function runSignInChecks() {
     const oauth = new McpOAuth({
       storage,
       openExternal: async () => {},
-      redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+      redirectUrl: "http://127.0.0.1:28617/mcp-auth",
       microsoftSignIn: { clientId: "11111111-2222-3333-4444-555555555555" },
     });
 
@@ -751,7 +751,7 @@ async function runSignInChecks() {
     assert.equal(validated, undefined);
     await attempt.provider.saveClientInformation?.({
       client_id: "11111111-2222-3333-4444-555555555555",
-      redirect_uris: ["http://127.0.0.1:28417/mcp-auth"],
+      redirect_uris: ["http://127.0.0.1:28617/mcp-auth"],
       issuer: MICROSOFT_AUTHORIZATION_SERVER,
     });
     assert.equal(map.get(OUTLOOK_CALENDAR_MCP_URL), undefined);
@@ -765,7 +765,7 @@ async function runSignInChecks() {
     const rotatedOauth = new McpOAuth({
       storage,
       openExternal: async () => {},
-      redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+      redirectUrl: "http://127.0.0.1:28617/mcp-auth",
       microsoftSignIn: { clientId: "22222222-3333-4444-5555-666666666666" },
     });
     assert.equal(rotatedOauth.signInApp(OUTLOOK_CALENDAR_MCP_URL), null);
@@ -824,7 +824,7 @@ async function runSignInChecks() {
 
     const oauth = new McpOAuth({
       storage,
-      redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+      redirectUrl: "http://127.0.0.1:28617/mcp-auth",
       microsoftSignIn: { clientId: MICROSOFT_CLIENT_ID },
       lookup: () => Effect.succeed(["20.190.159.0"]),
       openExternal: async (url) => {
@@ -918,7 +918,7 @@ async function runSignInChecks() {
     const { storage, map } = memoryStorage();
     const oauth = new McpOAuth({
       storage,
-      redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+      redirectUrl: "http://127.0.0.1:28617/mcp-auth",
       microsoftSignIn: { clientId: MICROSOFT_CLIENT_ID },
       lookup: () => Effect.succeed(["20.190.159.0"]),
       openExternal: async (url) => {
@@ -1044,7 +1044,7 @@ async function openedSignInPage(input: SignInPageCase): Promise<URL> {
   const pages: URL[] = [];
   const oauth = new McpOAuth({
     storage: memoryStorage().storage,
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     microsoftSignIn: { clientId: MICROSOFT_CLIENT_ID },
     lookup: () => Effect.succeed(["20.190.159.0"]),
     openExternal: async (url) => {

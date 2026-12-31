@@ -534,7 +534,7 @@ const markdownImageMessages: RendererAgentMessage[] = [
 ];
 
 const archiveFile =
-  "/Users/demo/OpenBot/Agents/diagnostics-8f4e3a9d/maintenance/sensor-reports/annual-inspection/2026-10-19/archive-before-calibration/raw-measurement-summary-for-test-station-47.json";
+  "/Users/demo/LucidBot/Agents/diagnostics-8f4e3a9d/maintenance/sensor-reports/annual-inspection/2026-10-19/archive-before-calibration/raw-measurement-summary-for-test-station-47.json";
 
 const replyQuoteMessages: RendererAgentMessage[] = [
   {

@@ -39,7 +39,7 @@ Create the `release` environment in `openbot-hub/openbot`, then add these enviro
 
 - `CSC_LINK` — a base64-encoded Developer ID Application `.p12` file.
 - `MAC_PROVISIONING_PROFILE` — the base64-encoded Developer ID provisioning profile for
-  `app.openbot.desktop`, with the `applinks:openbot.run` entitlement.
+  `io.github.shamikhbal.lucidbot.desktop`, with the `applinks:openbot.run` entitlement.
 - `CSC_KEY_PASSWORD` — the application `.p12` export password.
 - `CSC_INSTALLER_LINK` — a base64-encoded **Developer ID Installer** `.p12` file for team `ZTRDTUL87R`.
 - `CSC_INSTALLER_KEY_PASSWORD` — the installer `.p12` export password.
@@ -1300,12 +1300,12 @@ Before creating the first tag or any later release:
     folder on a second disk. Confirm that the installer has no "All users" page, that an update
     installs to the same folder, that `icacls` on that folder lists only the user, `SYSTEM` and
     `Administrators`, and that the uninstaller removes only that folder. Choose
-    `%USERPROFILE%\OpenBot` with an agent workspace in it, and confirm that OpenBot installs to
-    `%USERPROFILE%\OpenBot\OpenBot` and that uninstall keeps the workspace. As a second account,
+    `%USERPROFILE%\LucidBot` with an agent workspace in it, and confirm that OpenBot installs to
+    `%USERPROFILE%\LucidBot\OpenBot` and that uninstall keeps the workspace. As a second account,
     make an empty `D:\OpenBot`. As the first account, choose it, and confirm that OpenBot installs to
     `D:\OpenBot\OpenBot` and that the second account cannot write there;
 13. on Ubuntu 24.04 x64 with the AppArmor profile from `build/linux/openbot.apparmor` installed,
-    confirm the AppImage starts with the sandbox on, that `xdg-open 'openbot://join?...'` focuses the
+    confirm the AppImage starts with the sandbox on, that `xdg-open 'lucidbot://join?...'` focuses the
     running application, that a provider downloads in-app, that the page rail is drawn, and that the
     microphone control is absent;
 14. confirm `CHANGELOG.md` and `.github/release-announcement.json` describe the version and the

@@ -138,8 +138,8 @@ export function platformPage(platform: keyof typeof PAGE_HOSTS, address: string 
 }
 
 export const MESSAGING_INSTALL_RETURN = {
-  slack: "openbot://slack-workspace",
-  discord: "openbot://discord-guild",
+  slack: "lucidbot://slack-workspace",
+  discord: "lucidbot://discord-guild",
 } as const satisfies Record<WorkspacePlatform, string>;
 
 export function isMessagingInstallReturn(path: string): boolean {

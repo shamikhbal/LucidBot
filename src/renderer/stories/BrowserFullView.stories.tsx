@@ -194,7 +194,7 @@ export const AgentNeedsApproval: Story = {
             turnId: "turn-1",
             kind: "command",
             command: "curl -s https://trattoria-roma.example/api/slots > slots.json",
-            cwd: "~/OpenBot/Agents/chief",
+            cwd: "~/LucidBot/Agents/chief",
             reason: "Save the free tables to a file in the workspace.",
             grantRoot: null,
             permissions: null,

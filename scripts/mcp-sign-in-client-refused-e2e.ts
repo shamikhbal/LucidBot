@@ -196,7 +196,7 @@ export async function fakeServer(
           return json(response, 400, METHOD_REQUIRED);
         const method = asked.token_endpoint_auth_method ?? "client_secret_basic";
         if (registrationRefused === "invalid_client_metadata" || registrationRefused === "invalid_redirect_uri") {
-          if (asked.redirect_uris[0] !== "http://127.0.0.1:28417/callback")
+          if (asked.redirect_uris[0] !== "http://127.0.0.1:28617/callback")
             return json(response, 400, { error: registrationRefused });
         } else if (registrationRefused === "loopback_ip") {
           if (URL.parse(asked.redirect_uris[0] ?? "")?.hostname === "127.0.0.1")
@@ -376,7 +376,7 @@ async function runCase(
       const forgotten = storedClientForgotten && new URL(page).searchParams.get("client_id") === storedClient;
       setTimeout(() => (forgotten ? oauth.cancelSignIn(server.url) : oauth.receiveAuthorizationCode(state, code)), 50);
     },
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     signInTimeoutMs: 10_000,
   });
   let attempt = 0;
@@ -463,7 +463,7 @@ async function newRelicCase(
     firewallBlocksLoopback = false,
     httpsReturnsOnly = false,
     savedApp = false,
-    ownPort = 28_417,
+    ownPort = 28_617,
   }: {
     issuer?: string;
     mcpUrl?: string;
@@ -631,10 +631,10 @@ async function runSiteReturnCases(
   service: string,
   server: { mcpUrl: string; issuer: string; firewallBlocksLoopback?: boolean; httpsReturnsOnly?: boolean },
 ): Promise<{ entry: Case; expected: string[]; error: string | null }[]> {
-  const here = { ...server, offeredRedirect: "openbot://mcp-auth", openedHere: true };
+  const here = { ...server, offeredRedirect: "lucidbot://mcp-auth", openedHere: true };
   const relay = MCP_OAUTH_RELAY_URL;
   const { web } = MCP_SIGN_IN_RETURN_URLS;
-  const loopback = "http://127.0.0.1:28417/callback";
+  const loopback = "http://127.0.0.1:28617/callback";
   const signedIn = (address: string) => [`register ${address}`, `page ${address}`, `token ${address}`];
   const signInCase = async (
     name: string,
@@ -651,14 +651,14 @@ async function runSiteReturnCases(
     ]),
     await signInCase(
       "joined-desktop-returns-through-the-site",
-      { ...server, offeredRedirect: "openbot://mcp-auth" },
+      { ...server, offeredRedirect: "lucidbot://mcp-auth" },
       signedIn(relay),
     ),
     await signInCase("client-without-the-link-returns-through-the-site", server, signedIn(relay)),
     await signInCase("replaces-a-loopback-client", { ...here, storedClientRedirects: [loopback] }, signedIn(relay)),
     await signInCase(
       "replaces-a-link-client",
-      { ...here, storedClientRedirects: ["openbot://mcp-auth"] },
+      { ...here, storedClientRedirects: ["lucidbot://mcp-auth"] },
       signedIn(relay),
     ),
     await signInCase(
@@ -835,7 +835,7 @@ async function heyGenCase(
     renew?: boolean;
   },
 ): Promise<Case> {
-  const ownListener = "http://127.0.0.1:28417/mcp-auth";
+  const ownListener = "http://127.0.0.1:28617/mcp-auth";
   const listed = [ownListener, MCP_SIGN_IN_RETURN_URLS.app, MCP_SIGN_IN_RETURN_URLS.web];
   const steps: string[] = [];
   const registrations: (string | null)[] = [];
@@ -1130,9 +1130,9 @@ async function main(): Promise<void> {
     check(omnisend, !omnisend.signedIn, "a token is stored after a refused registration");
     report.cases.push(omnisend);
 
-    const callback = "http://127.0.0.1:28417/callback";
-    const localhost = "http://localhost:28417/mcp-auth";
-    const loopback = "http://127.0.0.1:28417/mcp-auth";
+    const callback = "http://127.0.0.1:28617/callback";
+    const localhost = "http://localhost:28617/mcp-auth";
+    const loopback = "http://127.0.0.1:28617/mcp-auth";
     const tessie = await runCase("registration-refused-no-template", ["none"], 1, { registrationRefused: "tessie" });
     const [tessieAttempt] = tessie.attempts;
     check(tessie, tessieAttempt?.error === registrationRefused, `the attempt reported: ${tessieAttempt?.error}`);
@@ -1144,7 +1144,7 @@ async function main(): Promise<void> {
       tessie.redirects.join() ===
         [
           `register ${callback}`,
-          "register http://localhost:28417/callback",
+          "register http://localhost:28617/callback",
           `register ${loopback}`,
           `register ${localhost}`,
         ].join(),
@@ -1381,7 +1381,7 @@ async function main(): Promise<void> {
         expected: [`register ${loopback}`, `page ${loopback}`, `token ${loopback}`],
       },
     ];
-    const newRelicLocalhost = "http://localhost:28417/callback";
+    const newRelicLocalhost = "http://localhost:28617/callback";
     newRelicCases.push(
       {
         entry: await newRelicCase("new-relic-eu-opened-elsewhere-registers-callback", {
@@ -1411,7 +1411,7 @@ async function main(): Promise<void> {
       {
         entry: await newRelicCase("new-relic-opened-elsewhere-retries-unanswered-callback", {
           attempts: 3,
-          offeredRedirect: "openbot://mcp-auth",
+          offeredRedirect: "lucidbot://mcp-auth",
         }),
         expected: [
           `register ${callback}`,
@@ -1471,7 +1471,7 @@ async function main(): Promise<void> {
       issuer: "https://app.base44.com",
       scopesSupported: ["apps:read"],
     };
-    const link = "openbot://mcp-auth";
+    const link = "lucidbot://mcp-auth";
     const tries = (...addresses: string[]) =>
       addresses.flatMap((address) => [`register ${address}`, `page ${address}`]).concat(`token ${addresses.at(-1)}`);
     const spacemail = { mcpUrl: "https://mcp.spacemail.com/mcp", issuer: "https://id.service.spaceship.com" };
@@ -1847,7 +1847,7 @@ async function main(): Promise<void> {
       { name: "heygen-desktop-keeps-registration", options: {}, expected: withSharedClient },
       {
         name: "heygen-desktop-deep-link-offer-skips-document",
-        options: { offeredRedirect: "openbot://mcp-auth" },
+        options: { offeredRedirect: "lucidbot://mcp-auth" },
         expected: withSharedClient,
       },
       {

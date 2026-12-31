@@ -4895,7 +4895,7 @@ try {
   const agentFolders = createAgentFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "LucidBot", "Shared"),
       updateAgent: (input) =>
         Effect.sync(() => {
           record("updateAgentFolders", input);
@@ -4911,7 +4911,7 @@ try {
   const channelFolders = createChannelFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "LucidBot", "Shared"),
       channels: {
         store: {
           get: (channelId) => {
@@ -8998,7 +8998,7 @@ try {
     mkdirSync(join(projects, "app", "build"), { recursive: true });
     mkdirSync(join(projects, ".hidden"), { recursive: true });
     mkdirSync(join(root, "workspaces", "agent-ada"), { recursive: true });
-    mkdirSync(join(root, "OpenBot", "Shared"), { recursive: true });
+    mkdirSync(join(root, "LucidBot", "Shared"), { recursive: true });
     writeFileSync(join(projects, "notes.txt"), "not a folder\n");
     const app = realpathSync(join(projects, "app"));
     const build = realpathSync(join(projects, "app", "build"));

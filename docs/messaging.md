@@ -319,13 +319,13 @@ development app's signing secret.
    `REMOTE_TICKET_PRIVATE_JWK` in `.openbot/dev-state.json`, and export
    `SLACK_ROUTE_KEY_ID=openbot-remote-1`. Development only: the
    ticket key's public key is already in the JWKS that Signal loads.
-4. Run `bun run dev:slack` (add `--shared` for the shared `OpenBot Dev` profile). Set the printed addresses
+4. Run `bun run dev:slack` (add `--shared` for the shared `LucidBot Dev` profile). Set the printed addresses
    as the development app's request URL, for events and interactivity, and its redirect URL. They
    change on each start.
 
 The install returns through the account API tunnel. The local account API needs the development
 app's `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET` and `SLACK_STATE_SECRET` in local development state.
-The dev app gets the grant on a loopback port, not through `openbot://`, so an installed OpenBot on
+The dev app gets the grant on a loopback port, not through `lucidbot://`, so an installed OpenBot on
 the same computer does not get it. Not confirmed: this install end to end.
 
 ## Troubleshooting

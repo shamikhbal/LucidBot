@@ -79,7 +79,7 @@ async function readConnection(folder, addedServer) {
 
 async function connections() {
   const override = process.env.OPENBOT_AUTOMATION_DIR;
-  const root = join(settingsDirectory(), "OpenBot");
+  const root = join(settingsDirectory(), "LucidBot");
   const folder = override || join(root, "automation");
   const added = join(root, "local-servers");
   const ids = override ? [] : await readdir(added).catch(() => []);

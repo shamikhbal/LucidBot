@@ -75,7 +75,7 @@ OpenBot Signal, or when a client needs OAuth. The public address of OpenBot is o
    The proxy and its operator can see every request and response. Use a dedicated hostname.
    Accept only that hostname. Set the upstream `Host` header to the exact public host and
    port, with no port for HTTPS on port 443. Preserve `Origin` and `Authorization`.
-   Forward to `http://127.0.0.1:28418`, or to the port in `mcp/port` of the host profile.
+   Forward to `http://127.0.0.1:28618`, or to the port in `mcp/port` of the host profile.
    Leave the listener on loopback.
 3. Forward only the paths below. Keep query strings, request and response bodies,
    authorization headers and redirect locations out of logs and traces. Disable caching.

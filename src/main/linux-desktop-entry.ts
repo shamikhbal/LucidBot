@@ -26,18 +26,18 @@ import { isNixStoreInstall } from "./update-service";
 
 const logger = createOpenBotLogger("linux-desktop-entry");
 
-export const LINUX_DESKTOP_APP_ID = "openbot";
+export const LINUX_DESKTOP_APP_ID = "lucidbot";
 const DESKTOP_FILE_NAME = `${LINUX_DESKTOP_APP_ID}.desktop`;
-const ICON_NAME = "openbot";
+const ICON_NAME = "lucidbot";
 const THEME_ICON_PIXELS = 256;
 const STARTUP_NOTIFY_LINE = "StartupNotify=true";
-const WM_CLASS = "openbot";
+const WM_CLASS = "lucidbot";
 const LAUNCHER_READ_CONCURRENCY = 16;
 const GSETTINGS_TIMEOUT_MS = 2_000;
 const DESKTOP_TOOL_TIMEOUT_MS = 5_000;
 const ICON_CHANGE_SIGNAL_TIMEOUT = "2 seconds";
 const KDE_DESKTOP_ICON_GROUP = 0;
-const SCHEME_MIME_TYPE = "x-scheme-handler/openbot";
+const SCHEME_MIME_TYPE = "x-scheme-handler/lucidbot";
 const VERSION_IN_FILE_NAME = /\d+\.\d+\.\d+/u;
 const EXEC_CHARACTERS_THAT_NEED_QUOTES = /[\s"'\\><~|&;$*?#()`]/u;
 const execFileAsync = promisify(execFile);
@@ -56,7 +56,7 @@ function linuxDesktopEntry(
   return `${[
     "[Desktop Entry]",
     "Type=Application",
-    "Name=OpenBot",
+    "Name=LucidBot",
     "Comment=A local-first multi-agent desktop workspace.",
     `Exec=${execTarget(executablePath)} %U`,
     ...(managedAppImage ? [`TryExec=${managedAppImage.path.replaceAll("\\", "\\\\")}`] : []),
@@ -234,7 +234,7 @@ const registerSchemeHandler = Effect.fn("LinuxDesktopEntry.registerSchemeHandler
   const result = yield* Effect.result(runDesktopTool("xdg-mime", ["default", DESKTOP_FILE_NAME, SCHEME_MIME_TYPE]));
   if (result._tag === "Success") return;
   logger.warn(
-    "Unable to register the openbot:// scheme. Invitation links will not open OpenBot.",
+    "Unable to register the lucidbot:// scheme. Invitation links will not open OpenBot.",
     toLogValue(result.failure.cause),
   );
 });
@@ -282,7 +282,7 @@ export const installLinuxDesktopEntry = Effect.fn("LinuxDesktopEntry.install")(f
     return result.success;
   }
   logger.warn(
-    "Unable to install the desktop entry, so openbot:// links stay unregistered.",
+    "Unable to install the desktop entry, so lucidbot:// links stay unregistered.",
     toLogValue(result.failure.cause),
   );
   return null;

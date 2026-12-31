@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SlackReturnToOpenBot: Story = {
-  args: { openUrl: "openbot://slack-workspace?nonce=example&grant=example" },
+  args: { openUrl: "lucidbot://slack-workspace?nonce=example&grant=example" },
 };
 
 export const SlackInBrowserClient: Story = {
@@ -44,7 +44,7 @@ export const SlackUnknownError: Story = {
 };
 
 export const DiscordReturnToOpenBot: Story = {
-  args: { provider: "discord", text: DISCORD_TEXT, openUrl: "openbot://discord-guild?nonce=example&grant=example" },
+  args: { provider: "discord", text: DISCORD_TEXT, openUrl: "lucidbot://discord-guild?nonce=example&grant=example" },
 };
 
 export const DiscordGuildTaken: Story = {

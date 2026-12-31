@@ -9,11 +9,11 @@ import type { HostManagerOperations } from "../src/main/host-manager";
 import { HOST_MANAGER_DIRECTORY, verifyHostDirectory } from "../src/main/host-update-files";
 
 const exec = promisify(execFile);
-export const SHARED_APP = "/Applications/OpenBot.app";
+export const SHARED_APP = "/Applications/LucidBot.app";
 const STAGING = "/Applications/.openbot-host-stage";
 const PRIVATE = join(HOST_MANAGER_DIRECTORY, "private");
 const SIGNING_REQUIREMENT =
-  '=anchor apple generic and identifier "app.openbot.desktop" and certificate leaf[subject.OU] = "ZTRDTUL87R"';
+  '=anchor apple generic and identifier "io.github.shamikhbal.lucidbot.desktop" and certificate leaf[subject.OU] = "ZTRDTUL87R"';
 const releaseSchema = z.object({
   tag_name: z.string().regex(/^v?\d+\.\d+\.\d+$/),
   draft: z.literal(false),
@@ -130,7 +130,7 @@ export async function bundleProcesses(): Promise<Array<{ uid: number; pid: numbe
       processes.push({
         pid: Number(pid),
         uid: Number(uid),
-        main: executable === `${SHARED_APP}/Contents/MacOS/OpenBot`,
+        main: executable === `${SHARED_APP}/Contents/MacOS/LucidBot`,
       });
   }
   return processes;

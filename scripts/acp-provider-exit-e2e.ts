@@ -56,7 +56,7 @@ async function run(
   if (provider === "grok") process.env.OPENBOT_GROK_PATH = program;
   await installFakeAgent(program, "acp-provider-exit", {
     FAKE_LOG: log,
-    FAKE_AGENTS_ROOT: join(home, "OpenBot", "Agents"),
+    FAKE_AGENTS_ROOT: join(home, "LucidBot", "Agents"),
     FAKE_ACCOUNTS_ROOT: accountsRoot,
     FAKE_SCENARIO: scenario,
   });
@@ -149,7 +149,7 @@ async function smallContext() {
   process.env.OPENBOT_HERMES_PATH = hermes;
   await installFakeAgent(hermes, "acp-provider-exit", {
     FAKE_LOG: log,
-    FAKE_AGENTS_ROOT: join(home, "OpenBot", "Agents"),
+    FAKE_AGENTS_ROOT: join(home, "LucidBot", "Agents"),
     FAKE_SCENARIO: "small-context",
   });
   const refusals = async () =>

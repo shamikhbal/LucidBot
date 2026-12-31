@@ -204,9 +204,9 @@ export async function runnerWorld(
   },
 ) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), `openbot-${name}-`)));
-  const homeRoot = join(root, "home", "OpenBot");
+  const homeRoot = join(root, "home", "LucidBot");
   const homeData = join(root, "home-data");
-  const runnerRoot = join(root, "office", "OpenBot", "Runner");
+  const runnerRoot = join(root, "office", "LucidBot", "Runner");
   const cli = join(root, "fake-cli.js");
   writeFileSync(cli, options.program?.(root) ?? FAKE_CLI);
   chmodSync(cli, 0o755);

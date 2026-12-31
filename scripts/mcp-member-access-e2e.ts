@@ -395,7 +395,7 @@ try {
     assert.deepEqual(calls, [
       `start ${MEMBER_URL}`,
       `relay ${MEMBER_URL}`,
-      `relay ${MEMBER_URL} openbot://mcp-auth`,
+      `relay ${MEMBER_URL} lucidbot://mcp-auth`,
       `relay ${MEMBER_URL} ${MCP_SIGN_IN_RETURN_URLS.web}`,
       `relay ${MEMBER_URL} ${MCP_SIGN_IN_RETURN_URLS.app}`,
       `save-app ${memberRow.id}`,
@@ -1010,7 +1010,7 @@ try {
         clear: (key) => Effect.sync(() => void records.delete(key)),
       },
       openExternal: async () => assert.fail("The sign-in must open on the client."),
-      redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+      redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     });
     const allowed = await fakeServer(["none"], false, null);
     const denied = await fakeServer(["none"], false, null, {}, null, "forbidden");

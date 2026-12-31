@@ -30,7 +30,7 @@ import { waitForSite } from "./wait-for-site";
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/mcp-sign-in-hosted-return-e2e");
 const MEMBER = "member-1";
-const LOOPBACK = "http://127.0.0.1:28417/mcp-auth";
+const LOOPBACK = "http://127.0.0.1:28617/mcp-auth";
 const TOOLS = ["search_profiles", "read_posts"];
 const POLL_MS = 50;
 const PAGE_TIMEOUT_MS = 60_000;

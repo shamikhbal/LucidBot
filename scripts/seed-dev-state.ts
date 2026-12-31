@@ -1671,7 +1671,7 @@ async function readSeedTransferDirectories(profilePath: string): Promise<string[
 }
 
 async function removeTransferDirectories(homeDirectory: string, directories: string[]): Promise<void> {
-  const root = resolve(homeDirectory, "OpenBot", "Shared", "Transfers");
+  const root = resolve(homeDirectory, "LucidBot", "Shared", "Transfers");
   const generatedRoot = resolve(root, "generated");
   for (const relativePath of directories) {
     if (!GENERATED_DIRECTORY_PATTERN.test(relativePath)) continue;

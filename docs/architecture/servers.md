@@ -82,7 +82,7 @@ surface asks for an update; a change is refused before any request. The desktop 
 the phone Library (the server drawer) read the same `host` scope. The file types, the type filter
 and the order of both are in `@openbot/team-client/stored-files`.
 
-The `host` scope also measures the Shared folder (`~/OpenBot/Shared`) as the `shared` category. It
+The `host` scope also measures the Shared folder (`~/LucidBot/Shared`) as the `shared` category. It
 leaves out `Shared/Transfers`, because the sent and generated files there already count as
 `attachments` and `generated`. The row cannot be cleared. A released client refuses an unknown
 category, so the host sends the row only to a peer with the optional `storage-shared-v1` capability
@@ -199,7 +199,7 @@ days and the value keys to fill. The iPhone reads Apple Health itself, keeps the
 phone, and merges them into the widget there; the host never gets them. The owner turns a refresh
 on or off and changes its interval with the `autoRefresh` action, and asks for an update with the
 `refresh` action. A design icon with `action: "refresh"` is a refresh button on the Home Screen: it
-opens `openbot://widget/refresh`, and the app updates that widget. A small iPhone widget has one tap
+opens `lucidbot://widget/refresh`, and the app updates that widget. A small iPhone widget has one tap
 target, so a tap on it updates it when its design has a refresh button.
 
 A number card (`stat`) can also have a `change` (text, direction and tone), a `trend` (2 to 60
@@ -3045,7 +3045,7 @@ once between the account service and the provider, and once between the app and 
   `GET /api/browser/company/return` exchanges the code, sets the `__Host-openbot-web` session cookie,
   and answers 303 to `/app`. The cookie stops a login CSRF.
 - Phone (`signInMobileWithCompany` in `apps/mobile/src/features/auth/api/mobile-auth.ts`): the start
-  names the return `openbot://company-sign-in` (`MOBILE_COMPANY_SIGN_IN_RETURN`), which only a
+  names the return `lucidbot://company-sign-in` (`MOBILE_COMPANY_SIGN_IN_RETURN`), which only a
   sign-in start accepts, not a test. `openAuthSessionAsync` opens the provider page and takes the
   return, and `+native-intent.tsx` ignores another copy of the link. The app gives the code, its
   verifier and its device to `POST /v1/mobile-auth/company/exchange`, which makes a mobile session
@@ -3455,7 +3455,7 @@ Cancellation uses the server that issued the ticket.
 
 Each extra server is a headless child process of the same binary (`src/main/local-server-child.ts`).
 `LocalServers` (`src/main/local-servers/local-servers.ts`) starts it with its own `--user-data-dir`
-(`<userData>/local-servers/<id>`) and its own agent root (`~/OpenBot/Servers/<id>`). The child
+(`<userData>/local-servers/<id>`) and its own agent root (`~/LucidBot/Servers/<id>`). The child
 sets up a password host whose one member is the owner, starts the Team API on loopback only, and
 writes one ready line to stdout with the API address and its identity. The line has no secret. The
 desktop pins the identity at the first start, signs in as the owner with the password, and attaches
@@ -3593,7 +3593,7 @@ Limits:
 - The provider CLI sign-ins in the home folder (`~/.codex`, `~/.claude`) and `~/.agents/skills` are
   shared with the other servers.
 - Not confirmed: the memory of each child, the agent browser in a child with no window, and which
-  process gets an `openbot://` link on macOS.
+  process gets an `lucidbot://` link on macOS.
 
 ### Copied server identity
 

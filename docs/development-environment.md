@@ -57,7 +57,7 @@ the smoke test rules are in the [smoke skill](../.agents/skills/smoke/SKILL.md).
 ## Profile and data
 
 - **Server settings shows a 403 `remote_permission_denied` in a worktree.** `--shared` opens the
-  shared `OpenBot Dev` profile, but the local D1 in `apps/auth-api/.wrangler/state/` belongs to each
+  shared `LucidBot Dev` profile, but the local D1 in `apps/auth-api/.wrangler/state/` belongs to each
   checkout, and a new worktree's D1 is empty. The profile's host then has no membership there. Use
   the default profile of the worktree.
 - **A new local D1 database is a copy.** `applyLocalD1Migrations` migrates an empty database once and
@@ -72,7 +72,7 @@ the smoke test rules are in the [smoke skill](../.agents/skills/smoke/SKILL.md).
   New records then go to the next block. Stop the app with `bun run dev:stop` so that it writes
   the pending values.
 - **The disk is full.** Each worktree that ran `bun run dev` keeps the profiles
-  `OpenBot Dev wt-<hash>` and `OpenBot Dev Test Client wt-<hash>` in the application data folder.
+  `LucidBot Dev wt-<hash>` and `LucidBot Dev Test Client wt-<hash>` in the application data folder.
   `<hash>` is the SHA-256 of the worktree path (`developmentInstanceIdForWorktree` in
   `src/main/development-profile.ts`). T3 Code removes old worktrees, but not these profiles.
   `bun run worktree:clean` lists merged worktrees and the profiles of removed worktrees. Ask the

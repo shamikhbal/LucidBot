@@ -376,13 +376,15 @@ if (launchWorkingDirectory === "moved") {
 }
 if (launchWorkingDirectory === "unusable")
   logger.warn("OpenBot could not open its start folder, the home folder or the temporary folder.");
-app.setName("OpenBot");
+app.setName("LucidBot");
 const systemTimezone =
   serverMode || hostedServer || localServerChild
     ? applyServerTimezone(join(app.getPath("userData"), SERVER_TIMEZONE_PREFERENCE_FILE), process.env)
     : localTimezone;
 app.enableSandbox();
-const WINDOWS_APP_USER_MODEL_ID = app.isPackaged ? "app.openbot.desktop" : "app.openbot.desktop.dev";
+const WINDOWS_APP_USER_MODEL_ID = app.isPackaged
+  ? "io.github.shamikhbal.lucidbot.desktop"
+  : "io.github.shamikhbal.lucidbot.desktop.dev";
 if (process.platform === "win32") app.setAppUserModelId(WINDOWS_APP_USER_MODEL_ID);
 if (
   app.isPackaged &&
@@ -1667,8 +1669,8 @@ async function presentApplication(): Promise<void> {
     ownsLinuxDesktopEntry = entryPath !== null;
   }
   if ((process.platform === "darwin" || process.platform === "win32") && app.isPackaged) {
-    if (!app.setAsDefaultProtocolClient("openbot")) {
-      logger.warn("Unable to register the openbot:// scheme. Invitation links will not open OpenBot.");
+    if (!app.setAsDefaultProtocolClient("lucidbot")) {
+      logger.warn("Unable to register the lucidbot:// scheme. Invitation links will not open OpenBot.");
     }
   }
 }

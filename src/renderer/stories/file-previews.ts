@@ -28,12 +28,12 @@ OpenBot keeps workspaces, conversations, and attachments on **your** computer.
 
 ## Configuration
 
-Set the provider in \`~/OpenBot/config.json\`:
+Set the provider in \`~/LucidBot/config.json\`:
 
 \`\`\`json
 {
   "provider": "claude-code",
-  "workspace": "~/OpenBot/Agents"
+  "workspace": "~/LucidBot/Agents"
 }
 \`\`\`
 

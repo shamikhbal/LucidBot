@@ -22,7 +22,7 @@ export const MCP_SIGN_IN_RETURN_URLS = {
 
 export const MCP_OAUTH_RELAY_URL = `${MCP_SIGN_IN_RETURN_ORIGIN}/oauth/mcp-callback`;
 
-export const MOBILE_MCP_SIGN_IN_RETURN = "openbot://mcp-sign-in";
+export const MOBILE_MCP_SIGN_IN_RETURN = "lucidbot://mcp-sign-in";
 
 export const META_ADS_MCP_URL = "https://mcp.facebook.com/ads";
 

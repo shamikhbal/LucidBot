@@ -16,7 +16,7 @@ self-hosted account service with its own keys. See
 - In the [Obsidian plugin](../apps/obsidian-plugin/README.md), open **Account service URL**
   before sign-in. Enter the HTTPS origin of your account service, for example
   `https://api.example.com`. The service supplies the Signal address.
-- Invitations are `openbot://join` links. Copy a link from the app and send it yourself. The app
+- Invitations are `lucidbot://join` links. Copy a link from the app and send it yourself. The app
   does not send an invitation by email.
 - The browser client at `openbot.run/app` does not work with your service.
 - Hosted servers, the OpenBot GitHub App, Slack, the OpenBot Telegram bot and the iPhone Live
@@ -142,7 +142,7 @@ Do these steps on each computer that hosts or connects.
    ```sh
    OPENBOT_AUTH_API_URL=https://api.example.com \
    OPENBOT_REMOTE_SIGNAL_URL=wss://signal.example.com/v1/signal \
-   /Applications/OpenBot.app/Contents/MacOS/OpenBot
+   /Applications/LucidBot.app/Contents/MacOS/LucidBot
    ```
 
    Linux:

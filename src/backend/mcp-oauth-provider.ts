@@ -92,7 +92,7 @@ const clientDocumentSchema = z.object({ redirect_uris: z.array(z.string()) });
 
 const MCP_CLIENT_NAME = "OpenBot";
 
-export const MCP_OAUTH_REDIRECT_PORT = 28_417;
+export const MCP_OAUTH_REDIRECT_PORT = 28_617;
 
 interface BuiltInMcpClient {
   resource: string;

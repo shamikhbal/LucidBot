@@ -97,7 +97,7 @@ async function keepsLostFiles() {
 
   await removeDatabase(path);
   await rm(serverFile);
-  assert.equal(agentFoldersWithoutData(join(`${path}-home`, "OpenBot", "Agents")), 1);
+  assert.equal(agentFoldersWithoutData(join(`${path}-home`, "LucidBot", "Agents")), 1);
   assert.deepEqual(await keptRun(path, "two"), { restored: ["openbot.db", SERVER_FILE], agentsAtStart: 1 });
   assert.equal(await readFile(serverFile, "utf8"), SERVER_TEXT);
   checks.push("Restore the database and the server file that were removed between two starts");

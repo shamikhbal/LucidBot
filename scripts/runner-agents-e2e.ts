@@ -1161,7 +1161,7 @@ async function spentOnRunner(): Promise<void> {
 async function lostLinkProbe(): Promise<void> {
   const world = await newWorld("agents-probe");
   const { link, runners, close } = await world.openHome();
-  const workspacePath = join(world.root, "home", "OpenBot", "Agents", "probe");
+  const workspacePath = join(world.root, "home", "LucidBot", "Agents", "probe");
   mkdirSync(workspacePath, { recursive: true });
   const { cli, launchProcess } = await runCauseEffect(
     runners.launch(RUNNER_ID, "codex", { id: "probe", workspacePath }),
@@ -1507,7 +1507,7 @@ async function quietCommand(): Promise<void> {
   const sessions = join(variables.CODEX_HOME, "sessions");
   mkdirSync(sessions, { recursive: true });
   const { runners, close } = await world.openHome();
-  const workspacePath = join(world.root, "home", "OpenBot", "Agents", "quiet");
+  const workspacePath = join(world.root, "home", "LucidBot", "Agents", "quiet");
   mkdirSync(workspacePath, { recursive: true });
   const { cli, launchProcess } = await runCauseEffect(
     runners.launch(RUNNER_ID, "codex", { id: "quiet", workspacePath }),
@@ -1706,7 +1706,7 @@ async function stopDuringStart(): Promise<void> {
       : Promise.resolve(),
   );
   const { runners, link, close } = await world.openHome();
-  const workspacePath = join(world.root, "home", "OpenBot", "Agents", "early");
+  const workspacePath = join(world.root, "home", "LucidBot", "Agents", "early");
   mkdirSync(workspacePath, { recursive: true });
   const { cli, launchProcess } = await runCauseEffect(
     runners.launch(RUNNER_ID, "codex", { id: "early", workspacePath }),

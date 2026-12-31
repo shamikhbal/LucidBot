@@ -479,7 +479,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
       },
     } satisfies CentralAuthState,
   ],
-  ["Mobile Connect ticket", decodeMobileConnectTicket, { qrData: "openbot://mobile-connect", expiresAt: 1 }],
+  ["Mobile Connect ticket", decodeMobileConnectTicket, { qrData: "lucidbot://mobile-connect", expiresAt: 1 }],
   [
     "connected devices",
     decodeMobileConnectedDevices,
@@ -944,7 +944,7 @@ describe("pending chat link", () => {
 
   it.each([
     ["no link", null],
-    ["a link as text", "openbot://chat/server/agent"],
+    ["a link as text", "lucidbot://chat/server/agent"],
     ["a server id with a path", { ...link, serverId: "../account" }],
     ["an agent id with a slash", { ...link, agentId: "agent/1" }],
     ["an agent id that is not text", { ...link, agentId: 42 }],
@@ -966,7 +966,7 @@ describe("pending email link", () => {
 
   it.each([
     ["no link", null],
-    ["a link as text", "openbot://email/server/mailbox?message=order-42%40acme.test"],
+    ["a link as text", "lucidbot://email/server/mailbox?message=order-42%40acme.test"],
     ["a server id with a path", { ...link, serverId: "../account" }],
     ["a mailbox id with a slash", { ...link, accountId: "mailbox/1" }],
     ["a message id without angle brackets", { ...link, messageId: "order-42@acme.test" }],

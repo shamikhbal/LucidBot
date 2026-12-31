@@ -234,7 +234,7 @@ async function maintenance() {
     const id = "bot-11111111-2222-4333-8444-555555555555";
     previous
       .prepare("INSERT INTO projection_agents VALUES (?,NULL,'model',?,0,?,1)")
-      .run(id, date, JSON.stringify({ id, workspacePath: `/test/OpenBot/Bots/${id}` }));
+      .run(id, date, JSON.stringify({ id, workspacePath: `/test/LucidBot/Bots/${id}` }));
     migrateOpenBotDatabase(previous, { throughVersion: 20 });
     previous
       .prepare(`INSERT INTO projection_mcp_servers VALUES

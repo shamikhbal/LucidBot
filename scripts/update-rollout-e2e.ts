@@ -1025,11 +1025,11 @@ async function hostedServerRolloutChecks(rootDir: string, linuxManifest: string)
     'fetch() { cat "$MANIFEST_FILE"; }',
     'download() { echo downloaded >>"$DOWNLOADS"; : >"$2"; }',
     'openssl() { if [ "$1" = base64 ]; then sed -n "s/^sha512: *//p" "$MANIFEST_FILE" | head -n 1; fi; }',
-    `unpack() { mkdir -p "$(dirname "$1")/squashfs-root/resources/hosting"; printf "[Desktop Entry]\\nX-AppImage-Version=%s\\n" "$TARGET_VERSION" >"$(dirname "$1")/squashfs-root/openbot.desktop"; for f in "\${RELEASE_FILES[@]}"; do : >"$(dirname "$1")/squashfs-root/resources/hosting/$f"; done; }`,
+    `unpack() { mkdir -p "$(dirname "$1")/squashfs-root/resources/hosting"; printf "[Desktop Entry]\\nX-AppImage-Version=%s\\n" "$TARGET_VERSION" >"$(dirname "$1")/squashfs-root/lucidbot.desktop"; for f in "\${RELEASE_FILES[@]}"; do : >"$(dirname "$1")/squashfs-root/resources/hosting/$f"; done; }`,
     "prepare_release() { :; }",
     "install_packages() { :; }",
     "install_optional_packages() { :; }",
-    'stage_release() { mkdir -p "$INSTALL/staged"; printf "[Desktop Entry]\\nX-AppImage-Version=%s\\n" "$TARGET_VERSION" >"$INSTALL/staged/openbot.desktop"; printf "%s\\n" "$TARGET_VERSION" >"$INSTALL/staged.ready"; }',
+    'stage_release() { mkdir -p "$INSTALL/staged"; printf "[Desktop Entry]\\nX-AppImage-Version=%s\\n" "$TARGET_VERSION" >"$INSTALL/staged/lucidbot.desktop"; printf "%s\\n" "$TARGET_VERSION" >"$INSTALL/staged.ready"; }',
     "sync() { :; }",
     "shift 7",
     'stage "$@"',
@@ -1049,10 +1049,10 @@ async function hostedServerRolloutChecks(rootDir: string, linuxManifest: string)
     await mkdir(join(install, "hosted"), { recursive: true });
     await mkdir(scratch, { recursive: true });
     await writeFile(join(install, "app", "openbot"), "#!/bin/sh\n", { mode: 0o755 });
-    await writeFile(join(install, "app", "openbot.desktop"), "[Desktop Entry]\nX-AppImage-Version=0.66.0\n");
+    await writeFile(join(install, "app", "lucidbot.desktop"), "[Desktop Entry]\nX-AppImage-Version=0.66.0\n");
     if (preStaged) {
       await mkdir(join(install, "staged"), { recursive: true });
-      await writeFile(join(install, "staged", "openbot.desktop"), `[Desktop Entry]\nX-AppImage-Version=${VERSION}\n`);
+      await writeFile(join(install, "staged", "lucidbot.desktop"), `[Desktop Entry]\nX-AppImage-Version=${VERSION}\n`);
       await writeFile(join(install, "staged.ready"), `${VERSION}\n`);
     }
     const idPath = join(install, "hosted", "rollout-id");
@@ -1145,9 +1145,12 @@ async function hostedServerRolloutChecks(rootDir: string, linuxManifest: string)
   await mkdir(pausedRequestRequests, { recursive: true });
   await mkdir(pausedRequestScratch, { recursive: true });
   await writeFile(join(pausedRequestInstall, "app", "openbot"), "#!/bin/sh\n", { mode: 0o755 });
-  await writeFile(join(pausedRequestInstall, "app", "openbot.desktop"), "[Desktop Entry]\nX-AppImage-Version=0.66.0\n");
   await writeFile(
-    join(pausedRequestInstall, "staged", "openbot.desktop"),
+    join(pausedRequestInstall, "app", "lucidbot.desktop"),
+    "[Desktop Entry]\nX-AppImage-Version=0.66.0\n",
+  );
+  await writeFile(
+    join(pausedRequestInstall, "staged", "lucidbot.desktop"),
     `[Desktop Entry]\nX-AppImage-Version=${VERSION}\n`,
   );
   await writeFile(join(pausedRequestInstall, "staged.ready"), `${VERSION}\n`);

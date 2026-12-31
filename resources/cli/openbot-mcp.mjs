@@ -10,10 +10,10 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 function profile() {
-  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "OpenBot");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "LucidBot");
   if (process.platform === "win32")
-    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "OpenBot");
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "OpenBot");
+    return join(process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"), "LucidBot");
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"), "LucidBot");
 }
 
 const root = process.env.OPENBOT_MCP_DIR || join(profile(), "mcp");
@@ -26,7 +26,7 @@ function grantFile(token) {
 }
 
 async function grant(clientFile, name, agentIds, budgetUsd, maxConcurrent) {
-  const port = Number(process.env.OPENBOT_MCP_PORT || 28418);
+  const port = Number(process.env.OPENBOT_MCP_PORT || 28618);
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error("Invalid port");
   for (const dir of ["clients", "grants"]) await mkdir(join(root, dir), { recursive: true, mode: 0o700 });
   try {

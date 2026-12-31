@@ -63,7 +63,7 @@ async function runScenario(name: Scenario): Promise<void> {
   const appDataFlag = (argv: readonly string[]) =>
     argv.find((arg) => arg.startsWith("--app-data-dir="))?.slice("--app-data-dir=".length);
   const geminiHome = join(homedir(), ".gemini");
-  const own = join(geminiHome, "openbot-acp");
+  const own = join(geminiHome, "lucidbot-acp");
   const fakeCli = join(homedir(), "antigravity");
   await writeFile(fakeCli, "#!/bin/sh\necho 1.5.24\n", { mode: 0o755 });
   const startArgv = async () => {
@@ -88,14 +88,14 @@ async function runScenario(name: Scenario): Promise<void> {
       log: existsSync(join(own, "log")),
       crashes: existsSync(join(own, "crashes")),
       pipe: existsSync(join(own, "conversations", "agent.pipe")),
-      staging: (await readdir(geminiHome)).filter((entry) => entry.startsWith("openbot-acp.copying")),
+      staging: (await readdir(geminiHome)).filter((entry) => entry.startsWith("lucidbot-acp.copying")),
       sharedKept: existsSync(join(shared, "antigravity-oauth-token")) && existsSync(join(shared, "log", "cli.log")),
       sandboxWritable: antigravityStatePaths(process.env).writable.includes(own),
       sandboxProtected: antigravityStatePaths(process.env).protected.includes(join(own, "settings.json")),
       tokenAfterOtherSignIn: "",
     };
-    assert.equal(result.argvFolder, "openbot-acp", "The default account starts in OpenBot's own folder.");
-    assert.equal(result.signOutFolder, "openbot-acp", "Sign-out runs in OpenBot's own folder.");
+    assert.equal(result.argvFolder, "lucidbot-acp", "The default account starts in OpenBot's own folder.");
+    assert.equal(result.signOutFolder, "lucidbot-acp", "Sign-out runs in OpenBot's own folder.");
     assert.equal(result.token, TOKEN, "The Gemini sign-in is copied.");
     assert.ok(result.settings && result.authState, "The sign-in method is copied.");
     assert.ok(result.database && result.wal && result.brain, "The saved Gemini sessions are copied.");
@@ -129,7 +129,7 @@ async function runScenario(name: Scenario): Promise<void> {
       tokenAfterOtherSignIn: readFileSync(join(own, "antigravity-oauth-token"), "utf8"),
       log: existsSync(join(own, "log")),
     };
-    assert.equal(result.argvFolder, "openbot-acp", "A linked shared folder is copied.");
+    assert.equal(result.argvFolder, "lucidbot-acp", "A linked shared folder is copied.");
     assert.ok(!result.ownIsLink, "OpenBot's own folder is a folder, not a link to the shared one.");
     assert.equal(result.tokenAfterOtherSignIn, TOKEN, "A later sign-in in the linked folder does not reach OpenBot.");
     assert.ok(!result.log, "Logs of a linked folder are not copied.");
@@ -139,10 +139,10 @@ async function runScenario(name: Scenario): Promise<void> {
 
   if (name === "abandoned") {
     await sharedFolder(geminiHome);
-    const reusedPid = `openbot-acp.copying-${process.ppid}-1700000000000-1700000000000`;
+    const reusedPid = `lucidbot-acp.copying-${process.ppid}-1700000000000-1700000000000`;
     for (const partial of [
-      "openbot-acp.copying-999999999",
-      "openbot-acp.copying-999999998-1700000000000-1700000000000",
+      "lucidbot-acp.copying-999999999",
+      "lucidbot-acp.copying-999999998-1700000000000-1700000000000",
       reusedPid,
     ])
       await mkdir(join(geminiHome, partial, "conversations"), { recursive: true });
@@ -150,11 +150,11 @@ async function runScenario(name: Scenario): Promise<void> {
     const result = {
       argvFolder,
       token: readFileSync(join(own, "antigravity-oauth-token"), "utf8"),
-      leftovers: (await readdir(geminiHome)).filter((entry) => entry.startsWith("openbot-acp.copying")),
+      leftovers: (await readdir(geminiHome)).filter((entry) => entry.startsWith("lucidbot-acp.copying")),
     };
     assert.equal(
       result.argvFolder,
-      "openbot-acp",
+      "lucidbot-acp",
       "A copy that a stopped process left does not block the copy, also when a new process has its PID.",
     );
     assert.equal(result.token, TOKEN, "The Gemini sign-in is copied after an abandoned copy.");
@@ -166,9 +166,9 @@ async function runScenario(name: Scenario): Promise<void> {
   if (name === "slow") {
     const shared = await sharedFolder(geminiHome, SLOW_SESSIONS);
     const firstRunFolder = folderOfRun(SLOW_RUN);
-    const [staging, ...otherCopies] = (await readdir(geminiHome)).filter((entry) => entry.startsWith("openbot-acp"));
+    const [staging, ...otherCopies] = (await readdir(geminiHome)).filter((entry) => entry.startsWith("lucidbot-acp"));
     assert.ok(staging, "The slow copy stays for the next start.");
-    assert.ok(staging.startsWith("openbot-acp.copying-"), "The slow run does not switch to a partial folder.");
+    assert.ok(staging.startsWith("lucidbot-acp.copying-"), "The slow run does not switch to a partial folder.");
     const staged = join(geminiHome, staging);
     const stagedSessions = await readdir(join(staged, "conversations"));
     const keptFile = statSync(join(staged, "conversations", "old-0.db"));
@@ -200,13 +200,13 @@ async function runScenario(name: Scenario): Promise<void> {
       removedSession: existsSync(join(own, "conversations", "old-2.db")),
       sessions: (await readdir(join(own, "conversations"))).length,
       copiedOnce: isSameFile(statSync(join(own, "conversations", "old-0.db")), keptFile),
-      leftovers: (await readdir(geminiHome)).filter((entry) => entry.startsWith("openbot-acp.copying")),
+      leftovers: (await readdir(geminiHome)).filter((entry) => entry.startsWith("lucidbot-acp.copying")),
     };
     assert.equal(result.firstRunFolder, "antigravity-acp", "A slow copy does not hold the start.");
     assert.deepEqual(result.otherCopies, [], "The slow run makes one partial copy and does not switch later.");
     assert.ok(result.stagedSessions >= SLOW_SESSIONS, "The copy continues after the start stops its wait.");
     assert.ok(!result.stagedSignIn, "The copy that waits for the next start has no sign-in.");
-    assert.equal(result.argvFolder, "openbot-acp", "The next start finishes the copy.");
+    assert.equal(result.argvFolder, "lucidbot-acp", "The next start finishes the copy.");
     assert.equal(result.token, OTHER_TOKEN, "The next start copies the current sign-in.");
     assert.equal(result.changedSession, "session 1 changed", "The next start copies a changed session again.");
     assert.equal(result.sameSizeSession, "rewrite 3", "A session of the same size with a new time is copied again.");
@@ -229,7 +229,7 @@ async function runScenario(name: Scenario): Promise<void> {
     const shared = await sharedFolder(geminiHome, SLOW_SESSIONS);
     const overtakenRunFolder = folderOfRun(OVERTAKEN_RUN);
     await rm(own, { recursive: true, force: true });
-    const otherCopy = join(geminiHome, `openbot-acp.copying-${process.ppid}-${Date.now()}-1700000000000`);
+    const otherCopy = join(geminiHome, `lucidbot-acp.copying-${process.ppid}-${Date.now()}-1700000000000`);
     await mkdir(otherCopy);
     const sharedRunFolder = folderOfRun(SLOW_RUN);
     const argvFolder = appDataFlag(await startArgv());
@@ -243,7 +243,7 @@ async function runScenario(name: Scenario): Promise<void> {
     };
     assert.equal(
       result.overtakenRunFolder,
-      "openbot-acp",
+      "lucidbot-acp",
       "A run whose wait ends uses OpenBot's folder when another process already made it.",
     );
     assert.equal(
@@ -258,7 +258,7 @@ async function runScenario(name: Scenario): Promise<void> {
 
   if (name === "fresh") {
     const result = { argvFolder: appDataFlag(await startArgv()), own: existsSync(own) };
-    assert.equal(result.argvFolder, "openbot-acp", "A new install starts in OpenBot's own folder.");
+    assert.equal(result.argvFolder, "lucidbot-acp", "A new install starts in OpenBot's own folder.");
     assert.ok(result.own, "A new install makes OpenBot's own folder.");
     await saveResult(name, result);
     return;
@@ -270,7 +270,7 @@ async function runScenario(name: Scenario): Promise<void> {
     const env = { ...process.env, GEMINI_HOME: accountHome };
     const result = {
       argvFolder: appDataFlag(signInArgv(env)),
-      own: existsSync(join(accountHome, "openbot-acp")),
+      own: existsSync(join(accountHome, "lucidbot-acp")),
       defaultOwn: existsSync(own),
       sandboxShared: antigravityStatePaths(env).writable.includes(join(accountHome, "antigravity-acp")),
     };
@@ -289,7 +289,7 @@ async function runScenario(name: Scenario): Promise<void> {
     argvFolder: appDataFlag(await startArgv()),
     own: existsSync(own),
     partialSignIns: (await readdir(geminiHome, { recursive: true })).filter(
-      (entry) => entry.startsWith("openbot-acp") && entry.includes("oauth-token"),
+      (entry) => entry.startsWith("lucidbot-acp") && entry.includes("oauth-token"),
     ),
     sharedKept: readFileSync(join(shared, "antigravity-oauth-token"), "utf8") === TOKEN,
     sandboxAfterOtherCopy: "",
@@ -297,7 +297,7 @@ async function runScenario(name: Scenario): Promise<void> {
   await mkdir(own, { recursive: true });
   result.sandboxAfterOtherCopy = antigravityStatePaths(process.env).writable.includes(shared)
     ? "antigravity-acp"
-    : "openbot-acp";
+    : "lucidbot-acp";
   assert.equal(result.argvFolder, "antigravity-acp", "A failed copy keeps the shared folder.");
   assert.ok(!result.own, "A failed copy does not become OpenBot's folder.");
   assert.deepEqual(result.partialSignIns, [], "A failed copy leaves no sign-in behind.");
@@ -314,7 +314,7 @@ async function runSlowCopy(): Promise<void> {
   assert.ok(homedir().startsWith(tmpdir()), "The slow run never touches the real home folder.");
   const { antigravityAppDataName, prepareOwnAntigravityAppData } = await import("../src/backend/antigravity-app-data");
   const start = Effect.runPromise(prepareOwnAntigravityAppData(process.env, 1));
-  if (process.argv.includes(OVERTAKEN_RUN)) mkdirSync(join(homedir(), ".gemini", "openbot-acp"));
+  if (process.argv.includes(OVERTAKEN_RUN)) mkdirSync(join(homedir(), ".gemini", "lucidbot-acp"));
   await start;
   process.stdout.write(`folder=${antigravityAppDataName(process.env)}\n`);
 }

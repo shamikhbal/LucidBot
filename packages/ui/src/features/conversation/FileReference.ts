@@ -32,7 +32,7 @@ const UNQUOTED_PATH_PATTERNS = [
   new RegExp(`~[/\\\\][^${PATH_CHARACTER_EXCLUSIONS}]+`, "gu"),
   new RegExp(`[A-Za-z]:[/\\\\][^${PATH_CHARACTER_EXCLUSIONS}]+`, "gu"),
   new RegExp(`[/\\\\][^${PATH_CHARACTER_EXCLUSIONS}]+`, "gu"),
-  /(?:^|[\s"'`([{])((?:OpenBot[/\\])?Shared[/\\][^\s"'`<>()[\]]+)/gu,
+  /(?:^|[\s"'`([{])((?:LucidBot[/\\])?Shared[/\\][^\s"'`<>()[\]]+)/gu,
 ];
 const QUOTED_PATH_PATTERN = /(["'`])([^"'`\r\n]+)\1/gu;
 const FILENAME_CHARACTER_PATTERN = /[\p{L}\p{N}_.-]/u;
@@ -40,7 +40,7 @@ const FILE_NAME_END_PATTERN =
   /(?:\.(?=[\p{N}_-]{0,19}\p{L})[\p{L}\p{N}_-]{1,20}(?::\d+){0,2}|(?:^|[/\\])(?:Dockerfile|Makefile|LICENSE|README))$/u;
 const ABBREVIATION_END_PATTERN = /(?:^|[\s(])\p{L}\.\p{L}$/u;
 const NEXT_REFERENCE_PATTERN =
-  /^[([]*(?:[/\\~]|[A-Za-z]:[/\\]|[A-Za-z][A-Za-z\d+.-]*:\/\/|(?:OpenBot[/\\])?Shared[/\\])|\]\(/u;
+  /^[([]*(?:[/\\~]|[A-Za-z]:[/\\]|[A-Za-z][A-Za-z\d+.-]*:\/\/|(?:LucidBot[/\\])?Shared[/\\])|\]\(/u;
 const CITATION_PATTERN = /\[\d+\]/u;
 const MENTION_PATTERN = /^[([]*@\p{L}/u;
 const SENTENCE_BREAK_PATTERN = /[.,;:!?]$/u;
@@ -139,12 +139,12 @@ function isSharedFilePath(value: string): boolean {
   const normalized = value.replaceAll("\\", "/");
   const segments = normalized.split("/").filter(Boolean);
   if (segments[0] === "Shared" && segments.length > 1) return true;
-  return segments.some((segment, index) => segment === "OpenBot" && segments[index + 1] === "Shared");
+  return segments.some((segment, index) => segment === "LucidBot" && segments[index + 1] === "Shared");
 }
 
 function sharedPathCandidates(body: string, attachments: readonly AttachmentSummary[]): SharedPathCandidate[] {
   if (!body.includes("Shared")) return [];
-  if (!body.includes("Shared/") && !body.includes("Shared\\") && !body.includes("OpenBot")) return [];
+  if (!body.includes("Shared/") && !body.includes("Shared\\") && !body.includes("LucidBot")) return [];
   const ranges: SharedPathCandidate[] = [];
   const seen = new Set<string>();
   const add = (start: number, rawValue: string, quoted: boolean) => {

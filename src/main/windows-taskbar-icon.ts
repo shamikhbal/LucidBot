@@ -90,9 +90,9 @@ function isInFolder(path: string | undefined, folder: string): boolean {
   );
 }
 
-function isOpenBotShortcutName(name: string): boolean {
+function isLucidBotShortcutName(name: string): boolean {
   const lowerName = name.toLowerCase();
-  return lowerName.endsWith(".lnk") && lowerName.includes("openbot");
+  return lowerName.endsWith(".lnk") && lowerName.includes("lucidbot");
 }
 
 function shortcutFolders(options: WindowsTaskbarIconOptions): string[] {
@@ -111,7 +111,7 @@ const updateShortcutsIn = Effect.fn("WindowsTaskbarIcon.updateShortcutsIn")(func
 ) {
   const names = yield* taskbarIconIO(() => readdir(folder)).pipe(Effect.catch(() => Effect.succeed<string[]>([])));
   let failed = false;
-  for (const name of names.filter(isOpenBotShortcutName)) {
+  for (const name of names.filter(isLucidBotShortcutName)) {
     const path = join(folder, name);
     const details = yield* taskbarIconSync(() => shell.readShortcutLink(path)).pipe(
       Effect.catch(() => Effect.succeed(null)),
@@ -174,7 +174,7 @@ export function setWindowTaskbarIdentity(window: BrowserWindow, identity: Window
       appIconPath: identity.iconPath,
       appIconIndex: 0,
       relaunchCommand: `"${identity.executablePath}"`,
-      relaunchDisplayName: "OpenBot",
+      relaunchDisplayName: "LucidBot",
     });
     window.setAppDetails({ appId: identity.appId });
   } catch (error) {

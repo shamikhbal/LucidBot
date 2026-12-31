@@ -538,7 +538,7 @@ function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
   return {
     name: folder.split("/").at(-1) ?? folder,
     path: folder,
-    root: "/Users/demo/OpenBot/Agents/research",
+    root: "/Users/demo/LucidBot/Agents/research",
     parentPath: folder === "." ? null : folder.split("/").slice(0, -1).join("/") || ".",
     entries: [
       { name: "sources", path: child("sources"), kind: "directory", size: 0, modifiedAt },
@@ -600,7 +600,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     {
       id: "48210:1",
       pid: 48210,
-      command: "node /mock/OpenBot/Agents/research/site/node_modules/.bin/vite --port 5173",
+      command: "node /mock/LucidBot/Agents/research/site/node_modules/.bin/vite --port 5173",
       startedAt: Date.now() - 2 * 60 * 60_000,
       ports: [5173],
       agentId: "research",
@@ -1020,7 +1020,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       }));
   let mcpSignInApps: Record<string, McpSignInApp> = {};
   const mcpSignInAppState = (mcpServerId: string): McpSignInAppState => ({
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     app: mcpSignInApps[mcpServerId] ?? null,
   });
   let sidebarPins: SidebarPinsSnapshot = { items: [], folderItems: [], updatedAt: null };
@@ -1215,7 +1215,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     const agent = requireMockAgent(agentId);
     return {
       workspace: agent.workspacePath,
-      shared: "/mock/OpenBot/Shared",
+      shared: "/mock/LucidBot/Shared",
       folders: (agent.additionalFolders ?? []).map((path) => ({ path, found: !path.endsWith("(missing)") })),
       excluded: agent.excludedFolders ?? [],
     };
@@ -1656,7 +1656,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
       computerUse: input.computerUse ?? true,
       ...(input.allowAutomation ? { allowAutomation: true } : {}),
       threadId: input.threadId ?? `thread-${id}`,
-      workspacePath: input.workspacePath ?? `/mock/OpenBot/Agents/${id}`,
+      workspacePath: input.workspacePath ?? `/mock/LucidBot/Agents/${id}`,
       preview: input.preview ?? "No messages yet",
       updatedAt: input.updatedAt ?? null,
       avatarSeed: input.avatarSeed ?? id,
@@ -2144,7 +2144,7 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     terminal: {
       open: async ({ agentId }) => ({
         agentId,
-        cwd: "~/OpenBot/Agents/preview",
+        cwd: "~/LucidBot/Agents/preview",
         data: "$ ",
         seq: terminalSeq,
         running: true,

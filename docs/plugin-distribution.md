@@ -245,7 +245,7 @@ The page has one main button, `Open in OpenBot`, and a second button, `Download 
 
 ```
 https://openbot.run/plugins/<slug>    the link a person shares and the app copies
-openbot://plugins/<slug>              the link the page button opens
+lucidbot://plugins/<slug>              the link the page button opens
 ```
 
 A new `packages/contracts/src/plugin-links.ts` holds these. `packages/contracts/src/invite-links.ts`
@@ -275,10 +275,10 @@ export type DeepLink = { kind: "invite"; url: string } | { kind: "plugin"; slug:
 
 | Kind | Custom scheme | Effect |
 | --- | --- | --- |
-| `invite` | `openbot://join?…` | Opens the join dialog, as today. |
-| `plugin` | `openbot://plugins/<slug>` | Opens the marketplace listing. |
-| `agent-template` | `openbot://agents/<id>` | Opens the agent template preview. See [architecture/agents.md](architecture/agents.md#agent-templates). |
-| `mcp-auth`, `slack-workspace`, `discord-guild` | `openbot://mcp-auth?…`, `openbot://slack-workspace?…`, `openbot://discord-guild?…` | Returns an MCP sign-in or a Slack or Discord grant to the app. |
+| `invite` | `lucidbot://join?…` | Opens the join dialog, as today. |
+| `plugin` | `lucidbot://plugins/<slug>` | Opens the marketplace listing. |
+| `agent-template` | `lucidbot://agents/<id>` | Opens the agent template preview. See [architecture/agents.md](architecture/agents.md#agent-templates). |
+| `mcp-auth`, `slack-workspace`, `discord-guild` | `lucidbot://mcp-auth?…`, `lucidbot://slack-workspace?…`, `lucidbot://discord-guild?…` | Returns an MCP sign-in or a Slack or Discord grant to the app. |
 | other | — | The URL is dropped without a message, as today. |
 
 The invite parser runs first, so an invite URL never reaches the plugin parser. `src/main/index.ts`
@@ -326,7 +326,7 @@ never opens a window. This design adds nothing to the navigation policy.
 | Attack | Control |
 | --- | --- |
 | A link installs a plugin without agreement | The link opens the listing only. The install is a separate press with an agent choice. A test enforces this. |
-| A path attack, such as `openbot://plugins/../join?…` | One path segment, and the slug pattern. The invite parser owns `join`. |
+| A path attack, such as `lucidbot://plugins/../join?…` | One path segment, and the slug pattern. The invite parser owns `join`. |
 | Extra fields in the link, such as `?install=1` | The search and the hash must be empty. |
 | A similar host, such as `openbot.app` or `openbot.run.example.com` | The origin is compared as a whole string. No `endsWith` and no expression on the host name. |
 | A `javascript:` or `file:` URL in catalog data | `safeBrowserUrl` accepts `http:` and `https:` only, and the share URL is built and not read. |
@@ -360,5 +360,5 @@ Ordered by cost.
    order, or keep the numbers by hand and say so.
 6. One index file is sufficient for now. A larger catalog needs a split by category, which the
    `schemaVersion` permits.
-7. A version in the deep link (`openbot://plugins/<slug>@1.2.0`) is deferred. It needs an answer for
+7. A version in the deep link (`lucidbot://plugins/<slug>@1.2.0`) is deferred. It needs an answer for
    a version that is no longer published.

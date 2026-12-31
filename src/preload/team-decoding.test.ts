@@ -101,7 +101,7 @@ const teamInvite = {
   useCount: 0,
 } satisfies TeamInviteSummary;
 
-const invite = { ...teamInvite, inviteUrl: "openbot://join/invite-1" } satisfies InviteSummary;
+const invite = { ...teamInvite, inviteUrl: "lucidbot://join/invite-1" } satisfies InviteSummary;
 
 const session = {
   id: "session-1",
@@ -305,8 +305,8 @@ describe("team decoders", () => {
     ["custom server that waits for payment", decodeServer, { ...remoteServer, paymentRequired: true }],
     ["custom server with its plan", decodeServer, { ...remoteServer, paymentRequired: true, customPlan }],
     ["invite preview", decodeInvitePreview, invitePreview],
-    ["invite link", decodeInviteUrl, "openbot://join/invite-1"],
-    ["pending invite", decodePendingInvite, "openbot://join/invite-1"],
+    ["invite link", decodeInviteUrl, "lucidbot://join/invite-1"],
+    ["pending invite", decodePendingInvite, "lucidbot://join/invite-1"],
     ["missing pending invite", decodePendingInvite, null],
     [
       "server presence",

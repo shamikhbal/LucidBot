@@ -3362,7 +3362,7 @@ try {
     clientId: GOOGLE_CLIENT_ID,
     code: GOOGLE_CODE,
     codeVerifier: GOOGLE_VERIFIER,
-    redirectUri: "http://127.0.0.1:28417/mcp-auth",
+    redirectUri: "http://127.0.0.1:28617/mcp-auth",
   };
   await check("A Google token request without a ticket is refused", async () => {
     const calls = googleCalls.length;

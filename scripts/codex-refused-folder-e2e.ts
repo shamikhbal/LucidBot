@@ -230,8 +230,8 @@ const cases: FolderCase[] = [
   },
 ];
 
-const WORKSPACE = "C:\\Users\\user\\OpenBot\\Agents\\Ada";
-const SHARED = "C:\\Users\\user\\OpenBot\\Shared";
+const WORKSPACE = "C:\\Users\\user\\LucidBot\\Agents\\Ada";
+const SHARED = "C:\\Users\\user\\LucidBot\\Shared";
 const windowsPaths = [
   {
     name: "Letter case and a long path prefix",

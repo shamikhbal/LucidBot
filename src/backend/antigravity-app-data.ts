@@ -10,9 +10,9 @@ const logger = createOpenBotLogger("antigravity-app-data");
 
 const SHARED_APP_DATA = "antigravity-acp";
 
-const OWN_APP_DATA = "openbot-acp";
+const OWN_APP_DATA = "lucidbot-acp";
 
-const STAGING_NAME = /^openbot-acp\.copying-(\d+)(?:-(\d+)-(\d+))?$/;
+const STAGING_NAME = /^lucidbot-acp\.copying-(\d+)(?:-(\d+)-(\d+))?$/;
 
 const COPY_WAIT_MS = 8_000;
 

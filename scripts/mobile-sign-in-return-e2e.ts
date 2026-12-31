@@ -130,7 +130,7 @@ async function drive(name: string, command: string[]) {
   const port = await freePort();
   const start = () => tell("start", port, PATH, STATE);
   const notFound = { status: 404, location: null };
-  const taken = { status: 303, location: `openbot://mcp-sign-in?${QUERY}` };
+  const taken = { status: 303, location: `lucidbot://mcp-sign-in?${QUERY}` };
   try {
     check("listens on the port of the page", await start(), "listening");
     check("refuses another path", await send(port, request(`/other?${QUERY}`)), notFound);
@@ -150,7 +150,7 @@ async function drive(name: string, command: string[]) {
     const denied = `error=access_denied&state=${encodeURIComponent(STATE).replaceAll("%20", "+")}`;
     check("takes a denied sign-in", await send(port, request(`${PATH}?${denied}`)), {
       status: 303,
-      location: `openbot://mcp-sign-in?${denied}`,
+      location: `lucidbot://mcp-sign-in?${denied}`,
     });
     check("listens before a stop", await start(), "listening");
     const outside = Object.values(networkInterfaces())

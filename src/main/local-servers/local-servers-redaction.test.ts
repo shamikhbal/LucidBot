@@ -97,7 +97,7 @@ function servers(
   const options: LocalServersOptions = {
     registryPath: join(root, LOCAL_SERVERS_FILE),
     userDataRoot: join(root, "local-servers"),
-    agentRoot: join(root, "OpenBot", "Servers"),
+    agentRoot: join(root, "LucidBot", "Servers"),
     runtimeRoot: join(root, "provider-runtimes"),
     cipher: {
       encrypt: (value) => Buffer.from(`sealed:${value}`).reverse(),
@@ -122,7 +122,7 @@ function servers(
       downloadAuthorized: () => Effect.succeed(new Uint8Array()),
       createServerClaim,
     },
-    command: { executable: "/Applications/OpenBot.app/Contents/MacOS/OpenBot", args: [] },
+    command: { executable: "/Applications/LucidBot.app/Contents/MacOS/LucidBot", args: [] },
     trash: () => Promise.resolve(),
     log: {
       info: (message) => logger.info(message),

@@ -129,7 +129,7 @@ function customWidgetLayout(
       detail ? line(detail, "footnote", secondary, { lines: small ? 3 : 2, key: "detail" }) : null,
     ]);
 
-  if (!props?.kind) return root("openbot://widget", neutral, []);
+  if (!props?.kind) return root("lucidbot://widget", neutral, []);
   if (props.notice)
     return notice(
       props.homeUrl,
@@ -730,8 +730,8 @@ const PREVIEW_PROPS: CustomWidgetProps = {
   status: "ready",
   preview: true,
   dir: "",
-  homeUrl: "openbot://widget",
-  settingsUrl: "openbot://widget/custom-widgets",
+  homeUrl: "lucidbot://widget",
+  settingsUrl: "lucidbot://widget/custom-widgets",
   updatedLabel: "",
   empty: { title: "", detail: "" },
   gone: { title: "", detail: "" },
@@ -758,7 +758,7 @@ const PREVIEW_PROPS: CustomWidgetProps = {
       fillDark: "#3C364E",
       at: 0,
       updated: "",
-      url: "openbot://widget",
+      url: "lucidbot://widget",
       refreshUrl: "",
       design: null,
     },

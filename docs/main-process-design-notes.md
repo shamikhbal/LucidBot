@@ -63,11 +63,11 @@ An MCP server that asks its users to sign in sends the grant back to a redirect 
 registers that address with the authorization server (RFC 7591) and sends it again at `/authorize`
 and at `/token`. The three must agree, or the authorization server stops the sign-in on its own
 page, where OpenBot can see nothing and can explain nothing. Canva does this: it accepts
-`openbot://mcp-auth` at registration and then answers `Invalid redirect URI.` at `/authorize`.
+`lucidbot://mcp-auth` at registration and then answers `Invalid redirect URI.` at `/authorize`.
 
 So `src/main/mcp-oauth-redirect-server.ts` listens on `127.0.0.1` and the address it listens on is
 the redirect address. This is the loopback redirect of RFC 8252, and it is the form every signed-in
-listing in the catalog accepts. `openbot://mcp-auth` stays as the fallback for a machine where no
+listing in the catalog accepts. `lucidbot://mcp-auth` stays as the fallback for a machine where no
 port can be bound, and `src/main/deep-link-router.ts` keeps that kind of link.
 
 There is no configuration for a developer or for a packaged build:
@@ -129,26 +129,26 @@ There is no configuration for a developer or for a packaged build:
   callback and a pasted address still reach the host. Runs that return to the same port share one
   listener, which closes when the last of them ends.
 - Some firewalls block both loopback names (#7230). After `localhost` gets no grant
-  back, a sign-in in this computer's browser registers `openbot://mcp-auth`, and the next one after
+  back, a sign-in in this computer's browser registers `lucidbot://mcp-auth`, and the next one after
   that starts again at `127.0.0.1`. A refusal of the deep link at registration gets `127.0.0.1`,
   and then `localhost`.
   A sign-in that an in-app tab shows keeps the two loopback names: the deep link opens only in a
-  browser of a computer that runs OpenBot, and only while the operating system opens `openbot://`
+  browser of a computer that runs OpenBot, and only while the operating system opens `lucidbot://`
   in that app (`app.isDefaultProtocolClient`). A relayed sign-in does the same, except when the
   client starts it with `sign-in-relay-deep-link-v1`: its computer opens the link, and passes the
   callback to the relay by `state` (#9209). The web client and the phone do not. The deep link is sent only in the
   attempt that registered it, because builds before the loopback listener registered it too and
   Canva refuses it at `/authorize`.
 - TradingView's firewall answers 403 to a sign-in page that names `127.0.0.1` or `localhost`, and its
-  registration refuses `openbot://` ("entries must use https, an RFC 8252 loopback http URI, or an
+  registration refuses `lucidbot://` ("entries must use https, an RFC 8252 loopback http URI, or an
   allowed private-use scheme"), so no address of the list above worked (#16846). The servers in
   `RELAY_RETURN_MCP_SERVERS`, matched by resource and issuer, return through
   `https://openbot.run/oauth/mcp-callback` on each attempt, as Meta Ads does. The web client and the
-  phone keep their own hosted return address. That site always names port 28417. When the MCP
+  phone keep their own hosted return address. That site always names port 28617. When the MCP
   listener of this computer has another port, a sign-in in its own browser opens no page and says
   what to do. NoCFO (#44566) is in the same list: its firewall answers 403 to a registration, a
   sign-in page and a token request that name a loopback address, and its registration refuses
-  `openbot://`. A saved sign-in app cannot use a loopback address there either. Found (#44959) is in
+  `lucidbot://`. A saved sign-in app cannot use a loopback address there either. Found (#44959) is in
   the list because its registration answers 400 `invalid_client_metadata` to each return address that
   is not `https`. The client document does not replace that answer, because OpenBot sends it only
   after a 401 or a 403.

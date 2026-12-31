@@ -3,14 +3,14 @@ import { whenUnlocked } from "@/features/app-lock/model/app-lock";
 import { useDictation } from "./dictation";
 import { useVoiceCall, type VoiceCallTarget } from "./voice-call";
 
-export const VOICE_CALL_LINK = "openbot://voice-call";
+export const VOICE_CALL_LINK = "lucidbot://voice-call";
 
-export const DICTATION_LINK = "openbot://dictation";
+export const DICTATION_LINK = "lucidbot://dictation";
 
 function isLinkTo(path: string, host: string): boolean {
   try {
     const url = new URL(path);
-    return url.protocol === "openbot:" && url.host === host;
+    return url.protocol === "lucidbot:" && url.host === host;
   } catch {
     return false;
   }

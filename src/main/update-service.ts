@@ -109,7 +109,7 @@ const PRESERVED_APPIMAGE_BOOLEAN_FLAGS = new Set([
   "--force-renderer-accessibility",
 ]);
 
-const DEEP_LINK_SCHEME = /^openbot:/iu;
+const DEEP_LINK_SCHEME = /^lucidbot:/iu;
 
 export function preservedAppImageLaunchArgs(argv: readonly string[]): string[] {
   const preserved: string[] = [];
@@ -233,7 +233,7 @@ export function electronUpdaterCacheDirectory(): string {
       : process.platform === "darwin"
         ? join(homedir(), "Library", "Caches")
         : process.env.XDG_CACHE_HOME || join(homedir(), ".cache");
-  return join(root, "openbot-updater");
+  return join(root, "lucidbot-updater");
 }
 
 type UpdateOperation = "check" | "download" | "install";

@@ -1931,7 +1931,7 @@ async function run() {
       const beforeStep = stalledPosts();
       await failNewTurn(
         "turn-step-stalled",
-        sourceText("error.agent.stepStalled", { detail: "Read /Users/ana/OpenBot/Agents/agent-1/AGENTS.md" }),
+        sourceText("error.agent.stepStalled", { detail: "Read /Users/ana/LucidBot/Agents/agent-1/AGENTS.md" }),
       );
       await until(() => stalledPosts() > beforeStep, "the stall text without the step detail");
       assert.ok(

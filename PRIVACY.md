@@ -924,7 +924,7 @@ servers for each account on this computer.
 On Linux, that protection is the system keyring (Secret Service or KWallet). When the keyring has no
 key, or gives a key that does not open a saved secret (for example a locked keyring, or one that
 keeps its items only in memory), OpenBot makes its own random key in
-`~/.config/OpenBot/secret-storage.key`, which only your user can read (mode `0600`). From then on,
+`~/.config/LucidBot/secret-storage.key`, which only your user can read (mode `0600`). From then on,
 OpenBot encrypts new secrets on this computer with that key (AES-256-GCM), as on a self-hosted
 server. The key never leaves this computer. Anyone who can read your files can read the key, so
 protect this computer as you protect your home folder. Delete the file to go back to the keyring;
@@ -932,14 +932,14 @@ then sign in again and save the secrets again.
 
 On macOS, that protection is the Keychain. When the Keychain refuses OpenBot (for example after
 "Deny" at its prompt, or with no usable login keychain), OpenBot makes the same random key in
-`~/Library/Application Support/OpenBot/secret-storage.key` (mode `0600`) and encrypts new secrets
+`~/Library/Application Support/LucidBot/secret-storage.key` (mode `0600`) and encrypts new secrets
 with it while the Keychain cannot encrypt. Secrets that the Keychain keeps stay there, and when the
 Keychain works again, it keeps the new secrets. Delete the file only when no secret uses it; a
 secret that it encrypted then cannot be read, and you must sign in again or save it again.
 
 On Windows, that protection is the Windows data protection of your user account (DPAPI). When it is
 not available when OpenBot starts, OpenBot makes the same random key in
-`%APPDATA%\OpenBot\secret-storage.key` and encrypts new secrets with it while the Windows protection
+`%APPDATA%\LucidBot\secret-storage.key` and encrypts new secrets with it while the Windows protection
 is not available. Only the access rights of your user folder protect that file. The same rules as on
 macOS apply when the Windows protection works again and when you delete the file.
 
@@ -1763,8 +1763,8 @@ fields, secret tabs, or private sign-ins. The steps stay on this computer in
 redacted, to the agent's own provider, as part of the review above, and then deletes them. Steps that
 no review reads are deleted after 30 days. Turning the setting off deletes all recorded steps.
 
-- `~/OpenBot/Agents` contains one workspace per agent. A profile written by a release before the
-  bot-to-agent rename holds them under `~/OpenBot/Bots`; the application moves them on first launch.
+- `~/LucidBot/Agents` contains one workspace per agent. A profile written by a release before the
+  bot-to-agent rename holds them under `~/LucidBot/Bots`; the application moves them on first launch.
 - App Studio keeps earlier versions of app files in `app-studio-history` in the OpenBot
   data folder on the computer that hosts the project. This can include code, app settings,
   images, sounds and files that you later remove from the app. Saving a version does not
@@ -1786,12 +1786,12 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   hash of the app files, and the choice to let friends copy the app. For an app with live data it
   also has the keys that read and delete that data. It also has the IDs of the projects that are a
   copy of another person's app.
-- `~/OpenBot/Shared` contains managed transfers shared between agents, and
-  `~/OpenBot/Shared/Data/agent-data.db` holds the records the agents keep for themselves between tasks.
+- `~/LucidBot/Shared` contains managed transfers shared between agents, and
+  `~/LucidBot/Shared/Data/agent-data.db` holds the records the agents keep for themselves between tasks.
   Every agent on this computer can read and write every table in that file, and the user can delete any
   table in agent settings.
-- `~/OpenBot/Downloads` contains files downloaded by the embedded browser.
-- `~/Library/Application Support/OpenBot` contains the OpenBot SQLite database, agent metadata,
+- `~/LucidBot/Downloads` contains files downloaded by the embedded browser.
+- `~/Library/Application Support/LucidBot` contains the OpenBot SQLite database, agent metadata,
   conversations, message queues, direct messages, reactions, read state, attachment drafts and
   indexes, team configuration, local team members and sessions, the browser profiles and their
   cookies, application preferences, and the provider CLIs OpenBot downloads. The downloaded CLIs are kept in
@@ -1817,14 +1817,14 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
 - When you delete a side thread, OpenBot also deletes the same provider history of that thread, with the
   same limits. Automatic cleanup of old side threads keeps the provider history, and so did the delete of
   a side thread in earlier versions. OpenBot cannot delete those copies later.
-- The MCP sign-ins are kept in `~/Library/Application Support/OpenBot`, encrypted by the operating
+- The MCP sign-ins are kept in `~/Library/Application Support/LucidBot`, encrypted by the operating
   system's secret storage in the same way as provider API keys. One record per server address holds
   the client registration and the access and refresh tokens. Removing the server in settings, or
   choosing Sign out on it, deletes its record. These values are redacted from logs, exports and diagnostics.
   The port and secret of the local MCP sign-in server are kept in
-  `~/Library/Application Support/OpenBot/openbot-mcp-oauth-proxy-v1.json`, encrypted in the same way.
+  `~/Library/Application Support/LucidBot/openbot-mcp-oauth-proxy-v1.json`, encrypted in the same way.
 - The GitHub connection (Marketplace › Apps › GitHub) is kept in
-  `~/Library/Application Support/OpenBot/openbot-github-connector-v1.json`, encrypted by the operating
+  `~/Library/Application Support/LucidBot/openbot-github-connector-v1.json`, encrypted by the operating
   system's secret storage. It holds the GitHub access and refresh tokens, the account name, ID and
   avatar address of each connected account (up to 10), and the port and secret of the local GitHub
   MCP server.
@@ -1840,34 +1840,34 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   Removing one account deletes its tokens from that folder. OpenBot deletes that folder when you disconnect and when the app closes; after a crash
   it stays until the next start. The tokens are redacted from logs, exports and diagnostics.
 - The Link payment account (Server settings › Vault › Cards) is kept in
-  `~/Library/Application Support/OpenBot/openbot-link-account-v1.json`, encrypted by the operating
+  `~/Library/Application Support/LucidBot/openbot-link-account-v1.json`, encrypted by the operating
   system's secret storage. It holds the Link access and refresh tokens and the account email.
   Disconnect deletes the file and asks Link to revoke the sign-in. A one-time Link card is not
   stored: OpenBot reads it from Link for each fill and types it into the page. The tokens and the
   card number are redacted from logs, exports and diagnostics.
 - The NEAR Intents wallet (Server settings › Vault › Crypto) is kept in
-  `~/Library/Application Support/OpenBot/openbot-near-wallet-v1.json`, encrypted by the operating
+  `~/Library/Application Support/LucidBot/openbot-near-wallet-v1.json`, encrypted by the operating
   system's secret storage. It holds the payment grant token, the owner's passkey credential ID and
   public key, the agents that can pay, the payment rules, today's spend, and the payments that wait
   for an answer. The app window never receives the token. Disconnect deletes the
   file. The token is redacted from logs, exports and diagnostics.
 - The ElevenLabs API key for dictation and spoken replies is kept in
-  `~/Library/Application Support/OpenBot/voice-api-key.json`, encrypted by the operating system's
+  `~/Library/Application Support/LucidBot/voice-api-key.json`, encrypted by the operating system's
   secret storage. The app window never receives the key back. Remove key in **Settings → Voice**
   deletes the file. The key is redacted from logs, exports and diagnostics.
 - The Groq API key for dictation is kept in
-  `~/Library/Application Support/OpenBot/groq-api-key.json`, encrypted by the operating system's
+  `~/Library/Application Support/LucidBot/groq-api-key.json`, encrypted by the operating system's
   secret storage. The app window never receives the key back. Remove key in **Settings → Voice**
   deletes the file. The key is redacted from logs, exports and diagnostics.
 - The restricted Stripe key of the CRM is kept in
-  `~/Library/Application Support/OpenBot/crm-stripe-key.json` on the computer that runs OpenBot (on a
+  `~/Library/Application Support/LucidBot/crm-stripe-key.json` on the computer that runs OpenBot (on a
   joined server, on that server), encrypted by the operating system's secret storage. The app window
   receives only its last four characters. The customers, plans and payments that the sync copies from
   Stripe go in the CRM tables of `openbot.db`, as rows that a person adds. Disconnect on the CRM page
   deletes the key file; the copied rows stay until a person deletes them. The key is redacted from
   logs, exports and diagnostics.
 - The email accounts of the Email page are kept in
-  `~/Library/Application Support/OpenBot/email-accounts.json` on the computer that runs OpenBot (on a
+  `~/Library/Application Support/LucidBot/email-accounts.json` on the computer that runs OpenBot (on a
   joined server, on that server): the address, the name, the user name, the IMAP and SMTP server
   settings, and the password, encrypted by the operating system's secret storage. The app window
   never receives the password back. Tags and sender rules are kept in `email-preferences.json` in the
@@ -1884,11 +1884,11 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   `email-cache.bin` and `email-threads`; turning Email off deletes both. The password is
   redacted from logs, exports and diagnostics.
 - The xAI API key for spoken replies is kept in
-  `~/Library/Application Support/OpenBot/xai-api-key.json`, encrypted by the operating system's
+  `~/Library/Application Support/LucidBot/xai-api-key.json`, encrypted by the operating system's
   secret storage. The app window never receives the key back. Remove key in **Settings → Voice**
   deletes the file. The key is redacted from logs, exports and diagnostics.
 - The API key of the voice server is kept in
-  `~/Library/Application Support/OpenBot/voice-server-key.json`, encrypted by the operating system's
+  `~/Library/Application Support/LucidBot/voice-server-key.json`, encrypted by the operating system's
   secret storage. The app window never receives the key back. Remove in the Voice server section of
   **Settings → Voice** deletes the file. The key is redacted from logs, exports and diagnostics.
 - The Bitwarden connection keeps a CLI session key in process memory only. OpenBot does not
@@ -1909,7 +1909,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   cache. The API key and the master password can open the whole vault, not only the shared folder.
   They are redacted from logs, exports and diagnostics.
 - The 1Password connection (Marketplace > 1Password) is kept in
-  `~/Library/Application Support/OpenBot/openbot-onepassword-connector-v1.json`, encrypted by the
+  `~/Library/Application Support/LucidBot/openbot-onepassword-connector-v1.json`, encrypted by the
   operating system's secret storage. It holds the service account token and the account ID only.
   OpenBot keeps the list of logins (titles and web addresses) in memory, never on disk. Before
   asking you to take over a browser tab, OpenBot can check 1Password for a login for that site.
@@ -1937,7 +1937,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   the session; the agent access key stays on your Proton account until it ends after one year or
   you remove it in Proton Pass.
 - The Vault (Server settings › Vault) is kept in
-  `~/Library/Application Support/OpenBot/openbot-vault-v1.json`, encrypted by the operating system's
+  `~/Library/Application Support/LucidBot/openbot-vault-v1.json`, encrypted by the operating system's
   secret storage. It holds the logins, payment cards (number, expiry, security code, name), contact
   info and API keys (variable name, key, notes) that the user saves. A login can also keep a two-step
   (authenticator) setup key. OpenBot makes its sign-in codes on this computer; the key itself never
@@ -1961,7 +1961,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   chat shows each change, and an item that an agent adds keeps the agent's name. Agents cannot see,
   add, change or delete a Vault API key as an item. When an agent lists its API keys, OpenBot writes
   each Vault key that the agent can use, readable only by the user, to
-  `~/Library/Application Support/OpenBot/agent-api-keys/.vault/<agentId>/<NAME>`, outside every
+  `~/Library/Application Support/LucidBot/agent-api-keys/.vault/<agentId>/<NAME>`, outside every
   workspace, and gives the agent the path. All agents run as the same system user, so every agent on
   the server can read these files in its commands, also the files of a key that is for other agents
   or for "Only this agent". The choice of agents controls which agents OpenBot gives a key to; it does
@@ -1991,7 +1991,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   over the encrypted connection; the answer carries only the counts, and the phone deletes its copy
   of the file after it reads it.
 - OpenBot records IPC calls, provider turns, main-process failures and connection steps for
-  joined servers in `~/Library/Application Support/OpenBot/logs/trace.ndjson`. A record gives
+  joined servers in `~/Library/Application Support/LucidBot/logs/trace.ndjson`. A record gives
   the time, duration and result. It identifies the IPC channel, turn origin, failure type
   (`uncaughtException` or `unhandledRejection`) or connection step (for example,
   `remote-connect:ticket`). Connection records omit the server name. Only the redacted log
@@ -2001,7 +2001,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   helper process with its reason word and process type, each main-process delay of 1 second or more
   with the phase word described above, and the reason that OpenBot quit (such as
   `main_window_closed` or `quit`).
-- `~/Library/Application Support/OpenBot/logs/main/main.log` holds the redacted lines of the main
+- `~/Library/Application Support/LucidBot/logs/main/main.log` holds the redacted lines of the main
   process: startup failures, uncaught errors, the reason that OpenBot quit, and why an update check,
   download or install failed. It is kept to two
   files of 1 MB each and is never sent.
@@ -2013,25 +2013,25 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   The same file holds the redacted reason when a Codex live voice call cannot start, stops with an error
   or cannot say an answer.
 - OpenBot keeps crash dumps of its own processes in the `Crashpad` folder of its user data
-  (`%APPDATA%\OpenBot\Crashpad` on Windows). A dump holds part of the memory of the process that
+  (`%APPDATA%\LucidBot\Crashpad` on Windows). A dump holds part of the memory of the process that
   crashed, which can include conversation text, tokens or other secrets, and cannot be redacted.
   Dumps are never uploaded or added to a diagnostics export. Crashpad deletes old dumps by itself.
   Do not attach a dump to a public issue. At the next start, OpenBot counts the dumps that a run
   left after its last sign of life, by file name and time only, and the analytics event below sends
   that count, never a dump, a name or a path.
-- `~/Library/Application Support/OpenBot/openbot-run-marker-v1.json` holds the app version, the
+- `~/Library/Application Support/LucidBot/openbot-run-marker-v1.json` holds the app version, the
   start time and the last sign of life of the current run, written once a minute, whether the
   computer slept, and whether a quit started or ended. At the next start, a run that did not quit
   cleanly sends one product analytics event: the phase, the previous app version, a coarse uptime
   class, the dump count, whether the computer slept or started again, and whether it is a server.
-- `~/Library/Application Support/OpenBot/logs/resources.ndjson` holds one line a minute: the memory
+- `~/Library/Application Support/LucidBot/logs/resources.ndjson` holds one line a minute: the memory
   and CPU use of each OpenBot process group and provider id, the used JavaScript heap size
   of the main process, the heap sizes and DOM node count of the app windows, the main process delay
   and its phase, the number of agent database statements, active turns and browser tabs. It holds
   no process IDs, program names, command lines or paths. It is kept to two files of 1 MB each and is never sent.
-  `~/Library/Application Support/OpenBot/openbot-resource-summary-v1.json` holds the totals of
+  `~/Library/Application Support/LucidBot/openbot-resource-summary-v1.json` holds the totals of
   today and of the previous day for the daily analytics summary and the diagnostics export.
-- `~/Library/Application Support/OpenBot/logs/stall-profiles.ndjson` holds one line for a minute in
+- `~/Library/Application Support/LucidBot/logs/stall-profiles.ndjson` holds one line for a minute in
   which the main process froze for 2 seconds or more, twice in a row: the functions of OpenBot's code
   that used the time, and their callers. A line holds function names, the file name of an OpenBot
   file, package names and Node module names. It holds no directories, arguments, values, queries or
@@ -2043,25 +2043,25 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   holds function names, the file name of an OpenBot file, package names and Node module names. It
   holds no directories, arguments, values, queries or text of the user. A process writes at most
   three lines, 10 minutes apart. It is kept to two files of 256 KB each and is never sent.
-- `~/Library/Application Support/OpenBot/openbot-push-notifications-v1.json` holds, for each member
+- `~/Library/Application Support/LucidBot/openbot-push-notifications-v1.json` holds, for each member
   phone that gets notifications from this host, the session ID, the member ID, the Apple or Firebase
   push token, the secret that seals the notifications, the interface language, and the notification
   choices. Only the user can read the file, and it is not in the diagnostics export or the data
   export. See [iPhone notifications](#iphone-notifications) and
   [Android notifications](#android-notifications).
-- `~/Library/Application Support/OpenBot/openbot-agent-notification-levels-v1.json` holds the
+- `~/Library/Application Support/LucidBot/openbot-agent-notification-levels-v1.json` holds the
   notification level that the owner and each member of this host chose for the whole server and for
   each agent ("All activity", "Only when it needs me" or "Nothing"), by member ID and agent ID. Each member reads and
   sets only their own levels, and the host applies them to the desktop notifications of this computer
   and to the notifications that it sends to that member's phones. A removed member's levels are
   deleted. It is never sent to the OpenBot account service.
-- `~/Library/Application Support/OpenBot/openbot-notification-rules-v1.json` holds the notification
+- `~/Library/Application Support/LucidBot/openbot-notification-rules-v1.json` holds the notification
   rules that the owner and each member of this host saved: which kinds of notification they get, on which
   devices, the mute of the server, of each agent and of each channel, and when the phone waits for them
   to be away, by member ID, agent ID and channel ID. Each member reads and sets only their own rules, and
   the host applies them as it applies the levels. A removed member's rules are deleted. It is never sent
   to the OpenBot account service.
-- `~/Library/Application Support/OpenBot/openbot-sidebar-pins-v1.json` holds the agents and channels
+- `~/Library/Application Support/LucidBot/openbot-sidebar-pins-v1.json` holds the agents and channels
   that the owner and each member of this host pinned, in their order, by member ID, with agent and
   channel IDs only. Each member reads and sets only their own list, so their desktop app, web client
   and phones show the same pins. A removed member's list is deleted. It is never sent to the OpenBot
@@ -2069,7 +2069,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
 
 Attachments copied into OpenBot remain in managed storage after their original file is moved or
 deleted. When you open a chat file in another app or show it in its folder on the computer that runs
-OpenBot, OpenBot keeps one more copy in `~/OpenBot/Opened`, so that the changes you save there stay. OpenBot deletes this copy when it deletes the chat file. By default, all agents share one embedded browser profile, including cookies and website
+OpenBot, OpenBot keeps one more copy in `~/LucidBot/Opened`, so that the changes you save there stay. OpenBot deletes this copy when it deletes the chat file. By default, all agents share one embedded browser profile, including cookies and website
 sessions. An agent can instead use a profile of its own, or a named profile that only the agents
 assigned to it share. Profile names stay in the local database of the computer that runs the agents.
 On a joined server, an owner or admin reads the names, colors and agents of the host's profiles through
@@ -2351,7 +2351,7 @@ Network traffic can also occur when:
   connections go only to the mail servers of the account. Remove mailbox stops them;
 - the user presses Install on the 1Password page. OpenBot downloads the 1Password CLI release that it
   pins from `cache.agilebits.com`, checks its SHA-256, and keeps it in
-  `~/Library/Application Support/OpenBot/provider-state/1password-cli`. The request carries no user
+  `~/Library/Application Support/LucidBot/provider-state/1password-cli`. The request carries no user
   data;
 - the user finishes the onboarding language step (or opens an existing desktop installation with
   TinyASR as the default speech model), dictates or starts a voice conversation for the first time,
@@ -3395,8 +3395,8 @@ contents, or local file paths.
 ## Delete local data
 
 Quit OpenBot, then remove the OpenBot folders listed above. Removing
-`~/Library/Application Support/OpenBot` also removes the embedded browser's cookies and logins.
-Removing `~/OpenBot` removes agent workspaces, transfers, downloads, and the records the agents kept. OpenBot does not delete
+`~/Library/Application Support/LucidBot` also removes the embedded browser's cookies and logins.
+Removing `~/LucidBot` removes agent workspaces, transfers, downloads, and the records the agents kept. OpenBot does not delete
 `~/.codex` or `~/.claude`; use each CLI's own controls if you also want to remove its local data.
 
 Review folders before deleting them and keep a backup of anything you need.
@@ -3475,7 +3475,7 @@ starts the CLI's `acp` server as a local process. Prompts, attachments, and tool
 and the server sends them to Google. Connect opens Google's sign-in page in your browser. On this
 computer, Sign in saves a Gemini API key instead: OpenBot encrypts it in its existing provider
 credential store, gives it to the server as `GEMINI_API_KEY`, and redacts it from logs. The server
-sends the key to Google. The server keeps its login and session files in `~/.gemini/openbot-acp`, a folder that other tools do not
+sends the key to Google. The server keeps its login and session files in `~/.gemini/lucidbot-acp`, a folder that other tools do not
 use, or in `antigravity-acp` in `$GEMINI_HOME`. Once, when only the shared folder `~/.gemini/antigravity-acp` exists,
 OpenBot copies it there, without its logs and crash reports; the shared folder stays as it was. When
 the copy is slow or fails, a partial copy stays in `~/.gemini` until a later start of OpenBot finishes it. OpenBot leaves the
@@ -3825,7 +3825,7 @@ only text, so a host cannot use it to send an ordinary notification. Apple can k
 
 The buttons in the view open the app. A button that changes host state, such as Approve or an
 answer, has a signature made with a key that only the phone and the host have, so another app
-cannot start the action with an `openbot://` link. The app shows the command again before it
+cannot start the action with an `lucidbot://` link. The app shows the command again before it
 approves it.
 
 Settings > Notifications > Live Activities turns this off. The phone then removes its token from the

@@ -433,7 +433,7 @@ export class AttachmentGateway {
       return [value, rebaseLegacyWorkspacePath(agent.workspacePath, agent.id, value)].filter((path) => path !== null);
     const normalized = value.replaceAll("\\", "/");
     const shared = sharedPathFromInput(this.#sharedRoot, value);
-    return ["~/OpenBot/Shared/", "OpenBot/Shared/", "Shared/"].some((prefix) => normalized.startsWith(prefix))
+    return ["~/LucidBot/Shared/", "LucidBot/Shared/", "Shared/"].some((prefix) => normalized.startsWith(prefix))
       ? [shared]
       : [workspacePathFromInput(agent.workspacePath, agent.id, value), shared];
   }

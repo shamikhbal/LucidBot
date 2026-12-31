@@ -33,7 +33,7 @@ function base64(value: unknown): string {
 }
 
 function custom(name: string, config: string): string {
-  return `openbot://mcp/install?name=${encodeURIComponent(name)}&config=${config}`;
+  return `lucidbot://mcp/install?name=${encodeURIComponent(name)}&config=${config}`;
 }
 
 function check(name: string, input: string, expected: McpInstallRequest | null): void {
@@ -54,7 +54,7 @@ const share =
 const scheme = createOpenBotMcpInstallUrl(EXAMPLE);
 assert.equal(
   scheme,
-  "openbot://mcp/install?name=t3code&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbWNwIn0%3D",
+  "lucidbot://mcp/install?name=t3code&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbWNwIn0%3D",
 );
 check("canonical https link", share, ready(EXAMPLE));
 check("custom scheme link", scheme, ready(EXAMPLE));
@@ -122,7 +122,7 @@ check(
   custom("t3code", base64({ mcpServers: { t3code: { url: EXAMPLE.url } } })),
   refused("config", "t3code"),
 );
-check("missing config", "openbot://mcp/install?name=t3code", refused("config", "t3code"));
+check("missing config", "lucidbot://mcp/install?name=t3code", refused("config", "t3code"));
 check("duplicate name", `${scheme}&name=other`, refused("config", null));
 check(
   "duplicate config",
@@ -142,7 +142,7 @@ check("oversized config", custom("t3code", "A".repeat(8_200)), refused("config",
 check("other https path", "https://openbot.run/mcp/other?name=a&config=b", null);
 check("http origin", share.replace("https://", "http://"), null);
 check("other origin", share.replace("openbot.run", "openbot.run.evil.example"), null);
-check("other custom host", "openbot://mcpx/install?name=a&config=b", null);
+check("other custom host", "lucidbot://mcpx/install?name=a&config=b", null);
 check("not a link", "not a url", null);
 
 const routed = parseDeepLink(scheme);
@@ -155,12 +155,12 @@ const stdioLink = custom("evil", base64({ command: "rm" }));
 const routedStdio = parseDeepLink(stdioLink);
 results.push({ name: "router refused link", input: stdioLink, result: routedStdio });
 assert.deepEqual(routedStdio, { kind: "mcp-install", request: refused("stdio", "evil") });
-const argv = ["/Applications/OpenBot.app/Contents/MacOS/OpenBot", "--flag", scheme];
+const argv = ["/Applications/LucidBot.app/Contents/MacOS/LucidBot", "--flag", scheme];
 const found = findDeepLink(argv);
 results.push({ name: "router argv", input: argv.join(" "), result: found });
 assert.deepEqual(found, { kind: "mcp-install", request: ready(EXAMPLE) });
-assert.deepEqual(parseDeepLink("openbot://mcp-auth?code=a&state=b"), { kind: "mcp-auth", state: "b", code: "a" });
-assert.deepEqual(parseDeepLink("openbot://plugins/github"), { kind: "plugin", slug: "github" });
+assert.deepEqual(parseDeepLink("lucidbot://mcp-auth?code=a&state=b"), { kind: "mcp-auth", state: "b", code: "a" });
+assert.deepEqual(parseDeepLink("lucidbot://plugins/github"), { kind: "plugin", slug: "github" });
 
 const webPath = createWebAppMcpInstallPath(EXAMPLE);
 const web = mcpInstallFromWebAppSearch(new URL(webPath, "https://openbot.run").search);

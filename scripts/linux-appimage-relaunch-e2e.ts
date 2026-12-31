@@ -285,7 +285,7 @@ try {
       "--enable-unsafe-swiftshader",
       "--appimage-extract-and-run",
       "--version",
-      "openbot://invite/token-123",
+      "lucidbot://invite/token-123",
       "/tmp/positional-file.txt",
       "--disable-gpu",
       "--user-data-dir",
@@ -426,7 +426,7 @@ try {
       "--no-sandbox",
       "--inspect-brk=9229",
       "--type=utility",
-      "openbot://open/chat",
+      "lucidbot://open/chat",
       "/home/user/report.pdf",
       "--user-data-dir=",
       "--user-data-dir",
@@ -473,7 +473,7 @@ try {
     const Wrapped = startingOutsideOwnMount(AppImageUpdater, {
       getLaunchArgv: () => [
         "--ozone-platform=x11",
-        "openbot://room/1",
+        "lucidbot://room/1",
         "--user-data-dir=/tmp/u",
         "--proxy-server=http://alice:super-secret@proxy.internal:8080",
         "--proxy-pac-url=https://bob:top-secret@proxy.internal/pac.js",
@@ -482,7 +482,7 @@ try {
         "--type=renderer",
         "--user-data-dir=",
         "--user-data-dir",
-        "openbot://bad-value",
+        "lucidbot://bad-value",
         "--disable-gpu",
       ],
       spawnProcess: async (command, args, env, stdio) => {

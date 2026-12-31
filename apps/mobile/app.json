@@ -6,7 +6,7 @@
     "version": "1.4.20",
     "orientation": "default",
     "icon": "./assets/icons/app-icon.png",
-    "scheme": "openbot",
+    "scheme": "lucidbot",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "run.openbot.mobile",

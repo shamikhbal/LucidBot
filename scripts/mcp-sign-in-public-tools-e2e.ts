@@ -250,7 +250,7 @@ async function runCase(
       assert.ok(state, "the page has a state");
       setTimeout(() => oauth.receiveAuthorizationCode(state, "e2e-grant"), 50);
     },
-    redirectUrl: "http://127.0.0.1:28417/mcp-auth",
+    redirectUrl: "http://127.0.0.1:28617/mcp-auth",
     signInTimeoutMs: 10_000,
   });
   const failures: string[] = [];

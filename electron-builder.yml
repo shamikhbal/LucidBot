@@ -1,10 +1,12 @@
-appId: app.openbot.desktop
-productName: OpenBot
+appId: io.github.shamikhbal.lucidbot.desktop
+productName: LucidBot
+extraMetadata:
+  name: lucidbot
 copyright: Copyright © 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością
 protocols:
-  - name: OpenBot invitations
+  - name: LucidBot invitations
     schemes:
-      - openbot
+      - lucidbot
 asar: true
 artifactName: ${productName}-${version}-${arch}.${ext}
 electronUpdaterCompatibility: ">=2.16"
@@ -18,10 +20,7 @@ electronFuses:
   onlyLoadAppFromAsar: true
   loadBrowserProcessSpecificV8Snapshot: false
   grantFileProtocolExtraPrivileges: false
-publish:
-  provider: github
-  owner: openbot-hub
-  repo: openbot
+publish: null
 files:
   - out/**/*
   - "!out/THIRD-PARTY-LICENSES.txt"
@@ -106,7 +105,7 @@ toolsets:
 mac:
   category: public.app-category.productivity
   minimumSystemVersion: "13.0"
-  notarize: true
+  notarize: false
   hardenedRuntime: true
   icon: build/icon-production.icns
   extraResources:
@@ -139,17 +138,16 @@ mac:
   darkModeSupport: true
   extendInfo:
     CFBundleIconName: Icon
-    ElectronTeamID: ZTRDTUL87R
-    NSMicrophoneUsageDescription: OpenBot uses the microphone to transcribe your voice prompts.
-    NSLocationUsageDescription: OpenBot shares the location of this Mac with a page in the OpenBot browser only when you allow it.
-    NSLocationWhenInUseUsageDescription: OpenBot shares the location of this Mac with a page in the OpenBot browser only when you allow it.
-    NSScreenCaptureUsageDescription: OpenBot captures the screen so an agent can see the app windows you ask it to control.
-    NSAppleEventsUsageDescription: OpenBot sends Automation events so an agent can control the apps you ask it to control.
-    NSCalendarsFullAccessUsageDescription: OpenBot lets the commands that an agent runs read and change your calendar events.
-    NSCalendarsWriteOnlyAccessUsageDescription: OpenBot lets the commands that an agent runs add events to your calendars.
-    NSCalendarsUsageDescription: OpenBot lets the commands that an agent runs use your calendars.
-    NSRemindersFullAccessUsageDescription: OpenBot lets the commands that an agent runs read and change your reminders.
-    NSRemindersUsageDescription: OpenBot lets the commands that an agent runs use your reminders.
+    NSMicrophoneUsageDescription: LucidBot uses the microphone to transcribe your voice prompts.
+    NSLocationUsageDescription: LucidBot shares the location of this Mac with a page in the LucidBot browser only when you allow it.
+    NSLocationWhenInUseUsageDescription: LucidBot shares the location of this Mac with a page in the LucidBot browser only when you allow it.
+    NSScreenCaptureUsageDescription: LucidBot captures the screen so an agent can see the app windows you ask it to control.
+    NSAppleEventsUsageDescription: LucidBot sends Automation events so an agent can control the apps you ask it to control.
+    NSCalendarsFullAccessUsageDescription: LucidBot lets the commands that an agent runs read and change your calendar events.
+    NSCalendarsWriteOnlyAccessUsageDescription: LucidBot lets the commands that an agent runs add events to your calendars.
+    NSCalendarsUsageDescription: LucidBot lets the commands that an agent runs use your calendars.
+    NSRemindersFullAccessUsageDescription: LucidBot lets the commands that an agent runs read and change your reminders.
+    NSRemindersUsageDescription: LucidBot lets the commands that an agent runs use your reminders.
     NSUserActivityTypes:
       - NSUserActivityTypeBrowsingWeb
   target:
@@ -172,6 +170,7 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
 linux:
+  executableName: openbot
   category: Development
   icon: build/icon-production.png
   synopsis: A local-first multi-agent desktop workspace.

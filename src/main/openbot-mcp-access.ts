@@ -107,7 +107,7 @@ export class McpAccess {
       for (const dir of [this.root, join(this.root, "clients"), join(this.root, "grants")])
         await mkdir(dir, { recursive: true, mode: 0o700 });
       try {
-        await writeFile(join(this.root, "port"), String(await freeLoopbackPort(28418)), privateFile);
+        await writeFile(join(this.root, "port"), String(await freeLoopbackPort(28618)), privateFile);
       } catch (error) {
         if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error;
       }

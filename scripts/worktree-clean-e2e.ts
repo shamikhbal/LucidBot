@@ -81,7 +81,7 @@ function addWorktree(name: string, state: "MERGED" | "OPEN" | null = "MERGED"): 
 }
 
 function addProfile(worktree: string): string {
-  const path = join(appData, `OpenBot Dev ${developmentInstanceIdForWorktree(worktree)}`);
+  const path = join(appData, `LucidBot Dev ${developmentInstanceIdForWorktree(worktree)}`);
   write(join(path, "openbot.db"), "data");
   return path;
 }
@@ -206,10 +206,10 @@ async function main(): Promise<void> {
     wrongPath: addProfile("/another/removed/worktree"),
   };
   saveProfileWorktree(profiles.saved, developmentInstanceIdForWorktree(savedWorktree), savedWorktree);
-  const firstRunProfile = join(appData, `OpenBot Dev Test Client ${developmentInstanceIdForWorktree(savedWorktree)}`);
+  const firstRunProfile = join(appData, `LucidBot Dev Test Client ${developmentInstanceIdForWorktree(savedWorktree)}`);
   saveProfileWorktree(firstRunProfile, developmentInstanceIdForWorktree(savedWorktree), savedWorktree);
   write(join(profiles.wrongPath, "openbot-dev-worktree.txt"), savedWorktree);
-  const sharedProfile = join(appData, "OpenBot Dev");
+  const sharedProfile = join(appData, "LucidBot Dev");
   write(join(sharedProfile, "openbot.db"), "data");
 
   const kept = [
@@ -281,7 +281,7 @@ async function main(): Promise<void> {
     check("a repository in .openbot-build needs a review", has("review", cloned, "copy/.git"));
     check("a deep .env needs a review", has("review", deepSecret, "x-e2e/.env"));
 
-    const registry = join(home, "Library/Caches/OpenBot/dev/stacks");
+    const registry = join(home, "Library/Caches/LucidBot/dev/stacks");
     write(join(registry, "stack-1.json"), "{}");
     check("a broken stack record stops the command", clean("--apply").status === 1);
     rmSync(join(registry, "stack-1.json"));

@@ -19,7 +19,7 @@ export type DeepLink =
   | { kind: "discord-guild"; nonce: string; grant: string }
   | { kind: "near-signature"; nonce: string; data: string };
 
-export const MCP_OAUTH_REDIRECT_URL = "openbot://mcp-auth";
+export const MCP_OAUTH_REDIRECT_URL = "lucidbot://mcp-auth";
 
 const MCP_OAUTH_HOST = "mcp-auth";
 const SLACK_WORKSPACE_HOST = "slack-workspace";
@@ -63,7 +63,7 @@ function parseCallbackUrl(value: string): DeepLink | null {
   } catch {
     return null;
   }
-  if (url.protocol !== "openbot:") return null;
+  if (url.protocol !== "lucidbot:") return null;
   if (url.hostname === MCP_OAUTH_HOST) {
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");

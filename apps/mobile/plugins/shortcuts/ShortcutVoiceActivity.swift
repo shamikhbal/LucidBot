@@ -22,8 +22,8 @@ enum ShortcutVoiceActivity {
 
     fileprivate var link: String {
       switch self {
-      case .call: "openbot://voice-call"
-      case .dictation: "openbot://dictation"
+      case .call: "lucidbot://voice-call"
+      case .dictation: "lucidbot://dictation"
       }
     }
 

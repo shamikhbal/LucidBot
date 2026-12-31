@@ -40,7 +40,7 @@ SUID sandbox or a user namespace to the terminal.
 Install the AppArmor profile that ships with OpenBot, then reload AppArmor:
 
 ```bash
-sudo install -m 0644 build/linux/openbot.apparmor /etc/apparmor.d/openbot
+sudo install -m 0644 build/linux/openbot.apparmor /etc/apparmor.d/lucidbot
 sudo systemctl reload apparmor
 ```
 
@@ -76,7 +76,7 @@ voice prompts show an error. Use a newer distribution. The arm64 AppImage needs 
 
 On Linux, OpenBot uses the GPU until the GPU fails on your computer. If the GPU process crashes, or a
 start stops in its first 30 seconds, OpenBot writes `gpu-crash.json` or `gpu-start.json` in
-`~/.config/OpenBot`. While one of these files is there, OpenBot renders on the CPU, except after a crash
+`~/.config/LucidBot`. While one of these files is there, OpenBot renders on the CPU, except after a crash
 on Wayland (see below). A start that stops with no crash, for example a kill or a power loss, gets one
 more try with the GPU; a second stop in a row turns it off. An update with a new Chromium version tries
 the GPU again. OpenBot ignores these files when OpenBot 0.75.0 or earlier wrote them: those versions could write them by
@@ -259,7 +259,7 @@ If the chat is still missing, quit OpenBot and read the file directly. This repo
 agent currently claims, and the number of messages waiting in each:
 
 ```sh
-sqlite3 "$HOME/Library/Application Support/OpenBot/openbot.db" \
+sqlite3 "$HOME/Library/Application Support/LucidBot/openbot.db" \
   "SELECT t.thread_id, t.agent_id, (SELECT count(*) FROM projection_thread_messages m
      WHERE m.thread_id = t.thread_id) AS messages
    FROM projection_threads t
@@ -326,9 +326,9 @@ folder. Its update deletes a folder named `shared`. macOS and Windows usually ig
 case, so this is also your `Shared` folder.
 
 When OpenBot finds the record file of that app (`.openbot-deployment`), at a start or while it runs, it
-moves your files to `OpenBot/Shared-data/OpenBot/Shared` and puts a link with the name `Shared` in the old
+moves your files to `LucidBot/Shared-data/LucidBot/Shared` and puts a link with the name `Shared` in the old
 place. Do not delete `Shared-data`: it holds your files, not a copy. Agents and chats continue to use
-`OpenBot/Shared`. When the update takes the link, OpenBot puts it back.
+`LucidBot/Shared`. When the update takes the link, OpenBot puts it back.
 
 - `Shared-data/OpenBot` also has links to the folders beside `Shared`, such as `Agents`. They keep relative
   paths from your shared files correct.
@@ -349,11 +349,11 @@ workspace, while a release from before that repair refuses to start over the sam
 If the current version still stops, quit OpenBot and read the profile it names. On macOS:
 
 ```sh
-sqlite3 "$HOME/Library/Application Support/OpenBot/openbot.db" \
+sqlite3 "$HOME/Library/Application Support/LucidBot/openbot.db" \
   "SELECT agent_json FROM projection_agents WHERE agent_id = '<id>';"
 ```
 
-On Windows, the same file is at `%APPDATA%\OpenBot\openbot.db`.
+On Windows, the same file is at `%APPDATA%\LucidBot\openbot.db`.
 
 Report the field the message names, together with the details below. The output holds your own file
 paths, so review it before you publish it.
@@ -519,16 +519,16 @@ Quit OpenBot before moving data. To reset application state and the shared brows
 keeping agent workspaces, move this folder somewhere safe:
 
 ```text
-~/Library/Application Support/OpenBot
+~/Library/Application Support/LucidBot
 ```
 
 To also reset agent workspaces, managed transfers, and downloads, move this folder as well:
 
 ```text
-~/OpenBot
+~/LucidBot
 ```
 
-Move the whole folder: when only `openbot.db` is gone, OpenBot restores it. If you keep `~/OpenBot`,
+Move the whole folder: when only `openbot.db` is gone, OpenBot restores it. If you keep `~/LucidBot`,
 the next start says that the data file is missing. Select **Start empty**.
 
 OpenBot creates fresh folders on the next launch. Review and back up their contents first. Do not
@@ -536,10 +536,10 @@ remove `~/.codex` or `~/.claude` unless you intentionally want to manage CLI log
 
 ## Uninstall
 
-Quit OpenBot. On macOS remove `OpenBot.app` from Applications; on Windows use the installer's
-uninstaller; on Linux delete the AppImage, `~/.local/share/applications/openbot.desktop`,
-`~/.local/share/icons/hicolor/256x256/apps/openbot.png`, `~/.local/share/icons/openbot.png`, the
-`~/.local/share/openbot` folder, and `/etc/apparmor.d/openbot` if you installed the profile. If
+Quit OpenBot. On macOS remove `LucidBot.app` from Applications; on Windows use the installer's
+uninstaller; on Linux delete the AppImage, `~/.local/share/applications/lucidbot.desktop`,
+`~/.local/share/icons/hicolor/256x256/apps/lucidbot.png`, `~/.local/share/icons/lucidbot.png`, the
+`~/.local/share/lucidbot` folder, and `/etc/apparmor.d/lucidbot` if you installed the profile. If
 you also want to remove local OpenBot data, follow the reset steps above. Agent CLIs and their data
 are independent and are not removed with OpenBot.
 
@@ -561,8 +561,8 @@ Never publish tokens, `~/.codex`,
 `~/.claude`, conversations, private files, Electron user data, or full unreviewed diagnostics.
 
 When the desktop app closes by itself, look in the `logs` folder of its user data
-(`%APPDATA%\OpenBot\logs` on Windows, `~/Library/Application Support/OpenBot/logs` on macOS,
-`~/.config/OpenBot/logs` on Linux):
+(`%APPDATA%\LucidBot\logs` on Windows, `~/Library/Application Support/LucidBot/logs` on macOS,
+`~/.config/LucidBot/logs` on Linux):
 
 - `main/main.log` has a `Quitting: <reason>.` line when OpenBot quit by itself or was closed.
 - `trace.ndjson` has an `exit` line with the same reason, and a `crash` line for each renderer or

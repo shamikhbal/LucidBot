@@ -51,8 +51,8 @@ export function OpenBot101() {
       <ul>
         <li>
           <strong>A workspace.</strong> A folder for its files, by default at{" "}
-          <code>~/OpenBot/Agents/&lt;agent-id&gt;</code>. Agents on the same computer or server can also exchange files
-          through <code>~/OpenBot/Shared</code>.
+          <code>~/LucidBot/Agents/&lt;agent-id&gt;</code>. Agents on the same computer or server can also exchange files
+          through <code>~/LucidBot/Shared</code>.
         </li>
         <li>
           <strong>Saved conversations.</strong> A main chat and any separate task threads. You can return to earlier

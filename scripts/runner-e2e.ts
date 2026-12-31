@@ -849,7 +849,7 @@ async function files(): Promise<void> {
   check("a deleted repository leaves no folder", !existsSync(join(remoteWorkspace, "real")));
 
   const sharedFolder = join(homeRoot, "Shared");
-  const movedShared = join(homeRoot, "Shared-data/OpenBot/Shared");
+  const movedShared = join(homeRoot, "Shared-data/LucidBot/Shared");
   write(sharedFolder, "team.txt", "before the move");
   await sync();
   mkdirSync(join(homeRoot, "Shared-data/OpenBot"), { recursive: true });
@@ -1021,27 +1021,27 @@ async function files(): Promise<void> {
 
   const windows = new RunnerPaths(
     { root: "/Users/ada/OpenBot", platform: "darwin" },
-    { root: "C:\\Users\\ada\\OpenBot\\Runner\\h1", platform: "win32" },
+    { root: "C:\\Users\\ada\\LucidBot\\Runner\\h1", platform: "win32" },
   );
   const sent = windows.lineToRunner(
-    JSON.stringify({ cwd: "/Users/ada/OpenBot/Agents/a", other: "/Users/ada/OpenBot2/x" }),
+    JSON.stringify({ cwd: "/Users/ada/LucidBot/Agents/a", other: "/Users/ada/OpenBot2/x" }),
   );
   check(
     "paths change to a Windows runner",
-    JSON.parse(sent).cwd === "C:/Users/ada/OpenBot/Runner/h1/Agents/a" &&
+    JSON.parse(sent).cwd === "C:/Users/ada/LucidBot/Runner/h1/Agents/a" &&
       JSON.parse(sent).other === "/Users/ada/OpenBot2/x",
     sent,
   );
   const windowsHomeRoot = { root: "C:\\Users\\ada\\OpenBot", platform: "win32" } as const;
-  const toWindows = new RunnerPaths(windowsHomeRoot, { root: "/srv/OpenBot/Runner/h1", platform: "linux" });
-  const toolCall = toWindows.lineToHome(JSON.stringify({ sourcePath: "/srv/OpenBot/Runner/h1/Agents/a/site" }));
+  const toWindows = new RunnerPaths(windowsHomeRoot, { root: "/srv/LucidBot/Runner/h1", platform: "linux" });
+  const toolCall = toWindows.lineToHome(JSON.stringify({ sourcePath: "/srv/LucidBot/Runner/h1/Agents/a/site" }));
   check(
     "a tool call shows the Windows home folder with slashes",
     toolCall.includes(slashRoot(windowsHomeRoot)),
     toolCall,
   );
   const twice = windows.toHome(
-    "[C:\\Users\\ada\\OpenBot\\Runner\\h1\\x.md](C:\\Users\\ada\\OpenBot\\Runner\\h1\\x.md)",
+    "[C:\\Users\\ada\\LucidBot\\Runner\\h1\\x.md](C:\\Users\\ada\\LucidBot\\Runner\\h1\\x.md)",
   );
   check(
     "two Windows paths side by side change one time each",
@@ -1060,20 +1060,24 @@ async function files(): Promise<void> {
     ["objects/ab/cd", "modules/lib/objects/ab/cd", "lfs/objects/ab/cd"].every(objectAt) &&
       !["refs/heads/objects/x", "logs/refs/heads/objects/x", "modules/lib/refs/heads/objects/x"].some(objectAt),
   );
-  const spaced = "C:\\Users\\ada\\OpenBot\\Runner\\h1\\Shared\\Q3 Reports\\May sales.xlsx";
+  const spaced = "C:\\Users\\ada\\LucidBot\\Runner\\h1\\Shared\\Q3 Reports\\May sales.xlsx";
   check(
     "a Windows path with spaces changes to its end",
-    windows.toHome(spaced) === "/Users/ada/OpenBot/Shared/Q3 Reports/May sales.xlsx",
+    windows.toHome(spaced) === "/Users/ada/LucidBot/Shared/Q3 Reports/May sales.xlsx",
     windows.toHome(spaced),
   );
   check(
     "a quoted Windows path in a text changes to its closing quote",
     windows.toHome(`Open "${spaced}" or D:\\other\\file`) ===
-      'Open "/Users/ada/OpenBot/Shared/Q3 Reports/May sales.xlsx" or D:\\other\\file',
+      'Open "/Users/ada/LucidBot/Shared/Q3 Reports/May sales.xlsx" or D:\\other\\file',
     windows.toHome(`Open "${spaced}" or D:\\other\\file`),
   );
-  const back = windows.lineToHome(JSON.stringify({ path: "C:\\Users\\ada\\OpenBot\\Runner\\h1\\Agents\\a\\b.txt" }));
-  check("paths change back from a Windows runner", JSON.parse(back).path === "/Users/ada/OpenBot/Agents/a/b.txt", back);
+  const back = windows.lineToHome(JSON.stringify({ path: "C:\\Users\\ada\\LucidBot\\Runner\\h1\\Agents\\a\\b.txt" }));
+  check(
+    "paths change back from a Windows runner",
+    JSON.parse(back).path === "/Users/ada/LucidBot/Agents/a/b.txt",
+    back,
+  );
   check(
     "the sent variables hold the settings of the CLI, with no secrets and folders",
     Object.keys(

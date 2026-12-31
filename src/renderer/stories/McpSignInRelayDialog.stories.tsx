@@ -37,7 +37,7 @@ export const LastPageDoesNotLoad: Story = {
     name: "Gmail",
     page: {
       authorizeHost: "accounts.google.com",
-      url: "https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2F127.0.0.1%3A28417%2Fmcp-auth&state=example",
+      url: "https://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2F127.0.0.1%3A28617%2Fmcp-auth&state=example",
       listening: false,
       pasteable: true,
     },
