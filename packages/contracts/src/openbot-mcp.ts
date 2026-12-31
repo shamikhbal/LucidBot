@@ -71,7 +71,7 @@ export type McpManagementState = {
 };
 
 function invalid(): never {
-  throw new Error("Invalid OpenBot MCP data.");
+  throw new Error("Invalid LucidBot MCP data.");
 }
 
 function text(value: unknown, maximum = 128): string {

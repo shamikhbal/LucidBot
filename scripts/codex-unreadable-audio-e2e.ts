@@ -250,7 +250,7 @@ try {
   {
     const { result, previous } = await step("the message after a continued task", "Thank you.", () => ({}));
     assert.equal(result.deliveryStatus, "completed", `${result.name}: ${result.deliveryError}`);
-    assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: OpenBot dropped the session`);
+    assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: LucidBot dropped the session`);
     assert.ok(!result.turnStarts[0]?.carriesSoundNote, `${result.name}: the note stayed after a completed turn`);
     result.passed = true;
   }
@@ -262,7 +262,7 @@ try {
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 2, `${result.name}: OpenBot did not stop after one continuation`);
+    assert.equal(result.turnStarts.length, 2, `${result.name}: LucidBot did not stop after one continuation`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(!JSON.stringify(result).includes("couldn't read"), `${result.name}: the Codex text reached the user`);
     result.passed = true;
@@ -300,7 +300,7 @@ try {
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 2, `${result.name}: OpenBot did not stop after one retry`);
+    assert.equal(result.turnStarts.length, 2, `${result.name}: LucidBot did not stop after one retry`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(result.turnStarts[1]?.carriesHistory, `${result.name}: the chat history lost earlier messages`);
     result.passed = true;
@@ -337,7 +337,7 @@ try {
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, refusedText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot ran the message again after a step`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: LucidBot ran the message again after a step`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     result.passed = true;
   }
@@ -347,7 +347,7 @@ try {
       every: OTHER,
     }));
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot ran the message again`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: LucidBot ran the message again`);
     assert.notEqual(result.turnStarts[0]?.threadId, undefined, `${result.name}: no turn started`);
     assert.notEqual(result.deliveryError, unreadableText, `${result.name}: the audio text showed`);
     assert.ok(!result.shownErrors.includes(unreadableText), `${result.name}: the audio text showed`);
@@ -355,7 +355,7 @@ try {
     assert.notEqual(kept, previous, `${result.name}: the session of the audio refusal was kept`);
     const next = await step("the next message uses the same session", "Last message.", () => ({}));
     assert.equal(next.result.deliveryStatus, "completed", `${next.result.name}: ${next.result.deliveryError}`);
-    assert.equal(next.result.turnStarts[0]?.threadId, kept, `${next.result.name}: OpenBot dropped the session`);
+    assert.equal(next.result.turnStarts[0]?.threadId, kept, `${next.result.name}: LucidBot dropped the session`);
     next.result.passed = true;
     result.passed = true;
   }
@@ -379,7 +379,7 @@ try {
     );
     assert.equal(result.deliveryStatus, "failed", `${result.name}: the turn did not fail`);
     assert.equal(result.deliveryError, refusedImageText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 1, `${result.name}: OpenBot sent the refused picture again`);
+    assert.equal(result.turnStarts.length, 1, `${result.name}: LucidBot sent the refused picture again`);
     assert.equal(result.turnStarts[0]?.threadId, previous, `${result.name}: the first try used another session`);
     assert.ok(result.turnStarts[0]?.carriesImage, `${result.name}: the message had no picture`);
     assert.ok(!JSON.stringify(result).includes(REFUSED_IMAGE), `${result.name}: the Codex text reached the user`);
@@ -496,7 +496,7 @@ try {
     }));
     assert.equal(result.state, "failed", `${result.name}: the task did not fail`);
     assert.equal(result.error, unreadableText, `${result.name}: the failure text`);
-    assert.equal(result.turnStarts.length, 2, `${result.name}: OpenBot did not stop after one continuation`);
+    assert.equal(result.turnStarts.length, 2, `${result.name}: LucidBot did not stop after one continuation`);
     result.passed = true;
   }
 

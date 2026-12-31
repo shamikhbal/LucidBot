@@ -415,13 +415,13 @@ const EVALUATION_LOADING_NOTE =
 const PAGE_CLOSED_TAB_ERROR = (tabId: string) =>
   `Browser tab ${tabId} is closed: the page in it closed its own tab (a script of the site called window.close()). The browser did not fail. Open the address again if you need the page. A site that closes its tab each time does not let an automated browser use it.`;
 const IDLE_CLOSED_TAB_ERROR = (tabId: string) =>
-  `Browser tab ${tabId} is closed: OpenBot closed it because no one used it for some time, to free memory. The browser did not fail. Open the address again if you still need the page.`;
+  `Browser tab ${tabId} is closed: LucidBot closed it because no one used it for some time, to free memory. The browser did not fail. Open the address again if you still need the page.`;
 const ROOM_CLOSED_TAB_ERROR = (tabId: string) =>
-  `Browser tab ${tabId} is closed: OpenBot closed it to make room for a new tab, because the browser reached its tab limit and this tab was the one used least recently. The browser did not fail. Open the address again if you still need the page.`;
+  `Browser tab ${tabId} is closed: LucidBot closed it to make room for a new tab, because the browser reached its tab limit and this tab was the one used least recently. The browser did not fail. Open the address again if you still need the page.`;
 const PERSON_CLOSED_TAB_ERROR = (tabId: string) =>
-  `Browser tab ${tabId} is closed: a person closed it in the OpenBot browser. The browser did not fail. Open the address again if you still need the page.`;
+  `Browser tab ${tabId} is closed: a person closed it in the LucidBot browser. The browser did not fail. Open the address again if you still need the page.`;
 const SETTINGS_CLOSED_TAB_ERROR = (tabId: string) =>
-  `Browser tab ${tabId} is closed: a change to the browser profile, proxy or site data in OpenBot settings closed it, together with the other open tabs of that profile. The browser did not fail. Open the address again if you still need the page.`;
+  `Browser tab ${tabId} is closed: a change to the browser profile, proxy or site data in LucidBot settings closed it, together with the other open tabs of that profile. The browser did not fail. Open the address again if you still need the page.`;
 const OPENER_CLOSED_TAB_ERROR = (tabId: string) =>
   `Browser tab ${tabId} is closed: it was a pop-up, and the tab that opened it closed, so it closed too. The browser did not fail. Open the address again if you still need the page.`;
 const CLOSED_TAB_ERRORS = {
@@ -488,17 +488,17 @@ const PAGE_PART_PROXY_NOTE_INTERVAL = 19;
 const PROXY_NOT_REACHED_ERROR = "net::ERR_PROXY_CONNECTION_FAILED";
 
 function pagePartProxyNote(cause: string, action: string): string {
-  return `A part of this page, such as a script, a picture or a frame, did not load because ${cause}. If the page works, ignore this. If the page stays incomplete or on a loading screen, tell the user to ${action}. OpenBot has no ad blocker.`;
+  return `A part of this page, such as a script, a picture or a frame, did not load because ${cause}. If the page works, ignore this. If the page stays incomplete or on a loading screen, tell the user to ${action}. LucidBot has no ad blocker.`;
 }
 
 const PAGE_PART_SYSTEM_PROXY_NOTE = pagePartProxyNote(
-  "the proxy in the settings of the computer that runs OpenBot does not answer",
+  "the proxy in the settings of the computer that runs LucidBot does not answer",
   "check the proxy settings of that computer and any VPN or proxy app on it",
 );
 
 const PAGE_PART_COMPUTER_PROXY_NOTE = pagePartProxyNote(
   "the computer that this browser profile sends its traffic through is offline",
-  "check that this computer is on and that OpenBot runs on it",
+  "check that this computer is on and that LucidBot runs on it",
 );
 
 function pagePartProfileProxyNote(host: string): string {
@@ -551,13 +551,13 @@ function newDocumentWaitMs(error: BrowserOperationError, sinceTypedMs: number): 
 
 const SCREENSHOT_TIMED_OUT = "Browser screenshot timed out.";
 const APP_DRAWING_CHECK_AFTER_MS = 5_000;
-const PAGE_ALERT_ACCEPTED = "The page showed an alert. OpenBot pressed OK so the app stays usable. Alert text: ";
+const PAGE_ALERT_ACCEPTED = "The page showed an alert. LucidBot pressed OK so the app stays usable. Alert text: ";
 const PAGE_PROMPT_REFUSED_MARKER = "openbot:page-prompt-refused";
 const ELECTRON_PROMPT_ERROR = "prompt() is not supported.";
 const PAGE_PROMPT_CANCELED =
-  "The page asked for text in a prompt() pop-up. The OpenBot browser cannot show this pop-up, so the page got Cancel and may have continued without the text. Do not try this action again. Check the page before you report the result. If the step is not done or needs the text, tell the user to do it in their own browser.";
+  "The page asked for text in a prompt() pop-up. The LucidBot browser cannot show this pop-up, so the page got Cancel and may have continued without the text. Do not try this action again. Check the page before you report the result. If the step is not done or needs the text, tell the user to do it in their own browser.";
 const PAGE_PROMPT_FAILED =
-  "The page asked for text in a prompt() pop-up. The OpenBot browser cannot show this pop-up, so the page did not get the text and its action did not finish. Do not try this action again. Tell the user to do this step in their own browser.";
+  "The page asked for text in a prompt() pop-up. The LucidBot browser cannot show this pop-up, so the page did not get the text and its action did not finish. Do not try this action again. Tell the user to do this step in their own browser.";
 
 function keepSubmitAlert(alerts: string[], message: string): void {
   alerts.push(message);
@@ -688,7 +688,7 @@ function runBrowserTool<Name extends BrowserToolName>(
 
 const PAYMENT_APPROVED = "Approved by the owner or within the card limits. Do not ask to approve this payment again.";
 const RECORDING_ENDED_BEFORE_SECRET =
-  "OpenBot ended this recording before a password, code or card entry, so that the value is not in the video. The video shows the steps before it. To record the next steps, call recording_start. On a page that received the value, it works only after the tab opens a new page.";
+  "LucidBot ended this recording before a password, code or card entry, so that the value is not in the video. The video shows the steps before it. To record the next steps, call recording_start. On a page that received the value, it works only after the tab opens a new page.";
 const AGENT_CODE_CARD_FILL =
   "Card fill is unavailable while a script from evaluate can still run in this page or in another open page of this site. First close each other tab of this site or navigate it to another site, also a popup or opener tab where you did not run evaluate. A tab of another chat or agent can also block the fill, and list_tabs does not show it: when no other tab of this site is in list_tabs, ask the user to close the other tabs of this site. Then reload this page with navigate direction=reload, not with evaluate or by opening its address again, take a fresh snapshot, and call fill_card again, or use request_takeover.";
 
@@ -856,7 +856,7 @@ function otherChatTabsNote(count: number, listsTabsUnderAt: boolean): string {
   const unavailable = `${count} more ${one ? "tab of this agent is" : "tabs of this agent are"} open in its other chats, and this chat cannot use ${one ? "it" : "them"}.`;
   return listsTabsUnderAt
     ? `${unavailable} To give a tab to this chat, ask the user to type @ in the message box of this chat, select the tab under "Browser tabs", and send the message.`
-    : `${unavailable} The user cannot give a tab to this chat. When the user gave the address, open it in this chat now. Otherwise, offer to open the page again in this chat, or to continue in your own chat in OpenBot. A page that you open again starts fresh: unsaved text and an unfinished sign-in stay in the other tab.`;
+    : `${unavailable} The user cannot give a tab to this chat. When the user gave the address, open it in this chat now. Otherwise, offer to open the page again in this chat, or to continue in your own chat in LucidBot. A page that you open again starts fresh: unsaved text and an unfinished sign-in stay in the other tab.`;
 }
 
 type ToolTab = BrowserTab & { chat: string; otherChatWorking?: true };
@@ -3447,7 +3447,7 @@ export class BrowserHost {
   #requireNoKeptPassword(tab: BrowserHostTab, action: string, next = ""): void {
     if (tab.keptSecrets)
       throw new Error(
-        `${action} is unavailable while the page holds a password that OpenBot typed. Use snapshots until it navigates.${next}`,
+        `${action} is unavailable while the page holds a password that LucidBot typed. Use snapshots until it navigates.${next}`,
       );
   }
 
@@ -3475,7 +3475,7 @@ export class BrowserHost {
     tab.diagnostics.add({
       kind: "load",
       level: "error",
-      message: "OpenBot stopped a navigation to an address that holds the typed password. Use takeover to continue.",
+      message: "LucidBot stopped a navigation to an address that holds the typed password. Use takeover to continue.",
     });
     this.#emitChanged();
     return true;
@@ -3554,7 +3554,7 @@ export class BrowserHost {
   #requireNoShownSecret(tab: BrowserHostTab, action: string): void {
     if (tab.secretShown)
       throw new Error(
-        `${action} is unavailable while the page can show a password or code that OpenBot typed. Use snapshots until it navigates.`,
+        `${action} is unavailable while the page can show a password or code that LucidBot typed. Use snapshots until it navigates.`,
       );
   }
 
@@ -4209,7 +4209,7 @@ export class BrowserHost {
           contentItems: [
             {
               type: "inputText",
-              text: `The page holds a password that OpenBot typed, so this image shows only its security check: ${area.width} x ${area.height} px at x ${area.x}, y ${area.y} of the page. For a point target, add ${area.x} to the x and ${area.y} to the y that you read in the image.`,
+              text: `The page holds a password that LucidBot typed, so this image shows only its security check: ${area.width} x ${area.height} px at x ${area.x}, y ${area.y} of the page. For a point target, add ${area.x} to the x and ${area.y} to the y that you read in the image.`,
             },
             { type: "inputImage", imageUrl },
           ],
@@ -8072,7 +8072,7 @@ const SAVED_PAGE_NAVIGATE_TIMEOUT_MS = 45_000;
 const SILENT_PAGE_EXIT_WAIT_MS = 5_000;
 
 const STOPPED_PAGE_ERROR =
-  "Browser navigate timed out. The page did not answer, so OpenBot stopped the page. Open another page or close the tab.";
+  "Browser navigate timed out. The page did not answer, so LucidBot stopped the page. Open another page or close the tab.";
 
 const VIEW_START_CHECK_MS = 3_000;
 
@@ -8154,7 +8154,7 @@ function boundedCaptureDataUrl(image: NativeImage, format: CaptureFormat): strin
   const size = image.getSize();
   if (size.width <= 0 || size.height <= 0)
     throw new Error(
-      "Browser screenshot is empty: the page drew no image. This can happen while the OpenBot window is minimized or hidden. If it is, ask the person to open the OpenBot window, then try again.",
+      "Browser screenshot is empty: the page drew no image. This can happen while the LucidBot window is minimized or hidden. If it is, ask the person to open the LucidBot window, then try again.",
     );
   const area = size.width * size.height;
   const scale = Math.sqrt(MAX_ENCODED_CAPTURE_PIXELS / area);

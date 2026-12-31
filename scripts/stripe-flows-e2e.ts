@@ -2466,7 +2466,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       );
       record(
         "boat",
-        "OpenBot in the VM redeems its claim and publishes the host with the server name",
+        "LucidBot in the VM redeems its claim and publishes the host with the server name",
         host.host_name === name,
         host,
       );
@@ -4568,7 +4568,7 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
     }
 
     const business = {
-      companyName: "OpenBot E2E Ltd",
+      companyName: "LucidBot E2E Ltd",
       address: { line1: "1 Grand Canal Square", line2: null, postalCode: "D02 P820", city: "Dublin" },
     };
     const lockedSave = await save({ country: "IE", vatId: "IE6388047V", business });

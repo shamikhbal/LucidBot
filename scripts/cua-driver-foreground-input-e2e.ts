@@ -21,7 +21,7 @@ const DRIVER =
 const ELECTRON = join(ROOT, "node_modules/electron/dist/electron");
 const WINDOW_MANAGER = join(ROOT, "scripts/cua-driver-foreground-input-e2e-wm.py");
 const OWN_WINDOWS = join(ROOT, "scripts/computer-use-own-windows-electron.ts");
-const WINDOW_TITLE = "OpenBot foreground input e2e";
+const WINDOW_TITLE = "LucidBot foreground input e2e";
 const DEADLINE_MS = 20_000;
 const HIDDEN_IN_FOREGROUND = ["parallel_mouse_drag", "set_agent_cursor"];
 
@@ -226,7 +226,7 @@ async function heldKeyboardCase(
     state = line;
   });
   await waitFor(() => windowId, "the window that holds the keyboard");
-  await waitFor(() => (state === "ready" ? true : null), "the windows of OpenBot");
+  await waitFor(() => (state === "ready" ? true : null), "the windows of LucidBot");
 
   const results: Report["heldKeyboard"] = [];
   for (const [shown, text] of [
@@ -414,7 +414,7 @@ async function main(): Promise<void> {
         { shown: "highlight", typed: "i" },
         { shown: "background", typed: "j" },
       ],
-      `The windows of OpenBot do not stop typing into an app that holds the keyboard: ${JSON.stringify(report.heldKeyboard)}`,
+      `The windows of LucidBot do not stop typing into an app that holds the keyboard: ${JSON.stringify(report.heldKeyboard)}`,
     );
     report.passed = true;
   } finally {

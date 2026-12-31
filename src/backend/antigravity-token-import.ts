@@ -60,7 +60,7 @@ export function importAntigravityToken(appDataDir: string): void {
     if (!existsSync(authState)) writeExclusive(authState, JSON.stringify({ methodId: GOOGLE_SIGN_IN }));
     writeMarker(marker);
   } catch (error) {
-    logger.warn("OpenBot could not import the Google sign-in of Antigravity.", {
+    logger.warn("LucidBot could not import the Google sign-in of Antigravity.", {
       code: error instanceof Error && "code" in error ? String(error.code) : null,
     });
   }

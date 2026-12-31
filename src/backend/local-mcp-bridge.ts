@@ -222,10 +222,10 @@ export class LocalMcpBridge {
     confirmsLists = false,
   ): Effect.fn.Return<LocalMcpSession, McpOperationError> {
     const closes = this.#closes;
-    if (this.#closing) return yield* mcpFailure(new Error("The local OpenBot MCP bridge closed."));
+    if (this.#closing) return yield* mcpFailure(new Error("The local LucidBot MCP bridge closed."));
     yield* this.#listen();
     this.#server?.ref();
-    if (closes !== this.#closes) return yield* mcpFailure(new Error("The local OpenBot MCP bridge closed."));
+    if (closes !== this.#closes) return yield* mcpFailure(new Error("The local LucidBot MCP bridge closed."));
     const member = new BridgeMember(threadId, activeTurnId, namespaces);
     const directoryKey = directory === undefined ? null : JSON.stringify(directory);
     const routes = namespaces.map((namespace) => {
@@ -474,7 +474,7 @@ export class LocalMcpBridge {
           ).pipe(Effect.uninterruptible);
           const address = server.address();
           if (!address || isString(address))
-            return yield* mcpFailure(new Error("Unable to bind the local OpenBot MCP bridge."));
+            return yield* mcpFailure(new Error("Unable to bind the local LucidBot MCP bridge."));
           this.#server = server;
           this.#port = address.port;
           retained = true;
@@ -706,7 +706,7 @@ function parkedRoute(route: BridgeRoute): BridgeRoute {
     ...route,
     namespace: { ...route.namespace, tools: [] },
     members: [],
-    call: () => Effect.fail(providerFailure(new Error("The local OpenBot MCP bridge is not in use."))),
+    call: () => Effect.fail(providerFailure(new Error("The local LucidBot MCP bridge is not in use."))),
     running: new Map(),
     reached: false,
     sentBy: new BridgeMember("", () => null, []),

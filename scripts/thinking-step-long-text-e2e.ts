@@ -285,7 +285,7 @@ try {
   const builtIn = ["Bash", "Read", "WebFetch", "openbot.send_message", "openbot_browser.click", "computer_use.click"];
   assert.deepEqual(failedApps(builtIn.map((name, index) => toolStep(index, name, refused))), []);
   const piTool = `mcp__${piMcpServerName("local", "openbot")}__send_message`;
-  assert.deepEqual(failedApps([toolStep(1, piTool, refused)]), [], "A tool of OpenBot on Pi has a mark.");
+  assert.deepEqual(failedApps([toolStep(1, piTool, refused)]), [], "A tool of LucidBot on Pi has a mark.");
   report.passed = true;
 } finally {
   mkdirSync(OUT, { recursive: true });

@@ -69,7 +69,7 @@ export const installOpenBot = Effect.fn("RunnerSsh.install")(function* (install:
   const script = yield* install.script;
   const claim = yield* install.claim;
   if (!CLAIM.test(claim)) return yield* sshFailed(sourceText("error.auth.invalidServerClaim"));
-  const name = install.name.replaceAll(SERVER_NAME, "").trim().slice(0, 60) || "OpenBot";
+  const name = install.name.replaceAll(SERVER_NAME, "").trim().slice(0, 60) || "LucidBot";
   const shell = computer.admin === "root" ? ["bash"] : ["sudo", "-n", "bash"];
   const { code, output, errors } = yield* runSsh({
     launch,

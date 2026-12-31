@@ -307,7 +307,7 @@ const SCENARIOS: Scenario[] = [
     choice: "deny",
     answerAfterMs: LATE_MS,
     files: [],
-    text: /The person denied the download of video\.mp4\. Chrome had already saved the file, so OpenBot deleted it\./u,
+    text: /The person denied the download of video\.mp4\. Chrome had already saved the file, so LucidBot deleted it\./u,
   },
   {
     name: "deny a saved file that cannot be deleted",
@@ -316,7 +316,7 @@ const SCENARIOS: Scenario[] = [
     answerAfterMs: LATE_MS,
     lockFolder: true,
     files: ["video.mp4"],
-    text: /OpenBot could not delete it/u,
+    text: /LucidBot could not delete it/u,
   },
   {
     name: "deny a slow file after 15 s",

@@ -148,7 +148,7 @@ try {
   assert.deepEqual(
     resumed[0]?.names?.filter((name) => !opened[0]?.names?.includes(name)),
     [],
-    "The resumed session keeps the same OpenBot tools.",
+    "The resumed session keeps the same LucidBot tools.",
   );
   const prompts = requests.filter((request) => request.method === "session/prompt");
   assert.deepEqual(
@@ -282,7 +282,7 @@ try {
   });
   report.turns.ownRefusedTool = ownRefused;
   assert.equal(ownRefused.status, "failed", "The turn fails.");
-  assert.equal(refusedDrops.length, 1, "No server of OpenBot is left out.");
+  assert.equal(refusedDrops.length, 1, "No server of LucidBot is left out.");
   const stopped = sourceText("error.provider.antigravityTurnStopped");
   assert.equal(ownRefused.error, stopped, "The turn shows the plain message, not the CLI's text.");
 
@@ -507,14 +507,14 @@ try {
     assert.equal(
       blankTurn.error,
       sourceText("error.provider.antigravityToolFormatRefused"),
-      "A refused tool format that OpenBot cannot find gives the plain message, not Google's text.",
+      "A refused tool format that LucidBot cannot find gives the plain message, not Google's text.",
     );
     assert.ok(
       blankDiagnostics.some((message) => message.includes("properties[coordinate].items: missing field")),
       "Google's text goes to the log.",
     );
   }
-  assert.deepEqual(blankDrops, [], "No server is left out when OpenBot cannot find the refused tool.");
+  assert.deepEqual(blankDrops, [], "No server is left out when LucidBot cannot find the refused tool.");
 
   const listCauses = new Map<string, string | null>();
   const listAgent = async (name: string, env: Record<string, string>, apps: ReturnType<typeof httpServer>[] = []) => {
@@ -554,12 +554,12 @@ try {
   const onTime = await listAgent("now", { FAKE_OPEN_LIST: "now" });
   const onTimeTurn = await runTurn(onTime.listClient, onTime.threadId, plain);
   report.turns.toolsListedOnTime = onTimeTurn;
-  assert.equal(onTimeTurn.status, "completed", "A turn with OpenBot's tools completes.");
-  assert.equal(onTimeTurn.error, null, "A turn with OpenBot's tools has no error.");
+  assert.equal(onTimeTurn.status, "completed", "A turn with LucidBot's tools completes.");
+  assert.equal(onTimeTurn.error, null, "A turn with LucidBot's tools has no error.");
   const onTimeLog = await readJsonl<{ method: string; listed: number | null }>(onTime.log);
   assert.ok(
     onTimeLog.some((entry) => entry.method === "session/new" && (entry.listed ?? 0) > 0),
-    "The fake listed OpenBot's tools over the bridge.",
+    "The fake listed LucidBot's tools over the bridge.",
   );
 
   const opens = async (log: string) =>
@@ -577,8 +577,8 @@ try {
   assert.equal(await opens(never.log), 2, "A session opens again only once.");
   const missed = await runTurn(never.listClient, never.threadId, plain);
   report.turns.toolsNotListed = missed;
-  assert.equal(missed.status, "failed", "A turn without OpenBot's tools fails.");
-  assert.match(missed.error ?? "", /without OpenBot's tools/u, "The error says that the tools were missing.");
+  assert.equal(missed.status, "failed", "A turn without LucidBot's tools fails.");
+  assert.match(missed.error ?? "", /without LucidBot's tools/u, "The error says that the tools were missing.");
   assert.doesNotMatch(missed.error ?? "", /MCP|policy|admin/u, "The error has no protocol words.");
   assert.equal(missed.reply, "OK", "The answer of the turn stays.");
   const missedCause = listCauses.get(never.threadId) ?? null;
@@ -593,7 +593,7 @@ try {
   const tooLateTurn = await runTurn(never.listClient, never.threadId, { ...plain, text: "list the tools" });
   report.turns.toolsListedAfterPrompt = tooLateTurn;
   assert.equal(tooLateTurn.status, "failed", "A list that comes after the prompt is too late for that prompt.");
-  assert.match(tooLateTurn.error ?? "", /without OpenBot's tools/u, "The late list shows the same error.");
+  assert.match(tooLateTurn.error ?? "", /without LucidBot's tools/u, "The late list shows the same error.");
   assert.equal(await resumes(), resumesBefore + 1, "The turn after the failure opens the session again.");
   const keptTurn = await runTurn(never.listClient, never.threadId, plain);
   report.turns.toolsKept = keptTurn;
@@ -628,7 +628,7 @@ try {
   const lostTurn = await runTurn(lostEach.listClient, lostEach.threadId, plain);
   report.turns.listNeverReceived = lostTurn;
   assert.equal(lostTurn.status, "failed", "A turn whose tool lists did not arrive fails.");
-  assert.match(lostTurn.error ?? "", /without OpenBot's tools/u, "The error says that the tools were missing.");
+  assert.match(lostTurn.error ?? "", /without LucidBot's tools/u, "The error says that the tools were missing.");
   const recovered = await runTurn(lostEach.listClient, lostEach.threadId, plain);
   report.turns.listReceivedAfterFailure = recovered;
   assert.equal(recovered.status, "completed", "The next message opens the session again and has the tools.");
@@ -653,7 +653,7 @@ try {
     const movedTurn = await runTurn(moved.listClient, moved.threadId, plain);
     report.turns.listLostInNewProcess = movedTurn;
     assert.equal(movedTurn.status, "failed", "A chat that loses its lists in a new process fails.");
-    assert.match(movedTurn.error ?? "", /without OpenBot's tools/u, "The error says that the tools were missing.");
+    assert.match(movedTurn.error ?? "", /without LucidBot's tools/u, "The error says that the tools were missing.");
     const afterMove = await runTurn(moved.listClient, moved.threadId, plain);
     report.turns.listReceivedAfterMove = afterMove;
     assert.equal(afterMove.status, "completed", "The next message of the moved chat has the tools.");
@@ -665,8 +665,8 @@ try {
   const called = await listAgent("called", { FAKE_OPEN_LIST: "never" });
   const calledTurn = await runTurn(called.listClient, called.threadId, { ...plain, text: "call the tool" });
   report.turns.toolCalledWithoutList = calledTurn;
-  assert.equal(calledTurn.status, "completed", "A turn that ran an OpenBot tool completes.");
-  assert.equal(calledTurn.error, null, "A turn that ran an OpenBot tool has no error.");
+  assert.equal(calledTurn.status, "completed", "A turn that ran a LucidBot tool completes.");
+  assert.equal(calledTurn.error, null, "A turn that ran a LucidBot tool has no error.");
   const calledLog = await readJsonl<{
     method: string;
     listed: number | null;
@@ -675,7 +675,7 @@ try {
   }>(called.log);
   assert.ok(
     calledLog.some((entry) => entry.method === "session/prompt" && entry.called === true),
-    "The fake ran an OpenBot tool over the bridge with no tool list.",
+    "The fake ran a LucidBot tool over the bridge with no tool list.",
   );
   assert.match(
     calledLog.find((entry) => entry.called === true)?.callContentType ?? "",
@@ -684,7 +684,7 @@ try {
   );
   assert.ok(
     calledLog.every((entry) => (entry.listed ?? 0) === 0),
-    "The fake did not list OpenBot's tools.",
+    "The fake did not list LucidBot's tools.",
   );
   const afterCallTurn = await runTurn(called.listClient, called.threadId, plain);
   report.turns.toolsKeptAfterCall = afterCallTurn;

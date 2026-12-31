@@ -150,8 +150,8 @@ try {
   for (const { claudeDefaultMode, runs, reviews: reviewed } of report.cases) {
     for (const { session, decision, asked, fileMade } of runs) {
       const label = `Claude ${claudeDefaultMode}, ${session} session, ${decision}`;
-      assert.equal(asked, 1, `${label}: Grok asks OpenBot one time.`);
-      assert.equal(fileMade, decision === "accept", `${label}: the answer of OpenBot decides.`);
+      assert.equal(asked, 1, `${label}: Grok asks LucidBot one time.`);
+      assert.equal(fileMade, decision === "accept", `${label}: the answer of LucidBot decides.`);
     }
     assert.equal(reviewed, 0, `Claude ${claudeDefaultMode}: Grok's own reviewer does not run.`);
   }

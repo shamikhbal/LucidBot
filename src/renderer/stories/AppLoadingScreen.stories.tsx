@@ -42,7 +42,7 @@ export const Layers: Story = {
 };
 
 export const LayersSlow: Story = {
-  render: () => <AppLoadingScreen scene="layers" title="Loading OpenBot" />,
+  render: () => <AppLoadingScreen scene="layers" title="Loading LucidBot" />,
 };
 
 export const Loading: Story = {
@@ -50,7 +50,7 @@ export const Loading: Story = {
 };
 
 export const QuietLoading: Story = {
-  render: () => <AppLoadingScreen scene="quiet" title="Loading OpenBot" />,
+  render: () => <AppLoadingScreen scene="quiet" title="Loading LucidBot" />,
 };
 
 export const QuietStartingServer: Story = {

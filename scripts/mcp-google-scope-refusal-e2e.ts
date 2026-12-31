@@ -179,7 +179,7 @@ const google = googleSignIn({
   prepare: () => Effect.void,
   ticket: () => Promise.reject(new Error("This check needs no host ticket.")),
 });
-assert.ok(google, "the OpenBot Google sign-in app is available");
+assert.ok(google, "the LucidBot Google sign-in app is available");
 const oauth = new McpOAuth({
   storage: memoryOAuthStorage(records),
   openExternal: async (url) => void opened.push(url),
@@ -222,7 +222,7 @@ try {
     return client;
   };
 
-  await step("the provider path keeps the OpenBot Google sign-in when Gmail asks for a settings scope", async () => {
+  await step("the provider path keeps the LucidBot Google sign-in when Gmail asks for a settings scope", async () => {
     const client = await connect(ROWS.shared);
     const text = await refusalText(client, "create_filter");
     assert.ok(text.includes(UNAVAILABLE), `the refusal text: ${text}`);
@@ -234,7 +234,7 @@ try {
     return text;
   });
 
-  await step("the OpenBot tool path gives the same text and keeps the sign-in", async () => {
+  await step("the LucidBot tool path gives the same text and keeps the sign-in", async () => {
     const outcome = await runCauseEffect(created.callTool(row(ROWS.shared), "create_filter", {}));
     assert.deepEqual(outcome, { error: UNAVAILABLE });
     assert.equal(records.get(keyOf(ROWS.shared))?.neededScope, undefined);

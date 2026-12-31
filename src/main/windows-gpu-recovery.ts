@@ -85,14 +85,14 @@ export function configureWindowsGpu(options: ConfigureWindowsGpuOptions): Window
     const stopped = `The GPU process stopped (${details.reason}, exit code ${details.exitCode}).`;
     if (onCpu && restartLoop) {
       quitting = true;
-      logger.error(`${stopped} It stopped ${RESTART_LOOP_LIMIT} times in 60 s on the CPU too, so OpenBot quits.`);
+      logger.error(`${stopped} It stopped ${RESTART_LOOP_LIMIT} times in 60 s on the CPU too, so LucidBot quits.`);
       app.quit();
       return;
     }
     if (softwareRestartWanted && restartLoop) {
       quitting = true;
       logger.error(
-        `${stopped} It still stops ${RESTART_LOOP_LIMIT} times in 60 s, so OpenBot restarts on the CPU now.`,
+        `${stopped} It still stops ${RESTART_LOOP_LIMIT} times in 60 s, so LucidBot restarts on the CPU now.`,
       );
       if (restart) {
         restart.now();
@@ -108,7 +108,7 @@ export function configureWindowsGpu(options: ConfigureWindowsGpuOptions): Window
     }
     softwareRestartWanted = true;
     recentExits = exitWindow(RESTART_LOOP_WINDOW_MS);
-    logger.warn(`${stopped} It stops too often, so OpenBot restarts on the CPU when the agents are idle.`);
+    logger.warn(`${stopped} It stops too often, so LucidBot restarts on the CPU when the agents are idle.`);
     restart?.whenIdle();
   });
   return recovery;

@@ -230,7 +230,7 @@ export class OpenBotMcpServer {
     if (portText === null || this.#stopped) return;
     const port = Number(portText.trim());
     if (!Number.isInteger(port) || port < 1024 || port > 65535) {
-      logger.warn("The OpenBot MCP port is invalid.");
+      logger.warn("The LucidBot MCP port is invalid.");
       return;
     }
     const server = createServer((request, response) => {
@@ -255,11 +255,11 @@ export class OpenBotMcpServer {
     );
     if (bound === null) {
       this.#server = null;
-      logger.warn("The OpenBot MCP port is unavailable.");
+      logger.warn("The LucidBot MCP port is unavailable.");
       return;
     }
     this.#port = bound;
-    logger.info(`OpenBot MCP listens on loopback port ${bound}.`);
+    logger.info(`LucidBot MCP listens on loopback port ${bound}.`);
   }).bind(this);
 
   readonly stop = Effect.fn("OpenBotMcpServer.stop")(function* (this: OpenBotMcpServer) {

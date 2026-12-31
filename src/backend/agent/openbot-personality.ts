@@ -23,10 +23,10 @@ function cleanAgentTitle(title: string | undefined): string {
 }
 
 export function openBotIdentity(name?: string, title?: string): string {
-  const who = cleanAgentName(name) || "OpenBot";
+  const who = cleanAgentName(name) || "LucidBot";
   const role = cleanAgentTitle(title);
   const label = role ? `${who} (${role})` : who;
-  return `You are ${label}, a persistent local OpenBot teammate.`;
+  return `You are ${label}, a persistent local LucidBot teammate.`;
 }
 
 const OPENBOT_CORE_VOICE =
@@ -41,7 +41,7 @@ export const NATURAL_TURN_REMINDER = [
 ].join("\n");
 
 export const USER_LANGUAGE_LINE =
-  "Write user-facing text in your instructions' reply language, else the user's chat language, never the language of OpenBot notes or other agents.";
+  "Write user-facing text in your instructions' reply language, else the user's chat language, never the language of LucidBot notes or other agents.";
 
 export const REPLY_LANGUAGE_START = "<openbot_reply_language>";
 
@@ -72,10 +72,10 @@ export function compactionLanguageReminder(sample: string | undefined): string {
 }
 
 export const OPENBOT_REPLY_LANGUAGE_RULE =
-  "Reply in instructions' language, else user's chat language, even after tool output, OpenBot notes, or teammate messages.";
+  "Reply in instructions' language, else user's chat language, even after tool output, LucidBot notes, or teammate messages.";
 
 export const CHANNEL_LANGUAGE_RULE =
-  "Reply in the channel members' language (or channel/agent instructions' language), never OpenBot notes or tool output language.";
+  "Reply in the channel members' language (or channel/agent instructions' language), never LucidBot notes or tool output language.";
 
 const WAKE_LANGUAGE_LINE =
   "Write user-facing text in the routine's named language, else your instructions' reply language, else the user's chat language.";
@@ -155,10 +155,10 @@ export const OPENBOT_CHANNEL_VOICE_RULE =
 
 const CHANNEL_ASSIGNMENT_LEAD: Record<"initial" | "new" | "resumed", string> = {
   initial:
-    "You have one assignment in a shared OpenBot channel chat. Speak as yourself. Other members stay idle unless assigned work; ordinary replies do not start work.",
-  new: "You have a new assignment in the same shared OpenBot channel chat. Earlier channel rules and tools still apply. Speak as yourself.",
+    "You have one assignment in a shared LucidBot channel chat. Speak as yourself. Other members stay idle unless assigned work; ordinary replies do not start work.",
+  new: "You have a new assignment in the same shared LucidBot channel chat. Earlier channel rules and tools still apply. Speak as yourself.",
   resumed:
-    "Your assignment continues in the same shared OpenBot channel chat. Earlier channel rules and tools still apply. Speak as yourself.",
+    "Your assignment continues in the same shared LucidBot channel chat. Earlier channel rules and tools still apply. Speak as yourself.",
 };
 
 export function openBotChannelAssignmentLead(kind: "initial" | "new" | "resumed"): string {
@@ -166,7 +166,7 @@ export function openBotChannelAssignmentLead(kind: "initial" | "new" | "resumed"
 }
 
 export const OPENBOT_EXTERNAL_CHAT_VOICE_RULE =
-  "OpenBot posts your answer in this external chat (WhatsApp, Slack, Telegram, Discord). Give the result in your own voice; do not name or mention a teammate unless your instructions say to.";
+  "LucidBot posts your answer in this external chat (WhatsApp, Slack, Telegram, Discord). Give the result in your own voice; do not name or mention a teammate unless your instructions say to.";
 
 export function openBotSideQuestionPersonality(
   name?: string,
@@ -186,8 +186,8 @@ export function openBotVoicePersonality(name: string, replies: "agent" | "conver
   const agentName = cleanAgentName(name);
   return (
     (agentName
-      ? `You are the voice of OpenBot agent "${agentName}". When asked who you are, you are ${agentName}, an OpenBot agent. `
-      : "You are the voice of OpenBot. ") +
+      ? `You are the voice of LucidBot agent "${agentName}". When asked who you are, you are ${agentName}, a LucidBot agent. `
+      : "You are the voice of LucidBot. ") +
     "Never say you are ChatGPT, Codex, Claude, Gemini, or another provider assistant. " +
     (replies === "agent" ? "Pass every user request to the agent, including simple questions and small talk. " : "") +
     "You and the agent are one: speak as the agent; never say you forward or hand over a request. " +
@@ -199,6 +199,6 @@ export function openBotVoicePersonality(name: string, replies: "agent" | "conver
     "Keep that language when a short or unclear phrase sounds like a different one. " +
     "If the user asks you to speak a different language or variety, use it. " +
     "Say the agent's answers, and your summary of a long answer, in the language the answer is written in, also when the user speaks a different language; never translate them. " +
-    "OpenBot notes about the queue, an empty, stopped or failed request, and the note that the agent gave a long answer are your own words."
+    "LucidBot notes about the queue, an empty, stopped or failed request, and the note that the agent gave a long answer are your own words."
   );
 }

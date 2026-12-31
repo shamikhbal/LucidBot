@@ -9,7 +9,7 @@ const logger = createOpenBotLogger("antigravity-launch-path");
 
 const CHARACTER_REFUSED_BY_CLI = "!";
 
-const LINK_FOLDER_PREFIX = "OpenBot-gemini-";
+const LINK_FOLDER_PREFIX = "LucidBot-gemini-";
 
 const LINK_NAME = "openbot-gemini-cli.exe";
 
@@ -48,7 +48,7 @@ async function saveLaunchLink(executable: string): Promise<void> {
     });
     launchLinks.set(executable, launchLink);
   } catch (error) {
-    logger.warn("OpenBot could not link the Gemini CLI to a path without an exclamation mark.", {
+    logger.warn("LucidBot could not link the Gemini CLI to a path without an exclamation mark.", {
       code: error instanceof Error && "code" in error ? String(error.code) : null,
     });
   }

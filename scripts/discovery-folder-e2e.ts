@@ -74,28 +74,28 @@ async function checkDiscoveryFolder(): Promise<void> {
     await writeFile(planted, "{}");
     const afterLeftover = await startOpenBot();
     report.leftoverFile = { used: afterLeftover, kept: existsSync(planted), roots: discoveryRoots() };
-    assert.notEqual(afterLeftover, first, "OpenBot does not use a folder that has files of another process.");
-    assert.ok(existsSync(planted), "OpenBot does not delete the files of another process.");
-    assert.equal(discoveryRoots().length, 1, "OpenBot removes its private folder when it exits.");
+    assert.notEqual(afterLeftover, first, "LucidBot does not use a folder that has files of another process.");
+    assert.ok(existsSync(planted), "LucidBot does not delete the files of another process.");
+    assert.equal(discoveryRoots().length, 1, "LucidBot removes its private folder when it exits.");
 
     const outside = join(root, "outside");
     await mkdir(outside);
     await rm(first, { recursive: true });
     await symlink(outside, first, "junction");
     const afterAgentLink = await startOpenBot();
-    assert.notEqual(afterAgentLink, first, "OpenBot does not use an agent folder that is a link.");
+    assert.notEqual(afterAgentLink, first, "LucidBot does not use an agent folder that is a link.");
 
     const sharedRoot = resolve(first, "..");
     await rm(sharedRoot, { recursive: true });
     await symlink(outside, sharedRoot, "junction");
     const afterRootLink = await startOpenBot();
-    assert.notEqual(afterRootLink, first, "OpenBot does not use a shared folder that is a link.");
+    assert.notEqual(afterRootLink, first, "LucidBot does not use a shared folder that is a link.");
     report.links = { agent: afterAgentLink, root: afterRootLink, outside: readdirSync(outside) };
-    assert.deepEqual(readdirSync(outside), [], "OpenBot writes nothing behind a link.");
+    assert.deepEqual(readdirSync(outside), [], "LucidBot writes nothing behind a link.");
 
     await rm(sharedRoot);
     report.afterCleanup = await startOpenBot();
-    assert.equal(report.afterCleanup, first, "OpenBot uses the shared folder again when it is clean.");
+    assert.equal(report.afterCleanup, first, "LucidBot uses the shared folder again when it is clean.");
 
     report.passed = true;
   } finally {

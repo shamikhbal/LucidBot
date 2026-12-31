@@ -746,50 +746,53 @@ try {
     return { shown: shownSince(from) };
   });
 
-  await step("A routine that OpenBot paused shows on the desktop and the phone when only requests notify", async () => {
-    const paused = (reason: RoutineFailureKind): AgentEvent => ({
-      type: "routine-paused",
-      agentId,
-      routineId: "routine-1",
-      name: "Morning report",
-      reason,
-    });
-    const texts = [paused("sign-in"), paused("model")].map((event) =>
-      event.type === "routine-paused" ? routinePausedAlert(english, null, event.reason) : "",
-    );
-    const from = shown.length;
-    await setLevel("needs-me");
-    desktop(paused("sign-in"));
-    desktop(paused("model"));
-    assert.deepEqual(shownSince(from), texts);
-    await setLevel("all", true);
-    const sentFrom = sent.length;
-    ownServerLevel = "needs-me";
-    hostEvents.emit("event", paused("sign-in"));
-    await phoneSends(browserStep(98));
-    ownServerLevel = null;
-    assert.equal(sent.length - sentFrom - 1, 1, "The phone did not get one alert.");
-    await setLevel("all");
-    const needsMe = putNotificationException(savedRules(), notificationException("agent", agentId, "needs-me"));
-    ownRules = needsMe;
-    desktop(paused("sign-in"));
-    desktop(paused("model"));
-    ownRules = null;
-    assert.deepEqual(shownSince(from).slice(2), [texts[0]], "Needs me shows sign-ins and no other failures.");
-    const service = agents;
-    assert.ok(service);
-    const hiddenFrom = shown.length;
-    ownRules = savedRules();
-    await runCauseEffect(service.setAgentHidden({ agentId, hidden: true }));
-    desktop(paused("model"));
-    desktop(paused("sign-in"));
-    assert.deepEqual(shownSince(hiddenFrom), [texts[0]], "With saved rules, a hidden agent shows only a sign-in.");
-    await runCauseEffect(service.setAgentHidden({ agentId, hidden: false }));
-    desktop(paused("model"));
-    ownRules = null;
-    assert.deepEqual(shownSince(hiddenFrom), texts, "A shown agent did not show the failed routine.");
-    return { shown: shownSince(from) };
-  });
+  await step(
+    "A routine that LucidBot paused shows on the desktop and the phone when only requests notify",
+    async () => {
+      const paused = (reason: RoutineFailureKind): AgentEvent => ({
+        type: "routine-paused",
+        agentId,
+        routineId: "routine-1",
+        name: "Morning report",
+        reason,
+      });
+      const texts = [paused("sign-in"), paused("model")].map((event) =>
+        event.type === "routine-paused" ? routinePausedAlert(english, null, event.reason) : "",
+      );
+      const from = shown.length;
+      await setLevel("needs-me");
+      desktop(paused("sign-in"));
+      desktop(paused("model"));
+      assert.deepEqual(shownSince(from), texts);
+      await setLevel("all", true);
+      const sentFrom = sent.length;
+      ownServerLevel = "needs-me";
+      hostEvents.emit("event", paused("sign-in"));
+      await phoneSends(browserStep(98));
+      ownServerLevel = null;
+      assert.equal(sent.length - sentFrom - 1, 1, "The phone did not get one alert.");
+      await setLevel("all");
+      const needsMe = putNotificationException(savedRules(), notificationException("agent", agentId, "needs-me"));
+      ownRules = needsMe;
+      desktop(paused("sign-in"));
+      desktop(paused("model"));
+      ownRules = null;
+      assert.deepEqual(shownSince(from).slice(2), [texts[0]], "Needs me shows sign-ins and no other failures.");
+      const service = agents;
+      assert.ok(service);
+      const hiddenFrom = shown.length;
+      ownRules = savedRules();
+      await runCauseEffect(service.setAgentHidden({ agentId, hidden: true }));
+      desktop(paused("model"));
+      desktop(paused("sign-in"));
+      assert.deepEqual(shownSince(hiddenFrom), [texts[0]], "With saved rules, a hidden agent shows only a sign-in.");
+      await runCauseEffect(service.setAgentHidden({ agentId, hidden: false }));
+      desktop(paused("model"));
+      ownRules = null;
+      assert.deepEqual(shownSince(hiddenFrom), texts, "A shown agent did not show the failed routine.");
+      return { shown: shownSince(from) };
+    },
+  );
 
   await step("A question that a teammate can answer waits before it notifies (#44269)", async () => {
     await setLevel("all");

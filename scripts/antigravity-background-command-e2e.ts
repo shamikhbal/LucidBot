@@ -249,7 +249,7 @@ async function wakesFromChatFiles() {
     assert.equal(finalAnswers(seen).at(-1), "The command finished.");
   }
   const savedLists = await lists(saved.log);
-  assert.equal(savedLists, 0, "OpenBot must read the file of one chat and not ask for the list of all chats.");
+  assert.equal(savedLists, 0, "LucidBot must read the file of one chat and not ask for the list of all chats.");
   return { saved: saved.seen, savedLists, damaged: damaged.seen };
 }
 

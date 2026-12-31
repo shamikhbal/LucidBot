@@ -93,7 +93,7 @@ const generateVideoToolSchema = z.strictObject({
   images: z.array(localPath).max(CREDIT_MEDIA_REFERENCE_LIMIT).describe("Local reference pictures.").optional(),
 });
 
-const PAID_RULE = "It spends OpenBot credits. Else do not ask: OpenBot asks above a price limit.";
+const PAID_RULE = "It spends LucidBot credits. Else do not ask: LucidBot asks above a price limit.";
 
 const OWN_TOOL_RULE =
   "only if you have no such tool, the user asks for credits or a model yours lacks, or yours fails for balance, sign-in or usage limit and the user, asked once, agrees.";
@@ -102,7 +102,7 @@ export const CREDIT_MEDIA_TOOL_DEFINITIONS = [
   {
     name: LIST_MEDIA_MODELS_TOOL,
     description:
-      "List the models of generate_image and generate_video with their options and prices, the default model of each kind, the credit balance, freeCredits (they pay only for models with takesFreeCredits), and askAboveCredits: the price above which OpenBot asks the user.",
+      "List the models of generate_image and generate_video with their options and prices, the default model of each kind, the credit balance, freeCredits (they pay only for models with takesFreeCredits), and askAboveCredits: the price above which LucidBot asks the user.",
     shape: listMediaModelsToolSchema.shape,
   },
   {
@@ -287,7 +287,7 @@ function waitEndedResult({ run, current }: WaitingCall): DynamicToolResult {
       next: `The ${kind} is still being made. It shows in the chat when it is ready. Do not call ${current.tool} again for it.`,
     });
   return openBotToolFailure(
-    `Nobody answered in ${CALL_AGAIN_LIMIT_MS / 60_000} minutes, so OpenBot stopped this step. The ${kind} was not made, and nothing was spent. Do not call ${current.tool} again in this turn. Tell the user this in one short sentence, and that they can ask for it again.`,
+    `Nobody answered in ${CALL_AGAIN_LIMIT_MS / 60_000} minutes, so LucidBot stopped this step. The ${kind} was not made, and nothing was spent. Do not call ${current.tool} again in this turn. Tell the user this in one short sentence, and that they can ask for it again.`,
   );
 }
 
@@ -583,10 +583,10 @@ function freeNoteText(asked: PlannedJob, free: PlannedJob): string {
   const settings = settingsText(free);
   const used = settings === "" ? freeName : `${freeName} at ${settings}`;
   if (asked.model.welcome !== true)
-    return `The paid balance was too low for ${askedName}, so OpenBot used ${used}, which takes free credits.`;
+    return `The paid balance was too low for ${askedName}, so LucidBot used ${used}, which takes free credits.`;
   if (free.model.id === asked.model.id)
-    return `The free credits were too few for ${askedName} at the asked settings, so OpenBot used ${used}.`;
-  return `The free credits were too few for ${askedName}, so OpenBot used ${used}, which also takes free credits.`;
+    return `The free credits were too few for ${askedName} at the asked settings, so LucidBot used ${used}.`;
+  return `The free credits were too few for ${askedName}, so LucidBot used ${used}, which also takes free credits.`;
 }
 
 const CARD_SETTINGS = ["model", "aspect", "resolution", "duration"] as const;
@@ -1387,7 +1387,7 @@ export class CreditMediaTools {
     if (!this.#options.askWhenBlocked() || this.#options.asksMuted(call.requesters)) {
       hold.answer = "not_asked";
       run.facts.outcome = "not_asked";
-      return `${blockedText(blocked, cost)}${freeText} The user turned off credit requests, so OpenBot did not ask. ${NOT_AGAIN} Tell the user once, in a few words, that you skipped this step.`;
+      return `${blockedText(blocked, cost)}${freeText} The user turned off credit requests, so LucidBot did not ask. ${NOT_AGAIN} Tell the user once, in a few words, that you skipped this step.`;
     }
     const reason =
       blocked.reason === "agentsOff"
@@ -1425,7 +1425,7 @@ export class CreditMediaTools {
     if (answer.action === "skip") return `The user skipped this step.${told} ${NOT_AGAIN}`;
     const person = answer.responder?.person ?? null;
     yield* this.#options.muteAsks(person).pipe(Effect.ignore);
-    return `The user skipped this step and asked OpenBot not to ask about credits again.${told} ${NOT_AGAIN}`;
+    return `The user skipped this step and asked LucidBot not to ask about credits again.${told} ${NOT_AGAIN}`;
   });
 
   #funded = Effect.fn("CreditMediaTools.funded")(function* (media: CreditMediaWorkflows, planned: PlannedJob) {

@@ -319,7 +319,7 @@ function modelOutput(input: { type?: string; output?: unknown }[]) {
     if (name !== "same-response" && step === (polling ? 3 : 2)) {
       pair.deliveryMs.push(Date.now() - sentAt);
       assert.equal(history.split(pairStatus(name)).length, 2);
-      const note = history.split("OpenBot interrupted only the wait.").at(-1)?.split("</openbot_steer>")[0] ?? "";
+      const note = history.split("LucidBot interrupted only the wait.").at(-1)?.split("</openbot_steer>")[0] ?? "";
       for (const id of ids) assert.ok(note.includes(String(id)), `Missing ${name} terminal ${id}.`);
       if (polling) assert.match(note, /only the IDs/u);
       return [reply(pairReply(name), name === "reversed" ? "final_answer" : "commentary"), batch()];
@@ -420,7 +420,7 @@ function modelOutput(input: { type?: string; output?: unknown }[]) {
     case 19: {
       const history = JSON.stringify(input);
       assert.equal(history.split(CELL_STATUS).length, 2);
-      assert.doesNotMatch(history, /OpenBot interrupted only the wait/u);
+      assert.doesNotMatch(history, /LucidBot interrupted only the wait/u);
       if (nativeWait) assert.ok(history.includes(`WAITING ${processId}`));
       const cell = /Script running with cell ID (\d+)/u.exec(history);
       assert.ok(cell);

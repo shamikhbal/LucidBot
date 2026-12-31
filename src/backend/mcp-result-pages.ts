@@ -139,7 +139,7 @@ function safeMcpResult(result: CallToolResult): CallToolResult {
   const { content, ...details } = result;
   const masked = maskRecord(details);
   if (result.structuredContent && !isDynamicRecord(masked.structuredContent))
-    return failed(`${outcome(result.isError === true)} OpenBot could not mask the reply.`);
+    return failed(`${outcome(result.isError === true)} LucidBot could not mask the reply.`);
   const safeContent = content.map(safeBlock);
   const contentUnchanged = safeContent.every((block, index) => block === content[index]);
   if (contentUnchanged && masked === details) return result;
@@ -390,7 +390,7 @@ export class McpResultPages {
 }
 
 function withCursor(page: CallToolResult, id: string, next: number): CallToolResult {
-  const text = `[OpenBot split this result. Join text fragments in order. Call ${MCP_RESULT_PAGE_TOOL.name} with cursor "${id}.${next}" within 5 minutes. Do not repeat the original call.]`;
+  const text = `[LucidBot split this result. Join text fragments in order. Call ${MCP_RESULT_PAGE_TOOL.name} with cursor "${id}.${next}" within 5 minutes. Do not repeat the original call.]`;
   return { ...page, content: [...page.content, { type: "text", text }] };
 }
 

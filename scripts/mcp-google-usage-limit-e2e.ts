@@ -194,7 +194,7 @@ try {
   const own = await connect(OWN_ROW);
   const searchesInLimit = GOOGLE_MCP_FREE_DAILY_UNITS / 10;
 
-  await step("with the OpenBot sign-in app, Gmail searches reach Google up to the daily limit", async () => {
+  await step("with the LucidBot sign-in app, Gmail searches reach Google up to the daily limit", async () => {
     for (let index = 0; index < searchesInLimit; index += 1) {
       const result = await shared.callTool({ name: "search_threads", arguments: { query: `from:e2e ${index}` } });
       assert.notEqual(result.isError, true, `search ${index + 1} is not refused`);
@@ -215,14 +215,14 @@ try {
     return DAILY_LIMIT;
   });
 
-  await step("the OpenBot tool path refuses the same account over the limit", async () => {
+  await step("the LucidBot tool path refuses the same account over the limit", async () => {
     const outcome = await runCauseEffect(opened.callTool(row(SHARED_ROW), "list_labels", {}));
     assert.deepEqual(outcome, { error: DAILY_LIMIT });
     assert.equal(upstream.toolCalls.length, searchesInLimit);
     return JSON.stringify(outcome);
   });
 
-  await step("an account with its own sign-in app has no OpenBot limit", async () => {
+  await step("an account with its own sign-in app has no LucidBot limit", async () => {
     const before = upstream.toolCalls.length;
     for (let index = 0; index <= searchesInLimit; index += 1) {
       const result = await own.callTool({ name: "search_threads", arguments: { query: `own ${index}` } });
@@ -242,7 +242,7 @@ try {
     return text;
   });
 
-  await step("a Google quota refusal becomes the plain message on the OpenBot tool path", async () => {
+  await step("a Google quota refusal becomes the plain message on the LucidBot tool path", async () => {
     const outcome = await runCauseEffect(opened.callTool(row(OWN_ROW), "get_thread", { threadId: "t-1" }));
     assert.deepEqual(outcome, { error: GOOGLE_LIMITED });
     upstream.exhausted = false;
@@ -250,7 +250,7 @@ try {
   });
 
   await step(
-    "a Google row with its own Authorization header has no OpenBot limit on the OpenBot tool path",
+    "a Google row with its own Authorization header has no LucidBot limit on the LucidBot tool path",
     async () => {
       const before = upstream.toolCalls.length;
       for (let index = 0; index <= searchesInLimit; index += 1) {
@@ -264,7 +264,7 @@ try {
     },
   );
 
-  await step("calls that Google refuses do not use the OpenBot limit", async () => {
+  await step("calls that Google refuses do not use the LucidBot limit", async () => {
     const refund = await connect(REFUND_ROW);
     upstream.exhausted = true;
     for (let index = 0; index <= searchesInLimit; index += 1) {
@@ -276,10 +276,10 @@ try {
     upstream.exhausted = false;
     const after = await refund.callTool({ name: "search_threads", arguments: { query: "after" } });
     assert.notEqual(after.isError, true, "the search after Google's limit is not refused");
-    return `${searchesInLimit + 1} searches and one OpenBot tool call refused by Google all got the Google message; the next search passed`;
+    return `${searchesInLimit + 1} searches and one LucidBot tool call refused by Google all got the Google message; the next search passed`;
   });
 
-  await step("OpenBot tool calls that fail before Google answers do not use the OpenBot limit", async () => {
+  await step("LucidBot tool calls that fail before Google answers do not use the LucidBot limit", async () => {
     upstream.dropsToolCalls = true;
     for (let index = 0; index <= searchesInLimit; index += 1) {
       const outcome = await runCauseEffect(
@@ -296,7 +296,7 @@ try {
     return `${searchesInLimit + 1} dropped calls got a connection error, not the limit; the next call passed`;
   });
 
-  await step("OpenBot tool calls that Google answers with an error still use the OpenBot limit", async () => {
+  await step("LucidBot tool calls that Google answers with an error still use the LucidBot limit", async () => {
     upstream.failsToolCalls = true;
     const before = upstream.toolCalls.length;
     for (let index = 0; index < searchesInLimit; index += 1) {
@@ -442,7 +442,7 @@ try {
     },
   );
 
-  await step("a Google Calendar policy refusal becomes the plain note on the OpenBot tool path", async () => {
+  await step("a Google Calendar policy refusal becomes the plain note on the LucidBot tool path", async () => {
     upstream.refusesByPolicy = true;
     const outcome = await runCauseEffect(opened.callTool(row(CALENDAR_ROW), "create_event", { summary: "e2e" }));
     upstream.refusesByPolicy = false;

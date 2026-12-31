@@ -397,7 +397,7 @@ try {
         }
         const own = await runCauseEffect(relay.callTool("get_file", { result: "link" }));
         assert.ok(own && "result" in own);
-        assert.deepEqual(own.result.content, [LINK], "OpenBot's own call keeps the link");
+        assert.deepEqual(own.result.content, [LINK], "LucidBot's own call keeps the link");
         return results;
       } finally {
         await runCauseEffect(relay.close());

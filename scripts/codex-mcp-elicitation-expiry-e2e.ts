@@ -250,7 +250,7 @@ try {
   assert.equal(resolved.cards, 1, "The resolved request did not show one card.");
   assert.equal(resolved.closedCards, 1, "The card stayed open after Codex resolved the request.");
   assert.equal(resolved.status, "expired");
-  assert.deepEqual(resolved.replies, [], "OpenBot answered a request that Codex had already resolved.");
+  assert.deepEqual(resolved.replies, [], "LucidBot answered a request that Codex had already resolved.");
   assert.equal(resolved.runningTurns.length, 1, "The routine did not leave needs-attention.");
 
   const limit = await run("LIMIT");

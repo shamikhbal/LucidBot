@@ -640,7 +640,7 @@ try {
         const receipt = yield* mailbox.enqueue({
           sender: { kind: "user" },
           recipientAgentIds: [agentId],
-          text: "OpenBot",
+          text: "LucidBot",
           reminder: { ref, current },
         });
         const deliveryId = receipt.deliveries[0]?.id;
@@ -711,7 +711,7 @@ try {
   assert.equal(trigger.itemType, AGENT_WELCOME_ITEM_TYPE);
   const context = mailbox.getDelivery(turn.deliveryId);
   assert.ok(context);
-  assert.equal(context.delivery.text, "OpenBot");
+  assert.equal(context.delivery.text, "LucidBot");
   const reopened = new MailboxStore(stateDir, join(stateDir, "shared"), database);
   await runCauseEffect(reopened.initialize());
   assert.ok(reopened.isReminderDelivery(turn.deliveryId));

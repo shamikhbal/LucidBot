@@ -477,7 +477,7 @@ const CASES: readonly CheckCase[] = [
     },
   },
   {
-    name: "isTurnContextBlock returns true for OpenBot turn context blocks and false for normal user text",
+    name: "isTurnContextBlock returns true for LucidBot turn context blocks and false for normal user text",
     run: () => {
       const sharedComputers = `${SHARED_COMPUTERS_START}\nMac Studio\n</openbot_shared_computers>`;
       const localTime = localTimeBlock("2026-12-28 14:30");
@@ -853,7 +853,7 @@ const CASES: readonly CheckCase[] = [
         assert.ok(instructions.includes("Act with smart defaults on clear reversible steps."));
         assert.ok(
           instructions.includes(
-            "Schedule agent work only via OpenBot routines (create_routine/create_webhook_routine/update_routine), never provider cron/loop; you may configure native schedules on servers or external systems (cron, systemd, etc.) when explicitly requested.",
+            "Schedule agent work only via LucidBot routines (create_routine/create_webhook_routine/update_routine), never provider cron/loop; you may configure native schedules on servers or external systems (cron, systemd, etc.) when explicitly requested.",
           ),
         );
       }

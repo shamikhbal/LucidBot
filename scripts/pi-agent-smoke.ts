@@ -47,15 +47,15 @@ const TURNS: Turn[] = [
   {
     step: "search-only-tool",
     prompt:
-      "Use your OpenBot tool_search tool to find the OpenBot tool that suggests a marketplace app. Then run that " +
-      "tool through the OpenBot tool_call tool, for the app `github`, with a short reason. Reply with one line: done.",
+      "Use your LucidBot tool_search tool to find the LucidBot tool that suggests a marketplace app. Then run that " +
+      "tool through the LucidBot tool_call tool, for the app `github`, with a short reason. Reply with one line: done.",
     tools: [],
     hostTools: ["tool_search", "suggest_marketplace_app"],
   },
 ];
 
 const git = (cwd: string, ...args: string[]) =>
-  execFileSync("git", ["-c", "user.name=OpenBot", "-c", "user.email=e2e@openbot.invalid", ...args], {
+  execFileSync("git", ["-c", "user.name=LucidBot", "-c", "user.email=e2e@openbot.invalid", ...args], {
     cwd,
     encoding: "utf8",
   });

@@ -290,7 +290,7 @@ export class ContextCompaction {
         if (providerLimit !== null) this.#providerLimits.set(threadId, providerLimit);
       }
     } catch (error) {
-      logger.warn("OpenBot could not read the saved context sizes.", toLogValue(error));
+      logger.warn("LucidBot could not read the saved context sizes.", toLogValue(error));
     }
   }
 
@@ -302,7 +302,7 @@ export class ContextCompaction {
         this.#saveUsage(threadId, usage ? { usage, providerLimit: this.#providerLimits.get(threadId) ?? null } : null);
         this.#unsavedUsage.delete(threadId);
       } catch (error) {
-        logger.warn("OpenBot could not save a context size.", toLogValue(error));
+        logger.warn("LucidBot could not save a context size.", toLogValue(error));
       }
     }
   }
@@ -909,7 +909,7 @@ export class ContextCompaction {
       const adopted = yield* this.#adoptPreparedSession(agentId, client, threadId, true).pipe(
         Effect.catch((failure) =>
           Effect.sync(() => {
-            logger.warn("OpenBot could not switch to the compaction prepared beside the session.", {
+            logger.warn("LucidBot could not switch to the compaction prepared beside the session.", {
               provider: client.provider,
               error: String(failure.cause),
             });
@@ -993,7 +993,7 @@ export class ContextCompaction {
         Effect.catch((failure) =>
           Effect.sync(() => {
             if (this.#compacting.get(threadId) !== hold || this.#budgets.get(threadId) !== budget) {
-              logger.info("A compaction failed after OpenBot stopped it.", { provider: client.provider });
+              logger.info("A compaction failed after LucidBot stopped it.", { provider: client.provider });
               return "rejected" as const;
             }
             if (budget.phase === "stopping" && budget.compactionTurnId === null) {

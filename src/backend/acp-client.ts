@@ -455,7 +455,7 @@ const SESSION_MCP_TRANSPORT_REFUSAL =
 const URL_TEXT = /\bhttps?:\/\/\S+/giu;
 
 const OPENBOT_TOOLS_REFUSED_NOTE =
-  "This agent refused OpenBot's MCP servers, so no openbot.* tool and no MCP server above is available in this session. Do not call them. When a request needs one, tell the user that this agent cannot do it in OpenBot.";
+  "This agent refused LucidBot's MCP servers, so no openbot.* tool and no MCP server above is available in this session. Do not call them. When a request needs one, tell the user that this agent cannot do it in LucidBot.";
 
 const MCP_TOOL_CALL_ANSWER_MARGIN_MS = 15_000;
 
@@ -1010,7 +1010,7 @@ function promptSuggestionText(update: DynamicRecord | null): string | null {
   return null;
 }
 
-export const OPENBOT_ACP_CLIENT_INFO = { name: "openbot", title: "OpenBot", version: "0.1.0" } as const;
+export const OPENBOT_ACP_CLIENT_INFO = { name: "openbot", title: "LucidBot", version: "0.1.0" } as const;
 
 const START_MODELS_PARAM = "openbotStartModels";
 
@@ -1458,7 +1458,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     try {
       this.#flavor.trustFolder?.(folder, this.#processEnvironment());
     } catch (error) {
-      this.emit("diagnostic", this.#redact(`OpenBot could not trust the ${this.#label} folder: ${String(error)}`));
+      this.emit("diagnostic", this.#redact(`LucidBot could not trust the ${this.#label} folder: ${String(error)}`));
     }
     return folder;
   }
@@ -1808,7 +1808,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
           Effect.sync(() => {
             const output = commandOutput(failure.cause);
             if (command.missing.test(output)) return;
-            logger.warn("OpenBot could not delete a helper session of an ACP agent.", {
+            logger.warn("LucidBot could not delete a helper session of an ACP agent.", {
               provider: this.provider,
               reason: this.#redact(output || failureText(failure.cause)),
             });
@@ -2151,7 +2151,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
           orElse: () =>
             Effect.sync(() => {
               if (this.#closingSessions.get(sessionId) === closing) this.#closingSessions.delete(sessionId);
-              logger.warn("An ACP session did not close in time. OpenBot opens it again.", {
+              logger.warn("An ACP session did not close in time. LucidBot opens it again.", {
                 provider: this.provider,
               });
             }),
@@ -3076,7 +3076,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     thread.needsResume = true;
     const reopened = yield* Effect.result(this.#reopenThread(thread));
     if (Result.isSuccess(reopened)) return this.#threads.get(thread.id) ?? null;
-    logger.warn("OpenBot could not open a session again to read its models.", {
+    logger.warn("LucidBot could not open a session again to read its models.", {
       provider: this.provider,
       reason: this.#redact(failureText(reopened.failure.cause)),
     });
@@ -3481,7 +3481,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     held.needsResume = false;
     held.abandonedTurn = false;
     this.#stoppedBusySessions.delete(held.id);
-    logger.warn("An ACP agent still holds a session after a stopped turn. OpenBot keeps using it.", {
+    logger.warn("An ACP agent still holds a session after a stopped turn. LucidBot keeps using it.", {
       provider: this.provider,
     });
     return { thread: { id: held.id } };
@@ -3528,7 +3528,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       Effect.catchIf(
         (failure) => failure.cause instanceof SessionToolsNotListedError,
         () => {
-          logger.warn("An agent session opened without OpenBot's tools. The session opens again.", {
+          logger.warn("An agent session opened without LucidBot's tools. The session opens again.", {
             provider: this.provider,
           });
           return this.#openThread(params, resume, true, true);
@@ -3688,7 +3688,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                   Effect.sync(() =>
                     this.emit(
                       "diagnostic",
-                      this.#redact(`OpenBot could not trust the ${this.#label} folder: ${error}`),
+                      this.#redact(`LucidBot could not trust the ${this.#label} folder: ${error}`),
                     ),
                   ),
                 ),
@@ -3702,7 +3702,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                   Effect.sync(() =>
                     this.emit(
                       "diagnostic",
-                      this.#redact(`OpenBot could not turn on its ${this.#label} MCP servers: ${error}`),
+                      this.#redact(`LucidBot could not turn on its ${this.#label} MCP servers: ${error}`),
                     ),
                   ),
                 ),
@@ -3722,7 +3722,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
             const createThenAttach = (servers: typeof mcpServers) =>
               Effect.gen({ self: this }, function* () {
                 logger.warn(
-                  "An ACP agent stopped waiting for a new session. OpenBot opens it, then adds the servers.",
+                  "An ACP agent stopped waiting for a new session. LucidBot opens it, then adds the servers.",
                   {
                     provider: this.provider,
                     servers: servers.length,
@@ -3808,8 +3808,8 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                 opened = yield* Effect.result(openSession([]));
                 logger.warn(
                   Result.isSuccess(opened)
-                    ? "A custom ACP agent refused OpenBot's MCP servers. Its session opens without them."
-                    : "A custom ACP agent refused its session also without OpenBot's MCP servers.",
+                    ? "A custom ACP agent refused LucidBot's MCP servers. Its session opens without them."
+                    : "A custom ACP agent refused its session also without LucidBot's MCP servers.",
                   {
                     provider: this.provider,
                     reason,
@@ -3840,7 +3840,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
             if (openedWithoutMcp) {
               this.options.reportMcpDrops?.(this.provider, [
                 {
-                  name: "OpenBot",
+                  name: "LucidBot",
                   reason: "failed_in_provider",
                   detail: sourceText("error.provider.acpRefusesOpenBotTools", { provider: this.#label }),
                 },
@@ -3890,11 +3890,11 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
               return Effect.result(this.#boundSessionOpen(reopen, `session/${method}`, sessionTransport));
             };
             if (connectLimit !== undefined && this.#supportsSessionResume && mcp.dropped(sentAt, connectLimit)) {
-              this.emit("diagnostic", `${this.#label} did not load OpenBot's tools in time. The session opens again.`);
+              this.emit("diagnostic", `${this.#label} did not load LucidBot's tools in time. The session opens again.`);
               const retried = yield* reopenWithNewTokens("resume");
               mcpDropped = mcp.dropped(mcpSentAt, connectLimit);
               if (Result.isFailure(retried) || mcpDropped)
-                this.emit("diagnostic", `${this.#label} still did not load OpenBot's tools.`);
+                this.emit("diagnostic", `${this.#label} still did not load LucidBot's tools.`);
             }
             let toolsMissingWarning = false;
             if (this.#flavor.mcpListedBeforeOpenReply && !openedWithoutMcp && mcp.unlistedSince(sentAt)) {
@@ -3904,7 +3904,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
                 Effect.ensuring(Effect.sync(() => this.#reopeningSessions.delete(id))),
               );
               toolsMissingWarning = Result.isFailure(reopened) || mcp.unlistedSince(listsEachOpen ? mcpSentAt : sentAt);
-              logger.warn("An ACP agent opened a session without OpenBot's tools, so OpenBot opened it again.", {
+              logger.warn("An ACP agent opened a session without LucidBot's tools, so LucidBot opened it again.", {
                 provider: this.provider,
                 method: reopenMethod,
                 loaded: !toolsMissingWarning,
@@ -4335,7 +4335,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     yield* providerCall(() => connection.extNotification(notice.method, { sessionId, ...notice.params })).pipe(
       Effect.catch((failure) =>
         Effect.sync(() =>
-          logger.warn("OpenBot could not send its settings to an open ACP session.", {
+          logger.warn("LucidBot could not send its settings to an open ACP session.", {
             provider: this.provider,
             method: notice.method,
             reason: this.#redact(failureText(failure.cause)),
@@ -4386,7 +4386,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       if (this.#flavor.sessionBusy?.(error)) return yield* this.#refuseBusySession(request.sessionId);
       recovery = this.#flavor.restoreFailure?.(error, method) ?? null;
       if (!recovery && isUnloadableSession(error, this.#flavor)) {
-        logger.warn("An ACP agent could not open a saved session. OpenBot starts a new one.", {
+        logger.warn("An ACP agent could not open a saved session. LucidBot starts a new one.", {
           provider: this.provider,
           method,
           reason: this.#redact(failureText(error)),
@@ -5352,7 +5352,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         turn.failureCause = "unknown";
         turn.providerError = sourceText("error.provider.acpToolsNotLoaded", { provider: this.#label });
         if (thread.mcpDropped || !this.#toolsListedSince(thread.mcp, thread.mcpListedFrom)) thread.needsResume = true;
-        logger.warn("An ACP agent ran a message without OpenBot's tools.", {
+        logger.warn("An ACP agent ran a message without LucidBot's tools.", {
           provider: this.provider,
           version: this.#initialization?.agentInfo?.version ?? null,
           listed: thread.mcpListed,
@@ -5373,7 +5373,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         thread.mcp.reachedNone() &&
         this.#firstToolsUnreached(thread)
       ) {
-        logger.warn("A custom ACP agent finished a message and never reached OpenBot's tools.", {
+        logger.warn("A custom ACP agent finished a message and never reached LucidBot's tools.", {
           provider: this.provider,
           bridge: thread.mcp.trace(thread.mcpSentAt),
         });
@@ -5571,7 +5571,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         Date.now() - stopped.stoppedAt < ACP_STOPPED_BUSY_RESTART_MS
       )
         return Effect.void;
-      logger.warn("An ACP agent stayed busy after a stopped turn. OpenBot ends its process when no other work runs.", {
+      logger.warn("An ACP agent stayed busy after a stopped turn. LucidBot ends its process when no other work runs.", {
         provider: this.provider,
         refusals: stopped.refusals,
       });
@@ -5838,7 +5838,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
   ): Effect.fn.Return<Result.Result<PromptResponse, ProviderClientOperationError>> {
     const reply = yield* Effect.raceFirst(Deferred.await(steer), this.#runFailed(thread, turn));
     if (reply !== null) return reply;
-    logger.warn("An ACP agent left a steer prompt open after its run failed. OpenBot ends the turn.", {
+    logger.warn("An ACP agent left a steer prompt open after its run failed. LucidBot ends the turn.", {
       provider: this.provider,
     });
     turn.failedRunOpen = true;
@@ -6219,7 +6219,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       if (Result.isFailure(resumed)) {
         if (resumed.failure.cause instanceof TimeoutError)
           yield* Effect.forkIn(this.#endIfUnresponsive(thread), this.#scope);
-        logger.warn("OpenBot ended a turn whose prompt got no update.", {
+        logger.warn("LucidBot ended a turn whose prompt got no update.", {
           provider: this.provider,
           reason: this.#redact(failureText(resumed.failure.cause)),
         });
@@ -6260,13 +6260,13 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     );
     if (turnEnded(thread, turn)) return Result.succeed({ stopReason: "cancelled" } satisfies PromptResponse);
     if (Result.isFailure(reset)) {
-      logger.warn("OpenBot could not set the model again after its reasoning effort was gone.", {
+      logger.warn("LucidBot could not set the model again after its reasoning effort was gone.", {
         provider: this.provider,
         reason: this.#redact(failureText(reset.failure.cause)),
       });
       return sent;
     }
-    logger.warn("The reasoning effort of a session was gone. OpenBot continues the turn without it.", {
+    logger.warn("The reasoning effort of a session was gone. LucidBot continues the turn without it.", {
       provider: this.provider,
       model: thread.currentModelId,
     });
@@ -6307,7 +6307,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     params: unknown,
     send: () => Effect.Effect<Result.Result<PromptResponse, ProviderClientOperationError>>,
   ): Effect.fn.Return<Result.Result<PromptResponse, ProviderClientOperationError>> {
-    logger.warn("An ACP agent refused a prompt for a stale session. OpenBot opens it again.", {
+    logger.warn("An ACP agent refused a prompt for a stale session. LucidBot opens it again.", {
       provider: this.provider,
     });
     yield* providerCall(() => this.#sessionConnection(thread).closeSession({ sessionId: thread.id })).pipe(
@@ -6324,7 +6324,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       if (Result.isSuccess(sent) || !this.#flavor.staleSession?.(sent.failure.cause, thread.id)) return sent;
     } else {
       thread.needsResume = true;
-      logger.warn("OpenBot could not open again a stale session.", {
+      logger.warn("LucidBot could not open again a stale session.", {
         provider: this.provider,
         reason: this.#redact(failureText(reopened.failure.cause)),
       });
@@ -6374,14 +6374,14 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     if (Result.isFailure(reopened)) {
       thread.restore = restore;
       thread.needsResume = true;
-      logger.warn("OpenBot could not open a chat again after its agent refused to start a turn.", {
+      logger.warn("LucidBot could not open a chat again after its agent refused to start a turn.", {
         provider: this.provider,
         reason: this.#redact(failureText(reopened.failure.cause)),
       });
       return false;
     }
     const missing = loaded ? apps.filter((server) => !loaded.includes(server.name)) : [];
-    logger.warn("An ACP agent refused to start a turn. OpenBot opened the chat again and repeats the message.", {
+    logger.warn("An ACP agent refused to start a turn. LucidBot opened the chat again and repeats the message.", {
       provider: this.provider,
       appsLeftOut: missing.length,
     });
@@ -6460,7 +6460,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     };
     const reopened = yield* Effect.result(this.#reopenInOwnProcess(thread, restore, params));
     if (Result.isFailure(reopened)) {
-      logger.warn("OpenBot could not open a chat again without the apps that its model refused.", {
+      logger.warn("LucidBot could not open a chat again without the apps that its model refused.", {
         provider: this.provider,
         reason: this.#redact(failureText(reopened.failure.cause)),
       });
@@ -6572,7 +6572,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       thread.slowStartMcpServers = new Map([...thread.slowStartMcpServers].filter(([name]) => !silent.has(name)));
     }
     if (Result.isFailure(reopened)) {
-      logger.warn("OpenBot could not open a chat again without the MCP servers that did not answer.", {
+      logger.warn("LucidBot could not open a chat again without the MCP servers that did not answer.", {
         provider: this.provider,
         reason: this.#redact(failureText(reopened.failure.cause)),
       });
@@ -6627,13 +6627,13 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     const transport = this.#threads.get(sessionId)?.transport ?? this.#transport;
     const discarded = yield* Effect.result(transport.run(lostTurns.discard(sessionId), this.#requestTimeoutMs));
     if (Result.isFailure(discarded)) {
-      logger.warn("OpenBot could not discard the turns that an ACP agent lost.", {
+      logger.warn("LucidBot could not discard the turns that an ACP agent lost.", {
         provider: this.provider,
         reason: this.#redact(failureText(discarded.failure.cause)),
       });
       return false;
     }
-    logger.info("OpenBot discarded the turns that an ACP agent lost.", { provider: this.provider });
+    logger.info("LucidBot discarded the turns that an ACP agent lost.", { provider: this.provider });
     return true;
   });
 
@@ -6715,7 +6715,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     const server = thread.restore.mcpServers.find((entry) => entry.name === name);
     if (!server) return;
     if (thread.mcp.servers.some((bridge) => bridge === server)) {
-      this.emit("diagnostic", this.#redact(`${this.#label} could not start OpenBot's MCP server ${name}: ${reason}`));
+      this.emit("diagnostic", this.#redact(`${this.#label} could not start LucidBot's MCP server ${name}: ${reason}`));
       return;
     }
     const kind = mcpProviderFailureKind(reason);
@@ -7649,7 +7649,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     turn.receivedOutput = true;
     turn.answerMarkerDropped = turn.text !== "";
     if (turn.stallCancel) turn.stallCancel = "answered";
-    logger.warn("An ACP agent wrote its next prompt in a reply. OpenBot removed it.", {
+    logger.warn("An ACP agent wrote its next prompt in a reply. LucidBot removed it.", {
       provider: this.provider,
       version: this.#initialization?.agentInfo?.version ?? null,
     });
@@ -7659,7 +7659,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     const reply = clean?.(turn.text) ?? turn.text;
     if (reply === turn.text) return false;
     turn.text = reply;
-    logger.warn("An ACP agent wrote tool-call text in a reply. OpenBot removed it.", {
+    logger.warn("An ACP agent wrote tool-call text in a reply. LucidBot removed it.", {
       provider: this.provider,
       version: this.#initialization?.agentInfo?.version ?? null,
     });
@@ -8477,7 +8477,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     this.#backgroundReplays.delete(thread.id);
     Deferred.doneUnsafe(replay, Exit.void);
     thread.needsResume = true;
-    logger.warn("An ACP agent did not end a background session read in time, so OpenBot opens the session again.", {
+    logger.warn("An ACP agent did not end a background session read in time, so LucidBot opens the session again.", {
       provider: this.provider,
       limitMs: limit,
     });
@@ -8542,7 +8542,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
       const silentFor = Date.now() - Math.max(startedAt, this.#transport.lastOutputAt);
       if (silentFor < limit || busy()) return yield* this.#sessionOpenTimedOut(method, limit);
       const message = sourceText("error.provider.acpUnresponsive", { provider: this.#label });
-      logger.warn("An ACP agent wrote nothing while a session opened, so OpenBot ended its process.", {
+      logger.warn("An ACP agent wrote nothing while a session opened, so LucidBot ended its process.", {
         provider: this.provider,
         method,
         silentMs: limit,
@@ -8644,7 +8644,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
     );
     if (Result.isSuccess(resumed)) return;
     thread.needsResume = true;
-    logger.warn("OpenBot could not open a session again after a stop. The next message opens it.", {
+    logger.warn("LucidBot could not open a session again after a stop. The next message opens it.", {
       provider: this.provider,
       reason: this.#redact(failureText(resumed.failure.cause)),
     });
@@ -10118,7 +10118,7 @@ export class AcpAgentClient extends EventEmitter<ClientEvents> {
         ),
       );
     if (!isDynamicToolResult(result))
-      return yield* providerFailure(new Error("OpenBot returned an invalid dynamic tool result."));
+      return yield* providerFailure(new Error("LucidBot returned an invalid dynamic tool result."));
     if (turn?.id === params.turnId && params.tool === ROUTINE_NO_UPDATE_TOOL)
       turn.quietNoUpdate = resultStatus(result) === "quiet";
     if (turn?.id === params.turnId && postsChannelResult(params, result)) turn.channelResultPosted = true;
@@ -10230,7 +10230,7 @@ const holdsPicture = (content: AcpToolCallUpdate["content"]) =>
   content?.some((block) => block.type === "content" && block.content.type === "image") === true;
 
 function cutOffResult(tool: string): DynamicToolResult {
-  const text = `OpenBot stopped waiting for ${tool}, because a tool call can take 3 minutes at most here. The step can be complete or not. Check its result before you call ${tool} again.`;
+  const text = `LucidBot stopped waiting for ${tool}, because a tool call can take 3 minutes at most here. The step can be complete or not. Check its result before you call ${tool} again.`;
   return { success: false, contentItems: [{ type: "inputText", text }] };
 }
 
@@ -10480,7 +10480,7 @@ class SessionModelsNotLoadedError extends Error {
 
 class SessionToolsNotListedError extends Error {
   constructor() {
-    super("The agent opened its session before it listed OpenBot's tools.");
+    super("The agent opened its session before it listed LucidBot's tools.");
     this.name = "SessionToolsNotListedError";
   }
 }

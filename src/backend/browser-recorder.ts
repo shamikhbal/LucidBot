@@ -293,7 +293,7 @@ export class BrowserRecorder {
           this.#errors.set(
             tabId,
             new Error(
-              `OpenBot ended this recording before a password, code or card entry and could not save it. ${reason}`,
+              `LucidBot ended this recording before a password, code or card entry and could not save it. ${reason}`,
             ),
           );
         }),

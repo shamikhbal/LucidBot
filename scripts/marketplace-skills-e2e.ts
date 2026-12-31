@@ -91,11 +91,11 @@ try {
   const verifiedCount = await catalogCards.count();
   await source.getByRole("tab", { name: "Public", exact: true }).click();
   await marketplace.getByText("Nothing matches the filters.", { exact: true }).waitFor();
-  assert.equal(await catalogCards.count(), 0, "Public lists an OpenBot catalog skill");
+  assert.equal(await catalogCards.count(), 0, "Public lists a LucidBot catalog skill");
   await source.getByRole("tab", { name: "All", exact: true }).click();
   await marketplace.getByRole("button", { name: `Add ${SKILL} to agents` }).waitFor();
   await marketplace.getByRole("button", { name: "Add Project Plan to agents" }).waitFor();
-  steps.push(`source switch: Verified shows ${verifiedCount} OpenBot catalog skills, Public hides them`);
+  steps.push(`source switch: Verified shows ${verifiedCount} LucidBot catalog skills, Public hides them`);
 
   const extra = ["Project Plan", "Meeting Actions", "Launch Notes", "Outreach Draft"];
   for (const name of extra) {

@@ -49,7 +49,7 @@ const MAX_BODY_BYTES = MAX_BODY_MB * 1024 * 1024;
 const MAX_DISCARDED_BODY_BYTES = 256 * 1024 * 1024;
 const MISSING_PERMISSION = "Resource not accessible by integration";
 const REPOSITORY_CREATION_HINT =
-  'OpenBot cannot create repositories for this owner. GitHub needs the "Administration: write" permission of the ' +
+  'LucidBot cannot create repositories for this owner. GitHub needs the "Administration: write" permission of the ' +
   "OpenBotGit app on that account. An owner of the account installs OpenBotGit there, or approves its pending " +
   "permission request, in GitHub settings: Applications > Installed GitHub Apps (for an organization, in the " +
   "organization settings). Organization policy can also block repository creation. Tell the user this, and do " +
@@ -57,32 +57,32 @@ const REPOSITORY_CREATION_HINT =
 const NOT_FOUND_OR_REFUSED = /\b40[34]\b|Not Found/u;
 const RATE_LIMIT = /rate limit/iu;
 const notVisibleHint = (repository: string) =>
-  `OpenBot cannot see ${repository} on GitHub. It does not exist, or it is a private repository where the OpenBot ` +
+  `LucidBot cannot see ${repository} on GitHub. It does not exist, or it is a private repository where the LucidBot ` +
   'GitHub App is not installed: GitHub then answers "Not Found", and git answers "Write access to repository not ' +
-  'granted". Check the owner and the name. When they are correct, tell the user to add the repository in OpenBot: ' +
+  'granted". Check the owner and the name. When they are correct, tell the user to add the repository in LucidBot: ' +
   "Marketplace > Apps > GitHub > Choose repositories.";
 const SAML_ENFORCEMENT = /SAML enforcement/iu;
 const singleSignOnHint = (owner: string) =>
   `GitHub refused this request because the organization ${owner} uses single sign-on (SAML), and the GitHub ` +
-  "sign-in of OpenBot does not have single sign-on access to it. This happens when the user signed in to GitHub " +
-  "in OpenBot while their browser had no active single sign-on session for the organization. Repository " +
+  "sign-in of LucidBot does not have single sign-on access to it. This happens when the user signed in to GitHub " +
+  "in LucidBot while their browser had no active single sign-on session for the organization. Repository " +
   'permissions are not the cause, and the "grant your OAuth token" step in the GitHub message does not apply to ' +
-  "OpenBot. Do not try another credential. Tell the user to: 1. Open " +
+  "LucidBot. Do not try another credential. Tell the user to: 1. Open " +
   `https://github.com/orgs/${encodeURIComponent(owner)}/sso in their browser and complete the single sign-on. ` +
-  '2. In OpenBot, open Marketplace > Apps > GitHub and click "Disconnect". On the GitHub page that opens, revoke ' +
+  '2. In LucidBot, open Marketplace > Apps > GitHub and click "Disconnect". On the GitHub page that opens, revoke ' +
   'OpenBotGit. 3. Click "Connect GitHub" and enter the code in the same browser. Then try again.';
 
 const SIGN_IN_AGAIN_STEPS =
-  "open Marketplace > Apps > GitHub in OpenBot, click Disconnect, and then click Connect GitHub.";
+  "open Marketplace > Apps > GitHub in LucidBot, click Disconnect, and then click Connect GitHub.";
 const NO_WORKING_SIGN_IN =
-  "OpenBot has no working GitHub sign-in now, so the GitHub tools cannot run. Tell the user to open Marketplace > " +
-  "Apps > GitHub in OpenBot, and to connect GitHub again if it asks for it. If GitHub shows as connected there, try " +
+  "LucidBot has no working GitHub sign-in now, so the GitHub tools cannot run. Tell the user to open Marketplace > " +
+  "Apps > GitHub in LucidBot, and to connect GitHub again if it asks for it. If GitHub shows as connected there, try " +
   "again in a minute.";
 const SIGN_IN_REFUSED =
-  "GitHub refused the GitHub sign-in of OpenBot. OpenBot tries to renew it now. Try one more time. If GitHub refuses " +
+  "GitHub refused the GitHub sign-in of LucidBot. LucidBot tries to renew it now. Try one more time. If GitHub refuses " +
   `it again, tell the user to ${SIGN_IN_AGAIN_STEPS} Do not try another credential.`;
 const ACCESS_REFUSED =
-  "GitHub, or a proxy on the network of the computer that runs OpenBot, refused access to the GitHub tool server " +
+  "GitHub, or a proxy on the network of the computer that runs LucidBot, refused access to the GitHub tool server " +
   "(api.githubcopilot.com). A policy of the user's organization can cause this, and a new sign-in may not help. Tell " +
   "the user to check that the connected GitHub account can use GitHub's MCP server. Do not try another credential.";
 const TOO_MANY_REQUESTS =
@@ -90,17 +90,17 @@ const TOO_MANY_REQUESTS =
   "minutes before you try again. If you cannot wait, tell the user to try again later. A new sign-in does not help.";
 const GITHUB_HAS_A_PROBLEM =
   "The GitHub tool server (api.githubcopilot.com) has a problem now, so the GitHub tools cannot run. The GitHub " +
-  "sign-in of OpenBot is not the cause. Try again in a few minutes. If it still fails, tell the user to look at " +
+  "sign-in of LucidBot is not the cause. Try again in a few minutes. If it still fails, tell the user to look at " +
   "https://www.githubstatus.com and to try again later.";
 const REQUEST_TOO_LARGE =
-  "This request is too large, so OpenBot did not send it to GitHub and nothing changed there. One call of a GitHub " +
+  "This request is too large, so LucidBot did not send it to GitHub and nothing changed there. One call of a GitHub " +
   `tool can hold at most ${MAX_BODY_MB} MB in total, with the content of all its files. Do not send the same request ` +
   "again. Split the files into smaller push_files calls. Each call makes its own commit. When one file alone is too " +
   "large, commit it with git in a local checkout and push it.";
 const unexpectedAnswer = (status: number | null) =>
   "The GitHub tools cannot run now, because the GitHub tool server (api.githubcopilot.com) gave an unexpected answer" +
   `${status === null ? "" : ` (status ${status})`}. Try one more time. If it fails again, tell the user to check that a ` +
-  "VPN, a proxy or a firewall on the computer that runs OpenBot does not change the answers of that address. If it " +
+  "VPN, a proxy or a firewall on the computer that runs LucidBot does not change the answers of that address. If it " +
   `does not, the user can ${SIGN_IN_AGAIN_STEPS}`;
 
 export interface GitHubMcpProxyOptions {

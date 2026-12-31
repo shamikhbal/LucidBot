@@ -44,7 +44,7 @@ function invokeAssistant() {
 
 try {
   expectVisible(none);
-  expectVisible('label="Open Android settings, OpenBot is your default assistant."');
+  expectVisible('label="Open Android settings, LucidBot is your default assistant."');
   expectVisible(`${voice} enabled=false checked=false`);
   checks.push("The default assistant needs an agent before voice can start.");
 
@@ -56,7 +56,7 @@ try {
   expectVisible(`${panel} checked=false`);
   device("press", panel);
   expectVisible(`${screenshot} checked=false`);
-  checks.push("Turning off the panel revokes screenshot access in OpenBot.");
+  checks.push("Turning off the panel revokes screenshot access in LucidBot.");
 
   const first = choose(none, "Agent 1");
   expectVisible(`${voice} enabled=true checked=false`);

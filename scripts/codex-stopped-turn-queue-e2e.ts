@@ -352,7 +352,7 @@ try {
     assert(queuedId, `${ending}: the queued message has no delivery`);
     const startsBefore = codexStarts();
     await runCauseEffect(agents.interrupt(audio.id, stoppedTurnId));
-    await waitFor(`${ending}: the stopped turn ends in OpenBot`, async () => (await activeTurn(audio.id)) === null);
+    await waitFor(`${ending}: the stopped turn ends in LucidBot`, async () => (await activeTurn(audio.id)) === null);
     const blocked = await waitFor(`${ending}: the queue shows the hold`, () => agents.listQueue(audio.id).hold, 15_000);
     await new Promise((done) => setTimeout(done, 12_000));
     const blockedQueue = agents.listQueue(audio.id);
@@ -401,7 +401,7 @@ try {
   const audioThread = store.activeProviderSession(audio.id)?.externalSessionId;
   assert.ok(audioThread, "routine: the agent has no thread");
   await runCauseEffect(agents.interrupt(audio.id, stoppedTurnId));
-  await waitFor("routine: the stopped turn ends in OpenBot", async () => (await activeTurn(audio.id)) === null);
+  await waitFor("routine: the stopped turn ends in LucidBot", async () => (await activeTurn(audio.id)) === null);
   const routine = agents.createRoutine({
     agentId: audio.id,
     name: "Mix check",

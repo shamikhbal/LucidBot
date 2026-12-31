@@ -499,7 +499,7 @@ export class AgentStore {
       if (input.avatarColor != null && !isAvatarColor(input.avatarColor)) throw new Error("Invalid avatar color.");
       const record = this.#createRecord(`agent-${randomUUID()}`, name, "", description);
       if (input.setupGuide) {
-        if (name !== "OpenBot" || this.#state.agents.some((agent) => agent.setupGuide))
+        if (name !== "LucidBot" || this.#state.agents.some((agent) => agent.setupGuide))
           throw new Error(sourceText("error.agent.setupGuideProtected"));
         record.setupGuide = true;
       }
@@ -1671,7 +1671,7 @@ export class AgentStore {
 
   bindProviderSession(id: string, provider: AgentProviderId, externalSessionId: string): ProviderSession {
     const agent = this.#requireAgent(id);
-    if (!agent.threadId) throw new Error(`Agent ${id} does not have an OpenBot thread.`);
+    if (!agent.threadId) throw new Error(`Agent ${id} does not have a LucidBot thread.`);
     return this.#database.bindProviderSession({
       threadId: agent.threadId,
       provider,

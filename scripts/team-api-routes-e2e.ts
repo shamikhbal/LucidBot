@@ -3902,7 +3902,7 @@ const fakeBitwardenCli: BitwardenCliRunner = async (_executable, args, env) => {
   };
   if (command === "sync") return "Syncing complete.";
   if (command === "list" && target === "folders")
-    return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+    return JSON.stringify([{ id: "shared", name: "Shared with LucidBot" }]);
   if (command === "list" && target === "items") return JSON.stringify([item]);
   if (command === "get" && target === "item") return JSON.stringify(item);
   throw new Error(`Unexpected bw call: ${command}`);
@@ -3949,7 +3949,7 @@ const protonPassDriver: PasswordManagerDriver = {
             state: "connected",
             step: null,
             signInUrl: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with LucidBot"],
             loginCount: 0,
           })
         : setProtonPass({ state: "signing-in", step: "browser", signInUrl: PROTON_PASS_SIGN_IN });
@@ -10896,7 +10896,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     };
     await checkAgentSwitch({
-      label: "OpenBot memory",
+      label: "LucidBot memory",
       capability: AGENT_BUILTIN_MEMORY_CAPABILITY,
       advertisedFrom: 10,
       protocol: TEAM_PROTOCOL_V10,
@@ -10914,7 +10914,7 @@ try {
       ...v10,
     });
     check(
-      "the agent profile update refuses OpenBot memory and writes nothing",
+      "the agent profile update refuses LucidBot memory and writes nothing",
       profilePatch.status === 400 &&
         callsOf("updateAgent").length === writes &&
         callsOf("updateAgentColor").length === colorWrites,
@@ -10942,7 +10942,7 @@ try {
       ...v10,
     });
     check(
-      "an admin reads that the memory source is OpenBot for an agent with no own value",
+      "an admin reads that the memory source is LucidBot for an agent with no own value",
       adminRead.status === 200 && isDeepStrictEqual(adminRead.body, { memory: "openbot", account: null }),
       summary(adminRead),
     );
@@ -11190,7 +11190,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     });
     check(
-      "an admin turns memory off, the app source goes, and the older OpenBot memory route reads off",
+      "an admin turns memory off, the app source goes, and the older LucidBot memory route reads off",
       adminOff.status === 200 &&
         isDeepStrictEqual(adminOff.body, { memory: "off", account: null }) &&
         isDeepStrictEqual(builtinOff.body, { memory: false }) &&
@@ -11207,7 +11207,7 @@ try {
       ...v10,
     });
     check(
-      "an admin sets the memory source back to OpenBot",
+      "an admin sets the memory source back to LucidBot",
       adminOpenBot.status === 200 && isDeepStrictEqual(adminOpenBot.body, { memory: "openbot", account: null }),
       summary(adminOpenBot),
     );
@@ -14562,7 +14562,7 @@ try {
       messageId: "message-notice",
       recipientAgentId: "agent-ada",
       sender: { kind: "agent", agentId: "agent-oc" },
-      text: "Status: blocked\nResult: OpenBot note, not written by this teammate: the teammate's turn stopped when OpenBot or its provider restarted, before the teammate answered.",
+      text: "Status: blocked\nResult: LucidBot note, not written by this teammate: the teammate's turn stopped when LucidBot or its provider restarted, before the teammate answered.",
       attachments: [],
       replyToMessageId: "message-request",
       status: "queued",
@@ -17810,7 +17810,7 @@ try {
       capabilities: diskCapabilities,
     });
     check(
-      "the disk route ignores a path in the body and reads the disk of the OpenBot data",
+      "the disk route ignores a path in the body and reads the disk of the LucidBot data",
       withBody.status === 200 && isDeepStrictEqual(withBody.body, expected) && callsOf("disk").length === 3,
       summary(withBody),
     );
@@ -18850,7 +18850,7 @@ try {
     const after = await call("POST", route.settings, { ...setup, json: {} });
     const saved = parseJson(readFileSync(join(root, "context-compaction-sizes.json"), "utf8"));
     check(
-      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each OpenBot provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
+      "the host advertises context-compaction-sizes-v1 to protocol 10 only, shows 200K for each LucidBot provider, and an admin sets a size or the model limit, which the host saves and announces once per change",
       list(field(newest.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
         !list(field(older.body, "capabilities")).includes(CONTEXT_COMPACTION_SIZES_CAPABILITY) &&
         isDeepStrictEqual(before.body, sizes({})) &&
@@ -23331,7 +23331,7 @@ try {
     check(
       "an admin connects with an access key; the key reaches the driver and no answer carries it",
       connected.state === "connected" &&
-        isDeepStrictEqual(connected.vaultNames, ["Shared with OpenBot"]) &&
+        isDeepStrictEqual(connected.vaultNames, ["Shared with LucidBot"]) &&
         isDeepStrictEqual(callsOf("protonpass.connect").at(-1), ["key", true]) &&
         !connect.text.includes(PROTON_PASS_KEY) &&
         !after.text.includes(PROTON_PASS_KEY) &&
@@ -25404,7 +25404,7 @@ try {
     routineRecords = unchanged;
     const healthy = await call("POST", ROUTINE_FAILURE_HOLDS_ROUTES.list, { token: adaToken, json, capabilities });
     check(
-      "the released routine list has no failure hold, an unknown or hidden agent gets 404, and a routine that OpenBot does not hold is not listed",
+      "the released routine list has no failure hold, an unknown or hidden agent gets 404, and a routine that LucidBot does not hold is not listed",
       released.status === 200 &&
         !JSON.stringify(released.body).includes("failureHold") &&
         errorIs(missing, 404, sourceText("error.team.agentNotFound")) &&
@@ -27370,7 +27370,7 @@ try {
         field(lockedSetup, "model") === "models/gemini-4-live" &&
         functions.length === 1 &&
         field(functions[0], "name") === "ask_agent" &&
-        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('OpenBot agent "Ada"') &&
+        String(field(lockedSetup, "systemInstruction", "parts", 0, "text")).includes('LucidBot agent "Ada"') &&
         isDeepStrictEqual(clientSetup, { setup: lockedSetup }) &&
         !JSON.stringify(started.body).includes("gemini-test-key"),
       [summary(started), tokenRequest?.path, field(tokenRequest?.body, "uses")],
@@ -29618,7 +29618,7 @@ try {
       91_003,
     );
     check(
-      "a routine that OpenBot paused reaches a client with work-recovery-v1, and no older client",
+      "a routine that LucidBot paused reaches a client with work-recovery-v1, and no older client",
       arrived &&
         withCapability.filter(isPausedRoutine).every((event) => isDeepStrictEqual(event, pausedRoutine)) &&
         barrier &&
@@ -31916,7 +31916,7 @@ try {
         toolText(deniedResult).includes("denied") &&
         askTimedOut.status === 200 &&
         !unansweredResult.success &&
-        toolText(unansweredResult).includes("open the OpenBot side panel in Chrome") &&
+        toolText(unansweredResult).includes("open the LucidBot side panel in Chrome") &&
         !toolText(unansweredResult).includes(askReason) &&
         extensionLate.status === 200 &&
         !queuedTooLongResult.success &&
@@ -32190,7 +32190,7 @@ try {
     await answerCommand(refusedFrom, galleryRefusal);
     const refusedSnapshotResult = await refusedSnapshot;
     check(
-      "a browser refusal of the page tells the agent to stop on that tab and offers the OpenBot browser",
+      "a browser refusal of the page tells the agent to stop on that tab and offers the LucidBot browser",
       !refusedSnapshotResult.success &&
         toolText(refusedSnapshotResult).includes("Do not try again on this tab") &&
         toolText(refusedSnapshotResult).includes("call open without browser") &&
@@ -32313,7 +32313,7 @@ try {
     check(
       "a turn from the app sends commands to Chrome only for a tab that the agent opened there, lists no other tab, and forgets a closed tab",
       !personTab.success &&
-        toolText(personTab).includes("OpenBot side panel") &&
+        toolText(personTab).includes("LucidBot side panel") &&
         appOpened.success &&
         toolText(appOpened).includes(ownTabId) &&
         appRead.success &&
@@ -34532,7 +34532,7 @@ try {
     const problemPaths = list(field(refused.result, "problems")).map((problem) => String(field(problem, "path")));
     const problemText = JSON.stringify(field(refused.result, "problems"));
     check(
-      "OpenBot refuses a design with bad contrast, a missing value, too much content or a missing size, and a picture that is not an image, and gives every problem with its path",
+      "LucidBot refuses a design with bad contrast, a missing value, too much content or a missing size, and a picture that is not an image, and gives every problem with its path",
       !refused.success &&
         problemPaths.includes("design.families.small.children[0]") &&
         problemPaths.includes("design.families.small.children[0].text") &&

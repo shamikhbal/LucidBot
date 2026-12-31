@@ -1332,7 +1332,7 @@ try {
     async () => {
       const guide = await runCauseEffect(
         agentStore.createAgent({
-          name: "OpenBot",
+          name: "LucidBot",
           setupGuide: true,
           description: "First chat",
           avatarSeed: "openbot:face:243",

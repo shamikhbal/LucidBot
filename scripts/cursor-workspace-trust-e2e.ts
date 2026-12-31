@@ -85,11 +85,11 @@ async function runCustomAgent(
 
 function checkCustomAgent(id: string, result: CustomAgentReport): void {
   assert.equal(result.modelListError, null, `${id} lists its models.`);
-  assert.deepEqual(result.models, [`${id}/auto`], `OpenBot shows the models of ${id}.`);
+  assert.deepEqual(result.models, [`${id}/auto`], `LucidBot shows the models of ${id}.`);
   assert.equal(result.threadError, null, `${id} opens a chat in its own folder.`);
   assert.ok(
     result.trusted.some((name) => name.endsWith(`-Agents-${id}`)),
-    `OpenBot trusts the folder of ${id} in the Cursor data that ${id} reads.`,
+    `LucidBot trusts the folder of ${id} in the Cursor data that ${id} reads.`,
   );
 }
 
@@ -126,10 +126,10 @@ try {
   report.sessions = await readJsonl<SessionEntry>(sessionLog);
 
   assert.equal(report.modelListError, null, "Cursor lists its models.");
-  assert.deepEqual(report.models, ["auto"], "OpenBot shows the models that Cursor lists.");
+  assert.deepEqual(report.models, ["auto"], "LucidBot shows the models that Cursor lists.");
   assert.equal(report.threadError, null, "A Cursor agent opens a chat in its own folder.");
-  assert.ok(report.agentFolderMarker, "OpenBot trusts the agent folder for Cursor.");
-  assert.equal(report.startFolderMarker, false, "OpenBot does not trust the folder that it runs in.");
+  assert.ok(report.agentFolderMarker, "LucidBot trusts the agent folder for Cursor.");
+  assert.equal(report.startFolderMarker, false, "LucidBot does not trust the folder that it runs in.");
   assert.ok(
     report.sessions.some((entry) => entry.cwd !== agentFolder && entry.cwd !== realpathSync(process.cwd())),
     "Cursor lists its models in a separate empty folder.",

@@ -27,6 +27,6 @@ export function refuseViewerRequest(
     "X-Content-Type-Options": "nosniff",
   });
   response.end(
-    `<!doctype html><meta charset="utf-8"><title>OpenBot Moonlight Remote</title><meta name="color-scheme" content="dark"><style>html{background:#090b0c}</style><script>addEventListener("load",()=>parent.postMessage(${refusal},"*"))</script>`,
+    `<!doctype html><meta charset="utf-8"><title>LucidBot Moonlight Remote</title><meta name="color-scheme" content="dark"><style>html{background:#090b0c}</style><script>addEventListener("load",()=>parent.postMessage(${refusal},"*"))</script>`,
   );
 }

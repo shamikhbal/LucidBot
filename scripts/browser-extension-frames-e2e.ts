@@ -22,7 +22,7 @@ const run = crypto.randomUUID().slice(0, 6);
 
 const EXTENSION = await buildTestExtension(
   OUT,
-  "OpenBot frames test",
+  "LucidBot frames test",
   `import { installExecutor, runCommand } from ${JSON.stringify(EXECUTOR)};
 installExecutor();
 const asks = [];
@@ -276,7 +276,7 @@ try {
     "The shadow password is marked.",
   );
   assert.match(snapshot, new RegExp(`\\[e\\d+\\] link "Nested link ${run}"`), "A nested open shadow root is read.");
-  assert.doesNotMatch(snapshot, /Take over|Frames test/, "The agent overlay of OpenBot stays out of the snapshot.");
+  assert.doesNotMatch(snapshot, /Take over|Frames test/, "The agent overlay of LucidBot stays out of the snapshot.");
   assert.match(snapshot, /\[e\d+\] button "Save draft"/, "A button gets its name from slotted text.");
   report.shadowWait = await command({ kind: "wait_for", tabId, text: `Shadow access ${run}` });
   assert.match(report.shadowWait, /The page shows/, "Waiting for text finds the text of an open shadow root.");

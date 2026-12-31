@@ -1107,7 +1107,7 @@ export class GitHubConnectorService {
           runtime.refreshFailures += 1;
           runtime.lastRefreshFailure = error;
           if (runtime.refreshFailures === 1) {
-            logger.warn("The GitHub token could not be refreshed. OpenBot tries again each minute.", {
+            logger.warn("The GitHub token could not be refreshed. LucidBot tries again each minute.", {
               cause: toLogValue(error),
             });
           }
@@ -1411,7 +1411,7 @@ function githubApiHeaders(accessToken: string): Record<string, string> {
   return {
     Accept: "application/vnd.github+json",
     Authorization: `Bearer ${accessToken}`,
-    "User-Agent": "OpenBot",
+    "User-Agent": "LucidBot",
     "X-GitHub-Api-Version": "2022-11-28",
   };
 }

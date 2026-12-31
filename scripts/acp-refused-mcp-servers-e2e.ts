@@ -25,7 +25,7 @@ const DYNAMIC_TOOLS = [
   {
     type: "namespace",
     name: "openbot",
-    description: "OpenBot tools",
+    description: "LucidBot tools",
     tools: [{ type: "function", name: "send_message", description: "Send a message", inputSchema: { type: "object" } }],
   },
 ];
@@ -303,7 +303,7 @@ try {
   assert.deepEqual(
     started.prompts.map((line) => line.toolsNote),
     [true],
-    "The instructions tell the model that it has no OpenBot tools.",
+    "The instructions tell the model that it has no LucidBot tools.",
   );
 
   const [second, afterSecond] = await phase(first.log, afterStart, async () => {
@@ -364,7 +364,7 @@ try {
   assert.deepEqual(
     fromFirstRefusal(control.opens).map((line) => [line.method, line.servers !== 0]),
     [["session/new", true]],
-    "OpenBot does not open the session again for an agent that does not report http: false.",
+    "LucidBot does not open the session again for an agent that does not report http: false.",
   );
 
   const otherError = await agentClient("other", { http: "false", error: "other" });
@@ -377,11 +377,11 @@ try {
   assert.deepEqual(
     fromFirstRefusal(other.opens).map((line) => [line.method, line.servers !== 0]),
     [["session/new", true]],
-    "OpenBot does not open the session again for an error that is not a refusal of MCP servers.",
+    "LucidBot does not open the session again for an error that is not a refusal of MCP servers.",
   );
 
   assert.ok(
-    drops.every((drop) => drop.name === "OpenBot"),
+    drops.every((drop) => drop.name === "LucidBot"),
     "Only the refused sessions report a drop.",
   );
   const dropsBeforeStdio = drops.length;
@@ -423,7 +423,7 @@ try {
           ],
         ],
       ],
-      "The agent calls the tools of the user's HTTP server and of OpenBot through stdio.",
+      "The agent calls the tools of the user's HTTP server and of LucidBot through stdio.",
     );
     const [nextChat] = await phase(log, seen, chat);
     report.phases[`${name}-next`] = nextChat;
@@ -538,7 +538,7 @@ try {
   report.phases.unreached = unreached;
   assert.ok(
     unreached.opens.some((line) => line.method === "session/resume"),
-    "OpenBot closes an idle chat and opens its session again.",
+    "LucidBot closes an idle chat and opens its session again.",
   );
   await runCauseEffect(quiet.client.stop());
   const woken = await agentClient("unreached", { http: "omit", error: "none" });
@@ -562,8 +562,8 @@ try {
   assert.deepEqual(wokenWarnings, [], "A new agent process or session does not show the warning again.");
 
   report.drops = drops;
-  const refusedDrops = drops.filter((drop) => drop.name === "OpenBot");
-  assert.ok(refusedDrops.length > 0, "The user is told that the agent works without OpenBot's tools.");
+  const refusedDrops = drops.filter((drop) => drop.name === "LucidBot");
+  assert.ok(refusedDrops.length > 0, "The user is told that the agent works without LucidBot's tools.");
   for (const drop of refusedDrops) {
     assert.equal(drop.reason, "failed_in_provider");
     assert.ok(
@@ -679,7 +679,7 @@ try {
   assert.deepEqual(
     (await typedLines("refusing", refusing.log)).filter((line) => line.refused).map(stdioTypes),
     [[]],
-    "OpenBot does not repeat a refused request that has no stdio server to type.",
+    "LucidBot does not repeat a refused request that has no stdio server to type.",
   );
 
   const noHttp = await customAgent("Bouncer", "typed-requests", { FAKE_MODE: "refusing", FAKE_HTTP: "false" });
@@ -689,7 +689,7 @@ try {
   assert.deepEqual(
     (await typedLines("refusing-no-http", noHttp.log)).filter((line) => line.refused).map(stdioTypes),
     [["none"], ["stdio"]],
-    "OpenBot tries the types before it opens the session without servers.",
+    "LucidBot tries the types before it opens the session without servers.",
   );
 
   const hermes = await customAgent("Harbor", "hermes-refused-start", {}, "hermes");
@@ -713,7 +713,7 @@ try {
   const repeated = await hermesTurn("hermesAppDown", "Reply with OK only.");
   assert.equal(repeated.error, null, "A Hermes turn that did not start because an app is down has no error.");
   assert.equal(repeated.reply, "OK", "The chat shows only the answer, not the Hermes notice or the old history.");
-  assert.equal(repeated.prompts.length, 2, "OpenBot sends the message again once.");
+  assert.equal(repeated.prompts.length, 2, "LucidBot sends the message again once.");
   assert.deepEqual(
     repeated.drops.map((drop) => [drop.name, drop.reason]),
     [[USER_SERVER.name, "failed_in_provider"]],
@@ -721,14 +721,14 @@ try {
   );
   const refusedAgain = await hermesTurn("hermesAlwaysRefuses", "ALWAYS-REFUSE");
   assert.equal(refusedAgain.error, sourceText("error.provider.hermesTurnFailed"), "A second refusal fails the turn.");
-  assert.equal(refusedAgain.prompts.length, 2, "OpenBot repeats a refused message only once.");
+  assert.equal(refusedAgain.prompts.length, 2, "LucidBot repeats a refused message only once.");
   const worked = await hermesTurn("hermesFailsAfterTool", "RUN-TOOL");
   assert.equal(worked.error, sourceText("error.provider.hermesTurnFailed"), "A failure after a tool call stays.");
-  assert.equal(worked.prompts.length, 1, "OpenBot does not repeat a message that already ran a tool.");
+  assert.equal(worked.prompts.length, 1, "LucidBot does not repeat a message that already ran a tool.");
   const reported = await hermesTurn("hermesReportsReason", "PROVIDER-SAID");
   assert.match(reported.error ?? "", /Upstream closed the stream/u, "The error shows what the provider said.");
-  assert.equal(reported.prompts.length, 1, "OpenBot does not repeat a message that reached the model provider.");
-  assert.deepEqual(hermesWarnings, [], "The opened chat has OpenBot's tools, so there is no warning.");
+  assert.equal(reported.prompts.length, 1, "LucidBot does not repeat a message that reached the model provider.");
+  assert.deepEqual(hermesWarnings, [], "The opened chat has LucidBot's tools, so there is no warning.");
 
   report.passed = true;
 } finally {

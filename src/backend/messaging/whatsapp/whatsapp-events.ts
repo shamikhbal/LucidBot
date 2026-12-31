@@ -603,7 +603,7 @@ function ownPostQuote(quotedMessage: proto.IMessage, quotedId: string, context: 
   const text = quoted ? textOf(businessMessage(quoted) ?? quoted) : "";
   if (!text) return null;
   return {
-    authorName: "OpenBot",
+    authorName: "LucidBot",
     text,
     mentionedUserIds: [],
     sentAt: new Date(context.now).toISOString(),

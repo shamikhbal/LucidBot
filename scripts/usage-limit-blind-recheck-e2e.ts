@@ -172,11 +172,11 @@ try {
   usage = weekly(0);
   start = now;
   await advanceUntil(() => !held(), 2 * 24 * 60 * MINUTE);
-  assert.equal(held(), false, "A reset outside OpenBot ends the hold.");
+  assert.equal(held(), false, "A reset outside LucidBot ends the hold.");
   const afterReset = minutesSince(start);
-  assert.ok(afterReset <= 60, `A reset outside OpenBot ends the hold within an hour: ${afterReset} minutes.`);
+  assert.ok(afterReset <= 60, `A reset outside LucidBot ends the hold within an hour: ${afterReset} minutes.`);
   report.cases.push({
-    name: "a reset outside OpenBot ends a read-blind hold within an hour",
+    name: "a reset outside LucidBot ends a read-blind hold within an hour",
     details: { reads: readTimes.length - readsBefore, minutesAfterReset: afterReset },
     passed: true,
   });

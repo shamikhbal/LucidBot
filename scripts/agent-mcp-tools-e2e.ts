@@ -687,7 +687,7 @@ async function checkServerForms(folder: string): Promise<string[]> {
     JSON.stringify(await runCauseEffect(session.relay.callTool("ask", {}, startedAt)));
   for (const call of [direct, hidden]) {
     answer = { action: "accept", content: {} };
-    assert.match(await call(), /"text":"accept"/u, "OpenBot answers the server, not the client");
+    assert.match(await call(), /"text":"accept"/u, "LucidBot answers the server, not the client");
     answer = { action: "decline", content: null };
     assert.match(await call(), /"text":"decline"/u);
     answer = null;
@@ -948,7 +948,7 @@ try {
   );
   assert.equal(taskSignIn.result.status, "ask_requester");
   assert.deepEqual(taskSignIn.signInCards, [row("calendar")?.id]);
-  assert.match(taskSignIn.result.next ?? "", /OpenBot put the Sign in card in your main chat/u);
+  assert.match(taskSignIn.result.next ?? "", /LucidBot put the Sign in card in your main chat/u);
   assert.doesNotMatch(taskSignIn.result.next ?? "", /A Sign in card is in this conversation/u);
 
   const key = await call("add a server that needs a key", "save_mcp_server", { name: "crm", url: servers.key.url });
@@ -1078,9 +1078,9 @@ try {
   const linkUrls = ["http://127.0.0.1:28618/link/host-peer/mcp", "https://example.com/link/host-peer/mcp"];
   for (const [index, url] of linkUrls.entries())
     store.save({ ...(row("crm") ?? crm), id: "", name: `Link ${index}`, url, headers: [] });
-  const linksListed = await call("list tells which server is a linked OpenBot server", "list_mcp_servers", {});
+  const linksListed = await call("list tells which server is a linked LucidBot server", "list_mcp_servers", {});
   const linkNote = (name: string) => linksListed.result.servers?.find((entry) => entry.name === name)?.serverLink;
-  assert.match(linkNote("Link 0") ?? "", /another OpenBot server/);
+  assert.match(linkNote("Link 0") ?? "", /another LucidBot server/);
   assert.equal(linkNote("Link 1"), undefined, "Another address with the same path is not a server link.");
   assert.equal(linkNote("crm"), undefined);
   for (const index of linkUrls.keys()) store.remove(row(`Link ${index}`)?.id ?? "");
@@ -1286,7 +1286,7 @@ try {
     /do not tell the user to remove it\. The new account does not copy who can use the app/,
   );
   assert.match(signedInApp.result.next ?? "", /first Everyone, then each role.*never a higher level first/);
-  assert.match(signedInApp.result.next ?? "", /or OpenBot refuses the change, a server owner or admin/);
+  assert.match(signedInApp.result.next ?? "", /or LucidBot refuses the change, a server owner or admin/);
   assert.doesNotMatch(signedInApp.result.next ?? "", /while you worked/u);
 
   const signedInWhileWorking = {
@@ -1399,7 +1399,7 @@ try {
     lacking({ ...allOfWiki, state: "missing" }),
   );
   assert.equal(staysMissing.result.inThisChat, "missing");
-  assert.match(staysMissing.result.next ?? "", /will probably not bring them. OpenBot does not know the reason/u);
+  assert.match(staysMissing.result.next ?? "", /will probably not bring them. LucidBot does not know the reason/u);
   assert.doesNotMatch(staysMissing.result.next ?? "", /come with the next message|send the request again/u);
 
   const missesOne = await testWiki(
@@ -1506,7 +1506,7 @@ try {
     ),
   );
   const lockedOffered = await call(
-    "a server that needs a sign-in and accepts OpenBot still shows the card",
+    "a server that needs a sign-in and accepts LucidBot still shows the card",
     "test_mcp_server",
     { name: "wiki" },
     true,
@@ -1646,7 +1646,7 @@ try {
     githubTools,
   );
   assert.equal(githubTested.success, false);
-  assert.match(githubTested.result.error ?? "", /part of OpenBot/u);
+  assert.match(githubTested.result.error ?? "", /part of LucidBot/u);
   const githubRemoved = await call(
     "the GitHub connection is not removed",
     "remove_mcp_server",

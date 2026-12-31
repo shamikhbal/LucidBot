@@ -491,7 +491,7 @@ try {
   assert.deepEqual(
     afterHooks.prompts.map(({ sessionId }) => sessionId),
     [hooked.prompts[1]?.sessionId],
-    "The next message runs one time, on the new session that OpenBot kept.",
+    "The next message runs one time, on the new session that LucidBot kept.",
   );
 
   const groupStart = prompts().length;

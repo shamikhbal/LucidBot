@@ -61,7 +61,7 @@ const VARIANTS: Variant[] = [
   { name: "no-tool-search", settings: { extensions: ["-builtin:tool-search"] } },
   { name: "no-prompt-templates", flags: ["--no-prompt-templates"] },
   { name: "no-skills", flags: ["--no-skills"] },
-  { name: "all-openbot-tools-deferred", bridge: { exposure: "deferred", description: "OpenBot" } },
+  { name: "all-openbot-tools-deferred", bridge: { exposure: "deferred", description: "LucidBot" } },
 ];
 
 const MEASURE_EXTENSION = `import { appendFileSync } from "node:fs";
@@ -136,7 +136,7 @@ const report: { cli: { executable: string; version: string }; model: string; tok
 };
 
 function git(cwd: string, ...args: string[]): void {
-  execFileSync("git", ["-c", "user.name=OpenBot", "-c", "user.email=e2e@openbot.invalid", ...args], { cwd });
+  execFileSync("git", ["-c", "user.name=LucidBot", "-c", "user.email=e2e@openbot.invalid", ...args], { cwd });
 }
 
 const BRIDGE_SCRIPT = `const changes = JSON.parse(process.argv[2]);

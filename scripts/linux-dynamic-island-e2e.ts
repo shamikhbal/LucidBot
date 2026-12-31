@@ -314,7 +314,7 @@ try {
   screenshot(session, "07-question-error");
   const optionAfter = await screenBoxOf(app, island, optionByText("Done"), "the Done option");
   assert.deepEqual(optionAfter, optionBefore, "the answers stay in place after a failed answer");
-  const openChat = await screenBoxOf(app, island, buttonByText("Answer in OpenBot"), "the Answer in OpenBot button");
+  const openChat = await screenBoxOf(app, island, buttonByText("Answer in LucidBot"), "the Answer in LucidBot button");
   assert.ok(
     openChat.y + openChat.height <= island.bounds.y + island.bounds.height,
     `the buttons stay in the window after a failed answer (${openChat.y + openChat.height})`,

@@ -28,7 +28,7 @@ const PI_EMPTY_TOOL_SEARCH_NOTE =
   "This search does not show tools that an earlier search loaded. Those tools stay loaded: call them by their names. When no search loaded the tool that you need, search again with other words.";
 
 const PI_LOADED_MCP_TOOLS_NOTE =
-  "OpenBot tools do not run the tools of your MCP servers, so none ran. These are loaded now. Call them directly in your next step, by these exact names:";
+  "LucidBot tools do not run the tools of your MCP servers, so none ran. These are loaded now. Call them directly in your next step, by these exact names:";
 const PI_LOADED_MCP_TOOLS_LIMIT = 8;
 const PI_MCP_CONNECT_WAIT_MS = 5_000;
 
@@ -320,7 +320,7 @@ const EXTENSION = String.raw`export default function (pi) {
     prepared = undefined;
   };
   pi.registerCommand(${JSON.stringify(PI_PREPARED_COMPACTION_COMMAND)}, {
-    description: "Keep a compaction that OpenBot prepared on a copy of this session",
+    description: "Keep a compaction that LucidBot prepared on a copy of this session",
     handler: async (args) => {
       const encoded = args.trim();
       prepared = encoded ? JSON.parse(Buffer.from(encoded, "base64").toString("utf8")) : undefined;
@@ -359,7 +359,7 @@ const EXTENSION = String.raw`export default function (pi) {
 `;
 
 function piToolSearchNote(): string {
-  return `This search loads only the tools of the servers in <mcp_servers>. It never finds OpenBot or browser tools: find them with ${PI_OPENBOT_TOOL_PREFIX}tool_search, and run them with ${PI_OPENBOT_TOOL_PREFIX}tool_call.`;
+  return `This search loads only the tools of the servers in <mcp_servers>. It never finds LucidBot or browser tools: find them with ${PI_OPENBOT_TOOL_PREFIX}tool_search, and run them with ${PI_OPENBOT_TOOL_PREFIX}tool_call.`;
 }
 
 function piSkillReadNote(): string {

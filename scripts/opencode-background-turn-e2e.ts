@@ -224,7 +224,7 @@ async function sentTurns(workspace: string, version: string): Promise<void> {
     assert.equal(one.events.filter((event) => event.method === "turn/started" && event.unprompted).length, 1);
     const events = await entriesOf(sentLog, answered);
     assert.ok(events.includes("allowed"), "The command of the sent turn gets its approval.");
-    assert.ok(!events.includes("load"), "OpenBot does not load the session again, which ends OpenCode's approvals.");
+    assert.ok(!events.includes("load"), "LucidBot does not load the session again, which ends OpenCode's approvals.");
   };
   const stop = (turnId: string | null) =>
     runCauseEffect(client.request("turn/interrupt", { threadId: stopped, turnId }, (value) => value));
@@ -333,7 +333,7 @@ async function stopsBesideSubagents(workspace: string, version: string): Promise
     );
     assert.deepEqual(cardOf(events.events), ["completed"]);
     const entries = await entriesOf(besideLog, thread);
-    assert.ok(!entries.includes("closed"), "OpenBot does not close a session that has nothing to stop.");
+    assert.ok(!entries.includes("closed"), "LucidBot does not close a session that has nothing to stop.");
     assert.equal(
       entries.filter((entry) => entry === "allowed").length,
       2,
@@ -355,7 +355,7 @@ async function stopsBesideSubagents(workspace: string, version: string): Promise
     assert.deepEqual(cardOf(events.events), ["stopped"]);
     assert.ok(
       (await entriesOf(besideLog, thread)).includes("closed"),
-      "When OpenCode does not say that the agent is idle, OpenBot stops it.",
+      "When OpenCode does not say that the agent is idle, LucidBot stops it.",
     );
   };
   const openCard = async () => {
@@ -400,7 +400,7 @@ async function polledJob(workspace: string): Promise<void> {
     );
     assert.ok(
       events.items(own.turnId ?? "").some((item) => item?.text === "The background task finished: DONE."),
-      `OpenCode before 2.6.7 does not send the turn after "${text}", so OpenBot still loads it.`,
+      `OpenCode before 2.6.7 does not send the turn after "${text}", so LucidBot still loads it.`,
     );
   };
   await Promise.all(["image", "image execute"].map(loads));
@@ -486,7 +486,7 @@ async function ownCommands(workspace: string): Promise<void> {
     { status: "completed", lastText: "The background task finished: DONE." },
     "OpenCode's own turn waits for a command that runs past the open step limit, and gets its answer.",
   );
-  assert.equal(polled.status, "failed", "A turn that OpenBot loads ends when its command waits for a lost approval.");
+  assert.equal(polled.status, "failed", "A turn that LucidBot loads ends when its command waits for a lost approval.");
 }
 
 async function slowReplies(workspace: string): Promise<void> {
@@ -555,7 +555,7 @@ async function slowReplies(workspace: string): Promise<void> {
     assert.deepEqual([turn.status, turn.lastText], ["completed", null]);
     assert.ok(
       turn.endedAfterStepMs < REPLY_STALL_MS,
-      `OpenBot does not wait for a reply when ${reason}: ${turn.endedAfterStepMs} ms.`,
+      `LucidBot does not wait for a reply when ${reason}: ${turn.endedAfterStepMs} ms.`,
     );
   }
 }
@@ -916,7 +916,7 @@ try {
     (await readJsonl<{ event: string; session: string }>(held.log)).some(
       (entry) => entry.event === "resume" && entry.session === held.thread,
     ),
-    "OpenBot opens the chat again before it sends the message.",
+    "LucidBot opens the chat again before it sends the message.",
   );
 
   const stuck = await heldReadThread("held-reopen", workspace, { FAKE_HANG_RESUME: "1" });

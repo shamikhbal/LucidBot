@@ -111,7 +111,7 @@ const turn = (message) => {
     held = message;
     return;
   }
-  if (JSON.stringify(message.message).includes("OpenBot finish check")) {
+  if (JSON.stringify(message.message).includes("LucidBot finish check")) {
     fs.writeFileSync(${JSON.stringify(checkMarker)}, message.uuid);
     setTimeout(() => finish(message, JSON.stringify({ verdict: "continue", missing: "Run the job again." })), 20_000);
     return;
@@ -450,7 +450,7 @@ try {
   assert.ok(unread.answers.includes(RESENT_ANSWER), "The unread message gets its answer.");
   assert.deepEqual(reading.states, ["completed", "failed"], "A stopped follow-up shows a stopped task.");
   assert.ok(reading.secondTaskAsksForMessage, "The stopped task is the joined message.");
-  assert.ok(!reading.answers.includes(RESENT_ANSWER), "OpenBot does not repeat started work by itself.");
+  assert.ok(!reading.answers.includes(RESENT_ANSWER), "LucidBot does not repeat started work by itself.");
   assert.ok(reading.afterContinue?.answers.includes(RESENT_ANSWER), "Continue gives the answer.");
   await first.stop();
   service = null;

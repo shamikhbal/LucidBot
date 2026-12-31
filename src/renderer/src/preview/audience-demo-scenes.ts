@@ -39,7 +39,7 @@ const QUESTION_ID = "audience-question";
 const SECTION_ID = "section-audience";
 const TYPED_REPLY = {
   progress: "Reading your message",
-  answer: "This is a demo. Download OpenBot to try it with your own work.",
+  answer: "This is a demo. Download LucidBot to try it with your own work.",
 };
 
 const AGENCIES: AudienceDemo = {

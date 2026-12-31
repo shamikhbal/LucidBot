@@ -1476,7 +1476,7 @@ async function appTools(): Promise<void> {
   );
   check(
     "the instructions say that a runner has no Computer Use",
-    instructions.some((text) => text.includes("changes the computer of this chat to the OpenBot computer")),
+    instructions.some((text) => text.includes("changes the computer of this chat to the LucidBot computer")),
   );
   check(
     "the searches read the tool list one time",

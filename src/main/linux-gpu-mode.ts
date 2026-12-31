@@ -322,7 +322,7 @@ function monitorGpu(userDataPath: string, mode: LinuxGpuMode, movedForSoftwareRe
       stopping = true;
       app.commandLine.removeSwitch(CRASH_LIMIT_OFF);
       logger.error(
-        `${stopped} The GPU process stopped ${GPU_RESTART_LOOP_LIMIT} times in ${GPU_RESTART_LOOP_WINDOW_MS / 1000} s, so OpenBot quits.`,
+        `${stopped} The GPU process stopped ${GPU_RESTART_LOOP_LIMIT} times in ${GPU_RESTART_LOOP_WINDOW_MS / 1000} s, so LucidBot quits.`,
       );
       app.quit();
       return;
@@ -330,7 +330,7 @@ function monitorGpu(userDataPath: string, mode: LinuxGpuMode, movedForSoftwareRe
     if (result.firstPersist) {
       app.commandLine.removeSwitch(CRASH_LIMIT_OFF);
       logger.warn(
-        `${stopped} It stopped ${GPU_CRASH_LIMIT} times in ${GPU_CRASH_WINDOW_MS / 60_000} min, so OpenBot falls back to software rendering.`,
+        `${stopped} It stopped ${GPU_CRASH_LIMIT} times in ${GPU_CRASH_WINDOW_MS / 60_000} min, so LucidBot falls back to software rendering.`,
       );
     } else {
       logger.warn(`${stopped} Software rendering is already scheduled for the next start.`);
@@ -415,7 +415,7 @@ function quitOnGpuRestartLoop(recordLoop?: () => void): void {
     }
     quitting = true;
     logger.error(
-      `The GPU process stopped ${GPU_RESTART_LOOP_LIMIT} times in ${GPU_RESTART_LOOP_WINDOW_MS / 1000} s, so OpenBot quits.`,
+      `The GPU process stopped ${GPU_RESTART_LOOP_LIMIT} times in ${GPU_RESTART_LOOP_WINDOW_MS / 1000} s, so LucidBot quits.`,
     );
     recordLoop?.();
     app.quit();

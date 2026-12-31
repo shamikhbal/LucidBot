@@ -29,7 +29,7 @@ export const browserSync = <A>(operation: () => A) => Effect.try({ try: operatio
 
 export const SUBMIT_BUTTON_NOT_READY = "Authentication submit button is not ready.";
 export const SIGN_IN_QUESTION_CANCELLED =
-  "The page asked a question during sign-in. Nobody answered it in 5 seconds, so OpenBot pressed Cancel.";
+  "The page asked a question during sign-in. Nobody answered it in 5 seconds, so LucidBot pressed Cancel.";
 const KEPT_VALUE_FAILURE = "Authentication field did not keep the value.";
 const KEPT_VALUE_DETAIL = / The field accepts at most \d+ characters\./u;
 
@@ -68,8 +68,8 @@ const SECURE_INPUT_FAILURES: readonly SecureInputFailure[] = [
 ];
 
 export const SECURE_INPUT_ADDRESS_BLOCKED =
-  "The page tried to send the secret in its address, so OpenBot stopped the sign-in.";
-export const SECURE_INPUT_CAUSE_UNKNOWN = "OpenBot did not recognize the cause.";
+  "The page tried to send the secret in its address, so LucidBot stopped the sign-in.";
+export const SECURE_INPUT_CAUSE_UNKNOWN = "LucidBot did not recognize the cause.";
 
 const characterCount = (value: unknown) =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : undefined;

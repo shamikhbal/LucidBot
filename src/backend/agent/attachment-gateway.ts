@@ -53,13 +53,13 @@ export interface AttachmentSourceScope {
 const WORKSPACE_OR_SHARED: AttachmentSourceScope = { allowAnyReadablePath: false };
 
 const ATTACHMENT_FOLDERS =
-  "this agent's workspace, the OpenBot shared directory, or a folder that the user added in this agent's settings, under Folders.";
+  "this agent's workspace, the LucidBot shared directory, or a folder that the user added in this agent's settings, under Folders.";
 
 const LINKED_FOLDER_REFUSED =
   "the file is behind a linked folder, and this agent has Workspace only access; the user can add the folder that the link points to in this agent's settings, under Folders";
 
 const UNCONFIRMED_FILE =
-  "OpenBot could not confirm that the file it opened is the file at this path; attach it again, and if that does not help, tell the user where the file is";
+  "LucidBot could not confirm that the file it opened is the file at this path; attach it again, and if that does not help, tell the user where the file is";
 
 const sentToTeammate = (message: ConversationMessage) => message.exchange?.direction === "outgoing";
 const shownInChat = (message: ConversationMessage) => !sentToTeammate(message);
@@ -422,7 +422,7 @@ export class AttachmentGateway {
     if (missing.length > 0)
       return yield* attachmentFailure(
         new Error(
-          `Nothing was sent. These files are not in your workspace or the OpenBot shared directory: ${missing.join(", ")}. Correct the path, or pass the absolute path of the file.`,
+          `Nothing was sent. These files are not in your workspace or the LucidBot shared directory: ${missing.join(", ")}. Correct the path, or pass the absolute path of the file.`,
         ),
       );
     return found;
@@ -544,7 +544,7 @@ class SourceRefused extends Error {
     super(
       `${
         scope.allowAnyReadablePath
-          ? "Upload files must exist, be regular files, and be readable by OpenBot."
+          ? "Upload files must exist, be regular files, and be readable by LucidBot."
           : `Attachment files must exist inside ${ATTACHMENT_FOLDERS}`
       } Reason: ${reason}.`,
     );

@@ -472,7 +472,7 @@ export class McpGateway {
     yield* oauth.recordSignInAsked(config.url, asked).pipe(
       Effect.catch(({ cause }) =>
         Effect.sync(() =>
-          this.#logger.warn("OpenBot did not save that an MCP server asks for a sign-in.", {
+          this.#logger.warn("LucidBot did not save that an MCP server asks for a sign-in.", {
             cause: toLogValue(cause),
           }),
         ),
@@ -955,7 +955,7 @@ export class McpGateway {
     return oauth.dropUnfinishedSignIn(url).pipe(
       Effect.catch((failure) =>
         Effect.sync(() =>
-          this.#logger.warn("OpenBot could not remove an unfinished MCP sign-in.", {
+          this.#logger.warn("LucidBot could not remove an unfinished MCP sign-in.", {
             cause: toLogValue(failure.cause),
           }),
         ),

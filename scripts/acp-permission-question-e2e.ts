@@ -198,7 +198,7 @@ async function answerAgentForm(
 
 const APPROVAL_FIELD: DynamicRecord = {
   type: "string",
-  title: "Allow OpenBot to use delete_event?",
+  title: "Allow LucidBot to use delete_event?",
   enum: ["ALLOW_ONCE", "ALLOW_TOOL_ALWAYS", "DENY_ONCE"],
   enumNames: ["Allow once", "Always allow this tool", "Don't allow"],
 };
@@ -398,7 +398,7 @@ try {
   assert.equal(mixed.sentToAgent.length, 1);
   assert.equal(mixed.sentToAgent[0]?.includes("e2e-password"), false, "A private answer must not go to the agent.");
 
-  const secretTitle = { approval_choice: { ...APPROVAL_FIELD, title: "Allow OpenBot to use reset_password?" } };
+  const secretTitle = { approval_choice: { ...APPROVAL_FIELD, title: "Allow LucidBot to use reset_password?" } };
   const secretLabel = await answerAppForm(
     "typed choice, title with a secret word",
     { approval_choice: ["allow once"] },
@@ -415,7 +415,7 @@ try {
   assert.deepEqual(
     privateFirst.questions,
     [
-      { question: "Allow OpenBot to use reset_password?", detail: "Delete Team sync" },
+      { question: "Allow LucidBot to use reset_password?", detail: "Delete Team sync" },
       { question: "Note", detail: "Delete Team sync" },
       { question: "Reason", detail: null },
     ],
@@ -427,7 +427,7 @@ try {
     { fields: { ...secretTitle, reason: { type: "string", title: "Reason", description: "Why do you delete it?" } } },
   );
   assert.deepEqual(describedOpen.questions, [
-    { question: "Allow OpenBot to use reset_password?", detail: "Delete Team sync" },
+    { question: "Allow LucidBot to use reset_password?", detail: "Delete Team sync" },
     { question: "Why do you delete it?", detail: "Delete Team sync" },
   ]);
   const longList = await answerAppForm(

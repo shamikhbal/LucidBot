@@ -44,10 +44,10 @@ const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
-const CHECK_MARKER = "OpenBot finish check";
-const ROUTINE_CHECK_MARKER = "OpenBot routine check";
-const MESSAGE_CHECK_MARKER = "OpenBot message check";
+const NOTE_MARKER = "LucidBot note, not a message from the user";
+const CHECK_MARKER = "LucidBot finish check";
+const ROUTINE_CHECK_MARKER = "LucidBot routine check";
+const MESSAGE_CHECK_MARKER = "LucidBot message check";
 const CUT_OFF = "Incomplete response returned, reason: max_messages";
 const ROUTINE_TOKEN = `sk-ant-api03-${"a1B2".repeat(12)}`;
 const STREAM_DROPPED = "stream disconnected before completion: Connection reset by peer (os error 54)";
@@ -5017,7 +5017,7 @@ try {
     assert.equal(report.text, "Plan one costs 10. Plan two costs 12.", "The main chat shows the full last answer.");
     await waitFor("the shown answer to wake the agent", () =>
       turnsSince(mark).some(
-        (turn) => !turn.note && turn.text.includes("OpenBot already showed this answer to the user in your main chat"),
+        (turn) => !turn.note && turn.text.includes("LucidBot already showed this answer to the user in your main chat"),
       ),
     );
     await waitFor("the side thread to end", () => queuesEnded(agent.id));
@@ -8160,7 +8160,7 @@ try {
       oneChatMore: shown("part of the matches, the tool reports more: 1 message. "),
       timeWindow: shown("only matches in a time window, the tool reports no more: 1 message. "),
       lastPage: shown("only matches in the last page, the tool reports no more: 1 message. "),
-      skippedChat: shown("only matches in the chats that OpenBot could read, the tool reports no more: 1 message. "),
+      skippedChat: shown("only matches in the chats that LucidBot could read, the tool reports no more: 1 message. "),
       newestChats: shown(
         "all matches in the main chat and the 8 newest chats, the tool reports no more there: 1 message. ",
       ),

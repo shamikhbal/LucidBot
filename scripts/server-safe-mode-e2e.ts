@@ -568,7 +568,7 @@ try {
     return { files: Object.keys(after).sort() };
   });
 
-  await step("openbot-hosted-update check: the marker of the safe mode starts OpenBot again", async () => {
+  await step("openbot-hosted-update check: the marker of the safe mode starts LucidBot again", async () => {
     const results: { name: string; calls: string[]; exitCode: number | null }[] = [];
     for (const entry of CHECK_CASES) {
       const { calls, exitCode } = runHostedUpdateCheck({ ...entry, execMainStatus: "0", stampAgeMs: HOUR_MS });

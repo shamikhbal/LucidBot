@@ -105,7 +105,7 @@ export const DASHBOARD_PAGE_TOOL_DESCRIPTION = [
 
 type DashboardPageToolArguments = z.infer<typeof dashboardPageToolSchema>;
 
-const SAVE_FAILED = "OpenBot could not save the Dashboard page.";
+const SAVE_FAILED = "LucidBot could not save the Dashboard page.";
 const NO_PAGE = "No Dashboard page has this pageId. List the pages first.";
 const NOT_YOURS = "Only the agent that made this page can change, publish or remove it.";
 const PART_WRITE =
@@ -115,12 +115,12 @@ const REPLACE_NEEDS =
 const REPLACE_MISSING = "The page does not have this old text. Read the page again and copy the text exactly.";
 const REPLACE_REPEATED = "The page has this old text more than once. Give more of the text around it in replace.";
 const REPLACE_HIDDEN =
-  "This change touches text that OpenBot hides as a secret, so the page was not changed. Give an old text that is away from the hidden text.";
-const PUBLISH_FAILED = "OpenBot could not publish the Dashboard page. Try again later.";
+  "This change touches text that LucidBot hides as a secret, so the page was not changed. Give an old text that is away from the hidden text.";
+const PUBLISH_FAILED = "LucidBot could not publish the Dashboard page. Try again later.";
 const PUBLISH_UNAVAILABLE =
-  "Publishing needs this OpenBot to be signed in to an OpenBot account. Tell the user to sign in first.";
+  "Publishing needs this LucidBot to be signed in to a LucidBot account. Tell the user to sign in first.";
 const PUBLISH_NOT_PERMITTED =
-  "Only a direct request from a server owner or admin in OpenBot can publish a Dashboard page. Ask them to publish it in the page options.";
+  "Only a direct request from a server owner or admin in LucidBot can publish a Dashboard page. Ask them to publish it in the page options.";
 const BAD_PASSWORD = `password needs ${DASHBOARD_PAGE_LIMITS.passwordMin} to ${DASHBOARD_PAGE_LIMITS.passwordMax} characters, or null to remove it.`;
 
 function nextRefreshAt(page: DashboardPage, routines: readonly DashboardPageRoutine[]): string | undefined {

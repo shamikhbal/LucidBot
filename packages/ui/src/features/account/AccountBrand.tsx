@@ -1,6 +1,6 @@
 import { AppLogo, type AppLogoVariant } from "@openbot/brand";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "LucidBot";
 
 export function AccountBrand(props: { variant: AppLogoVariant }) {
   return (

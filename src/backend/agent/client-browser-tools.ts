@@ -91,12 +91,12 @@ export function isClientBrowserCall(tool: string, args: unknown): boolean {
 }
 
 export const OPEN_CHROME_PANEL =
-  "open the OpenBot side panel in Chrome (click the Extensions icon, the puzzle piece, in the Chrome toolbar, then click OpenBot) and keep it open";
+  "open the LucidBot side panel in Chrome (click the Extensions icon, the puzzle piece, in the Chrome toolbar, then click LucidBot) and keep it open";
 
 const NOTE =
   'chromeTabs are the open tabs of the person\'s own Chrome; the first is the tab that the person looks at now. They take snapshot, screenshot, navigate, click, type, select_option, press, scroll, wait_for, run_script and close_tab; open with browser: "chrome" opens one there. open, navigate and wait_for return a snapshot; use run_script for a known sequence of steps. The person approves each new site; a denied action is final.';
 
-const APP_NOTE = `The person's own Chrome is connected through the OpenBot extension. Use it only when the person asks for their own Chrome; else use the OpenBot browser. open with browser: "chrome" opens a new tab there, with the person's sign-ins. chromeTabs are only the tabs that you opened there. The person approves each new site on a card in the OpenBot side panel only, so tell them to ${OPEN_CHROME_PANEL}. When a click opens another tab, you cannot see it: call open with the address of the link. You cannot use a tab that the person opened: for that, ask the person to send the request from the OpenBot side panel in Chrome.`;
+const APP_NOTE = `The person's own Chrome is connected through the LucidBot extension. Use it only when the person asks for their own Chrome; else use the LucidBot browser. open with browser: "chrome" opens a new tab there, with the person's sign-ins. chromeTabs are only the tabs that you opened there. The person approves each new site on a card in the LucidBot side panel only, so tell them to ${OPEN_CHROME_PANEL}. When a click opens another tab, you cannot see it: call open with the address of the link. You cannot use a tab that the person opened: for that, ask the person to send the request from the LucidBot side panel in Chrome.`;
 
 export function withOpenedTabs(
   result: DynamicToolResult,
@@ -133,24 +133,24 @@ const TOOLS =
   "snapshot, screenshot, navigate, click, type, select_option, press, scroll, wait_for, run_script and close_tab";
 const UNSUPPORTED = `On a Chrome tab, use only ${TOOLS}.`;
 const PERSON_CHOOSES_OPTION =
-  "The OpenBot extension in this Chrome is an older version that cannot choose an option of a dropdown. Do not type into the dropdown. Ask the person to choose the option in that tab, then go on.";
+  "The LucidBot extension in this Chrome is an older version that cannot choose an option of a dropdown. Do not type into the dropdown. Ask the person to choose the option in that tab, then go on.";
 const PERSON_TYPES_SECRETS =
   "On a Chrome tab, the person types passwords and other secrets. Ask the person to type it in that tab, then go on.";
 const NOT_SHARED =
-  "No Chrome tabs are shared in this turn. Use the OpenBot browser: call open without browser. Do not ask the person to install or set up anything for Chrome.";
+  "No Chrome tabs are shared in this turn. Use the LucidBot browser: call open without browser. Do not ask the person to install or set up anything for Chrome.";
 const SHARING_STOPPED =
-  'The person sent this message from their own Chrome, but its tabs are not shared now: "Share browser tabs" is off in the OpenBot extension, or the extension lost its connection to OpenBot. Do not try Chrome again in this turn, and do not move the work to the OpenBot browser without asking. Tell the person to open the OpenBot side panel in Chrome, check that "Share browser tabs" is on in its settings, and send the message again.';
+  'The person sent this message from their own Chrome, but its tabs are not shared now: "Share browser tabs" is off in the LucidBot extension, or the extension lost its connection to LucidBot. Do not try Chrome again in this turn, and do not move the work to the LucidBot browser without asking. Tell the person to open the LucidBot side panel in Chrome, check that "Share browser tabs" is on in its settings, and send the message again.';
 const MANY_REQUESTERS =
-  "Chrome tabs are not available in this turn, because it answers messages from more than one person. Use the OpenBot browser: call open without browser. To use their own Chrome, a person sends the request alone from the OpenBot side panel in Chrome.";
+  "Chrome tabs are not available in this turn, because it answers messages from more than one person. Use the LucidBot browser: call open without browser. To use their own Chrome, a person sends the request alone from the LucidBot side panel in Chrome.";
 export const CHROME_DROPPED =
   "The connection to the person's Chrome dropped for a moment, so this action may not have run. Wait a few seconds, then check the page and try again if needed. If it fails again, tell the person.";
 const APP_SHARING_STOPPED =
-  'The person\'s Chrome is not connected now: "Share browser tabs" is off in the OpenBot extension, or the extension lost its connection to OpenBot. Tell the person, and do not move the work to the OpenBot browser without asking.';
+  'The person\'s Chrome is not connected now: "Share browser tabs" is off in the LucidBot extension, or the extension lost its connection to LucidBot. Tell the person, and do not move the work to the LucidBot browser without asking.';
 const ANSWERS_OTHERS =
-  "The person's Chrome is not available in this turn, because the turn also handles other work, and its answer can go to a routine, another person or a chat app. Do not move the request to the OpenBot browser without asking. Finish that work, and ask the person to send the request again after it.";
+  "The person's Chrome is not available in this turn, because the turn also handles other work, and its answer can go to a routine, another person or a chat app. Do not move the request to the LucidBot browser without asking. Finish that work, and ask the person to send the request again after it.";
 const APP_OPEN_DROPPED = `${CHROME_DROPPED} The new tab can be open in Chrome, but you cannot see it from this chat, so ask the person to look before you open the address again.`;
 const NOT_OPENED_HERE =
-  'From this chat, you can use only the Chrome tabs that you opened, and this is not one of them now. For a page, call open with browser: "chrome" again. To use a tab that the person opened, ask the person to send the request from the OpenBot side panel in Chrome.';
+  'From this chat, you can use only the Chrome tabs that you opened, and this is not one of them now. For a page, call open with browser: "chrome" again. To use a tab that the person opened, ask the person to send the request from the LucidBot side panel in Chrome.';
 
 function onlyRequester(requesters: readonly string[]): readonly string[] {
   return requesters.length === 1 ? requesters : [];
@@ -195,23 +195,23 @@ const FAILURES: Record<ClientBrowserFailureCode, string> = {
   "not-shared": SHARING_STOPPED,
   "not-found": "The tab is not shared now. Call list_tabs.",
   timeout:
-    "The OpenBot extension in Chrome sent no answer in time. Call list_tabs and try once more; if it fails again, tell the person.",
+    "The LucidBot extension in Chrome sent no answer in time. Call list_tabs and try once more; if it fails again, tell the person.",
   failed: "Chrome could not do the action.",
 };
 
 const EXTENSION_LATE = "The command took too long, and the agent was told that it did not run.";
 
 const APPROVAL_UNANSWERED = "The person did not answer in time. Ask the person in the chat first.";
-const APPROVAL_NOT_SEEN = `The person did not answer the approval card, and the card closed, so there is nothing to approve now. The card shows only in the OpenBot side panel in Chrome, and the person may not have seen it. Do not try again in this turn. Ask the person to ${OPEN_CHROME_PANEL}, and to tell you when it is open. Then try again.`;
+const APPROVAL_NOT_SEEN = `The person did not answer the approval card, and the card closed, so there is nothing to approve now. The card shows only in the LucidBot side panel in Chrome, and the person may not have seen it. Do not try again in this turn. Ask the person to ${OPEN_CHROME_PANEL}, and to tell you when it is open. Then try again.`;
 
 const BROWSER_PAGE_REFUSALS = ["The extensions gallery cannot be scripted.", "Cannot access a chrome:// URL"];
 const BROWSER_REFUSES_PAGE =
-  "The browser does not let extensions read or use this page, so OpenBot cannot use this tab. Do not try again on this tab. Tell the person that their browser blocks extensions on this page. When the task does not need the person's sign-in in that browser, open the page in the OpenBot browser: call open without browser.";
+  "The browser does not let extensions read or use this page, so LucidBot cannot use this tab. Do not try again on this tab. Tell the person that their browser blocks extensions on this page. When the task does not need the person's sign-in in that browser, open the page in the LucidBot browser: call open without browser.";
 
 const NO_SERVER_ANSWER_PAGE =
   /^Title: [^\n]*\nURL: chrome-error:\/\/[\s\S]*\bERR_(?:CONNECTION_(?:REFUSED|RESET|CLOSED|FAILED|TIMED_OUT)|ADDRESS_UNREACHABLE|EMPTY_RESPONSE|TIMED_OUT)\b/u;
 export const LOCAL_PAGE_NOT_OPENED = "This local page did not open in the person's Chrome.";
-const LOCAL_PAGE_FAILED = `${LOCAL_PAGE_NOT_OPENED} Only the person can choose the OpenBot browser instead, so end your answer with this question, in their language, and wait: "Should I open it in the OpenBot browser instead?" First check on your computer that the local server answers. If it does not, start it again and try once more. If it does, do not try again in this Chrome. localhost, 127.0.0.1 and ::1 always mean the computer that this Chrome runs on, and that can be a different computer than yours. So this Chrome is on another computer, or the local server does not answer. Before the question, tell the person in plain words that the page did not open and that these are the possible causes, and do not say that one is certain. The OpenBot browser runs on your computer: when the person agrees, or already agreed in the request, call open without browser.`;
+const LOCAL_PAGE_FAILED = `${LOCAL_PAGE_NOT_OPENED} Only the person can choose the LucidBot browser instead, so end your answer with this question, in their language, and wait: "Should I open it in the LucidBot browser instead?" First check on your computer that the local server answers. If it does not, start it again and try once more. If it does, do not try again in this Chrome. localhost, 127.0.0.1 and ::1 always mean the computer that this Chrome runs on, and that can be a different computer than yours. So this Chrome is on another computer, or the local server does not answer. Before the question, tell the person in plain words that the page did not open and that these are the possible causes, and do not say that one is certain. The LucidBot browser runs on your computer: when the person agrees, or already agreed in the request, call open without browser.`;
 
 function refusesPage(error: ClientBrowserFailed): boolean {
   return error.code === "failed" && BROWSER_PAGE_REFUSALS.some((refusal) => error.message.endsWith(refusal));
@@ -331,7 +331,7 @@ function boundedClientScriptValue(
     if (redacted.length <= CLIENT_SCRIPT_READ_VALUE_MAX_CHARS) return { value: redacted };
     return {
       value: capHeadTailText(redacted, CLIENT_SCRIPT_READ_VALUE_MAX_CHARS),
-      valueCut: `[OpenBot cut this snapshot result from ${redacted.length} characters. Filter or extract only the needed fields inside run_script.]`,
+      valueCut: `[LucidBot cut this snapshot result from ${redacted.length} characters. Filter or extract only the needed fields inside run_script.]`,
     };
   }
   return { value: redacted, ...boundedScriptValue(redacted) };

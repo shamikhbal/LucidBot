@@ -256,7 +256,7 @@ try {
   const reader = await profile("Reader");
   const setup = parseCreateAgent({
     setupGuide: true,
-    name: "OpenBot",
+    name: "LucidBot",
     description: "Research",
     avatarSeed: "openbot:face:243",
     avatarHue: null,
@@ -680,7 +680,7 @@ try {
     chmodSync(refusedFolder, 0o700);
     await waitFor("the refused folder to go", () => !existsSync(join(removals, `${refused.id}.json`)));
     pass(
-      "OpenBot removes the files by itself when the system permits it, with no second notice",
+      "LucidBot removes the files by itself when the system permits it, with no second notice",
       !existsSync(agentFolder(refused.id)) && folderNotices.length === 1,
     );
 
@@ -713,7 +713,7 @@ try {
     );
     refusedFolderId = null;
     await waitFor("the locked file to go", () => !existsSync(join(removals, `${locked.id}.json`)));
-    pass("OpenBot removes the locked file by itself later", !existsSync(agentFolder(locked.id)));
+    pass("LucidBot removes the locked file by itself later", !existsSync(agentFolder(locked.id)));
   } finally {
     refusedFolderId = null;
     restorePlatform();

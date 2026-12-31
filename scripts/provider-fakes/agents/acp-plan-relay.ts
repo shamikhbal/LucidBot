@@ -252,7 +252,7 @@ serveFakeAcpAgent({
       .filter((block) => block.type === "text")
       .map((block) => block.text ?? "")
       .join(" ");
-    if (text.includes("OpenBot finish check")) {
+    if (text.includes("LucidBot finish check")) {
       const done = text.includes("DOT ")
         ? !/DOT (?:NEXT|STEP)/u.test(text) || text.includes("The report was sent.")
         : text.includes("The notes say hello.") || text.includes("The report is ready.");

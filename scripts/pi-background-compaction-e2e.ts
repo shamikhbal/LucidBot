@@ -189,7 +189,7 @@ async function runCase(mode: CaseMode): Promise<CaseReport> {
   if (!result.liveCompaction) failures.push("The live Pi got no compact command.");
   if (enabled) {
     if (result.prepareCalls.length !== (mode === "failedOnce" ? 2 : 1))
-      failures.push(`OpenBot asked ${result.prepareCalls.length} times to prepare.`);
+      failures.push(`LucidBot asked ${result.prepareCalls.length} times to prepare.`);
     if (result.prepareCalls[0] !== 700_000)
       failures.push(`The prepared compaction limit is ${result.prepareCalls[0]}, not 700000.`);
     if (result.copyCompactions !== 1) failures.push(`The copy got ${result.copyCompactions} compact commands, not 1.`);
@@ -202,7 +202,7 @@ async function runCase(mode: CaseMode): Promise<CaseReport> {
       failures.push("The live compaction did not use the prepared summary.");
   } else {
     if (result.prepareCalls.length !== 0)
-      failures.push(`OpenBot asked ${result.prepareCalls.length} times to prepare.`);
+      failures.push(`LucidBot asked ${result.prepareCalls.length} times to prepare.`);
     if (result.copyCompactions !== 0) failures.push(`A copy compacted ${result.copyCompactions} times.`);
     if (result.liveCompaction?.prepared !== false || !result.liveCompaction.modelCall)
       failures.push("The live compaction did not make its own model call.");

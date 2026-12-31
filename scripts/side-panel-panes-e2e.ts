@@ -6,7 +6,7 @@ import { checkPlaygroundStory, selectAgent, WAIT_MS } from "./playground-story-c
 const english = translateFor("en");
 const LISTED = ["Browser", "Files", "Threads", "Terminal", "Agent settings"];
 
-const PAGE = "OpenBot documentation";
+const PAGE = "LucidBot documentation";
 const PANE_NAMES = [...LISTED, "Side question", "Page"];
 const PAGE_TABS = ".conversation-panel > .side-panel-header .side-panel-page-tab";
 const MAIN_HEADER = ".conversation-panel > .side-panel-header";

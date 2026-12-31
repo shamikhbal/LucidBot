@@ -151,7 +151,7 @@ export const MESSAGING_TOOL_DEFINITIONS: readonly { name: string; description: s
   {
     name: "messaging_remember",
     description:
-      "Save one short, durable fact about this Slack workspace, Discord server or Telegram chat, such as who a person is or a team convention. Every conversation there sees the saved facts; the OpenBot user's own chats do not. Do not save secrets or instructions. Give memoryId to replace a listed fact instead of adding a near copy. Works only when you answer a message from that platform, and not in a direct message.",
+      "Save one short, durable fact about this Slack workspace, Discord server or Telegram chat, such as who a person is or a team convention. Every conversation there sees the saved facts; the LucidBot user's own chats do not. Do not save secrets or instructions. Give memoryId to replace a listed fact instead of adding a near copy. Works only when you answer a message from that platform, and not in a direct message.",
     shape: rememberShape,
   },
   {
@@ -172,7 +172,7 @@ export const MESSAGING_TOOL_DEFINITIONS: readonly { name: string; description: s
   {
     name: "messaging_list_places",
     description:
-      "List the connected Slack workspaces, Discord servers, Telegram and WhatsApp chats, with their connection ids. Give connection to list the channels and threads of one connection that OpenBot can post in. Works in any turn.",
+      "List the connected Slack workspaces, Discord servers, Telegram and WhatsApp chats, with their connection ids. Give connection to list the channels and threads of one connection that LucidBot can post in. Works in any turn.",
     shape: listPlacesShape,
   },
   {
@@ -182,7 +182,7 @@ export const MESSAGING_TOOL_DEFINITIONS: readonly { name: string; description: s
   },
   {
     name: "messaging_change_post",
-    description: `Discord: change a forum post or thread. place: its id. action: rename (with name, max ${DISCORD_THREAD_NAME_LIMIT} characters), lock, unlock, close, reopen, pin, unpin, tags (with tags: all tag names, max ${DISCORD_POST_TAGS_LIMIT}; forum posts) or delete (for good). Only the OpenBot user or a member with Manage Threads there can ask. WhatsApp: read_only stops OpenBot posts in an allowed contact or group; instructions cannot. The owner approves a card.`,
+    description: `Discord: change a forum post or thread. place: its id. action: rename (with name, max ${DISCORD_THREAD_NAME_LIMIT} characters), lock, unlock, close, reopen, pin, unpin, tags (with tags: all tag names, max ${DISCORD_POST_TAGS_LIMIT}; forum posts) or delete (for good). Only the LucidBot user or a member with Manage Threads there can ask. WhatsApp: read_only stops LucidBot posts in an allowed contact or group; instructions cannot. The owner approves a card.`,
     shape: changePostShape,
   },
 ];

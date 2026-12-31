@@ -324,7 +324,7 @@ async function open(home: string) {
   client.start();
   await client.invoke("initialize", {
     capabilities: { mcpServerOpenaiFormElicitation: true, experimentalApi: true },
-    clientInfo: { title: "OpenBot E2E", version: "0.0.0", name: "openbot_e2e" },
+    clientInfo: { title: "LucidBot E2E", version: "0.0.0", name: "openbot_e2e" },
   });
   client.notify("initialized");
   async function threadFor(agentId: string) {

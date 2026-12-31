@@ -267,7 +267,7 @@ try {
       return { permissions: DISCORD_BOT_PERMISSIONS };
     });
 
-    await step("the OpenBot user renames a post, and a secret in the name is masked", async () => {
+    await step("the LucidBot user renames a post, and a secret in the name is masked", async () => {
       const sent = await change(threads, { connection, place: POST, action: "rename", name: `Fixed: ${SECRET}` });
       assert.ok(sent.success, JSON.stringify(sent.result));
       assert.deepEqual(sent.result, { changed: "rename" });
@@ -424,7 +424,7 @@ try {
       return { refused: cases.length };
     });
 
-    await step("a turn that OpenBot cannot trace changes nothing", async () => {
+    await step("a turn that LucidBot cannot trace changes nothing", async () => {
       const sent = await change(
         threads,
         { connection, place: POST, action: "lock" },
@@ -436,7 +436,7 @@ try {
       return sent.result;
     });
 
-    await step("a teammate's turn on a request of the OpenBot user can change a post", async () => {
+    await step("a teammate's turn on a request of the LucidBot user can change a post", async () => {
       await startTurn({ sender: { kind: "user" }, text: "Ask the moderator agent." }, "turn-lead", "agent-lead-e2e");
       const turn = await startTurn(
         {

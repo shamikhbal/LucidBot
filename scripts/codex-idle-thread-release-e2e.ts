@@ -468,7 +468,7 @@ async function changeSharedRules(): Promise<NonNullable<Report["sharedRules"]>> 
     () => count("thread/unsubscribe", delegating.session, releaseFrom) > 0,
   );
   control({ subagent: true, subagentReads: true });
-  const read = await waitFor("the OpenBot tool call of the working subagent", () =>
+  const read = await waitFor("the LucidBot tool call of the working subagent", () =>
     protocol().find((line) => line.subagentRead !== undefined && line.threadId === `child-of-${delegating.session}`),
   );
   control({ subagent: true });

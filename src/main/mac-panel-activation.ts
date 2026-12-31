@@ -84,7 +84,7 @@ export function preventPanelActivation(window: BrowserWindow): void {
   withPanelSetter(
     window,
     "_setPreventsActivation:",
-    "Unable to stop the panel from activating OpenBot:",
+    "Unable to stop the panel from activating LucidBot:",
     (objc, nsWindow, setter) => objc.sendBool(nsWindow, setter, true),
   );
 }
@@ -113,7 +113,7 @@ export function keepPanelThroughAppHide(window: BrowserWindow): void {
   withPanelSetter(
     window,
     "setCanHide:",
-    "Unable to keep the panel on screen when OpenBot hides:",
+    "Unable to keep the panel on screen when LucidBot hides:",
     (objc, nsWindow, setter) => objc.sendBool(nsWindow, setter, false),
   );
 }

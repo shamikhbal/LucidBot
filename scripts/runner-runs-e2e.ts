@@ -178,7 +178,7 @@ async function codexRestart({ open, gate, openGate, prompts, homeRoot }: World):
   check("the message is not sent twice", answer === 5 && prompts("agent-codex") === 2);
   await next.lines.until("first words");
   const uncertain = await next.lines.until("result ");
-  check("a call that home got but did not answer is uncertain", uncertain.includes("OpenBot restarted"), uncertain);
+  check("a call that home got but did not answer is uncertain", uncertain.includes("LucidBot restarted"), uncertain);
   check("the call does not reach home a second time", next.lines.count("send_message") === 0);
   check("the other chat stays apart", next.lines.count("second thread") === 0);
   send(next, codexTurn(two, "m-b", [], 6));
@@ -222,7 +222,7 @@ async function finishedWhileAway({ open, gate, openGate, prompts, recorded }: Wo
   send(next, claudeTurn(session, message, steps));
   await next.lines.until('"one"');
   const call = idOf(await next.lines.until("save_memory"), "request_id");
-  check("a call made while home was away waits for home", next.lines.count("OpenBot restarted") === 0);
+  check("a call made while home was away waits for home", next.lines.count("LucidBot restarted") === 0);
   send(next, {
     type: "control_response",
     response: { subtype: "success", request_id: call, response: { saved: true } },
@@ -493,7 +493,7 @@ async function secondRestart({ open, prompts, recorded }: World): Promise<void> 
   const three = await third.start("codex", "agent-twice", "thread-twice");
   send(three, turn);
   const result = await three.lines.until("result ");
-  check("after a second restart the same call is uncertain", result.includes("OpenBot restarted"), result);
+  check("after a second restart the same call is uncertain", result.includes("LucidBot restarted"), result);
   await three.lines.until("turn/completed");
   check("it does not reach home again", three.lines.count("send_message") === 0);
 

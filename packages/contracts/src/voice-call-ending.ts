@@ -26,7 +26,7 @@ const ENDING_LENGTH_LIMIT = 120;
 
 const SHARED_ENDINGS = ["bye", "bye bye", "goodbye"];
 const SHARED_APPROVALS = ["ok", "okay"];
-const SHARED_FILLERS = ["openbot", "open bot"];
+const SHARED_FILLERS = ["lucidbot", "lucid bot"];
 
 export function comparableWords(text: string): string {
   return text

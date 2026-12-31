@@ -7,7 +7,7 @@ import { useMockOpenBot } from "./use-mock-openbot";
 const tabs = [
   {
     id: "docs",
-    title: "OpenBot documentation",
+    title: "LucidBot documentation",
     url: "https://openbot.run/docs",
     loading: false,
     ownerThreadId: "chief",

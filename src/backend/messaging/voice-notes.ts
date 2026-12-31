@@ -2,13 +2,13 @@ import { type Effect, Schema } from "effect";
 
 const REASONS = {
   "no-model":
-    "no speech model that runs on this computer is installed. The OpenBot user can add one in Settings > Voice, or for a server in Server Settings > Speech recognition",
+    "no speech model that runs on this computer is installed. The LucidBot user can add one in Settings > Voice, or for a server in Server Settings > Speech recognition",
   "no-speech": "the speech model understood no words",
-  "not-decoded": "OpenBot could not decode the sound",
+  "not-decoded": "LucidBot could not decode the sound",
   "too-large": "the recording is too long",
   "too-slow": "it took too long",
   failed: "the speech model failed",
-  stopped: "OpenBot stopped before it was ready",
+  stopped: "LucidBot stopped before it was ready",
 } as const;
 
 export class VoiceNoteUnreadable extends Schema.TaggedError<VoiceNoteUnreadable>()("VoiceNoteUnreadable", {
@@ -30,5 +30,5 @@ export function voiceNoteLine(name: string, note: VoiceNoteText): string {
 }
 
 export function unreadableVoiceNoteLine(name: string, { reason }: VoiceNoteUnreadable): string {
-  return `(OpenBot has no text for the voice message ${name}: ${REASONS[reason]}.)`;
+  return `(LucidBot has no text for the voice message ${name}: ${REASONS[reason]}.)`;
 }

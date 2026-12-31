@@ -393,9 +393,9 @@ function explain() {
 type UtilityKind = "utility.database" | "utility.network" | "utility.voice" | "utility.other";
 
 function utilityKind(service: string): UtilityKind {
-  if (service === "OpenBot databases") return "utility.database";
+  if (service === "LucidBot databases") return "utility.database";
   if (service.includes("NetworkService") || service === "Network Service") return "utility.network";
-  if (service.startsWith("OpenBot ")) return "utility.voice";
+  if (service.startsWith("LucidBot ")) return "utility.voice";
   return "utility.other";
 }
 

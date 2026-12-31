@@ -515,7 +515,7 @@ try {
   );
   const guide = await runCauseEffect(
     agentStore.createAgent({
-      name: "OpenBot",
+      name: "LucidBot",
       setupGuide: true,
       description: "",
       avatarSeed: "openbot:face:243",

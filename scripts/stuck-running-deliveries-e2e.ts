@@ -418,7 +418,7 @@ try {
       if (updates.length !== (followUp === "completed" ? 0 : 1)) return "Codex did not read the update exactly once.";
       if (details.first !== followUp || details.second !== followUp) return "The messages lost the final turn status.";
       if (row?.status !== followUp || !row.completedAt) return "The stored turn lost its final status.";
-      if (details.deliveryTurns.some((id) => id !== turnId)) return "OpenBot ran the messages again.";
+      if (details.deliveryTurns.some((id) => id !== turnId)) return "LucidBot ran the messages again.";
       if (reply?.turnId !== turnId || reply.status !== followUp)
         return "The imported reply lost its original turn or status.";
       if (details.visibleNotes !== 0) return "The private command note is visible.";

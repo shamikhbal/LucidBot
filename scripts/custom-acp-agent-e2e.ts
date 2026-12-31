@@ -431,8 +431,8 @@ try {
   assert.equal(notLoaded, sourceText("error.provider.acpModelsNotLoaded", { provider: "My agy" }));
   const sessionOpens = (await agyRequests("session/new")) - opensBefore;
   const modelSets = await agyRequests("session/set_model");
-  assert.ok(sessionOpens >= 2, "OpenBot opens a session with no models one more time.");
-  assert.equal(modelSets, 0, "OpenBot sends no model to a session with no models.");
+  assert.ok(sessionOpens >= 2, "LucidBot opens a session with no models one more time.");
+  assert.equal(modelSets, 0, "LucidBot sends no model to a session with no models.");
   const defaultThread = await startThread(agyClient, { model: "agy/default", cwd: workspace });
   const flagRemovedAt = performance.now();
   await rm(noModelsFile);
@@ -515,7 +515,7 @@ try {
   await signInListed;
   const probesUntil = performance.now() + STOP_LIMIT_MS;
   while ((await signedOutProbes()) < 2) {
-    assert.ok(performance.now() < probesUntil, "OpenBot checks an agent that stays signed out again.");
+    assert.ok(performance.now() < probesUntil, "LucidBot checks an agent that stays signed out again.");
     await new Promise((resolveWait) => setTimeout(resolveWait, 100));
   }
   const afterSignIn = await signInModels();

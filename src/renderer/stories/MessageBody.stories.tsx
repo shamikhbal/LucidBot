@@ -277,7 +277,7 @@ export const ArabicLatinFirstLines: Story = {
       ...message,
       id: "message-arabic-latin-first-lines",
       body: [
-        "OpenBot يعمل الآن، ولكن هذا السطر يبدأ من اليسار لليمين.",
+        "LucidBot يعمل الآن، ولكن هذا السطر يبدأ من اليسار لليمين.",
         "",
         "API v2 هو الإصدار المطلوب لتشغيل `npm run build` هنا.",
         "",
@@ -289,7 +289,7 @@ export const ArabicLatinFirstLines: Story = {
         "",
         "🆕 New in this release",
         "",
-        "- [x] OpenBot يعمل الآن على ويندوز",
+        "- [x] LucidBot يعمل الآن على ويندوز",
         "- 🆓 مجاني لكل المستخدمين",
         "",
         "| الأداة | الحالة |",

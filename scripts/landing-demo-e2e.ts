@@ -16,7 +16,7 @@ const browserExecutable = option("browser-executable");
 const givenOrigin = option("origin");
 
 const TIME_ZONE = "Europe/Warsaw";
-const IFRAME = 'iframe[title="Interactive OpenBot application preview"]';
+const IFRAME = 'iframe[title="Interactive LucidBot application preview"]';
 const AGENTS = ["Atlas", "Scout", "Forge", "Pulse"] as const;
 const QUESTION = "Which channels should the launch use?";
 const AUTO_ANSWER = "Blog and changelog";
@@ -40,9 +40,9 @@ const TYPED_MESSAGE = "Watch the replies about pricing too.";
 const TYPED_REPLY = "Good call. I will watch the reactions to this and tell you if anything changes before Friday.";
 const SCENE_TIMEOUT_MS = 40_000;
 const AUTO_ANSWER_MS = 3_000;
-const AUDIENCE_IFRAME = 'iframe[title="The OpenBot app"]';
+const AUDIENCE_IFRAME = 'iframe[title="The LucidBot app"]';
 
-const DEMO_ANSWER = "This is a demo. Download OpenBot to try it with your own work.";
+const DEMO_ANSWER = "This is a demo. Download LucidBot to try it with your own work.";
 const PRIVATE_TEXT = /norbert|alice|maya/iu;
 
 interface AudienceCase {

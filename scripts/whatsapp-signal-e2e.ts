@@ -816,7 +816,7 @@ async function checkOracleDifferential(): Promise<"ran" | "skipped"> {
       return { oracleDecrypt, oracleEncrypt, ourDecrypt };
     };
 
-    await check("oracle/pairwise: OpenBot initiates", async () => {
+    await check("oracle/pairwise: LucidBot initiates", async () => {
       const state = join(dir, "peer-a.json");
       const bundle = oracle(
         "init",

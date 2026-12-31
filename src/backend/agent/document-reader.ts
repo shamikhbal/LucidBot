@@ -17,7 +17,7 @@ const MOST_BYTES_PER_UTF16_UNIT = 3;
 const LITTLE_TEXT_LENGTH = 50;
 const NEW_COPY_STEP =
   "Try your own PDF or image tools. If they cannot read it, ask the user for a new copy, such as the PDF printed to a new PDF file.";
-const UNREADABLE_PDF = `OpenBot could not read this PDF. It can be damaged, or use a format that OpenBot does not support. ${NEW_COPY_STEP}`;
+const UNREADABLE_PDF = `LucidBot could not read this PDF. It can be damaged, or use a format that LucidBot does not support. ${NEW_COPY_STEP}`;
 
 const logger = createOpenBotLogger("document-reader");
 
@@ -79,9 +79,9 @@ function startThatFits(text: string, bytes: number): string {
 
 function failedPagesNote(failedPages: readonly number[], pageCount: number): string {
   const missing = failedPages.includes(pageCount)
-    ? ` The PDF can have more pages after page ${pageCount} that OpenBot cannot find.`
+    ? ` The PDF can have more pages after page ${pageCount} that LucidBot cannot find.`
     : "";
-  return `OpenBot could not read these pages, because they can be damaged: ${failedPages.join(", ")}.${missing} Tell the user which pages are missing. ${NEW_COPY_STEP}`;
+  return `LucidBot could not read these pages, because they can be damaged: ${failedPages.join(", ")}.${missing} Tell the user which pages are missing. ${NEW_COPY_STEP}`;
 }
 
 function readingNote(

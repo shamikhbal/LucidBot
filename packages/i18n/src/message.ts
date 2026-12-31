@@ -59,6 +59,11 @@ function interpolate(text: string, values: ReadonlyMap<string, MessageValue>): s
   });
 }
 
+export function productText(text: string, locale: string): string {
+  const withArticle = locale === "en" ? text.replace(/\b([Aa])n OpenBot/g, "$1 OpenBot") : text;
+  return withArticle.replaceAll("OpenBot", "LucidBot");
+}
+
 function countOf(values: ReadonlyMap<string, MessageValue> | undefined): number {
   const count = values?.get("count");
   return typeof count === "number" ? count : 0;
@@ -76,7 +81,8 @@ export function createTranslate<Source extends MessageCatalog>(input: {
     const message = translated ?? input.source[key];
     if (message === undefined) return key;
     const locale = translated === undefined ? "en" : input.locale;
-    const text = typeof message === "string" ? message : selectForm(message, countOf(values), locale);
+    const form = typeof message === "string" ? message : selectForm(message, countOf(values), locale);
+    const text = productText(form, locale);
     return values ? interpolate(text, values) : text;
   };
 }

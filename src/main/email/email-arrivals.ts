@@ -21,17 +21,17 @@ export function receiveArrivals(arrivals: readonly EmailArrival[], reads: Arriva
       if (!reads.wanted(arrival)) return;
       const result = yield* Effect.result(reads.read(arrival, retries > 0));
       if (Result.isSuccess(result) && result.success) {
-        if (retries > 0) logger.info("OpenBot read a new email for the workflows after more tries.", { retries });
+        if (retries > 0) logger.info("LucidBot read a new email for the workflows after more tries.", { retries });
         return yield* reads.deliver(arrival, result.success);
       }
       const code = Result.isFailure(result) ? result.failure.code : null;
       const delay = code === null || TEMPORARY_ERRORS.has(code) ? delays[retries] : undefined;
       const reason = code ?? "not-found";
       if (delay === undefined) {
-        logger.warn("OpenBot could not read a new email for the workflows.", { reason, retries });
+        logger.warn("LucidBot could not read a new email for the workflows.", { reason, retries });
         return;
       }
-      if (retries === 0) logger.warn("OpenBot could not read a new email yet, and tries again.", { reason });
+      if (retries === 0) logger.warn("LucidBot could not read a new email yet, and tries again.", { reason });
       yield* Effect.forkIn(Effect.andThen(Effect.sleep(delay), receive(arrival, retries + 1)), reads.background);
     });
   return Effect.forEach(arrivals, (arrival) => receive(arrival, 0), { discard: true });

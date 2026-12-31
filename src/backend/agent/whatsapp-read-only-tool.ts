@@ -51,7 +51,7 @@ export const handleWhatsAppReadOnlyTool = Effect.fn("WhatsAppReadOnlyTool.handle
     if (sender.readOnly) return openBotToolResult({ status: "unchanged", place: name, readOnly: true });
     if (!options.requestedByAdministrator)
       return openBotToolFailure(
-        `Only a message from the owner or an admin of this OpenBot, in your chat or a thread they opened, can make a WhatsApp place read only. Tell the person that they can ask you in the OpenBot app, or change it in ${SETTING_PLACE}.`,
+        `Only a message from the owner or an admin of this LucidBot, in your chat or a thread they opened, can make a WhatsApp place read only. Tell the person that they can ask you in the LucidBot app, or change it in ${SETTING_PLACE}.`,
       );
     const decision = yield* options.approve(
       sourceText("status.agent.whatsappReadOnly", { place: name, number: `+${record.workspaceId}` }),
@@ -69,7 +69,7 @@ export const handleWhatsAppReadOnlyTool = Effect.fn("WhatsAppReadOnlyTool.handle
       status: "changed",
       place: name,
       readOnly: true,
-      next: `OpenBot keeps reading this place, but no longer posts or answers in it. The user can change it in ${SETTING_PLACE}.`,
+      next: `LucidBot keeps reading this place, but no longer posts or answers in it. The user can change it in ${SETTING_PLACE}.`,
     });
   },
   Effect.catchDefect((cause) => Effect.fail(new ToolOperationFailed({ cause }))),

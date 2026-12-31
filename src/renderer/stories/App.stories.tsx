@@ -264,7 +264,7 @@ export const IncompatibleRemoteHost: Story = {
             },
             issue: {
               code: "host_update_required",
-              message: "Update OpenBot on the host.",
+              message: "Update LucidBot on the host.",
               retryable: true,
             },
           },
@@ -429,7 +429,7 @@ export const FirstRunWithAgents: Story = {
         appInfo: { ...STORY_APP_INFO, platform: "linux" },
         analyticsDefault: true,
         analyticsPreference: { enabled: true },
-        agents: MANY_AGENTS.map((agent, index) => (index === 0 ? { ...agent, name: "OpenBot" } : agent)),
+        agents: MANY_AGENTS.map((agent, index) => (index === 0 ? { ...agent, name: "LucidBot" } : agent)),
       }}
     />
   ),

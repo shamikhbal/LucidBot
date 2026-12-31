@@ -21,7 +21,7 @@ export default function (pi) {
     }
   });
   pi.registerCommand(${JSON.stringify(PI_REFRESH_MODELS_COMMAND)}, {
-    description: "OpenBot reads the models of Pi extensions",
+    description: "LucidBot reads the models of Pi extensions",
     handler: async (limit, { modelRegistry }) => {
       const limitMs = Number(limit);
       try {

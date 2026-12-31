@@ -167,7 +167,7 @@ const keepOverlayClient = Effect.fn("keepOverlayClient")(function* (
   );
   if (!client || !HYPRLAND_ADDRESS.test(client.address)) return;
   if (!sameTitle(client.title, window.getTitle())) {
-    logger.debug("Skipped an OpenBot window with a different title on Hyprland.");
+    logger.debug("Skipped a LucidBot window with a different title on Hyprland.");
     return;
   }
   const target = `address:${client.address}`;

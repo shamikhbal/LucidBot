@@ -79,7 +79,7 @@ const THREADS: MockChannelSeed[] = [
   ]),
   thread("short-2", "Short 2: your files", [
     ["you", "08:12", "Short 2: what happens to your files. Show that they stay on the computer."],
-    ["research", "08:31", "I checked the privacy page. Chats and files stay on the computer that runs OpenBot."],
+    ["research", "08:31", "I checked the privacy page. Chats and files stay on the computer that runs LucidBot."],
     ["sales", "08:52", "Hook: “Your files never leave this desk.”"],
     ["research", "09:05", "“Never” is too strong. The model provider still gets the text of a request."],
   ]),

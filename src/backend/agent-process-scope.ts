@@ -117,7 +117,7 @@ function stopUsingScopesAfter(pid: number, error: AgentScopeStartFailed): void {
   if (userManagerCgroup === null || timedOut || !isRunning(pid)) return;
   userManagerCgroup = null;
   logger.info(
-    "Agent processes stay in the OpenBot scope: systemd did not start a scope for them.",
+    "Agent processes stay in the LucidBot scope: systemd did not start a scope for them.",
     toLogValue(error.cause),
   );
 }

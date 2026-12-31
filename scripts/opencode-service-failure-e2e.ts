@@ -859,7 +859,7 @@ try {
       nothingInstalled: notDownloaded,
       configuredPath: notStarted,
     },
-    "A missing OpenBot copy is named, not the installed OpenCode that does not start.",
+    "A missing LucidBot copy is named, not the installed OpenCode that does not start.",
   );
   report.passed = true;
 } finally {

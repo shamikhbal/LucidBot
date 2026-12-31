@@ -105,7 +105,7 @@ const embed = {
   url: "https://openbot.run/report",
   color: 0x5865f2,
   timestamp: "2026-11-09T10:00:00.000Z",
-  author: { name: "OpenBot", icon_url: "https://openbot.run/icon.png" },
+  author: { name: "LucidBot", icon_url: "https://openbot.run/icon.png" },
   footer: { text: "Routine: nightly" },
   thumbnail: { url: "https://openbot.run/thumb.png" },
   image: { url: "https://openbot.run/chart.png" },

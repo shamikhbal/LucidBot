@@ -1,5 +1,6 @@
 import type { appTranslation } from "@openbot/i18n/app-catalogs";
 import type { LayoutDirection, TranslatedLocale } from "@openbot/i18n/locale";
+import { productText } from "@openbot/i18n/message";
 import { WEB_LANGUAGE_STORAGE_KEY } from "./web-language-storage-key";
 
 const PATTERN_OLD_BROWSERS_REFUSE = "(?<=a)b";
@@ -72,7 +73,12 @@ export function oldBrowserScript(
     const messages = translation(locale);
     const title = messages?.["webClient.oldBrowser.title"];
     const body = messages?.["webClient.oldBrowser.body"];
-    if (title && body) texts[locale] = { title, body, direction: direction(locale) };
+    if (title && body)
+      texts[locale] = {
+        title: productText(title, locale),
+        body: productText(body, locale),
+        direction: direction(locale),
+      };
   }
   const input = [PATTERN_OLD_BROWSERS_REFUSE, WEB_LANGUAGE_STORAGE_KEY, texts]
     .map((value) => JSON.stringify(value).replaceAll("<", "\\u003c"))

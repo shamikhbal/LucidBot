@@ -16,7 +16,7 @@ const run = crypto.randomUUID().slice(0, 6);
 
 const EXTENSION = await buildTestExtension(
   OUT,
-  "OpenBot dialog test",
+  "LucidBot dialog test",
   `import { installExecutor, runCommand } from ${JSON.stringify(EXECUTOR)};
 installExecutor();
 Object.assign(globalThis, {

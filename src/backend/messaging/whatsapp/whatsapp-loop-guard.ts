@@ -1,33 +1,34 @@
 import { createHash } from "node:crypto";
 import { TRANSLATED_LOCALES } from "@openbot/i18n/locale";
+import { productText } from "@openbot/i18n/message";
 import { fixedErrorTexts, sourceTranslateOnce } from "@openbot/i18n/source-languages";
 import { CANCEL_TEXT, chatFailureReason, FREE_LIMIT_RESET_KEYS } from "../messaging-types";
 import { whatsAppText } from "./whatsapp-render";
 
 const OLD_SPACER = /\n⠀{8,}\s*$/u;
-const OLD_QUEUED = "Waiting: OpenBot is working on another request. The answer comes here.";
+const OLD_QUEUED = "Waiting: LucidBot is working on another request. The answer comes here.";
 const OLD_NO_AGENT = [
-  "No agent can answer here yet. Add the WhatsApp Orchestrator in OpenBot.",
-  "لا يوجد وكيل يستطيع الإجابة هنا بعد. أضف WhatsApp Orchestrator في OpenBot.",
-  "Hier kann noch kein Agent antworten. Füge den WhatsApp-Orchestrator in OpenBot hinzu.",
-  "Aún no hay ningún agente que pueda responder aquí. Añade el Orquestador de WhatsApp en OpenBot.",
-  "Aucun agent ne peut encore répondre ici. Ajoutez l’Orchestrateur WhatsApp dans OpenBot.",
-  "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-OpenBot.",
-  "Belum ada agen yang dapat menjawab di sini. Tambahkan WhatsApp Orchestrator di OpenBot.",
-  "Nessun agente può ancora rispondere qui. Aggiungi il WhatsApp Orchestrator in OpenBot.",
-  "ここで回答できるエージェントはまだいません。OpenBot で WhatsApp Orchestrator を追加してください。",
-  "아직 여기서 답변할 수 있는 에이전트가 없어요. OpenBot에서 WhatsApp Orchestrator를 추가하세요.",
-  "Er kan hier nog geen agent antwoorden. Voeg de WhatsApp-orchestrator toe in OpenBot.",
-  "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w OpenBot.",
-  "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no OpenBot.",
-  "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора WhatsApp в OpenBot.",
-  "ยังไม่มีเอเจนต์ที่ตอบที่นี่ได้ เพิ่ม WhatsApp Orchestrator ใน OpenBot",
-  "Henüz burada yanıt verebilecek bir ajan yok. OpenBot'ta WhatsApp Düzenleyicisini ekleyin.",
-  "这里还没有助手能回答。请在 OpenBot 中添加 WhatsApp 调度助手。",
-  "這裡還沒有助手能回答。請在 OpenBot 中新增 WhatsApp 排程助手。",
+  "No agent can answer here yet. Add the WhatsApp Orchestrator in LucidBot.",
+  "لا يوجد وكيل يستطيع الإجابة هنا بعد. أضف WhatsApp Orchestrator في LucidBot.",
+  "Hier kann noch kein Agent antworten. Füge den WhatsApp-Orchestrator in LucidBot hinzu.",
+  "Aún no hay ningún agente que pueda responder aquí. Añade el Orquestador de WhatsApp en LucidBot.",
+  "Aucun agent ne peut encore répondre ici. Ajoutez l’Orchestrateur WhatsApp dans LucidBot.",
+  "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-LucidBot.",
+  "Belum ada agen yang dapat menjawab di sini. Tambahkan WhatsApp Orchestrator di LucidBot.",
+  "Nessun agente può ancora rispondere qui. Aggiungi il WhatsApp Orchestrator in LucidBot.",
+  "ここで回答できるエージェントはまだいません。LucidBot で WhatsApp Orchestrator を追加してください。",
+  "아직 여기서 답변할 수 있는 에이전트가 없어요. LucidBot에서 WhatsApp Orchestrator를 추가하세요.",
+  "Er kan hier nog geen agent antwoorden. Voeg de WhatsApp-orchestrator toe in LucidBot.",
+  "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w LucidBot.",
+  "Nenhum agente pode responder aqui ainda. Adicione o Orquestrador do WhatsApp no LucidBot.",
+  "Пока нет агента, который мог бы здесь ответить. Добавьте Оркестратора WhatsApp в LucidBot.",
+  "ยังไม่มีเอเจนต์ที่ตอบที่นี่ได้ เพิ่ม WhatsApp Orchestrator ใน LucidBot",
+  "Henüz burada yanıt verebilecek bir ajan yok. LucidBot'ta WhatsApp Düzenleyicisini ekleyin.",
+  "这里还没有助手能回答。请在 LucidBot 中添加 WhatsApp 调度助手。",
+  "這裡還沒有助手能回答。請在 LucidBot 中新增 WhatsApp 排程助手。",
 ];
 export const WHATSAPP_HISTORY_KEEP_MS = 90 * 24 * 60 * 60_000;
-export const GROUP_FAILURE_PREFIX = "OpenBot · ";
+export const GROUP_FAILURE_PREFIX = "LucidBot · ";
 export const FAILURE_NOTICE_SUFFIX = Buffer.from("OB-Notice").toString("hex").toUpperCase();
 const WEB_MESSAGE_ID = /^3EB0[0-9A-F]{18}$/u;
 const GROUP_POST_CHECK_LENGTH = 6;
@@ -44,11 +45,16 @@ const OWN_MESSAGE_PAUSE_MS = 10 * 60_000;
 
 let groupFailures: ReadonlySet<string> | undefined;
 
+function ownNames(text: string): string[] {
+  return [productText(text, "en"), productText(text, "de")];
+}
+
 export function isWhatsAppGroupFailure(text: string): boolean {
   groupFailures ??= new Set(
     TRANSLATED_LOCALES.map((locale) => sourceTranslateOnce(locale)("status.messaging.whatsappGroupFailed")),
   );
-  return groupFailures.has(text.trim());
+  const failures = groupFailures;
+  return ownNames(text.trim()).some((named) => failures.has(named));
 }
 
 export function isFailureNoticeId(id: string): boolean {
@@ -119,17 +125,19 @@ let known: ReturnType<typeof openBotPosts> | undefined;
 export function isOtherOpenBotPost(text: string): boolean {
   known ??= openBotPosts();
   const { posts, menus, named } = known;
-  const trimmed = text.trim();
   return (
     OLD_SPACER.test(text) ||
-    (trimmed.startsWith(GROUP_FAILURE_PREFIX) && trimmed.includes("\n")) ||
-    posts.has(trimmed) ||
-    named.some(
-      ({ start, end }) =>
-        trimmed.length > start.length + end.length && trimmed.startsWith(start) && trimmed.endsWith(end),
-    ) ||
-    chatFailureReason(trimmed) !== null ||
-    menus.some((menu) => trimmed.endsWith(menu))
+    ownNames(text.trim()).some(
+      (trimmed) =>
+        (trimmed.startsWith(GROUP_FAILURE_PREFIX) && trimmed.includes("\n")) ||
+        posts.has(trimmed) ||
+        named.some(
+          ({ start, end }) =>
+            trimmed.length > start.length + end.length && trimmed.startsWith(start) && trimmed.endsWith(end),
+        ) ||
+        chatFailureReason(trimmed) !== null ||
+        menus.some((menu) => trimmed.endsWith(menu)),
+    )
   );
 }
 

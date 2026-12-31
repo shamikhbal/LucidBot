@@ -440,7 +440,7 @@ try {
     untyped: PAGE_PARENT_TEXT,
   });
   assert.deepEqual(received("text-choice"), { parent: "memory" });
-  assert.match(report.cases["openbot-call"]?.result ?? "", /Cloud Flare/u, "An OpenBot tool keeps its own result.");
+  assert.match(report.cases["openbot-call"]?.result ?? "", /Cloud Flare/u, "A LucidBot tool keeps its own result.");
   report.passed = true;
 } catch (error) {
   report.error = error instanceof Error ? (error.stack ?? error.message) : String(error);

@@ -28,7 +28,7 @@ const define = { "import.meta.env": "{}" };
 
 const EXTENSION = await buildTestExtension(
   OUT,
-  "OpenBot select test",
+  "LucidBot select test",
   `import { runCommand } from ${JSON.stringify(resolve(SOURCE, "client-browser-executor.ts"))};
 import { startClientBrowser } from ${JSON.stringify(resolve(SOURCE, "client-browser-worker.ts"))};
 startClientBrowser({

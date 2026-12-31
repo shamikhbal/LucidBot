@@ -264,7 +264,7 @@ try {
       await token(service);
       await token(service);
       check(`${fault}: the connection stays`, service.status().state === "connected");
-      check(`${fault}: OpenBot tries again`, github.renewals === 2);
+      check(`${fault}: LucidBot tries again`, github.renewals === 2);
     });
   }
 
@@ -319,7 +319,7 @@ try {
       const { agent, openbot } = await toolAnswers(service);
       const name = typeof answer === "object" ? `${answer.status} ${answer.body}` : answer;
       check(`tool server ${name}: an agent that connects itself gets the reason (${agent})`, expected.test(agent));
-      check(`tool server ${name}: a call through OpenBot gets the reason (${openbot})`, expected.test(openbot));
+      check(`tool server ${name}: a call through LucidBot gets the reason (${openbot})`, expected.test(openbot));
       check(`tool server ${name}: the answer has no GitHub detail`, !/upstream detail|ghu_e2e/u.test(agent + openbot));
     }
     github.toolServer = "ready";

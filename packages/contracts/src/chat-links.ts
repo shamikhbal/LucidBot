@@ -22,7 +22,7 @@ export function chatLinkFromParts(serverId: string, agentId: string, threadId: s
 
 function assertChatLink(link: ChatLink): void {
   if (!chatLinkFromParts(link.serverId, link.agentId, link.threadId))
-    throw new Error("The OpenBot chat link is invalid.");
+    throw new Error("The LucidBot chat link is invalid.");
 }
 
 export function createWebAppChatUrl(link: ChatLink, origin: string = OPENBOT_AGENT_TEMPLATE_ORIGIN): string {

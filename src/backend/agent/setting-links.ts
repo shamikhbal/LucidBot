@@ -22,7 +22,7 @@ interface SettingLinkEntry {
   details?: string;
 }
 
-const APP = "OpenBot Settings";
+const APP = "LucidBot Settings";
 const WEB_PREFS = "Web client (openbot.run/app): Settings > Preferences";
 const AGENT = "agent settings (side panel of the agent's chat)";
 const PHONE_VOICE_PATH =
@@ -66,7 +66,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Open external links in",
     place: `Desktop app only: ${APP} > General.`,
     about:
-      "Open links from chats, sign-in pages and billing pages in the OpenBot browser, the default browser of the computer, or another installed browser or command.",
+      "Open links from chats, sign-in pages and billing pages in the LucidBot browser, the default browser of the computer, or another installed browser or command.",
     words: "links browser chrome safari default open url utm",
   },
   "general.analytics": {
@@ -74,7 +74,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     place:
       "Desktop app: Settings > General > Permissions. Web client: Settings > Preferences. Phone app: Settings > Privacy and security.",
     about:
-      "Links analytics to your account ID and email on this device. When you turn it off, OpenBot still sends basic usage data with a random install ID. On the desktop app, Alt-clicking this row reveals Turn off all telemetry.",
+      "Links analytics to your account ID and email on this device. When you turn it off, LucidBot still sends basic usage data with a random install ID. On the desktop app, Alt-clicking this row reveals Turn off all telemetry.",
     words: "privacy data sharing telemetry tracking",
   },
   "appearance.theme": {
@@ -86,7 +86,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
   "appearance.language": {
     title: "Language",
     place: `Desktop app: ${APP} > Appearance. ${WEB_PREFS}. On the phone app: Settings > Language.`,
-    about: "The language of the OpenBot menus, buttons and messages.",
+    about: "The language of the LucidBot menus, buttons and messages.",
     words: "translation locale interface english polish german spanish french",
   },
   "appearance.interface-size": {
@@ -140,7 +140,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Logo color",
     place: `Desktop app: ${APP} > Appearance. On the phone app: Settings > Appearance > App icon.`,
     about:
-      "The color of the OpenBot icon in the Dock, the taskbar and the Dynamic Island (or the home screen icon on the phone).",
+      "The color of the LucidBot icon in the Dock, the taskbar and the Dynamic Island (or the home screen icon on the phone).",
     words: "app icon dock icon",
   },
   "proactivity.enabled": {
@@ -192,7 +192,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Ask about the screen",
     place: `Desktop app only: ${APP} > Keyboard.`,
     about:
-      "The shortcut that works in any app and selects a part of the screen to ask an agent about it (Option+Space on Mac, Alt+Q on Windows and Linux). A switch turns the shortcut off. To change it, the user clicks the keys and presses new ones. Only in the OpenBot desktop app (unavailable on some Linux Wayland/tiling setups).",
+      "The shortcut that works in any app and selects a part of the screen to ask an agent about it (Option+Space on Mac, Alt+Q on Windows and Linux). A switch turns the shortcut off. To change it, the user clicks the keys and presses new ones. Only in the LucidBot desktop app (unavailable on some Linux Wayland/tiling setups).",
     words:
       "keyboard shortcut shortcuts hotkey hotkeys keybinding option space selection overlay raycast spotlight screen ask",
   },
@@ -250,7 +250,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Read replies aloud",
     place: `On a computer: ${APP} > Voice. The phone app has no switch that reads replies aloud automatically: there, the user touches and holds one reply, then taps Read aloud.`,
     about:
-      "When the user dictates a message, OpenBot reads the agent's reply aloud using the chosen Reply voice model (Supertonic 3, ElevenLabs or xAI).",
+      "When the user dictates a message, LucidBot reads the agent's reply aloud using the chosen Reply voice model (Supertonic 3, ElevenLabs or xAI).",
     words: "text to speech tts speak voice output read aloud audio say cloud elevenlabs xai api key",
   },
   "voice.speech-voice": {
@@ -270,9 +270,9 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
   "voice.turn-pause": {
     title: "Pause before sending",
     place: `On a computer: ${APP} > Voice.`,
-    about: "How long OpenBot waits after the user stops talking in a voice conversation.",
+    about: "How long LucidBot waits after the user stops talking in a voice conversation.",
     details:
-      "OpenBot sends the words after this silence: 0.1 to 10 seconds, 1.5 by default (Smart Turn above it can send sooner when a sentence finishes). Choose a longer pause when OpenBot sends too early or splits a sentence. The new value applies from the next voice conversation. The computer and the phone each have their own value. GPT live voice and Gemini live voice do not use it. On a computer, it is only for Open microphone. Push to talk in the voice bar is the other way there: OpenBot listens while the user holds the button or the keys, so a stop does not send the words. The phone app has no Push to talk.",
+      "LucidBot sends the words after this silence: 0.1 to 10 seconds, 1.5 by default (Smart Turn above it can send sooner when a sentence finishes). Choose a longer pause when LucidBot sends too early or splits a sentence. The new value applies from the next voice conversation. The computer and the phone each have their own value. GPT live voice and Gemini live voice do not use it. On a computer, it is only for Open microphone. Push to talk in the voice bar is the other way there: LucidBot listens while the user holds the button or the keys, so a stop does not send the words. The phone app has no Push to talk.",
     words:
       "voice conversation talk speak speech microphone silence silent quiet wait delay timeout duration detection cut cuts off interrupt early soon finish split sentence mid turn",
     phonePlace: `On the phone app: Settings > Voice > Conversation > Pause before sending. ${PHONE_VOICE_PATH}`,
@@ -326,7 +326,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Delete account",
     place: `Desktop app: ${APP} > Profile > Delete account. Web client: Settings > Profile > Delete account.`,
     about:
-      "Schedules OpenBot account deletion after a waiting period (can be canceled while pending; blocked while active paid plans or shared owned servers remain).",
+      "Schedules LucidBot account deletion after a waiting period (can be canceled while pending; blocked while active paid plans or shared owned servers remain).",
     words: "delete remove close cancel account permanently",
   },
   "billing.plans": {
@@ -348,7 +348,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Buy and move credits",
     place: `Desktop app: ${APP} > Billing > Credits. Web client: Settings > Billing > Credits. On the phone app: Settings > Credits (view balances, move credits and history; buy credits on a computer).`,
     about:
-      "View personal and per-server OpenBot credit balances and expiry dates, buy credit packs, move credits between personal account and owned servers, and view credit usage history.",
+      "View personal and per-server LucidBot credit balances and expiry dates, buy credit packs, move credits between personal account and owned servers, and view credit usage history.",
     words: "credits balance buy pack move transfer history expiring top up billing",
   },
   "referral.invite": {
@@ -362,7 +362,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Your phones",
     place: `Desktop app only: ${APP} > Mobile Connect.`,
     about:
-      "Connect the OpenBot phone app (iPhone, Android) to this computer by QR code, and see or revoke connected phones.",
+      "Connect the LucidBot phone app (iPhone, Android) to this computer by QR code, and see or revoke connected phones.",
     words: "mobile iphone android ios app pair qr code phone",
   },
   "phones.permanent-link": {
@@ -376,13 +376,13 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "How devices connect",
     place: `Desktop app only (local server): ${APP} > Mobile Connect > How devices connect.`,
     about:
-      "Switch how remote devices connect to this computer: Through OpenBot (works on any network, end-to-end encrypted) or Private network (Tailscale or local Wi-Fi only; chats and files never pass through OpenBot relays).",
+      "Switch how remote devices connect to this computer: Through LucidBot (works on any network, end-to-end encrypted) or Private network (Tailscale or local Wi-Fi only; chats and files never pass through LucidBot relays).",
     words: "tailscale lan wifi local network private route relay mobile connect direct",
   },
   "app.launch-at-login": {
-    title: "Launch OpenBot at login",
+    title: "Launch LucidBot at login",
     place: `Desktop app only (packaged builds): ${APP} > App behavior.`,
-    about: "Open OpenBot automatically when the user signs in to the computer (macOS, Windows and Linux).",
+    about: "Open LucidBot automatically when the user signs in to the computer (macOS, Windows and Linux).",
     words: "startup autostart boot login items",
   },
   "app.restore-workspace": {
@@ -401,48 +401,48 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Hold ⌘Q to quit",
     place: `Desktop app on macOS only: ${APP} > App behavior.`,
     about:
-      "Choose when macOS requires holding or pressing ⌘Q twice before quitting OpenBot: While agents work, Always, or Never.",
+      "Choose when macOS requires holding or pressing ⌘Q twice before quitting LucidBot: While agents work, Always, or Never.",
     words: "quit cmd q accidental exit confirm macos guard",
   },
   "app.menu-bar": {
-    title: "Show OpenBot in the menu bar",
+    title: "Show LucidBot in the menu bar",
     place: `Desktop app on macOS only: ${APP} > App behavior.`,
     about:
-      "Show OpenBot in the macOS menu bar to open OpenBot or ask about the screen, and keep OpenBot running in the background when the window closes.",
+      "Show LucidBot in the macOS menu bar to open LucidBot or ask about the screen, and keep LucidBot running in the background when the window closes.",
     words: "menubar tray status bar macos background keep running",
   },
   "app.show-in-dock": {
-    title: "Show OpenBot in the Dock",
+    title: "Show LucidBot in the Dock",
     place: `Desktop app on macOS only: ${APP} > App behavior (requires menu bar icon to be on).`,
-    about: "When off, hides the OpenBot icon from the macOS Dock whenever no OpenBot window is open.",
+    about: "When off, hides the LucidBot icon from the macOS Dock whenever no LucidBot window is open.",
     words: "dock icon hide macos",
   },
   "app.keep-running": {
-    title: "Keep OpenBot running in the background",
+    title: "Keep LucidBot running in the background",
     place: `Desktop app on Windows and Linux only: ${APP} > App behavior.`,
     about:
-      "Keep OpenBot running in the system tray after closing the window so active agents and routines keep working.",
+      "Keep LucidBot running in the system tray after closing the window so active agents and routines keep working.",
     words: "tray background close window minimize windows linux",
   },
   "app.keep-awake": {
     title: "Keep this computer awake",
     place: `${APP} > App behavior`,
     about:
-      "Prevent sleep while agents work, so routines and long tasks continue. Only in the OpenBot desktop app on macOS and Windows: the desktop app on Linux does not have it, and there the card has no Open button.",
+      "Prevent sleep while agents work, so routines and long tasks continue. Only in the LucidBot desktop app on macOS and Windows: the desktop app on Linux does not have it, and there the card has no Open button.",
     words: "sleep caffeinate prevent sleep idle lid power",
   },
   "app.keep-awake-on-battery": {
     title: "Also on battery",
     place: `${APP} > App behavior`,
     about:
-      "Keep the computer awake also when it is not plugged in. Only in the OpenBot desktop app on macOS and Windows: the desktop app on Linux does not have it.",
+      "Keep the computer awake also when it is not plugged in. Only in the LucidBot desktop app on macOS and Windows: the desktop app on Linux does not have it.",
     words: "battery power sleep",
   },
   "app.use-gpu": {
     title: "Use the graphics card",
     place: `Desktop app on Windows only: ${APP} > App behavior.`,
     about:
-      "Turn GPU hardware acceleration on or off on Windows (turning it off fixes black spots on Dynamic Island or Agent dock; restarts OpenBot when idle).",
+      "Turn GPU hardware acceleration on or off on Windows (turning it off fixes black spots on Dynamic Island or Agent dock; restarts LucidBot when idle).",
     words: "gpu graphics hardware acceleration black spots glitch render windows",
   },
   "island.show": {
@@ -456,14 +456,14 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Show the agent dock",
     place: `Desktop app only (main window): ${APP} > Agent dock.`,
     about:
-      "Show the agents in a quick-chat dock either floating above other apps at the screen edge or inside the OpenBot window.",
+      "Show the agents in a quick-chat dock either floating above other apps at the screen edge or inside the LucidBot window.",
     words: "dock floating edge sidebar pin pinned quick chat overlay launcher",
   },
   "dock.placement": {
     title: "Agent dock position and behavior",
     place: `Desktop app only (main window): ${APP} > Agent dock.`,
     about:
-      "Choose Position (Above other apps vs In the OpenBot window), Display, Screen edge (left/right), Dock size, Hide when not in use, Edge strip, Show finished work, and Show agents with new messages.",
+      "Choose Position (Above other apps vs In the LucidBot window), Display, Screen edge (left/right), Dock size, Hide when not in use, Edge strip, Show finished work, and Show agents with new messages.",
     words: "dock position placement auto hide edge left right display monitor overlay window",
   },
   "dock.agents": {
@@ -497,7 +497,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Use signed-in browser profiles",
     place: `${APP} > Computer Use`,
     about:
-      "Let agents with Computer Use connect to Chrome or another browser where the user is already signed in, for all agents. It is not the browser profile of an agent in the OpenBot browser: agent.browser-profile is. Show it for launch_grant_required. It is only in the main window, and it must be on in OpenBot on the computer that runs that browser. The card opens the settings of the computer that shows this chat: for another computer, tell the user to open the setting there. If it is not there, that OpenBot is older than 0.93.0: ask the user to update it.",
+      "Let agents with Computer Use connect to Chrome or another browser where the user is already signed in, for all agents. It is not the browser profile of an agent in the LucidBot browser: agent.browser-profile is. Show it for launch_grant_required. It is only in the main window, and it must be on in LucidBot on the computer that runs that browser. The card opens the settings of the computer that shows this chat: for another computer, tell the user to open the setting there. If it is not there, that LucidBot is older than 0.93.0: ask the user to update it.",
     words: "signed in existing own chrome edge brave profile consent grant launch_grant_required remote debugging",
   },
   "glide.shortcut": {
@@ -532,20 +532,20 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
   "updates.auto-download": {
     title: "Automatically download updates",
     place: `Desktop app only: ${APP} > Updates (hidden when managed by Host Manager).`,
-    about: "Download new OpenBot versions in the background as soon as they are available.",
+    about: "Download new LucidBot versions in the background as soon as they are available.",
     words: "download updates background automatic",
   },
   "updates.track": {
     title: "Early access",
     place: `Desktop app only: ${APP} > Updates (hidden when managed by Host Manager).`,
-    about: "Get each OpenBot release while it rolls out, before most computers get it. It may be unstable.",
+    about: "Get each LucidBot release while it rolls out, before most computers get it. It may be unstable.",
     words: "early access staged rollout beta preview channel version unstable",
   },
   "updates.auto-install": {
     title: "Install updates automatically",
     place: `Desktop app only: ${APP} > Updates (hidden when managed by Host Manager).`,
     about:
-      "Install new OpenBot versions automatically when the user is away and agents are idle (waits if unsaved text exists and briefly disconnects server members).",
+      "Install new LucidBot versions automatically when the user is away and agents are idle (waits if unsaved text exists and briefly disconnects server members).",
     words: "auto update upgrade install restart",
   },
   "updates.allow-remote": {
@@ -557,9 +557,9 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
   },
   "credits.explainer": {
     title: "What are credits?",
-    place: "OpenBot > Credits (the credits button in the narrow bar on the left, or Help > What are credits?)",
+    place: "LucidBot > Credits (the credits button in the narrow bar on the left, or Help > What are credits?)",
     about:
-      "A short explainer of OpenBot credits: they pay for pictures and videos that agents make, not for voices, chats do not use them, each media model has its own price, and packs of credits can be bought. Google app calls of agents also use the server's credits after the free calls of each month; the explainer does not show this, the Google apps server place does.",
+      "A short explainer of LucidBot credits: they pay for pictures and videos that agents make, not for voices, chats do not use them, each media model has its own price, and packs of credits can be bought. Google app calls of agents also use the server's credits after the free calls of each month; the explainer does not show this, the Google apps server place does.",
     words: "credits credit tokens token price prices cost costs pay balance buy pack packs media picture video free",
   },
   "agent.profile": {
@@ -622,7 +622,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Check in on its own",
     place: `${AGENT} > Does, above Routines. The phone app has no switch: it shows the check-in as a routine in Routines.`,
     about:
-      "On: one routine of this agent runs at 09:00, 13:00, 17:00 and 21:00. It reads memories, past chats and reachable apps, and writes to the user only when something needs the user. It does nothing outside OpenBot. Off removes the routine.",
+      "On: one routine of this agent runs at 09:00, 13:00, 17:00 and 21:00. It reads memories, past chats and reachable apps, and writes to the user only when something needs the user. It does nothing outside LucidBot. Off removes the routine.",
     words: "checkin checkins proactive initiative unprompted nudge followup",
   },
   "agent.notification-level": {
@@ -675,9 +675,9 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
   },
   "agent.browser-computer": {
     title: "Browse through my computer",
-    place: `${AGENT} > Browser, and Server settings > Browser profiles. Joined server only. The user turns it on in the OpenBot desktop app on the computer to use; the web and phone apps show it and can turn it off. Only the owner or an admin can change this.`,
+    place: `${AGENT} > Browser, and Server settings > Browser profiles. Joined server only. The user turns it on in the LucidBot desktop app on the computer to use; the web and phone apps show it and can turn it off. Only the owner or an admin can change this.`,
     about:
-      "When on, all agents on the server browse through the internet connection of the computer of the person who turned it on, while OpenBot is open there, and from the server when it is offline. It can help when a site refuses the connection of the server. A browser profile with its own proxy keeps that proxy.",
+      "When on, all agents on the server browse through the internet connection of the computer of the person who turned it on, while LucidBot is open there, and from the server when it is offline. It can help when a site refuses the connection of the server. A browser profile with its own proxy keeps that proxy.",
     words:
       "browser my computer internet connection proxy home ip address residential datacenter site blocked blocks refuses access denied captcha country region vpn",
   },
@@ -710,7 +710,7 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
     title: "Continue unfinished work",
     place: `${AGENT} > Advanced. On a joined server, only the owner or an admin can change this.`,
     about:
-      "After a reply, OpenBot checks if the request is done and can start the agent again. When off, the agent stops after its reply. It still continues after a lost connection.",
+      "After a reply, LucidBot checks if the request is done and can start the agent again. When off, the agent stops after its reply. It still continues after a lost connection.",
     words: "finish check second reply automatic continuation stop extra turns disable off",
   },
   "agent.email-send": {
@@ -728,9 +728,9 @@ const SETTING_LINKS: Record<SettingLinkId, SettingLinkEntry & { steps?: string }
   },
   "agent.builtin-memory": {
     title: "Memory source",
-    place: `${AGENT} > Knows > Memory (on older servers: ${AGENT} > Advanced > OpenBot memory). On the phone app: agent settings > Advanced > Behavior > Memory. On a joined server, only the owner or an admin can change this.`,
+    place: `${AGENT} > Knows > Memory (on older servers: ${AGENT} > Advanced > LucidBot memory). On the phone app: agent settings > Advanced > Behavior > Memory. On a joined server, only the owner or an admin can change this.`,
     about:
-      "Choose where this agent keeps memory: OpenBot built-in memory, Hindsight (cloud account or self-hosted server URL and API key), Mem0, or Off. Turning OpenBot memory off keeps previously saved memories.",
+      "Choose where this agent keeps memory: LucidBot built-in memory, Hindsight (cloud account or self-hosted server URL and API key), Mem0, or Off. Turning LucidBot memory off keeps previously saved memories.",
     words: "memory mem0 hindsight openviking provider external self hosted remember disable off source",
   },
   "agent.delete": {
@@ -1128,7 +1128,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Add a server",
     place:
-      "On a computer: the server button at the bottom of the narrow bar on the left, below Settings (Open server menu for <server name>) > Add a server, or Add remote server when no plans show. In the Server rail layout, use the + button at the bottom of the server list instead; with plans, it opens Add a server directly. Add a server opens Run OpenBot 24/7 on an external server, with hosted server plans. In it, Other options > New server on another computer gives one install command for a Linux computer or VPS that the user owns (Ubuntu 24.04 or 26.04). When no plans show, New server on another computer is in that menu itself. New server on another computer is only in the desktop app, not in the browser at openbot.run/app. On the phone app: Servers > Add a server, for a hosted server.",
+      "On a computer: the server button at the bottom of the narrow bar on the left, below Settings (Open server menu for <server name>) > Add a server, or Add remote server when no plans show. In the Server rail layout, use the + button at the bottom of the server list instead; with plans, it opens Add a server directly. Add a server opens Run LucidBot 24/7 on an external server, with hosted server plans. In it, Other options > New server on another computer gives one install command for a Linux computer or VPS that the user owns (Ubuntu 24.04 or 26.04). When no plans show, New server on another computer is in that menu itself. New server on another computer is only in the desktop app, not in the browser at openbot.run/app. On the phone app: Servers > Add a server, for a hosted server.",
     about:
       "A server that runs 24/7 on another computer, so that agents, routines and chat apps such as WhatsApp keep working while this computer is off. The user runs the install command as root on that computer, then opens the new server and connects a provider and apps there. When the user gives the SSH address, create_server_install_command makes the same command for you to run over SSH. Never run it, or `openbot logout`, on the computer that you run on: it is already connected.",
     words:
@@ -1187,7 +1187,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: GENERAL_SECTION,
     place: `${SERVER_LIST} > Remove server, or ${SERVER_SETTINGS} > General > Remove server. ${PHONE_SERVERS} > Remove server (or Server settings > Manage > Remove server).`,
     about:
-      "Only the owner. Removes a remote server from the account for all members and ends remote access, for example the server of an old computer that is not used now. It works also when that computer is off. Files and chats on that computer stay. To use it again: turn on Publish this server on that computer, or, when it has no OpenBot window, run `openbot mobile-connect` there. Other members need a new invitation. For a local server, use Delete server in General (moves to trash; default local server has a 30-day restore window).",
+      "Only the owner. Removes a remote server from the account for all members and ends remote access, for example the server of an old computer that is not used now. It works also when that computer is off. Files and chats on that computer stay. To use it again: turn on Publish this server on that computer, or, when it has no LucidBot window, run `openbot mobile-connect` there. Other members need a new invitation. For a local server, use Delete server in General (moves to trash; default local server has a 30-day restore window).",
     words: "delete forget rid replace unregister old previous trash",
   },
   {
@@ -1202,7 +1202,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: MEMBERS_SECTION,
     place: `On the computer that runs the server: ${SERVER_SETTINGS} > Members > Access > Publish this server.`,
     about:
-      "Only on the computer that runs the server, by its owner. On: the user's phone, the browser extension, the web app at openbot.run/app and the user's other computers can open this server, and invited people can join it. That computer must stay on, awake and with OpenBot open. Another computer cannot turn it on; when a server of the user's own other computer shows as offline or does not connect, the user turns it on there. Off: only this computer uses the server.",
+      "Only on the computer that runs the server, by its owner. On: the user's phone, the browser extension, the web app at openbot.run/app and the user's other computers can open this server, and invited people can join it. That computer must stay on, awake and with LucidBot open. Another computer cannot turn it on; when a server of the user's own other computer shows as offline or does not connect, the user turns it on there. Off: only this computer uses the server.",
     words:
       "publish published unpublished reachable reach online offline remote access share sharing other devices device phone mobile extension web another second",
     foundWithoutServerWord: ["publish", "published", "reachable"],
@@ -1328,7 +1328,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: REMOTE_DESKTOP_SECTION,
     place: `To control a joined server's computer: in the desktop app, open a chat on that server, then the monitor button in the chat header (Open remote control). On the phone app: open the server menu (Open servers), then Control computer. To choose who can control a computer: on that computer, ${SERVER_SETTINGS} > Remote desktop > Who can control this computer. On Windows/Linux desktop and web, the owner of a joined server also sees ${SERVER_SETTINGS} > Remote desktop > Remote control > Let members control this computer.`,
     about:
-      "Shows the screen of the computer that runs a server, and the user controls it from another computer or the phone. OpenBot uses Sunshine for it, with no separate password. On the computer that runs the server, its owner chooses Who can control this computer (Only the owner, Owner and admins, or All members), can turn on Ask on this computer, and can Stop all remote control.",
+      "Shows the screen of the computer that runs a server, and the user controls it from another computer or the phone. LucidBot uses Sunshine for it, with no separate password. On the computer that runs the server, its owner chooses Who can control this computer (Only the owner, Owner and admins, or All members), can turn on Ask on this computer, and can Stop all remote control.",
     words: ["remote desktop control screen sharing mouse keyboard", ...REMOTE_DESKTOP_TOOLS].join(" "),
     matchesQuery: (query) =>
       query.some((term) => REMOTE_DESKTOP_TOOLS.includes(term)) ||
@@ -1350,7 +1350,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: IMPORT_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Import. On the phone app: the server's Server settings > Import agents.`,
     about:
-      "Any member copies agents from another app into this server: Grok Bot (an export agent there makes a .zip file) or Hermes Agent (a .zip file, or its folder on the server for owners/admins). Owners and admins also see Another OpenBot computer, which opens Transfer. The user sees every item before anything changes.",
+      "Any member copies agents from another app into this server: Grok Bot (an export agent there makes a .zip file) or Hermes Agent (a .zip file, or its folder on the server for owners/admins). Owners and admins also see Another LucidBot computer, which opens Transfer. The user sees every item before anything changes.",
     words: "importing grok hermes bot bring",
     foundWithoutServerWord: ["import", "hermes"],
   },
@@ -1392,7 +1392,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: GOOGLE_APPS_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Google apps. On the phone app: the server's Server settings > Google apps.`,
     about:
-      "Only the owner or an admin, and only on a server with OpenBot 0.88.0 or newer; a member asks the owner. The calls that agents make to Gmail, Google Calendar and Google Drive this month. Each server gets free calls each month; after them, calls use the server's OpenBot credits. When the server has no credits or reaches its monthly credit limit, these calls stop. Here the owner or admin changes the monthly credit limit, moves personal credits (phone) or buys credits (computer).",
+      "Only the owner or an admin, and only on a server with LucidBot 0.88.0 or newer; a member asks the owner. The calls that agents make to Gmail, Google Calendar and Google Drive this month. Each server gets free calls each month; after them, calls use the server's LucidBot credits. When the server has no credits or reaches its monthly credit limit, these calls stop. Here the owner or admin changes the monthly credit limit, moves personal credits (phone) or buys credits (computer).",
     words: ["buy balance", ...GOOGLE_APP_WORDS, ...GOOGLE_APP_USE_WORDS].join(" "),
     matchesQuery: asksAboutGoogleAppUse,
     shownBesideOthers: true,
@@ -1400,9 +1400,9 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "MCP access",
     section: MCP_SECTION,
-    place: `On a computer: ${SERVER_SETTINGS} > MCP access. On the phone app: Server settings > MCP access. For an external app, select New connection. For another OpenBot server, look for Server links (Linked servers on the phone) or Connect to another server.`,
+    place: `On a computer: ${SERVER_SETTINGS} > MCP access. On the phone app: Server settings > MCP access. For an external app, select New connection. For another LucidBot server, look for Server links (Linked servers on the phone) or Connect to another server.`,
     about:
-      "Only the owner or an admin can let an external app or another OpenBot server send tasks to OpenBot agents and read their replies, and view Recent activity. Choose only the agents and permissions the app needs. For an app on another computer or in the cloud, select On another computer or in the cloud (on the phone: Use the public HTTPS address for this key). The server must be signed in to OpenBot. The key is shown only once. To let OpenBot use an external app instead, go to Marketplace > Apps.",
+      "Only the owner or an admin can let an external app or another LucidBot server send tasks to LucidBot agents and read their replies, and view Recent activity. Choose only the agents and permissions the app needs. For an app on another computer or in the cloud, select On another computer or in the cloud (on the phone: Use the public HTTPS address for this key). The server must be signed in to LucidBot. The key is shown only once. To let LucidBot use an external app instead, go to Marketplace > Apps.",
     words: "incoming inbound connection endpoint external app apps api key keys scopes https origin link linked",
     matchesQuery: (query) =>
       (query.includes("mcp") && !query.includes("marketplace")) ||
@@ -1459,7 +1459,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     place:
       "On a computer (desktop and openbot.run/app): More > Email (or pinned in the left bar). With no mailbox, an owner or admin selects Connect an email account; with a mailbox, the mailbox menu has Add account. When Email is not shown, turn on Server settings > General > Email first (and choose Default mailbox there when multiple accounts exist). On the phone app: open Email from the server sidebar or Server settings > Experimental > Email (toggling Email on/off is computer-only).",
     about:
-      "Only an owner or an admin connects a mailbox; a member asks them. Every member of the server reads and sends from it, and agents use it with their email tools. It needs an email account with IMAP and SMTP. OpenBot finds the server settings of many providers; some providers, such as Gmail, need an app password (Make an app password). Outlook.com and Microsoft 365 take no password in OpenBot: Connect opens the Microsoft page, and the user signs in there.",
+      "Only an owner or an admin connects a mailbox; a member asks them. Every member of the server reads and sends from it, and agents use it with their email tools. It needs an email account with IMAP and SMTP. LucidBot finds the server settings of many providers; some providers, such as Gmail, need an app password (Make an app password). Outlook.com and Microsoft 365 take no password in LucidBot: Connect opens the Microsoft page, and the user signs in there.",
     words: "email emails mail mailbox mailboxes inbox inboxes imap smtp gmail outlook hotmail default",
     foundWithoutServerWord: ["email", "mail", "mailbox", "inbox", "imap", "smtp", "gmail", "outlook", "hotmail"],
   },
@@ -1499,7 +1499,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     title: "Providers",
     section: PROVIDERS_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Providers > the provider. On the phone app: Server settings > Providers.`,
-    about: `Only the owner or an admin signs in or configures a provider; a member asks the owner. OpenBot supports these providers: ${PROVIDER_NAMES}. Here the owner or admin also sets Default provider/model for new agents, enables/deletes a provider CLI, saves a provider API key, updates provider runtimes, hides/shows Models, sets Environment variables, sets Compact chats at, and configures Prompt cache (1 hour and Compact before the cache expires for Claude and Pi).`,
+    about: `Only the owner or an admin signs in or configures a provider; a member asks the owner. LucidBot supports these providers: ${PROVIDER_NAMES}. Here the owner or admin also sets Default provider/model for new agents, enables/deletes a provider CLI, saves a provider API key, updates provider runtimes, hides/shows Models, sets Environment variables, sets Compact chats at, and configures Prompt cache (1 hour and Compact before the cache expires for Claude and Pi).`,
     words: [
       "provider providers supported available list sign signin login connect default api key models environment variables prompt cache ttl runtime",
       ...PROVIDER_WORDS,
@@ -1568,7 +1568,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: AGENT_DEFAULTS_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Agent defaults (Models > Model and effort, Threads and timezone > Agents on this server, Credits, Speech recognition, Google Meet, Defaults, Git commits, Agent voices). On the phone app: Server settings > Agents.`,
     about:
-      "Only the owner or an admin. Set server-wide defaults and Set all for Local scripts (Off/View only/Full + hourly request limit), Agent starts new chats, Show the plan before long tasks (with auto-start delay), Steer agents while they work, Credit OpenBot in git commits (co-author), Agents on this server limit, Credits spending approval (allow credits, spend threshold, ask when needed), remote server Speech recognition and Google Meet STT models, and on computer bulk Model and effort and Agent voices.",
+      "Only the owner or an admin. Set server-wide defaults and Set all for Local scripts (Off/View only/Full + hourly request limit), Agent starts new chats, Show the plan before long tasks (with auto-start delay), Steer agents while they work, Credit LucidBot in git commits (co-author), Agents on this server limit, Credits spending approval (allow credits, spend threshold, ask when needed), remote server Speech recognition and Google Meet STT models, and on computer bulk Model and effort and Agent voices.",
     words:
       "defaults agent limit max agents co author authored coauthor git commits credits approval threshold spend plan auto start steer local scripts hourly rate bulk models voices",
     matchesQuery: (query) =>
@@ -1626,9 +1626,9 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Updates",
     section: UPDATES_SECTION,
-    place: `For a joined server, on a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Updates > Check for updates, then Update when idle. On the phone app: the server's Server settings > Updates, with the same buttons. In the desktop app on the computer that runs the server, use OpenBot Settings > Updates instead.`,
+    place: `For a joined server, on a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Updates > Check for updates, then Update when idle. On the phone app: the server's Server settings > Updates, with the same buttons. In the desktop app on the computer that runs the server, use LucidBot Settings > Updates instead.`,
     about:
-      "Updates OpenBot on the server that runs the agents, and lets owners/admins toggle Early access, Download updates automatically, Install updates automatically, Restart now, or Cancel update. The app on the user's computer has its own version and its own updates, so after an app update the server can still be on an old version, without new features and models. A member can request an update when idle if the server allows it, or asks the owner. The restart disconnects members briefly.",
+      "Updates LucidBot on the server that runs the agents, and lets owners/admins toggle Early access, Download updates automatically, Install updates automatically, Restart now, or Cancel update. The app on the user's computer has its own version and its own updates, so after an app update the server can still be on an old version, without new features and models. A member can request an update when idle if the server allows it, or asks the owner. The restart disconnects members briefly.",
     words: UPDATE_WORDS.join(" "),
     matchesQuery: (query) =>
       query.some((term) => hits(term, UPDATE_WORDS)) &&
@@ -1640,7 +1640,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: BROWSER_PROFILES_SECTION,
     place: `On a computer (desktop and openbot.run/app): ${SERVER_SETTINGS} > Browser profiles > Profiles. On the phone app: Server settings > Browser profiles > Profiles.`,
     about:
-      "Only the owner or an admin. Create, rename, recolor, assign agents to, Clear data on, or delete isolated OpenBot browser profiles (each keeps separate sign-ins and cookies, alongside the Shared default profile).",
+      "Only the owner or an admin. Create, rename, recolor, assign agents to, Clear data on, or delete isolated LucidBot browser profiles (each keeps separate sign-ins and cookies, alongside the Shared default profile).",
     words: "browser profiles profile cookies sign in isolated clear data shared add create",
     matchesQuery: (query) =>
       query.includes("browser") &&
@@ -1651,7 +1651,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: BROWSER_PROFILES_SECTION,
     place: `On a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Browser profiles. Type a Profile name and select Add. Then, in the menu of that profile: Proxy > New proxy…, and type the address (such as http://127.0.0.1:8080 or socks5://user:password@host:1080), or choose Use your computer… (desktop app on a remote server) to route that profile through a member's own computer connection. On the phone app: Server settings > Browser profiles > Add profile > Proxy. Last, select that profile in the agent's settings > Browser > Browser profile (on the phone app: Agent info > Advanced > Browser profile), or move the agent with set_browser_profile when asked.`,
     about:
-      "Only the owner or an admin; a member asks them (a member shares their own computer from the desktop app). The OpenBot browser opens the pages of that profile through the proxy, also when the proxy of the computer is off. The Shared profile and Only this agent cannot have a proxy of their own: they use the proxy settings of the computer that runs OpenBot. To send every profile without its own proxy through a person's own computer, use the switch Browse through my computer at the top of Browser profiles or in the agent's settings > Browser (joined server, turned on in the desktop app). HTTPS_PROXY in the variables of a provider applies only to that provider and the commands of its agents, not to the browser. A new profile has no sign-ins, so the user signs in to sites again. 127.0.0.1 is the computer that runs OpenBot.",
+      "Only the owner or an admin; a member asks them (a member shares their own computer from the desktop app). The LucidBot browser opens the pages of that profile through the proxy, also when the proxy of the computer is off. The Shared profile and Only this agent cannot have a proxy of their own: they use the proxy settings of the computer that runs LucidBot. To send every profile without its own proxy through a person's own computer, use the switch Browse through my computer at the top of Browser profiles or in the agent's settings > Browser (joined server, turned on in the desktop app). HTTPS_PROXY in the variables of a provider applies only to that provider and the commands of its agents, not to the browser. A new profile has no sign-ins, so the user signs in to sites again. 127.0.0.1 is the computer that runs LucidBot.",
     words: ["browser profile", ...PROXY_WORDS, ...BROWSER_NETWORK_WORDS].join(" "),
     matchesQuery: (query) =>
       query.some((term) => PROXY_WORDS.includes(term)) ||
@@ -1667,9 +1667,9 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Share this computer with agents",
     section: GENERAL_SECTION,
-    place: `In the OpenBot desktop app on the computer to share: open the server that runs the agent, then ${SERVER_SETTINGS} > General > Your computer > Share this computer with agents (and Computer name when on). The desktop app and that server must be version 0.90.0 or later. The web app at openbot.run/app and the phone app do not have it.`,
+    place: `In the LucidBot desktop app on the computer to share: open the server that runs the agent, then ${SERVER_SETTINGS} > General > Your computer > Share this computer with agents (and Computer name when on). The desktop app and that server must be version 0.90.0 or later. The web app at openbot.run/app and the phone app do not have it.`,
     about:
-      "Each member, for their own computer. On: the agents of that server can use this computer for the member who turned it on (run commands, read and write files, open links, take screenshots, and Computer Use when it is ready), with Approval set to Ask each time or Full access. In Ask each time, the choice Allow this agent until you stop sharing stops the questions for that agent. To get the questions again, the user turns Share this computer with agents off and on again, or quits OpenBot on that computer and opens it again. This applies to all agents: no control does it for one agent. The server of this computer does not show it: its agents already run on this computer.",
+      "Each member, for their own computer. On: the agents of that server can use this computer for the member who turned it on (run commands, read and write files, open links, take screenshots, and Computer Use when it is ready), with Approval set to Ask each time or Full access. In Ask each time, the choice Allow this agent until you stop sharing stops the questions for that agent. To get the questions again, the user turns Share this computer with agents off and on again, or quits LucidBot on that computer and opens it again. This applies to all agents: no control does it for one agent. The server of this computer does not show it: its agents already run on this computer.",
     words: "sharing shared let allow use connected user approval ask always undo reset revoke computer name",
     matchesQuery: (query) =>
       query.some((term) => hits(term, OWN_COMPUTER_TERMS)) &&
@@ -1680,7 +1680,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "WhatsApp: Personal number",
     place:
-      "On a computer, in the OpenBot app (also in a browser at openbot.run/app): Marketplace > Apps > WhatsApp, then the Personal number switch under the linked number. On the phone app: Marketplace > Apps > WhatsApp > Personal number.",
+      "On a computer, in the LucidBot app (also in a browser at openbot.run/app): Marketplace > Apps > WhatsApp, then the Personal number switch under the linked number. On the phone app: Marketplace > Apps > WhatsApp > Personal number.",
     about:
       "Only the owner or an admin. On: only the user's “Message yourself” chat and the people that the user allowed reach the agents; unknown people get no reply and no code, and the waiting code requests are deleted. Off: each unknown person who writes gets a code (“This number answers only people that its owner allowed. Give the owner this code”), and the user approves them in Requests. To stop all replies of the number, also to allowed people: Pause on a computer, or turn off Answer messages on the phone app. WhatsApp also supports WhatsApp Agent mode (direct key-based agent link) alongside the linked-number mode, plus customizable Status messages.",
     words:
@@ -1691,9 +1691,9 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "WhatsApp: Read only",
     place:
-      "On a computer, in the OpenBot app (also in a browser at openbot.run/app): Marketplace > Apps > WhatsApp, then the list on the row of the contact or group in the section Who can write to (the number). On the phone app: Marketplace > Apps > WhatsApp, then tap the contact or group.",
+      "On a computer, in the LucidBot app (also in a browser at openbot.run/app): Marketplace > Apps > WhatsApp, then the list on the row of the contact or group in the section Who can write to (the number). On the phone app: Marketplace > Apps > WhatsApp, then tap the contact or group.",
     about:
-      "Only the owner or an admin. For one allowed contact or group. Read only: agents read the chat, and OpenBot never replies or posts there. To let OpenBot reply again, on a computer select Can give work for a contact, or Mentions only or Every message for a group; on the phone app tap Let it give work. An agent can ask to turn Read only on, but cannot turn it off.",
+      "Only the owner or an admin. For one allowed contact or group. Read only: agents read the chat, and LucidBot never replies or posts there. To let LucidBot reply again, on a computer select Can give work for a contact, or Mentions only or Every message for a group; on the phone app tap Let it give work. An agent can ask to turn Read only on, but cannot turn it off.",
     words:
       "read only readonly contact contacts group groups chat reply replies answer answers post send write again allow access silent stop work mention mentions",
     matchesQuery: (query) => query.some((term) => term.startsWith("whatsapp")),
@@ -1704,7 +1704,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     place:
       "On a computer (desktop and openbot.run/app) and on the phone app: Marketplace > Apps > Discord, Slack, or Telegram.",
     about:
-      "Only the owner or an admin connects and configures messaging apps. Discord supports multiple servers, Allowed roles (Who can talk to OpenBot: Everyone or selected roles), an orchestrator agent, Pause/Resume and Reconnect. Slack supports multiple workspaces, orchestrator agent and Pause/Resume. Telegram supports direct and group chats by link/QR, orchestrator agent and Pause/Resume. All messaging apps also let you customize Status messages.",
+      "Only the owner or an admin connects and configures messaging apps. Discord supports multiple servers, Allowed roles (Who can talk to LucidBot: Everyone or selected roles), an orchestrator agent, Pause/Resume and Reconnect. Slack supports multiple workspaces, orchestrator agent and Pause/Resume. Telegram supports direct and group chats by link/QR, orchestrator agent and Pause/Resume. All messaging apps also let you customize Status messages.",
     words:
       "discord slack telegram messaging roles allowed who can talk pause resume status messages group workspace orchestrator",
     matchesQuery: (query) => query.some((term) => MESSAGING_APP_WORDS.includes(term)),
@@ -1771,14 +1771,14 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "On a computer: in an agent or channel chat or a thread, the voice button beside the microphone (Start voice conversation). In the web app, a new thread shows it after the first message. The voice bar has Mute the microphone, Interrupt, End voice conversation, and How you talk: the sound wave icon (Open microphone) or the hand icon (Push to talk). On the phone app: in a chat with an agent or a channel, with an empty message box, the voice button in place of Send (Start a voice conversation). When the phone has no voice yet, it opens Settings > Voice. The button shows only where voice is available.",
     about:
-      'A continuous spoken conversation with the agent: OpenBot listens, the agent replies aloud, then OpenBot listens again, with no dictation for each message. To end it hands-free, the user says only a goodbye, such as "bye", "hang up" or "that\'s all, thanks"; thanks alone does not end it, and work that the agent does continues. It uses the voices of Settings > Voice. GPT live voice, an OpenAI voice with a ChatGPT sign-in, is optional, not required.',
+      'A continuous spoken conversation with the agent: LucidBot listens, the agent replies aloud, then LucidBot listens again, with no dictation for each message. To end it hands-free, the user says only a goodbye, such as "bye", "hang up" or "that\'s all, thanks"; thanks alone does not end it, and work that the agent does continues. It uses the voices of Settings > Voice. GPT live voice, an OpenAI voice with a ChatGPT sign-in, is optional, not required.',
     words:
       "talk talking speak spoken live realtime continuous handsfree hands call microphone listen hang hangup goodbye bye end",
   },
   {
     title: "Google Meet",
     place:
-      "In an agent's chat: paste a Google Meet link or type /meet <url>. Use /meet leave to leave, /meet reconnect to reconnect, or /meet retry <id> to retry. Configure the default transcription model in OpenBot Settings > Voice > Google Meet (or Server settings > Agent defaults > Google Meet on a remote server), or switch models in the live transcript panel header.",
+      "In an agent's chat: paste a Google Meet link or type /meet <url>. Use /meet leave to leave, /meet reconnect to reconnect, or /meet retry <id> to retry. Configure the default transcription model in LucidBot Settings > Voice > Google Meet (or Server settings > Agent defaults > Google Meet on a remote server), or switch models in the live transcript panel header.",
     about:
       "An agent joins a Google Meet call, transcribes live with speaker labels in a side panel, answers requests during the call, and posts meeting notes.",
     words: "google meet meeting call join transcript transcribe notes /meet",
@@ -1787,7 +1787,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
   {
     title: "Handoffs per request",
     place:
-      "On a computer (also in a browser at openbot.run/app): open the channel, click its name at the top to open Channel settings, then Handoffs per request. On the phone app: open the channel, tap its name at the top, then Handoffs per request, then Save channel. An archived channel does not have the row. If another channel does not have it, update OpenBot on that computer or phone.",
+      "On a computer (also in a browser at openbot.run/app): open the channel, click its name at the top to open Channel settings, then Handoffs per request. On the phone app: open the channel, tap its name at the top, then Handoffs per request, then Save channel. An archived channel does not have the row. If another channel does not have it, update LucidBot on that computer or phone.",
     about:
       "For one channel: how many times its agents can hand work to each other for one request before the task stops and waits for the user. The choices are 8 (default), 16, 32 and 64. Only a person who can chat with every member of the channel can change it. A new limit does not start a stopped task again: on a computer, Continue for longer on the card of the stopped task sets a higher limit and continues the task.",
     words: ["channel limits automatic hand over", ...HANDOFF_WORDS, ...DELEGATION_WORDS].join(" "),
@@ -1875,7 +1875,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
   {
     title: "Browser extension",
     place:
-      "Chrome toolbar > OpenBot side panel > Settings gear (Tab sharing, Allowed sites, Icon animations, Analytics). Approve or unsnooze extension sign-in requests in OpenBot Settings > Profile.",
+      "Chrome toolbar > LucidBot side panel > Settings gear (Tab sharing, Allowed sites, Icon animations, Analytics). Approve or unsnooze extension sign-in requests in LucidBot Settings > Profile.",
     about:
       "Chat with agents and channels from the Chrome side panel, switch servers, share browser tabs with agents using a per-site allowlist and approval prompts, and use @openbot replies on X/Twitter.",
     words: "chrome extension browser side panel share tab tabs allowlist twitter x.com @openbot",
@@ -1885,8 +1885,8 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
   },
   {
     title: "Obsidian plugin",
-    place: "Install the OpenBot plugin in Obsidian and open the OpenBot sidebar pane.",
-    about: "Chat with OpenBot agents directly inside Obsidian and share the open note or selected text.",
+    place: "Install the LucidBot plugin in Obsidian and open the LucidBot sidebar pane.",
+    about: "Chat with LucidBot agents directly inside Obsidian and share the open note or selected text.",
     words: "obsidian plugin note notes markdown vault sidebar",
     matchesQuery: (query) => query.some((term) => hits(term, ["obsidian"])),
   },
@@ -1921,7 +1921,7 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "Only on the iPhone app with iOS 26 or later, in the personal settings, not in Server settings: open the server menu (Open servers) and tap the user's name at the bottom to open Settings, then Widgets and shortcuts > Shortcuts. When Settings has no Widgets and shortcuts row, Shortcuts is directly in Settings. Then tap the agent picture at the top (or None) to choose the agent that the shortcuts use. On Android, use Settings > Widgets and shortcuts > Assistant instead.",
     about:
-      "The OpenBot actions of the Apple Shortcuts app, Siri and the Action Button: Talk to Agent, Dictate to Agent, Send Message, Open Agent, and List Agents. They use the agent chosen in the Shortcuts row, and so does the Ask your agent widget. iPhone can show these names in the language of the phone.",
+      "The LucidBot actions of the Apple Shortcuts app, Siri and the Action Button: Talk to Agent, Dictate to Agent, Send Message, Open Agent, and List Agents. They use the agent chosen in the Shortcuts row, and so does the Ask your agent widget. iPhone can show these names in the language of the phone.",
     words: "shortcut shortcuts siri action button iphone ios dictate",
   },
   {
@@ -1929,14 +1929,14 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "Only on the Android phone app, in personal settings (not Server settings): open the server menu (Open servers) > tap your name > Settings > Widgets and shortcuts > Assistant.",
     about:
-      "Set OpenBot as the default Android digital assistant with Floating panel, Share screen, Start voice conversation, and your chosen agent.",
+      "Set LucidBot as the default Android digital assistant with Floating panel, Share screen, Start voice conversation, and your chosen agent.",
     words: "android assistant default digital floating panel share screen",
     matchesQuery: (query) => query.some((term) => hits(term, ["android", "assistant"])),
   },
   {
     title: "Widgets and Quick actions",
     place:
-      "Phone app only: add OpenBot widgets from the iOS/Android home screen or Lock Screen widget picker, manage Custom widgets in Settings > Widgets and shortcuts > Custom widgets, and configure long-press app icon Quick actions in Settings > Widgets and shortcuts.",
+      "Phone app only: add LucidBot widgets from the iOS/Android home screen or Lock Screen widget picker, manage Custom widgets in Settings > Widgets and shortcuts > Custom widgets, and configure long-press app icon Quick actions in Settings > Widgets and shortcuts.",
     about:
       "Supports Needs you, Agents, Recent chats, Routines, Custom widget (agent-made or templates), and Ask your agent (iOS) home/Lock Screen widgets, plus app-icon Quick actions.",
     words: "widget widgets lock screen home screen custom quick actions long press",
@@ -1945,7 +1945,7 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
   },
   {
     title: "Apple Watch and Wear OS",
-    place: "Paired Apple Watch or Wear OS watch: synced automatically when signed in to the OpenBot phone app.",
+    place: "Paired Apple Watch or Wear OS watch: synced automatically when signed in to the LucidBot phone app.",
     about:
       "Companion watch apps with complications, agent snapshots, quick commands, and watch voice / live voice conversations.",
     words: "watch apple watch wear os wearos smartwatch complication",
@@ -1968,7 +1968,7 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
     title: "App lock",
     place: "Phone app only: personal Settings > Privacy and security > App lock.",
     about:
-      "Protect the OpenBot phone app (and its Share extension) with a PIN and Face ID / Touch ID / biometrics, with a configurable lock delay timer and Lock with phone option.",
+      "Protect the LucidBot phone app (and its Share extension) with a PIN and Face ID / Touch ID / biometrics, with a configurable lock delay timer and Lock with phone option.",
     words: "app lock pin passcode face id touch id biometric biometrics fingerprint security phone",
     matchesQuery: (query) =>
       query.some((term) => hits(term, ["pin", "passcode", "biometric", "biometrics", "fingerprint"])) ||
@@ -1997,9 +1997,9 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
   },
   {
     title: "Share extension",
-    place: "Phone app only: open the iOS or Android Share sheet in any app and choose OpenBot.",
+    place: "Phone app only: open the iOS or Android Share sheet in any app and choose LucidBot.",
     about:
-      "Share text, URLs and up to 10 images, videos or files from other apps directly to an OpenBot agent or channel (respects App lock).",
+      "Share text, URLs and up to 10 images, videos or files from other apps directly to a LucidBot agent or channel (respects App lock).",
     words: "share sheet extension send from other apps ios android",
     matchesQuery: (query) =>
       query.join(" ").includes("share sheet") ||
@@ -2032,7 +2032,7 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
     title: "Only my voice",
     place: `On the phone app: Settings > Voice > Conversation > Only my voice. Download the voice model there, then tap Record my voice and read the text aloud. The desktop app does not have it. ${PHONE_VOICE_PATH}`,
     about:
-      "In a voice conversation, OpenBot listens only to the user's voice, not to a TV or other people. It is off until the user records their voice. The voice profile stays on that phone. GPT live voice does not use it. The car has its own recording, in the CarPlay row.",
+      "In a voice conversation, LucidBot listens only to the user's voice, not to a TV or other people. It is off until the user records their voice. The voice profile stays on that phone. GPT live voice does not use it. The car has its own recording, in the CarPlay row.",
     words: ["voice voices speaker speakers", ...ONE_SPEAKER_WORDS].join(" "),
     matchesQuery: (query) =>
       query.some((term) => hits(term, ["voice", "speaker"])) && query.some((term) => hits(term, ONE_SPEAKER_WORDS)),
@@ -2041,7 +2041,7 @@ const PHONE_PLACES: readonly FilteredPlaceEntry[] = [
     title: "CarPlay",
     place: `On the iPhone app: Settings > Voice > Conversation > CarPlay. Download the voice model there, connect the iPhone to CarPlay while the car is parked, then tap Record my voice and read the text aloud. The Android app from Google Play has no Android Auto and no such row for now. ${PHONE_VOICE_PATH}`,
     about:
-      "OpenBot shows on the CarPlay screen with the agents, channels and workflows of the server selected on the iPhone. CarPlay needs iOS 26.4 or later. Voice conversations in the car stay off until Only my voice in the car is on in this row: OpenBot then listens only to the user's voice from the car microphone.",
+      "LucidBot shows on the CarPlay screen with the agents, channels and workflows of the server selected on the iPhone. CarPlay needs iOS 26.4 or later. Voice conversations in the car stay off until Only my voice in the car is on in this row: LucidBot then listens only to the user's voice from the car microphone.",
     words: ["android auto", ...CAR_WORDS].join(" "),
     matchesQuery: (query) => query.some((term) => hits(term, CAR_WORDS)) || query.join(" ").includes("android auto"),
   },

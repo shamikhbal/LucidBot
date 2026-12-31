@@ -61,5 +61,5 @@ export async function claudeSkillsLostAtCompaction(
 }
 
 export function lostSkillsNote(skills: readonly string[]): string {
-  return `OpenBot note, not a message from the user. You opened these skills earlier in this conversation, and the compaction removed their instructions: ${skills.join(", ")}. Before you continue work that one of them covers, open it again with the Skill tool, and do not repeat steps that are already done. If a skill is not available now, continue without it. Do not mention this note.`;
+  return `LucidBot note, not a message from the user. You opened these skills earlier in this conversation, and the compaction removed their instructions: ${skills.join(", ")}. Before you continue work that one of them covers, open it again with the Skill tool, and do not repeat steps that are already done. If a skill is not available now, continue without it. Do not mention this note.`;
 }

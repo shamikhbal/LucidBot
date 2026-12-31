@@ -163,7 +163,7 @@ const installAppImageLauncher = Effect.fn("LinuxDesktopEntry.installAppImageLaun
   const result = yield* Effect.result(
     desktopEntryIO(async () => {
       await mkdir(dirname(launcher), { recursive: true });
-      if (launcherState(launcher) === "other") throw new Error(`${launcher} is not a link that OpenBot made.`);
+      if (launcherState(launcher) === "other") throw new Error(`${launcher} is not a link that LucidBot made.`);
       if ((await readlink(launcher).catch(() => null)) === target) return;
       pointLauncherAt(launcher, target);
     }),
@@ -215,7 +215,7 @@ const removeEntryThatStartsNixStoreProgram = Effect.fn("LinuxDesktopEntry.remove
     if (!writtenByOpenBot) return;
     const result = yield* Effect.result(desktopEntryIO(() => unlink(path)));
     if (result._tag === "Success") {
-      logger.info(`Removed the desktop entry at ${path}, because the Nix package entry starts OpenBot.`);
+      logger.info(`Removed the desktop entry at ${path}, because the Nix package entry starts LucidBot.`);
       return;
     }
     logger.warn(
@@ -234,7 +234,7 @@ const registerSchemeHandler = Effect.fn("LinuxDesktopEntry.registerSchemeHandler
   const result = yield* Effect.result(runDesktopTool("xdg-mime", ["default", DESKTOP_FILE_NAME, SCHEME_MIME_TYPE]));
   if (result._tag === "Success") return;
   logger.warn(
-    "Unable to register the lucidbot:// scheme. Invitation links will not open OpenBot.",
+    "Unable to register the lucidbot:// scheme. Invitation links will not open LucidBot.",
     toLogValue(result.failure.cause),
   );
 });
@@ -254,7 +254,7 @@ export const installLinuxDesktopEntry = Effect.fn("LinuxDesktopEntry.install")(f
     return null;
   }
   if (!appImagePath && (yield* anotherInstallOwnsEntry(path, executablePath))) {
-    logger.info(`Kept the desktop entry at ${path}, because it starts another installed OpenBot.`);
+    logger.info(`Kept the desktop entry at ${path}, because it starts another installed LucidBot.`);
     return null;
   }
   const icon = yield* installThemeIcon(dataDirectory, options.iconPath);

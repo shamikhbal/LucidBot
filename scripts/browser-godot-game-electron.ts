@@ -265,7 +265,7 @@ void launchFixture(fixtureRoot, async () => {
     await Effect.runPromise(reopened.dispose());
     assert.deepEqual(starts, [0, 4_000_000, 8_000_000]);
     assert.deepEqual(await readdir(join(fixtureRoot, "continued", "4.8")), ["web"]);
-    recordCases("A download that stops continues at the same place, also after OpenBot starts again.");
+    recordCases("A download that stops continues at the same place, also after LucidBot starts again.");
 
     phase("web game");
     await writeFile(page, "<!doctype html><p>Old web game</p>");
@@ -421,7 +421,7 @@ void launchFixture(fixtureRoot, async () => {
     await rm(autoload);
     await writeFile(join(workspacePath, "project.godot"), PROJECT);
     assert.deepEqual(await build(), []);
-    recordCases("A game script cannot run in the engine while OpenBot builds the game.");
+    recordCases("A game script cannot run in the engine while LucidBot builds the game.");
 
     phase("save");
     const save = (title: string) => Effect.runPromise(builder.saveApp(project, title, saved));
@@ -445,7 +445,7 @@ void launchFixture(fixtureRoot, async () => {
     recordCases("The saved app contains the Godot licence text.");
     const second = await save("Star: Game");
     assert.ok(second.path && second.path !== native.path);
-    recordCases("The saved app starts without OpenBot. A second save does not replace the first.");
+    recordCases("The saved app starts without LucidBot. A second save does not replace the first.");
     await rm(join(workspacePath, "project.godot"));
     const web = await save("Web");
     assert.ok(web.path?.endsWith(".html"));

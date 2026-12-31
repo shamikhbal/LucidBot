@@ -2467,7 +2467,7 @@ try {
     const warning = await waitFor("the offline warning", () =>
       errorsFor(waiter.id, since).find((event) => event.type === "error" && event.code === "agent_warning"),
     );
-    assert.ok(connectionLookups > lookups, "OpenBot checks whether this computer is offline.");
+    assert.ok(connectionLookups > lookups, "LucidBot checks whether this computer is offline.");
     assert.deepEqual(
       turns()
         .slice(before)
@@ -3158,7 +3158,7 @@ try {
           ),
       );
       const alert = notificationForAgentEvent(ended, service.listAgents(), translateFor("en"), "all");
-      assert.equal(alert?.body, translateFor("en")("notification.failed"), "A note of OpenBot is not a result.");
+      assert.equal(alert?.body, translateFor("en")("notification.failed"), "A note of LucidBot is not a result.");
       const notes = service.listQueue(requester.id).deliveries.map(({ text }) => text.split("\n")[0]);
       return { alert: alert.body, notes };
     },
@@ -4786,7 +4786,7 @@ try {
         moveClock(4.5 * 60_000);
         assert.equal(await work(agent.id, "early-refused-wait"), "claude", "The agent stays after a refused read.");
         await settle();
-        assert.equal(readings(), readsBefore + 1, "OpenBot waits longer after a refused read.");
+        assert.equal(readings(), readsBefore + 1, "LucidBot waits longer after a refused read.");
         await readAgain(agent.id, 92, "early-read-again");
 
         failing([PRIMARY, BACKUP]);
@@ -7071,7 +7071,7 @@ try {
           messagesFrom(mate.id, lead.id).find(({ replyToMessageId }) => replyToMessageId !== null),
         );
         assert.equal(messagesFrom(mate.id, lead.id).length, 2, "The sender gets one note and one result.");
-        assert.ok(!result.text.includes("OpenBot note"), "The result is the teammate's own answer.");
+        assert.ok(!result.text.includes("LucidBot note"), "The result is the teammate's own answer.");
         return { note: note.text, result: result.text };
       } finally {
         await deleteAgentsWithWaitingWork();
@@ -7646,7 +7646,7 @@ try {
           assert.equal(next?.input.includes("npm run dev"), ignoresStop, "The agent learns only about stopped work.");
           assert.ok(
             next?.input.includes("The user did not stop it."),
-            "The agent learns that OpenBot stopped the run.",
+            "The agent learns that LucidBot stopped the run.",
           );
           return { sameProcess: next?.pid === server?.pid };
         } finally {

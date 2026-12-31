@@ -54,7 +54,7 @@ function denyRules(settings: unknown, file: string | null): DenyRule[] {
 
 const orNoRules = Effect.catch((error: { readonly cause?: unknown }) =>
   Effect.sync((): DenyRule[] => {
-    logger.warn("OpenBot could not read the Claude permission rules.", {
+    logger.warn("LucidBot could not read the Claude permission rules.", {
       error: error.cause instanceof Error ? error.cause.name : "unknown",
     });
     return [];
@@ -134,13 +134,13 @@ function refusalLines(rules: readonly DenyRule[], { tool, command }: RefusedComm
     ...rules.filter(({ rule }) => rule.startsWith(`${tool}(`)),
   ]);
   return possible.size > 0
-    ? [`${label} OpenBot is not sure which rule refused it. It is possibly one of these:`, ...ruleLines([...possible])]
-    : [`${label} OpenBot could not find the rule.`];
+    ? [`${label} LucidBot is not sure which rule refused it. It is possibly one of these:`, ...ruleLines([...possible])]
+    : [`${label} LucidBot could not find the rule.`];
 }
 
 function refusedCommandNote(rules: readonly DenyRule[], refused: readonly RefusedCommand[]): string {
   return [
-    "OpenBot note, not a message from the user. A permission rule of Claude Code refused a command that you ran. The user did not refuse it, and the Access setting in OpenBot cannot change it, also when it is Full access. Do not ask the user to change Access or to allow the command.",
+    "LucidBot note, not a message from the user. A permission rule of Claude Code refused a command that you ran. The user did not refuse it, and the Access setting in LucidBot cannot change it, also when it is Full access. Do not ask the user to change Access or to allow the command.",
     ...refused.slice(0, MAX_EXPLAINED_COMMANDS).flatMap((command) => refusalLines(rules, command)),
     "The rule can be there on purpose. Do not work around it, and do not change it without the user's approval. Tell the user in plain words that a Claude Code rule stops the command, and name the rule. If you can remove the rule, ask for permission to do it. Give the file path only when the user asks for it. After the user agrees, remove only that rule and run the command again. Do not mention this note.",
   ].join("\n");

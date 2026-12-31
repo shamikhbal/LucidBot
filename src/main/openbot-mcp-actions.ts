@@ -602,7 +602,7 @@ export function registerMcpActions(host: McpActionHost, { grant, sender, registe
   register(
     "agents",
     "create_agent",
-    "Create a workspace-only agent. If the default provider cannot run it, OpenBot selects another available provider. Tell the user which provider and model were selected. On workspace_model_unavailable, ask the owner to connect a compatible provider in Server settings > Providers and retry. The owner must grant access to this new agent separately.",
+    "Create a workspace-only agent. If the default provider cannot run it, LucidBot selects another available provider. Tell the user which provider and model were selected. On workspace_model_unavailable, ask the owner to connect a compatible provider in Server settings > Providers and retry. The owner must grant access to this new agent separately.",
     { name, title: title.default(""), description: description.default("") },
     true,
     (input, key) =>

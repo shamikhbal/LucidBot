@@ -100,7 +100,7 @@ it("delivers the placements of each agent and refuses a list that has an invalid
   expect(drawn).toHaveBeenCalledTimes(2);
 });
 
-it("accepts only a boolean for OpenBot's Screen Recording access", async () => {
+it("accepts only a boolean for LucidBot's Screen Recording access", async () => {
   if (!bridge.api.current) throw new Error("The preload API was not exposed.");
   const { computerUse } = bridge.api.current;
   bridge.invoke.mockResolvedValueOnce(false).mockResolvedValueOnce(true).mockResolvedValueOnce("false");

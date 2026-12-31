@@ -375,7 +375,7 @@ try {
   const loopBegun = await waitFor("run 7 records its attempt", () => startedAfter(loopStartedAt));
   assert.equal(loopBegun.loopVersion, LOOP_VERSION, "a new start keeps the loop version");
   newerData = await waitFor("the newer data recovery refuses the loop version", () =>
-    logLine(7, `OpenBot ${LOOP_VERSION} did not start. Not installing it.`),
+    logLine(7, `LucidBot ${LOOP_VERSION} did not start. Not installing it.`),
   );
   stopStack();
   const loopExit = await stack.running.exit;

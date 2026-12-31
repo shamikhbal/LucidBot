@@ -591,7 +591,7 @@ const MARKETPLACE_APP_PLATFORMS: Readonly<Record<string, readonly string[]>> = {
 };
 
 const WHATSAPP_CONNECT_WAYS =
-  ' WhatsApp connects in two ways, and Marketplace > Apps > WhatsApp is not the same on a computer and in the OpenBot phone app. On a computer (the desktop app or openbot.run/app) it has both ways. One: an API key from Settings > Agents in the WhatsApp app on the phone. That menu is in WhatsApp, not in OpenBot, so no OpenBot role hides it, but not every WhatsApp account has it. Two: a linked number with a QR code, with "Link a number instead" in the connect dialog or the switch "Link a number as a device". When the user has no Agents menu in WhatsApp, tell them to use the second way. In the OpenBot phone app, that page has only a linked number, with a pairing code: "Link WhatsApp", then "Get code". It has no API key, no QR code and no switch, so do not send a user of the phone app to Settings > Agents.';
+  ' WhatsApp connects in two ways, and Marketplace > Apps > WhatsApp is not the same on a computer and in the LucidBot phone app. On a computer (the desktop app or openbot.run/app) it has both ways. One: an API key from Settings > Agents in the WhatsApp app on the phone. That menu is in WhatsApp, not in LucidBot, so no LucidBot role hides it, but not every WhatsApp account has it. Two: a linked number with a QR code, with "Link a number instead" in the connect dialog or the switch "Link a number as a device". When the user has no Agents menu in WhatsApp, tell them to use the second way. In the LucidBot phone app, that page has only a linked number, with a pairing code: "Link WhatsApp", then "Get code". It has no API key, no QR code and no switch, so do not send a user of the phone app to Settings > Agents.';
 
 const LINKED_NUMBER_DOWN_STATES: ReadonlySet<string> = new Set(["connecting", "reconnecting", "error"]);
 
@@ -678,7 +678,7 @@ const ROUTINE_FAILURE_QUESTION =
   "This run ends as failed with your reason, unless you take the report back. Compare your reason with the results of your steps in this run. When a tool or service that the task needs failed once, or you did not call it, try it now if that is safe. When the whole task is done, call this tool again with only withdraw set to true, then give your answer as usual: an answer alone does not take the report back. When a part of the task still could not be done, do not take it back: give your answer as usual. A failure is not a reason to pause this routine.";
 
 const FAILURE_WITHDRAWN_NOTE =
-  "OpenBot removed your failure report, so this run does not end as failed. Give your answer as usual.";
+  "LucidBot removed your failure report, so this run does not end as failed. Give your answer as usual.";
 
 interface RoutineRunTurn {
   ended: "failed" | "quiet" | null;
@@ -697,9 +697,9 @@ export interface AgentServerClaims {
 }
 
 const FEEDBACK_SIGNED_OUT_NEXT =
-  "The user is not signed in to OpenBot, so OpenBot did not send it. Give the user this link to the same text on GitHub, to check and submit, or ask them to sign in and try again.";
+  "The user is not signed in to LucidBot, so LucidBot did not send it. Give the user this link to the same text on GitHub, to check and submit, or ask them to sign in and try again.";
 const SETTING_CARD_ANSWER_NEXT =
-  "The OpenBot phone app shows no setting card, so in one or two sentences, tell the user what the setting does, where it is (from setting.place, in a few words), and what to choose there. Do not describe the card.";
+  "The LucidBot phone app shows no setting card, so in one or two sentences, tell the user what the setting does, where it is (from setting.place, in a few words), and what to choose there. Do not describe the card.";
 const BROWSER_COMPUTER_NO_CARD_NEXT: Partial<Record<BrowserConnection, string>> = {
   "this-computer":
     "No card shows: this server runs on a person's own computer, not on a cloud server, so your browser already uses a personal internet connection. In one plain sentence, tell the user what the site refuses.",
@@ -714,15 +714,15 @@ const BROWSER_COMPUTER_LIMITS =
 function browserComputerNext(offline: boolean, inChannel: boolean): string {
   const card = inChannel
     ? "The card is in the channel. In a channel it has no Open button: the user opens the row in your agent settings, in the Browser group, from their own chat with you."
-    : "The card is in the chat. Its Open button shows the switch in your agent settings. The OpenBot phone app shows no card.";
+    : "The card is in the chat. Its Open button shows the switch in your agent settings. The LucidBot phone app shows no card.";
   return offline
-    ? `${card} The switch is on, but that computer is offline, so you browse from the server. In one or two sentences, tell the user that the site refuses the connection of the server, and ask for OpenBot to be opened on that computer. ${BROWSER_COMPUTER_LIMITS}`
-    : `${card} In one or two sentences, tell the user that the site refuses the connection of the server, and that they can turn on Browse through my computer in the OpenBot desktop app on their computer: then all agents on this server use the internet connection of that computer while OpenBot is open there. ${BROWSER_COMPUTER_LIMITS}`;
+    ? `${card} The switch is on, but that computer is offline, so you browse from the server. In one or two sentences, tell the user that the site refuses the connection of the server, and ask for LucidBot to be opened on that computer. ${BROWSER_COMPUTER_LIMITS}`
+    : `${card} In one or two sentences, tell the user that the site refuses the connection of the server, and that they can turn on Browse through my computer in the LucidBot desktop app on their computer: then all agents on this server use the internet connection of that computer while LucidBot is open there. ${BROWSER_COMPUTER_LIMITS}`;
 }
 
 const X_MARKETPLACE_APP_ID = "x";
 const X_MARKETPLACE_APP_NEXT =
-  "No card shows. The X app in Marketplace adds one agent, also named X, and gives no tools to you or other agents: do not search for X tools, and do not say that Marketplace has no X app. When the user answers a post on X with @openbot_, the OpenBot extension for Chrome sends the post to the X agent, and its answer waits in the X chat in OpenBot. The X agent never posts, likes, follows or sends messages on X. Do the task with the tools that you have, such as the browser or web search. When you answer a task or a teammate, report this to them. Only when the user wants this X flow: an owner or admin of the server sets it up on a computer, in Marketplace > Apps > X.";
+  "No card shows. The X app in Marketplace adds one agent, also named X, and gives no tools to you or other agents: do not search for X tools, and do not say that Marketplace has no X app. When the user answers a post on X with @openbot_, the LucidBot extension for Chrome sends the post to the X agent, and its answer waits in the X chat in LucidBot. The X agent never posts, likes, follows or sends messages on X. Do the task with the tools that you have, such as the browser or web search. When you answer a task or a teammate, report this to them. Only when the user wants this X flow: an owner or admin of the server sets it up on a computer, in Marketplace > Apps > X.";
 const FEEDBACK_PHONE_FORM_NEXT =
   " This is the form for the phone app. Tell the user to open the link on the phone, to complete the app version and the device when they are empty (Settings > About in the phone app), and to attach the support log (Settings > Support > Save log file).";
 
@@ -737,9 +737,9 @@ function feedbackLimitedNext(limit: { readonly daily: boolean; readonly retryAft
         ? `in about ${minutes === 1 ? "one minute" : `${minutes} minutes`}`
         : `in about ${Math.ceil(minutes / 60)} hours`;
   const why = limit.daily
-    ? "this account sent the most reports that OpenBot takes in one day"
+    ? "this account sent the most reports that LucidBot takes in one day"
     : "this account sent too many reports in the last minute";
-  return `OpenBot did not send it, because ${why}. It can send reports again ${wait}. Tell the user this in one sentence, and give them this link to the same text on GitHub, to check and submit. Do not call send_feedback again before then, and do not send it another way.`;
+  return `LucidBot did not send it, because ${why}. It can send reports again ${wait}. Tell the user this in one sentence, and give them this link to the same text on GitHub, to check and submit. Do not call send_feedback again before then, and do not send it another way.`;
 }
 
 function redactedPhone(phone: FeedbackPhone): FeedbackPhone {
@@ -817,7 +817,7 @@ function computerUseNext(arrival: ComputerUseArrival): string {
           "from your next turn",
           "tell the one who sent this request, in one sentence, that Computer Use is ready now and to send the request again after this answer",
         ];
-  return `Computer Use became available after your current session started, so your instructions still describe the earlier state and you have no ${COMPUTER_USE_MCP_SERVER_NAME} tools yet. They reach you ${arrives}; this is not an OpenBot fault. Do not search for them in this turn. When the request does not need a desktop application, go on with your work. Otherwise ${ask}, and end your turn.`;
+  return `Computer Use became available after your current session started, so your instructions still describe the earlier state and you have no ${COMPUTER_USE_MCP_SERVER_NAME} tools yet. They reach you ${arrives}; this is not a LucidBot fault. Do not search for them in this turn. When the request does not need a desktop application, go on with your work. Otherwise ${ask}, and end your turn.`;
 }
 
 export interface OpenBotToolRouterHooks {
@@ -1348,7 +1348,7 @@ export class OpenBotToolRouter {
             };
             if (params.tool === "tool_search" || params.tool === "tool_describe") {
               const agentId = this.#conversation.agentForThread(params.threadId);
-              if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+              if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
               const apps = yield* this.#appToolsAtHome(client, agentId, params);
               if (request.signal?.aborted || !client.running) return;
               const missingAppTools = apps?.missing ?? [];
@@ -1557,7 +1557,7 @@ export class OpenBotToolRouter {
                     .join(" ");
                   return openBotToolFailure(sourceText("error.agent.historyArgumentsInvalid", { detail }));
                 }
-                logger.warn("An OpenBot history tool failed.", { tool: params.tool, error: toLogValue(error) });
+                logger.warn("A LucidBot history tool failed.", { tool: params.tool, error: toLogValue(error) });
                 return openBotToolFailure(sourceText("error.agent.historyUnavailable"));
               });
             const result = yield* history.pipe(
@@ -1581,7 +1581,7 @@ export class OpenBotToolRouter {
           };
           if (toolRequest.params.namespace === OPENBOT_BROWSER_NAMESPACE) {
             const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
-            if (!agentId) throw new Error("The browsing OpenBot agent is unknown.");
+            if (!agentId) throw new Error("The browsing LucidBot agent is unknown.");
             const channelRefusal = this.#channelBrowserRefusal(
               this.#conversation.publicThreadId(agentId, toolRequest.params.threadId),
               agentId,
@@ -1746,7 +1746,7 @@ export class OpenBotToolRouter {
               const signal = toolRequest.signal;
               if (signal?.aborted) return;
               const agentId = this.#conversation.agentForThread(toolRequest.params.threadId);
-              if (!agentId) throw new Error("The OpenBot agent is unknown.");
+              if (!agentId) throw new Error("The LucidBot agent is unknown.");
               const agent = this.#conversation.requireKnownAgent(agentId);
               const threadId = this.#conversation.publicThreadId(agentId, toolRequest.params.threadId);
               const work = this.#computerWork(agentId, toolRequest.params.turnId);
@@ -1912,7 +1912,7 @@ export class OpenBotToolRouter {
         default:
           client.respondError(request.id, {
             code: -32601,
-            message: `OpenBot does not implement server request ${request.method}.`,
+            message: `LucidBot does not implement server request ${request.method}.`,
           });
       }
     }).pipe(
@@ -2106,7 +2106,7 @@ export class OpenBotToolRouter {
         : profileAgentToolErrorMessage;
     const message = this.#hooks.redactMcp(explain(tool, error));
     if (error instanceof z.ZodError) return openBotToolFailure(message);
-    logger.warn("An OpenBot tool failed.", { tool, error: message });
+    logger.warn("A LucidBot tool failed.", { tool, error: message });
     return openBotToolFailure(message);
   }
 
@@ -2130,7 +2130,7 @@ export class OpenBotToolRouter {
 
   #locationTool(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     const parsed = requestLocationToolSchema.safeParse(params.arguments);
     if (!parsed.success)
       return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
@@ -2144,14 +2144,14 @@ export class OpenBotToolRouter {
         "request_location does not work in a channel, because all members read it. Ask the person for a place in your answer.",
       );
     const spec = locationFormSpec(parsed.data.reason);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Use a shorter reason and retry.");
+    if (!spec) return openBotToolFailure("LucidBot could not show this card. Use a shorter reason and retry.");
     this.#attention.surfaceUiBlock(client, request, { blockId: randomUUID(), spec, location: true });
     return null;
   }
 
   #healthTool(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
       return openBotToolFailure(
@@ -2167,7 +2167,7 @@ export class OpenBotToolRouter {
     const repeated = this.#attention.repeatedHealthCall(agentId, threadId, params.turnId, prepared.health);
     if (repeated) return repeated;
     const spec = healthFormSpec(prepared.reason, prepared.health);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Use a shorter reason and retry.");
+    if (!spec) return openBotToolFailure("LucidBot could not show this card. Use a shorter reason and retry.");
     this.#attention.surfaceUiBlock(client, request, { blockId: randomUUID(), spec, health: prepared.health });
     return null;
   }
@@ -2179,9 +2179,9 @@ export class OpenBotToolRouter {
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     const apiKeys = this.#apiKeys;
-    if (!apiKeys) return openBotToolFailure("This OpenBot server cannot save API keys.");
+    if (!apiKeys) return openBotToolFailure("This LucidBot server cannot save API keys.");
     if (this.#vaultItems) yield* this.#vaultItems.reload();
     const failed = (failure: { cause: unknown }) =>
       Effect.succeed(
@@ -2250,16 +2250,16 @@ export class OpenBotToolRouter {
         return openBotToolResult({
           status: "already_saved",
           ...saved,
-          next: `This external chat cannot show the form, so nobody entered a key and nothing changed. The path has the ${parsed.data.name} that was saved before. When it must change, tell the user to ask you for the form in your OpenBot chat, or to change the key in Server settings > Vault.`,
+          next: `This external chat cannot show the form, so nobody entered a key and nothing changed. The path has the ${parsed.data.name} that was saved before. When it must change, tell the user to ask you for the form in your LucidBot chat, or to change the key in Server settings > Vault.`,
         });
       return openBotToolFailure(
-        "request_api_key does not work in an external chat. Ask the user to give you the key in OpenBot.",
+        "request_api_key does not work in an external chat. Ask the user to give you the key in LucidBot.",
       );
     }
     if (saved && parsed.data.replace !== true) return apiKeyAlreadySavedResult(saved);
     const vault = this.#vaultItems?.ready() === true;
     const spec = apiKeyFormSpec({ ...parsed.data, vault });
-    if (!spec) return openBotToolFailure("OpenBot could not show this form. Use a shorter title and retry.");
+    if (!spec) return openBotToolFailure("LucidBot could not show this form. Use a shorter title and retry.");
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
       spec,
@@ -2275,7 +2275,7 @@ export class OpenBotToolRouter {
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     if (
       this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)) ||
       this.#mailbox.turnServesExternalChat(agentId, params.turnId)
@@ -2325,7 +2325,7 @@ export class OpenBotToolRouter {
 
   #archiveThreads(client: AgentClient, request: AppServerRequest, params: DynamicToolCallParams) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     if (this.#channels.store.channelForThread(this.#conversation.publicThreadId(agentId, params.threadId)))
       return openBotToolFailure(
         "archive_threads does not work in a channel, because all members read it. Ask the user to request it in your own chat.",
@@ -2342,7 +2342,7 @@ export class OpenBotToolRouter {
         `None of these threads can be archived now. ${reasons} A thread can be archived when its open work ends.`,
       );
     const spec = archiveThreadsCardSpec(threads);
-    if (!spec) return openBotToolFailure("OpenBot could not show this card. Send fewer taskIds and retry.");
+    if (!spec) return openBotToolFailure("LucidBot could not show this card. Send fewer taskIds and retry.");
     const archiveThreads = threads.map(({ taskId, title, updatedAt }) => ({ id: taskId, title, updatedAt }));
     const card: SurfacedUiBlock = {
       blockId: randomUUID(),
@@ -2385,12 +2385,12 @@ export class OpenBotToolRouter {
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     const parsed = sendGmailDraftToolSchema.safeParse(params.arguments);
     if (!parsed.success)
       return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)))
-      return openBotToolFailure("send_gmail_draft does not work in an external chat. Ask the user in OpenBot.");
+      return openBotToolFailure("send_gmail_draft does not work in an external chat. Ask the user in LucidBot.");
     const accounts = yield* this.#gmailAccounts(agentId).pipe(
       Effect.catch(() => Effect.succeed<GmailAccountToken[]>([])),
     );
@@ -2407,7 +2407,7 @@ export class OpenBotToolRouter {
         "No signed-in Gmail account has a draft with this id. Use the draft id that create_draft returned.",
       );
     const spec = gmailSendCardSpec(draft);
-    if (!spec) return openBotToolFailure("OpenBot could not show this draft.");
+    if (!spec) return openBotToolFailure("LucidBot could not show this draft.");
     const note = gmailRedirectNote(draft);
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
@@ -2433,18 +2433,18 @@ export class OpenBotToolRouter {
     params: DynamicToolCallParams,
   ) {
     const agentId = this.#conversation.agentForThread(params.threadId);
-    if (!agentId) throw new Error("The calling OpenBot agent is unknown.");
+    if (!agentId) throw new Error("The calling LucidBot agent is unknown.");
     const parsed = sendOutlookDraftToolSchema.safeParse(params.arguments);
     if (!parsed.success)
       return openBotToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId)))
-      return openBotToolFailure("send_outlook_draft does not work in an external chat. Ask the user in OpenBot.");
+      return openBotToolFailure("send_outlook_draft does not work in an external chat. Ask the user in LucidBot.");
     const accounts = yield* this.#outlookAccounts(agentId).pipe(
       Effect.catch(() => Effect.succeed<OutlookAccountToken[]>([])),
     );
     if (accounts.length === 0)
       return openBotToolFailure(
-        "No Outlook Mail account is signed in on this OpenBot server. Ask the user to install Outlook Mail from Apps and sign in.",
+        "No Outlook Mail account is signed in on this LucidBot server. Ask the user to install Outlook Mail from Apps and sign in.",
       );
     const draft = yield* findOutlookDraft(accounts, parsed.data.draftId).pipe(
       Effect.catch((failure) => Effect.succeed(failure)),
@@ -2455,7 +2455,7 @@ export class OpenBotToolRouter {
         "No signed-in Outlook Mail account has a draft with this id. Use the draft id that create_draft returned.",
       );
     const spec = outlookSendCardSpec(draft);
-    if (!spec) return openBotToolFailure("OpenBot could not show this draft.");
+    if (!spec) return openBotToolFailure("LucidBot could not show this draft.");
     this.#attention.surfaceUiBlock(client, request, {
       blockId: randomUUID(),
       spec,
@@ -2544,7 +2544,7 @@ export class OpenBotToolRouter {
         );
     } else if (!this.#requestedByPerson(agentId, params.turnId, threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can save a key to the Vault. Ask the user to add it in Server settings > Vault.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can save a key to the Vault. Ask the user to add it in Server settings > Vault.",
       );
     const vault = this.#vaultItems;
     if (!vault?.ready()) return openBotToolFailure(vaultClosedText(vault?.status()));
@@ -2571,7 +2571,7 @@ export class OpenBotToolRouter {
         error: toLogValue(removed.failure.cause),
       });
       return openBotToolFailure(
-        `The Vault has ${name} now, but OpenBot could not delete your own key with this name, which you still read first. Call remove_api_key name=${name} confirm="${REMOVE_OWN_KEY}".`,
+        `The Vault has ${name} now, but LucidBot could not delete your own key with this name, which you still read first. Call remove_api_key name=${name} confirm="${REMOVE_OWN_KEY}".`,
       );
     }
     const keys = yield* apiKeys.list(agentId).pipe(Effect.catch(() => Effect.succeed<SavedApiKey[]>([])));
@@ -2732,8 +2732,8 @@ export class OpenBotToolRouter {
         status: "needs_evidence",
         next:
           args.verification === "external" || args.verification === "uncertain"
-            ? "Nothing sent. Help with the current problem. Do not retry or offer a report unless new evidence shows an OpenBot fault or the user explicitly requests one."
-            : "Nothing sent. Agent discoveries need verification. Use observed only for a clear OpenBot state mismatch, reproduced for a safe check that confirmed the fault or at_risk for a crash or possible lost work. Use existing evidence. Never repeat a side effect. Otherwise continue helping without a report.",
+            ? "Nothing sent. Help with the current problem. Do not retry or offer a report unless new evidence shows a LucidBot fault or the user explicitly requests one."
+            : "Nothing sent. Agent discoveries need verification. Use observed only for a clear LucidBot state mismatch, reproduced for a safe check that confirmed the fault or at_risk for a crash or possible lost work. Use existing evidence. Never repeat a side effect. Otherwise continue helping without a report.",
       });
     const agent = this.#requireAgent(senderAgentId);
     const { provider } = agent;
@@ -2777,7 +2777,9 @@ export class OpenBotToolRouter {
       return openBotToolFailure("Invalid issue number. Do not open a new issue.");
     const sender = this.#feedback;
     if (args.same_as != null && (!sender?.signedIn() || !facts.version || !facts.os))
-      return openBotToolFailure("Cannot add a comment now. Sign in to OpenBot and try again. Do not open a new issue.");
+      return openBotToolFailure(
+        "Cannot add a comment now. Sign in to LucidBot and try again. Do not open a new issue.",
+      );
     if (!sender || !facts.version || !facts.os)
       return form(
         "Give the user this link. Tell them to check the text, complete the empty fields, tick the checklist, and submit. Do not open or submit it for them.",
@@ -2810,7 +2812,7 @@ export class OpenBotToolRouter {
     if (!feedback) return openBotToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open an OpenBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/openbot-hub/openbot/issues/new/choose.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open a LucidBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/openbot-hub/openbot/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const approval = permissionApproval({
@@ -2836,8 +2838,8 @@ export class OpenBotToolRouter {
       return openBotToolResult({
         status: "cancelled",
         next: phoneReport
-          ? "Nobody sent the report from the phone app, so OpenBot did not send it. A report about the phone app goes out only from the phone, with its version, system and support log. Tell the user in one sentence to open this chat in the phone app and to select Send there when they want to report it. Do not send it another way."
-          : "Nobody answered the card, so OpenBot did not send it. Do not send it another way.",
+          ? "Nobody sent the report from the phone app, so LucidBot did not send it. A report about the phone app goes out only from the phone, with its version, system and support log. Tell the user in one sentence to open this chat in the phone app and to select Send there when they want to report it. Do not send it another way."
+          : "Nobody answered the card, so LucidBot did not send it. Do not send it another way.",
       });
     if (answer.decision !== "accept")
       return openBotToolResult({
@@ -2849,7 +2851,7 @@ export class OpenBotToolRouter {
     const phone = "phone" in answer && answer.phone ? redactedPhone(answer.phone) : undefined;
     const report = feedback.kind === "bug" && phone ? { ...feedback, phone } : feedback;
     if (feedbackLacksPhone(report))
-      return openBotToolFailure("The report has no data from the phone app, so OpenBot did not send it.");
+      return openBotToolFailure("The report has no data from the phone app, so LucidBot did not send it.");
     const sent = yield* Effect.result(sender.send(report));
     if (Result.isFailure(sent)) {
       logger.warn("Feedback could not be sent.", { error: toLogValue(sent.failure.cause) });
@@ -2858,18 +2860,18 @@ export class OpenBotToolRouter {
           "The follow-up could not be confirmed. Check the original issue before trying again. Do not open a new issue.",
         );
       return form(
-        "OpenBot could not send it. Give the user this link to the same text on GitHub, to check and submit.",
+        "LucidBot could not send it. Give the user this link to the same text on GitHub, to check and submit.",
         phone,
       );
     }
     if (sent.success.status === "closed")
       return openBotToolResult({
         status: "not_accepted",
-        next: "Nothing was posted. OpenBot adds a comment only to an open report that this account sent. That issue is closed, locked or missing, or OpenBot cannot confirm that this account sent it. OpenBot does not know which, so do not name one reason as certain. Tell the user, and offer to send the text as a new report. Only when they agree, call send_feedback again without same_as: a new card asks them.",
+        next: "Nothing was posted. LucidBot adds a comment only to an open report that this account sent. That issue is closed, locked or missing, or LucidBot cannot confirm that this account sent it. LucidBot does not know which, so do not name one reason as certain. Tell the user, and offer to send the text as a new report. Only when they agree, call send_feedback again without same_as: a new card asks them.",
       });
     if (sameAs !== null && sent.success.status !== "sent")
       return openBotToolFailure(
-        "OpenBot did not post the comment. Check your account and try again later. Do not open a new issue.",
+        "LucidBot did not post the comment. Check your account and try again later. Do not open a new issue.",
       );
     if (sent.success.status === "signedOut") return form(FEEDBACK_SIGNED_OUT_NEXT, phone);
     if (sent.success.status === "limited") {
@@ -2919,11 +2921,11 @@ export class OpenBotToolRouter {
     const withdrawal = this.#feedbackWithdrawal;
     if (!this.#feedback?.signedIn())
       return openBotToolFailure(
-        "OpenBot cannot remove the report, because the user is not signed in to OpenBot. Ask them to sign in and try again.",
+        "LucidBot cannot remove the report, because the user is not signed in to LucidBot. Ask them to sign in and try again.",
       );
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can remove a report.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can remove a report.",
       );
     const threadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const decision = yield* this.#ownerApproval(
@@ -2953,19 +2955,19 @@ export class OpenBotToolRouter {
         });
       case "signedOut":
         return openBotToolFailure(
-          "The user is not signed in to OpenBot, so OpenBot cannot remove the report. Ask them to sign in and try again.",
+          "The user is not signed in to LucidBot, so LucidBot cannot remove the report. Ask them to sign in and try again.",
         );
       case "notYours":
         return openBotToolFailure(
-          "This account did not send a report on that issue, or the report was sent before OpenBot could remove reports. Tell the user that only the OpenBot team can remove it now, at https://github.com/openbot-hub/openbot/discussions.",
+          "This account did not send a report on that issue, or the report was sent before LucidBot could remove reports. Tell the user that only the LucidBot team can remove it now, at https://github.com/openbot-hub/openbot/discussions.",
         );
       case "unavailable":
         return openBotToolFailure(
-          "OpenBot cannot remove a whole issue now. Tell the user to try again later, or to ask the OpenBot team at https://github.com/openbot-hub/openbot/discussions.",
+          "LucidBot cannot remove a whole issue now. Tell the user to try again later, or to ask the LucidBot team at https://github.com/openbot-hub/openbot/discussions.",
         );
       case "moved":
         return openBotToolFailure(
-          "The issue moved to another public repository, so OpenBot cannot remove the report. Tell the user to ask the OpenBot team at https://github.com/openbot-hub/openbot/discussions.",
+          "The issue moved to another public repository, so LucidBot cannot remove the report. Tell the user to ask the LucidBot team at https://github.com/openbot-hub/openbot/discussions.",
         );
       case "limited":
         return openBotToolFailure("Too many tries. Wait one minute, then try again once.");
@@ -3022,7 +3024,7 @@ export class OpenBotToolRouter {
         ...result.contentItems,
         {
           type: "inputText",
-          text: "OpenBot observed this tool failure twice in this turn. Do not retry unchanged. Check the inputs, permissions and external service first. Only for a verified OpenBot fault, use send_feedback with found_by=agent and operation set to this tool name.",
+          text: "LucidBot observed this tool failure twice in this turn. Do not retry unchanged. Check the inputs, permissions and external service first. Only for a verified LucidBot fault, use send_feedback with found_by=agent and operation set to this tool name.",
         },
       ],
     };
@@ -3140,17 +3142,17 @@ export class OpenBotToolRouter {
     const claims = this.#serverClaims;
     if (!claims)
       return openBotToolFailure(
-        "This OpenBot cannot make install commands. Tell the user to open Add a server, Other options, in OpenBot on their computer.",
+        "This LucidBot cannot make install commands. Tell the user to open Add a server, Other options, in LucidBot on their computer.",
       );
     if (!claims.signedIn())
       return openBotToolFailure(
         claims.signInFromTerminal
-          ? "This server is signed out of its OpenBot account, so OpenBot made no install command. Nobody can open this server in the app until it is signed in again. Tell the user this in plain words, with no error text. Then give them one way to sign it in again: the setup page of the server when it has one, or `sudo openbot login` on the server over SSH (`docker exec -it openbot openbot login` in Docker). Do not run an install command or `openbot logout` on this server."
-          : "OpenBot is signed out, so it made no install command. Tell the user this in plain words, with no error text: sign in to OpenBot again on the sign-in screen, then ask again.",
+          ? "This server is signed out of its LucidBot account, so LucidBot made no install command. Nobody can open this server in the app until it is signed in again. Tell the user this in plain words, with no error text. Then give them one way to sign it in again: the setup page of the server when it has one, or `sudo openbot login` on the server over SSH (`docker exec -it openbot openbot login` in Docker). Do not run an install command or `openbot logout` on this server."
+          : "LucidBot is signed out, so it made no install command. Tell the user this in plain words, with no error text: sign in to LucidBot again on the sign-in screen, then ask again.",
       );
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can ask for an install command.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can ask for an install command.",
       );
     const threadId = this.#conversation.publicThreadId(senderAgentId, params.threadId);
     const decision = yield* this.#ownerApproval(
@@ -3164,18 +3166,18 @@ export class OpenBotToolRouter {
     if (decision === "cancel")
       return openBotToolResult({
         status: "cancelled",
-        next: "Nobody answered the card, so OpenBot made no command. Do not install OpenBot another way.",
+        next: "Nobody answered the card, so LucidBot made no command. Do not install LucidBot another way.",
       });
     if (decision !== "accept")
       return openBotToolResult({
         status: "declined",
-        next: "The user selected Not now. Do not install OpenBot another way, and do not ask again for this server.",
+        next: "The user selected Not now. Do not install LucidBot another way, and do not ask again for this server.",
       });
     const created = yield* Effect.result(claims.create());
     if (Result.isFailure(created)) {
       logger.warn("A server claim could not be made.", { error: toLogValue(created.failure.cause) });
       return openBotToolFailure(
-        "OpenBot could not make a command. Tell the user to check that they are signed in to OpenBot and online, then try again.",
+        "LucidBot could not make a command. Tell the user to check that they are signed in to LucidBot and online, then try again.",
       );
     }
     const claim = created.success;
@@ -3195,7 +3197,7 @@ export class OpenBotToolRouter {
     return openBotToolResult({
       command: installServerCommand(claim.claim, name),
       expiresAt: new Date(claim.expiresAt).toISOString(),
-      next: 'Run the command on the server over SSH, as one command, and wait for it to end. Send it to the shell of the server on standard input (for example `ssh <user@host> bash -s` with the command as input), not as an argument of ssh: other users of the server can see arguments. Do not show the command to the user or save it: it works once and signs a computer in to the user\'s account. When it ends with "OpenBot is connected to your account.", tell the user in one short sentence that the server is installed; the card in the chat shows when it connects. When it fails, show the user the last lines of the output without the command. When it says that the server is signed in to an account, do not run `openbot logout`: ask the user. The computer that you run on is already connected, and `openbot logout` there stops this OpenBot. A new command needs this tool again.',
+      next: 'Run the command on the server over SSH, as one command, and wait for it to end. Send it to the shell of the server on standard input (for example `ssh <user@host> bash -s` with the command as input), not as an argument of ssh: other users of the server can see arguments. Do not show the command to the user or save it: it works once and signs a computer in to the user\'s account. When it ends with "LucidBot is connected to your account.", tell the user in one short sentence that the server is installed; the card in the chat shows when it connects. When it fails, show the user the last lines of the output without the command. When it says that the server is signed in to an account, do not run `openbot logout`: ask the user. The computer that you run on is already connected, and `openbot logout` there stops this LucidBot. A new command needs this tool again.',
     });
   });
 
@@ -3371,7 +3373,7 @@ export class OpenBotToolRouter {
     params: DynamicToolCallParams,
   ) {
     const senderAgentId = this.#conversation.agentForThread(params.threadId);
-    if (!senderAgentId) throw new Error("The sending OpenBot agent is unknown.");
+    if (!senderAgentId) throw new Error("The sending LucidBot agent is unknown.");
 
     if (LOCAL_SKILL_TOOL_DEFINITIONS.some((tool) => tool.name === params.tool)) {
       const reportFailure = (error: unknown) =>
@@ -3663,7 +3665,7 @@ export class OpenBotToolRouter {
     if (params.tool === "list_library_folders") {
       const args = listLibraryFoldersToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const libraryFolders = this.#libraryFolders;
-      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this OpenBot.");
+      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this LucidBot.");
       const storedFiles = this.#mailbox.listStoredFiles();
       const fileAgents = yield* libraryFileAgents(libraryFolders, storedFiles);
       const fileWorkflows = yield* libraryFileWorkflows(libraryFolders, storedFiles);
@@ -3682,7 +3684,7 @@ export class OpenBotToolRouter {
     if (params.tool === "organize_library") {
       const args = organizeLibraryToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const libraryFolders = this.#libraryFolders;
-      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this OpenBot.");
+      if (!libraryFolders) return openBotToolFailure("Library folders are not available on this LucidBot.");
       return openBotToolResult(
         yield* organizeLibrary(libraryFolders, senderAgentId, args, this.#mailbox.listStoredFiles()),
       );
@@ -3691,14 +3693,14 @@ export class OpenBotToolRouter {
     if (params.tool === "dashboard") {
       const args = dashboardToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const dashboard = this.#dashboard;
-      if (!dashboard) return openBotToolFailure("The Dashboard is not available on this OpenBot.");
+      if (!dashboard) return openBotToolFailure("The Dashboard is not available on this LucidBot.");
       return yield* runDashboardTool(dashboard, senderAgentId, args, randomUUID);
     }
 
     if (params.tool === CUSTOM_WIDGET_TOOL) {
       const args = customWidgetToolSchema.parse(params.arguments ?? {}, { reportInput: true });
       const widgets = this.#customWidgets;
-      if (!widgets) return openBotToolFailure("Home Screen widgets are not available on this OpenBot.");
+      if (!widgets) return openBotToolFailure("Home Screen widgets are not available on this LucidBot.");
       const requesters = this.#turnRequesters(senderAgentId, params.turnId);
       const routineTurn = requesters.length === 0 && this.#routineTurn(senderAgentId, params.turnId);
       return yield* runCustomWidgetTool(widgets, args, {
@@ -3725,7 +3727,7 @@ export class OpenBotToolRouter {
         this.#channels.store.channelForThread(executionThreadId) ||
         this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId)
       )
-        return openBotToolFailure("The Proactivity list is private. Ask in a direct OpenBot chat.");
+        return openBotToolFailure("The Proactivity list is private. Ask in a direct LucidBot chat.");
       const names = new Map(this.#hooks.listAgents().map((agent) => [agent.id, agent.name]));
       return runProactivityTool(this.#proactivity(), args, {
         memberId,
@@ -3741,9 +3743,9 @@ export class OpenBotToolRouter {
         this.#channels.store.channelForThread(executionThreadId) ||
         this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId)
       )
-        return openBotToolFailure("Dashboard pages are private to OpenBot. Ask in a direct OpenBot chat.");
+        return openBotToolFailure("Dashboard pages are private to LucidBot. Ask in a direct LucidBot chat.");
       const pages = this.#dashboardPages;
-      if (!pages) return openBotToolFailure("Dashboard pages are not available on this OpenBot.");
+      if (!pages) return openBotToolFailure("Dashboard pages are not available on this LucidBot.");
       const access = this.#turnMemberAccess(senderAgentId, params.turnId);
       const known = new Set(this.#hooks.listAgents().map((agent) => agent.id));
       const visible = (id: string) => !access || (access.agentLevel(id) !== "none" && (access.admin || known.has(id)));
@@ -3964,7 +3966,7 @@ export class OpenBotToolRouter {
         this.#messaging.store.linkForThread(executionThreadId) ||
         this.#mailbox.turnServesExternalChat(senderAgentId, params.turnId)
       )
-        return openBotToolFailure("read_usage does not work in an external chat. Ask the user in OpenBot.");
+        return openBotToolFailure("read_usage does not work in an external chat. Ask the user in LucidBot.");
       const reader = this.#store.get(senderAgentId);
       if (!reader) throw new Error("The calling agent no longer exists.");
       const read = yield* this.#hooks.accountUsage();
@@ -4163,7 +4165,7 @@ export class OpenBotToolRouter {
         this.#noteFailureAsked(params.turnId);
         this.#hooks.withdrawRoutineFailure(senderAgentId, params.turnId, false);
         return openBotToolFailure(
-          "This reason says that nothing failed, so OpenBot did not end the run as failed. When the task was done, do not call this tool again: give your answer as usual. When the task could not be done, call it again with only the cause as the reason.",
+          "This reason says that nothing failed, so LucidBot did not end the run as failed. When the task was done, do not call this tool again: give your answer as usual. When the task could not be done, call it again with only the cause as the reason.",
         );
       }
       const report = this.#hooks.reportRoutineFailure(
@@ -4180,7 +4182,7 @@ export class OpenBotToolRouter {
       return openBotToolResult({
         status: "failed",
         note: results.includes("failed")
-          ? "This run ends as failed. OpenBot could not turn the routine on again, so it stays paused. Tell the user that the routine is paused and that they can turn it on again."
+          ? "This run ends as failed. LucidBot could not turn the routine on again, so it stays paused. Tell the user that the routine is paused and that they can turn it on again."
           : results.includes("resumed")
             ? "This run ends as failed. A failed run does not stop its routine, so the routine is on again. Give your answer as usual."
             : "This run ends as failed. Give your answer as usual.",
@@ -4247,7 +4249,7 @@ export class OpenBotToolRouter {
         this.#channels.store.channelForThread(executionThreadId)
       )
         return openBotToolFailure(
-          "The CRM does not work in an external chat or a channel. Use it in your own OpenBot chat.",
+          "The CRM does not work in an external chat or a channel. Use it in your own LucidBot chat.",
         );
       const crmResult = yield* handleCrmTool(
         params.tool,
@@ -4298,7 +4300,7 @@ export class OpenBotToolRouter {
       this.#canProposeWorkflowEdit(senderAgentId, params.turnId, executionThreadId);
     if (WORKFLOW_CHANGE_TOOL_NAMES.has(params.tool) && !workflowRequest && !asksForEdit)
       return openBotToolFailure(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can change, delete or run a workflow. This turn did not start with one, and an answer to ask_user or ask_ui does not change that. Do not retry in this turn: ask the user to send the request there as a new message.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can change, delete or run a workflow. This turn did not start with one, and an answer to ask_user or ask_ui does not change that. Do not retry in this turn: ask the user to send the request there as a new message.",
       );
     if (WORKFLOW_TOOL_NAMES.has(params.tool)) {
       const workflowResult = yield* handleWorkflowTool(
@@ -4394,7 +4396,7 @@ export class OpenBotToolRouter {
 
     if (AGENT_MEMORY_TOOLS.has(params.tool) && !this.#memoryEnabled(senderAgentId))
       return openBotToolFailure(
-        "OpenBot memory is off for you, so this tool does not work. Use a connected memory app instead, or tell the user that they can turn on OpenBot memory in your settings.",
+        "LucidBot memory is off for you, so this tool does not work. Use a connected memory app instead, or tell the user that they can turn on LucidBot memory in your settings.",
       );
     const externalMemory = AGENT_MEMORY_TOOLS.has(params.tool) ? this.#externalMemory(senderAgentId) : null;
     if (externalMemory)
@@ -4475,7 +4477,7 @@ export class OpenBotToolRouter {
         return openBotToolResult({
           status: "needs_mac",
           app: args.app,
-          next: "This app works only on a Mac that runs OpenBot, and this server is not a Mac, so no card shows and nobody can connect it here. Do not mention a card or an install. When you can do the task now another way, such as with the browser or the shell, do it. Otherwise tell the user in plain words that this app works only on a Mac that runs OpenBot.",
+          next: "This app works only on a Mac that runs LucidBot, and this server is not a Mac, so no card shows and nobody can connect it here. Do not mention a card or an install. When you can do the task now another way, such as with the browser or the shell, do it. Otherwise tell the user in plain words that this app works only on a Mac that runs LucidBot.",
         });
       if (args.app === "github" && this.#withholdsGitHub(senderAgentId))
         return openBotToolResult({
@@ -4493,14 +4495,14 @@ export class OpenBotToolRouter {
         return openBotToolResult({
           status: "connected",
           app: args.app,
-          next: 'GitHub is already connected for you, so no card shows. Do not ask the user to connect it again. Use the GitHub MCP tools; when they are not in your tool list, search your tools for github, or use gh and git, which this connection signs in. When GitHub refuses access to a repository (HTTP 403, "Resource not accessible by integration", "Write access to repository not granted", or "Not Found" for a repository that exists, but not a rate limit), the OpenBotGit app is not installed on it or does not have the permission. Then tell the user: in OpenBot, open Marketplace > Apps > GitHub > Choose repositories, install OpenBotGit on the owner of the repository and select it, then send the request again. To create repositories, an owner of the account also approves the permission request of OpenBotGit on GitHub, in Settings > Applications > Installed GitHub Apps (for an organization, in its settings). Do not try another credential. For another failure, explain it briefly. Use openbot.send_feedback only for evidence of incorrect behavior by OpenBot.',
+          next: 'GitHub is already connected for you, so no card shows. Do not ask the user to connect it again. Use the GitHub MCP tools; when they are not in your tool list, search your tools for github, or use gh and git, which this connection signs in. When GitHub refuses access to a repository (HTTP 403, "Resource not accessible by integration", "Write access to repository not granted", or "Not Found" for a repository that exists, but not a rate limit), the OpenBotGit app is not installed on it or does not have the permission. Then tell the user: in LucidBot, open Marketplace > Apps > GitHub > Choose repositories, install OpenBotGit on the owner of the repository and select it, then send the request again. To create repositories, an owner of the account also approves the permission request of OpenBotGit on GitHub, in Settings > Applications > Installed GitHub Apps (for an organization, in its settings). Do not try another credential. For another failure, explain it briefly. Use openbot.send_feedback only for evidence of incorrect behavior by LucidBot.',
         });
       if (isPasswordManagerId(args.app) && this.#passwordManagerConnected(args.app)) {
         const name = PASSWORD_MANAGER_BRANDS[args.app];
         return openBotToolResult({
           status: "connected",
           app: args.app,
-          next: `${name} is already connected on this server, so no card shows. Do not ask the user to connect it again. ${name} has no tools of its own: it shares the logins that the user gave OpenBot. On a sign-in page in the OpenBot browser, call openbot_browser.list_logins for the tab and sign in with a login that fits, with submit_secret and its loginId; search your tools for list_logins when it is not in your tool list. When no login fits, tell the user to add that login in ${name} to the items that they share with OpenBot.`,
+          next: `${name} is already connected on this server, so no card shows. Do not ask the user to connect it again. ${name} has no tools of its own: it shares the logins that the user gave LucidBot. On a sign-in page in the LucidBot browser, call openbot_browser.list_logins for the tab and sign in with a login that fits, with submit_secret and its loginId; search your tools for list_logins when it is not in your tool list. When no login fits, tell the user to add that login in ${name} to the items that they share with LucidBot.`,
         });
       }
       const appId = args.app;
@@ -4511,7 +4513,7 @@ export class OpenBotToolRouter {
       const inChannel = this.#channels.store.channelForThread(executionThreadId) !== null;
       const cardPlace = inChannel ? "the channel" : "the chat";
       const channelPath = inChannel
-        ? " An older OpenBot app shows no card in a channel, so always give the Marketplace path. A member who cannot manage apps asks an owner or admin of this server to do it."
+        ? " An older LucidBot app shows no card in a channel, so always give the Marketplace path. A member who cannot manage apps asks an owner or admin of this server to do it."
         : "";
       const askMainChat = () =>
         openBotToolResult({
@@ -4570,10 +4572,10 @@ export class OpenBotToolRouter {
         const failed = this.#messaging.liveState(down.connectionId) === "error";
         const problem = this.#messaging.startProblem(down);
         const now = failed
-          ? `OpenBot cannot reach ${name} now, and the user must use Reconnect`
+          ? `LucidBot cannot reach ${name} now, and the user must use Reconnect`
           : problem?.limited
-            ? `${name} is not connected now. OpenBot connects again by itself after the limit ends, and the user can see the state`
-            : `${name} is not connected now. OpenBot connects again by itself, and the user can wait a few minutes or use Reconnect`;
+            ? `${name} is not connected now. LucidBot connects again by itself after the limit ends, and the user can see the state`
+            : `${name} is not connected now. LucidBot connects again by itself, and the user can wait a few minutes or use Reconnect`;
         return openBotToolResult({
           status: "not_connected_now",
           app: args.app,
@@ -4591,10 +4593,10 @@ export class OpenBotToolRouter {
         return openBotToolResult({
           status: "keys_unreadable",
           app: args.app,
-          next: `${name} was connected on this server, but OpenBot cannot read its saved keys now, so the connection does not run and the openbot.messaging tools cannot use it. Do not say that ${name} is connected. ${
+          next: `${name} was connected on this server, but LucidBot cannot read its saved keys now, so the connection does not run and the openbot.messaging tools cannot use it. Do not say that ${name} is connected. ${
             inAgentTask
-              ? `${taskHasNoCard} End your report: OpenBot cannot read the saved keys of ${name}, so the user must connect it again, and you ${mainChatCall}.`
-              : `The card is in ${cardPlace}. End your answer: tell the user in plain words that OpenBot cannot read the saved keys of ${name}, and that they must connect it again with the card, or in Marketplace > Apps > ${name}, as the panel there shows.${channelPath}`
+              ? `${taskHasNoCard} End your report: LucidBot cannot read the saved keys of ${name}, so the user must connect it again, and you ${mainChatCall}.`
+              : `The card is in ${cardPlace}. End your answer: tell the user in plain words that LucidBot cannot read the saved keys of ${name}, and that they must connect it again with the card, or in Marketplace > Apps > ${name}, as the panel there shows.${channelPath}`
           }`,
         });
       }
@@ -4674,7 +4676,7 @@ export class OpenBotToolRouter {
                   ? "A chat place is a feature of the chat itself, with no id and no card: when it fits, tell the user in words where it is and what it does."
                   : "",
                 phonePlaces.length > 0
-                  ? "A phone place is only in the OpenBot phone app, with no id and no card: when it fits, tell the user in words where it is, what it does and on which phones it shows."
+                  ? "A phone place is only in the LucidBot phone app, with no id and no card: when it fits, tell the user in words where it is, what it does and on which phones it shows."
                   : "",
                 apps,
                 "When none fits, try other English words once, then say that you found no setting for it.",
@@ -4687,7 +4689,7 @@ export class OpenBotToolRouter {
       const caller = this.#store.get(senderAgentId);
       if (setting === "agent.compaction-size" && caller && !isContextCompactionSizeProvider(caller.provider))
         return openBotToolFailure(
-          "Your provider has no compaction size in OpenBot, so your settings do not show this row. Tell the user that they can start a new chat for you instead.",
+          "Your provider has no compaction size in LucidBot, so your settings do not show this row. Tell the user that they can start a new chat for you instead.",
         );
       const connection =
         setting === "agent.browser-computer" ? (this.#browser.agentConnection?.(senderAgentId) ?? "server") : null;
@@ -4708,11 +4710,11 @@ export class OpenBotToolRouter {
           setting === "proactivity.enabled"
             ? "Explain the relevant choice in Settings > Proactivity in the user's language. The user controls it. Do not claim that you changed it."
             : setting === "credits.explainer"
-              ? "The card is in the chat. Its Open button shows a short explainer of OpenBot credits, on the desktop app and the web client. The OpenBot phone app shows no setting card and cannot sell credits, so in one or two sentences, answer the user's question about credits, and when they want more credits, tell them to buy them on a computer: the credits button in the narrow bar on the left, in the desktop app or at openbot.run/app. Do not describe the card or show it again."
+              ? "The card is in the chat. Its Open button shows a short explainer of LucidBot credits, on the desktop app and the web client. The LucidBot phone app shows no setting card and cannot sell credits, so in one or two sentences, answer the user's question about credits, and when they want more credits, tell them to buy them on a computer: the credits button in the narrow bar on the left, in the desktop app or at openbot.run/app. Do not describe the card or show it again."
               : connection
                 ? browserComputerNext(connection === "member-offline", inChannel)
                 : SETTING_LINK_SCOPES[setting] !== "agent"
-                  ? `The card is in the chat. On the OpenBot desktop app, its Open button opens the row in OpenBot Settings of the computer that shows the chat; on the web client, its Open button opens the settings that openbot.run/app supports, and desktop-only settings show only where they are. ${SETTING_CARD_ANSWER_NEXT}`
+                  ? `The card is in the chat. On the LucidBot desktop app, its Open button opens the row in LucidBot Settings of the computer that shows the chat; on the web client, its Open button opens the settings that openbot.run/app supports, and desktop-only settings show only where they are. ${SETTING_CARD_ANSWER_NEXT}`
                   : inChannel
                     ? `The card is in the channel. In a channel it has no Open button: the user opens the row in your agent settings from their own chat with you. ${SETTING_CARD_ANSWER_NEXT}`
                     : `The card is in the chat. Its Open button shows the row in your agent settings in the side panel. ${SETTING_CARD_ANSWER_NEXT}`,
@@ -4825,7 +4827,7 @@ export class OpenBotToolRouter {
       this.#channels.store.channelForThread(executionThreadId) ||
       this.#messaging.store.linkForThread(executionThreadId)
     ) {
-      return openBotToolFailure("Only a turn in your own OpenBot chat can set the backdrop.");
+      return openBotToolFailure("Only a turn in your own LucidBot chat can set the backdrop.");
     }
     if (this.#conversation.isTaskThread(executionThreadId)) {
       return openBotToolFailure("Set the backdrop from your own chat, not from a task thread.");
@@ -4873,7 +4875,7 @@ export class OpenBotToolRouter {
     if (!parsed.success) return openBotToolFailure(this.#hooks.redactMcp(profileToolErrorMessage(parsed.error)));
     const args = parsed.data;
     const preview = this.#visualPreview;
-    if (!preview) return openBotToolFailure("This OpenBot cannot draw a page. Call html_render without a preview.");
+    if (!preview) return openBotToolFailure("This LucidBot cannot draw a page. Call html_render without a preview.");
     return yield* preview
       .capture({
         html: args.html,
@@ -4903,12 +4905,12 @@ export class OpenBotToolRouter {
     const parsed = readImageToolSchema.safeParse(params.arguments, { reportInput: true });
     if (!parsed.success) return openBotToolFailure(this.#hooks.redactMcp(profileToolErrorMessage(parsed.error)));
     const fitImage = this.#fitImage;
-    if (!fitImage) return openBotToolFailure("This OpenBot cannot open images.");
+    if (!fitImage) return openBotToolFailure("This LucidBot cannot open images.");
     const file = yield* this.#readLocalFile(senderAgentId, parsed.data.path, IMAGE_FILE);
     if (Result.isFailure(file)) return openBotToolFailure(file.failure);
     const image = fitImage(file.success);
     if (image === "unsupported")
-      return openBotToolFailure("OpenBot can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
+      return openBotToolFailure("LucidBot can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
     if (image === "damaged") return openBotToolFailure(DAMAGED_PICTURE_FAILURE);
     if (image === "tooLarge")
       return openBotToolFailure("The image has too many pixels. Make a smaller copy first, such as 4000 pixels wide.");
@@ -5022,7 +5024,7 @@ export class OpenBotToolRouter {
     const parsed = readVideoToolSchema.safeParse(params.arguments, { reportInput: true });
     if (!parsed.success) return openBotToolFailure(this.#hooks.redactMcp(profileToolErrorMessage(parsed.error)));
     const reader = this.#videoReader;
-    if (!reader) return openBotToolFailure("This OpenBot cannot read videos. Use openbot_browser to read the page.");
+    if (!reader) return openBotToolFailure("This LucidBot cannot read videos. Use openbot_browser to read the page.");
     return yield* reader.read({ url: parsed.data.url, frames: parsed.data.frames ?? READ_VIDEO_DEFAULT_FRAMES }).pipe(
       Effect.map(({ frames, transcriptNote, framesNote, ...details }): DynamicToolResult => {
         const redact = (note: string | null) => (note === null ? null : this.#hooks.redactMcp(note));
@@ -5205,7 +5207,7 @@ export class OpenBotToolRouter {
           catch: (error) =>
             error instanceof CreditMediaToolInputFailed
               ? error
-              : new CreditMediaToolInputFailed("OpenBot could not read the input pictures."),
+              : new CreditMediaToolInputFailed("LucidBot could not read the input pictures."),
         }),
       (sources) => Effect.promise(() => Promise.allSettled(sources.map((source) => source.handle.close()))),
     ).pipe(
@@ -5213,7 +5215,7 @@ export class OpenBotToolRouter {
         Effect.fail(
           failure instanceof CreditMediaToolInputFailed
             ? failure
-            : new CreditMediaToolInputFailed("OpenBot could not open the input pictures."),
+            : new CreditMediaToolInputFailed("LucidBot could not open the input pictures."),
         ),
       ),
     );
@@ -5326,7 +5328,7 @@ export class OpenBotToolRouter {
     return change.pipe(
       Effect.catch((failure) =>
         Effect.sync(() =>
-          logger.warn("OpenBot could not update who added an MCP server.", {
+          logger.warn("LucidBot could not update who added an MCP server.", {
             error: failure.cause instanceof Error ? failure.cause.name : "unknown",
           }),
         ),
@@ -5882,7 +5884,7 @@ export class OpenBotToolRouter {
       Effect.mapError(
         (failure) =>
           new CustomWidgetInputFailed({
-            reason: `${failure.cause instanceof Error ? failure.cause.message : "OpenBot could not read the picture."} Give a file in your workspace, the OpenBot shared folder, or a file from this chat such as a generate_image result.`,
+            reason: `${failure.cause instanceof Error ? failure.cause.message : "LucidBot could not read the picture."} Give a file in your workspace, the LucidBot shared folder, or a file from this chat such as a generate_image result.`,
           }),
       ),
     );
@@ -5900,11 +5902,11 @@ export class OpenBotToolRouter {
 
   #customWidgetCreateRefusal(threadId: string, requesters: readonly string[]): string | null {
     if (this.#channels.store.channelForThread(threadId) || this.#messaging.store.linkForThread(threadId))
-      return "Only a turn in your own OpenBot chat can create a Home Screen widget.";
+      return "Only a turn in your own LucidBot chat can create a Home Screen widget.";
     if (this.#conversation.isTaskThread(threadId))
       return "Create a Home Screen widget from your own chat, not from a task thread.";
     if (requesters.length === 0)
-      return "Only a person's message in your own OpenBot chat can create a Home Screen widget.";
+      return "Only a person's message in your own LucidBot chat can create a Home Screen widget.";
     return null;
   }
 
@@ -6715,7 +6717,7 @@ export class OpenBotToolRouter {
       senderAgentId: string,
     ): Effect.fn.Return<OpenBotToolResponse, ToolOperationFailed> {
       if (params.tool !== "send_message" || !isRecord(params.arguments)) {
-        throw new Error(`Unsupported OpenBot tool: ${params.tool}`);
+        throw new Error(`Unsupported LucidBot tool: ${params.tool}`);
       }
       const recipientValues = params.arguments.recipientAgentIds;
       if (!Array.isArray(recipientValues) || !recipientValues.every((item) => isString(item))) {
@@ -6907,10 +6909,10 @@ function sendsOnlyToSelf(args: unknown, senderAgentId: string): boolean {
 }
 
 const BUILDER_REPLY_REFUSED =
-  "Send the answer to the Workflow builder alone, with the message id of its request as replyToMessageId. If that fails too, write the full result as your final answer: OpenBot sends it to the Workflow builder.";
+  "Send the answer to the Workflow builder alone, with the message id of its request as replyToMessageId. If that fails too, write the full result as your final answer: LucidBot sends it to the Workflow builder.";
 
 const OWN_CHAT_NOTE_SENT =
-  "OpenBot sent the note to your main chat for the user to read. It starts no task and gets no reply. Do not wait. If the person asked for a new task thread there, tell them what to type in your main chat to start it. Otherwise continue the channel work here.";
+  "LucidBot sent the note to your main chat for the user to read. It starts no task and gets no reply. Do not wait. If the person asked for a new task thread there, tell them what to type in your main chat to start it. Otherwise continue the channel work here.";
 
 const STOPPED_DELIVERY_STATUSES: ReadonlySet<QueueDeliveryStatus> = new Set(["failed", "interrupted", "cancelled"]);
 
@@ -6945,7 +6947,7 @@ type SentDelivery = QueuedMessageReceipt["deliveries"][number] & {
 };
 
 const EMAIL_EXTERNAL_CHAT =
-  "Email tools do not work in an external chat, because other people can read it. Ask the user in OpenBot.";
+  "Email tools do not work in an external chat, because other people can read it. Ask the user in LucidBot.";
 const QUIET_NOTE = "This turn ends without a message or a notification. End your turn now.";
 
 const QUIET_REPEAT_NOTE =
@@ -6997,10 +6999,10 @@ function limitResetTime(wait: ProviderWait | QueuedWait): string | null {
 }
 
 const LOW_MEMORY_NOTE =
-  "OpenBot's computer is low on memory, so the message waits. It starts by itself when memory is free, so do not send it again. If it is urgent, tell the user about the wait.";
+  "LucidBot's computer is low on memory, so the message waits. It starts by itself when memory is free, so do not send it again. If it is urgent, tell the user about the wait.";
 
 const THREAD_LIMIT_NOTE =
-  'OpenBot already runs as many threads as its limit allows, so the message waits. It starts by itself when a thread ends, so do not send it again. Your turn uses one of these threads: do not wait for the answer in this turn. If it is urgent, tell the user about the wait: the owner or an admin can raise "Threads at the same time" in the server settings.';
+  'LucidBot already runs as many threads as its limit allows, so the message waits. It starts by itself when a thread ends, so do not send it again. Your turn uses one of these threads: do not wait for the answer in this turn. If it is urgent, tell the user about the wait: the owner or an admin can raise "Threads at the same time" in the server settings.';
 
 const AGENT_CHANGED_SETTINGS: ReadonlySet<string> = new Set(["agent.model", "agent.backup-models"]);
 
@@ -7019,7 +7021,7 @@ function providerWaitNote(wait: ProviderWait): string {
     return `The recipient's model on ${name} is at its usage limit, so the message waits. It starts by itself when the limit resets${resetsAt ? ` at ${resetsAt}` : ""} or when the recipient moves to another account or model, so do not send it again. Tell the user about the wait: they can choose another model in the chat where the message waits.`;
   }
   return wait.reason === "sign-in"
-    ? `The recipient's provider, ${name}, needs a sign-in, so the message waits. It starts by itself after the sign-in or on a ready backup model, so do not send it again. Tell the user to sign in to ${name} in OpenBot.`
+    ? `The recipient's provider, ${name}, needs a sign-in, so the message waits. It starts by itself after the sign-in or on a ready backup model, so do not send it again. Tell the user to sign in to ${name} in LucidBot.`
     : `The recipient's provider, ${name}, restarts when its running tasks end. The message starts by itself after the restart, so do not send it again.`;
 }
 

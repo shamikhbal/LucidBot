@@ -208,7 +208,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
   readonly take = (app: GoogleApp, calls: number): Effect.Effect<GoogleAppsRefusal | null> =>
     this.#take(app, calls).pipe(
       Effect.catch((error) => {
-        logger.warn("OpenBot could not count a Google app call.", toLogValue(error));
+        logger.warn("LucidBot could not count a Google app call.", toLogValue(error));
         return Effect.succeed<GoogleAppsRefusal>("unavailable");
       }),
     );
@@ -222,7 +222,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
       .pipe(
         Effect.asVoid,
         Effect.catch((error) =>
-          Effect.sync(() => logger.warn("OpenBot could not give back a Google app call.", toLogValue(error))),
+          Effect.sync(() => logger.warn("LucidBot could not give back a Google app call.", toLogValue(error))),
         ),
       );
 
@@ -298,7 +298,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
       Effect.flatMap((credits) => this.#savePaid(month, credits)),
       Effect.asVoid,
       Effect.catch((error) =>
-        Effect.sync(() => logger.warn("OpenBot could not read the Google apps receipt.", toLogValue(error))),
+        Effect.sync(() => logger.warn("LucidBot could not read the Google apps receipt.", toLogValue(error))),
       ),
     );
   }

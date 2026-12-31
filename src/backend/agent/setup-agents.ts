@@ -61,7 +61,7 @@ export function setupAgentsPrompt(history: readonly string[], language: string):
     `Design up to ${SETUP_AGENT_LIMITS.agents} AI agents for one person. Base them on the recurring work in the person's recent requests to a coding or chat assistant.`,
     'Return a JSON object with exactly one key, "agents": an array of objects with exactly these keys:',
     `- role: the closest of ${SETUP_AGENT_ROLES.join(", ")}`,
-    `- name: one friendly given name such as Mira or Otto, never a job title, at most ${SETUP_AGENT_LIMITS.name} characters. Each name is different. Do not use "OpenBot", a product name or the name of a real person in the requests.`,
+    `- name: one friendly given name such as Mira or Otto, never a job title, at most ${SETUP_AGENT_LIMITS.name} characters. Each name is different. Do not use "LucidBot", a product name or the name of a real person in the requests.`,
     `- job: the agent's specialty in 2 to 4 words, at most ${JOB_CHARS} characters`,
     `- intro: one short sentence in the first person that says what the agent does for this person, at most ${INTRO_CHARS} characters`,
     `- instruction: standing instructions for the agent, in English, 2 to 4 short sentences, at most ${INSTRUCTION_CHARS} characters. Say how to do this work well, which tools and conventions the person uses, and what needs their approval.`,

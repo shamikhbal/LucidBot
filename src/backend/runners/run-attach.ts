@@ -12,7 +12,7 @@ import {
 } from "./run-protocol";
 
 const UNCERTAIN_CALL =
-  "OpenBot restarted while this call ran, so its result is not known. It can have taken effect. Check that before you call it again.";
+  "LucidBot restarted while this call ran, so its result is not known. It can have taken effect. Check that before you call it again.";
 
 export interface JournalLine {
   readonly input: boolean;

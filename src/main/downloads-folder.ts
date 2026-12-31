@@ -13,7 +13,7 @@ function systemDownloadsFolder(): string | null {
     return app.getPath("downloads");
   } catch (cause) {
     logger.warn(
-      "The system did not give the Downloads folder. OpenBot uses the home Downloads folder.",
+      "The system did not give the Downloads folder. LucidBot uses the home Downloads folder.",
       toLogValue(cause),
     );
     return null;
@@ -42,7 +42,7 @@ export async function downloadsFolderForSave(): Promise<string> {
   try {
     await mkdir(fallback, { recursive: true });
   } catch (cause) {
-    logger.warn("OpenBot could not make the home Downloads folder.", toLogValue(cause));
+    logger.warn("LucidBot could not make the home Downloads folder.", toLogValue(cause));
     throw new Error(sourceText("error.attachment.downloadsUnavailable"));
   }
   return fallback;

@@ -3887,7 +3887,7 @@ try {
     assert.equal(stateOf(held), "open");
     assert.equal((await snapshot()).offers[0]?.sources[0]?.evidence, held);
   }
-  pass("A failed question holds the suggestion. It stays in the list, and OpenBot asks at most three times");
+  pass("A failed question holds the suggestion. It stays in the list, and LucidBot asks at most three times");
 
   const budgeted = await saveCleanup("2042-02-10T10:00:00.000Z", "Round 1 is done.");
   agentSays("Four folders are not checked yet.");

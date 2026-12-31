@@ -25,7 +25,7 @@ const run = crypto.randomUUID().slice(0, 6);
 
 const EXTENSION = await buildTestExtension(
   OUT,
-  "OpenBot take control test",
+  "LucidBot take control test",
   `import { installExecutor, runCommand, runOutsideHolds } from ${JSON.stringify(EXECUTOR)};
 installExecutor();
 const started = new Map();
@@ -419,7 +419,7 @@ try {
   const empty = await unloadedStep("open an address with no page", { kind: "open", url: `${pageUrl}empty` });
   assert.ok(!empty.ok, "An address with no page fails.");
   assert.match(empty.text, /closed the empty tab/u);
-  assert.deepEqual(await tabIds(), tabsBefore, "OpenBot closes the empty tab.");
+  assert.deepEqual(await tabIds(), tabsBefore, "LucidBot closes the empty tab.");
 
   const app = await unloadedStep("open an app link", { kind: "open", url: `${pageUrl}app` });
   assert.ok(app.ok && app.tab, "The tab of an app link stays open.");

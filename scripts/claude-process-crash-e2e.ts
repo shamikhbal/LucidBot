@@ -88,7 +88,7 @@ const crash = () => {
 const turn = (message) => {
   const text = JSON.stringify(message.message);
   log({ prompt: text });
-  if (text.includes("OpenBot note")) {
+  if (text.includes("LucidBot note")) {
     if (fs.existsSync(${JSON.stringify(crashAgainMarker)})) {
       fs.rmSync(${JSON.stringify(crashAgainMarker)});
       begin(message, "Second part of the answer.");
@@ -187,7 +187,7 @@ async function startTogether(cli: AgentCliInfo): Promise<StartResult> {
   const pids: number[] = [];
   const recordStart = (options: Options): Options => {
     const spawnProcess = options.spawnClaudeCodeProcess;
-    if (!spawnProcess) throw new Error("OpenBot does not start this Claude process.");
+    if (!spawnProcess) throw new Error("LucidBot does not start this Claude process.");
     return {
       ...options,
       spawnClaudeCodeProcess: (launch) => {
@@ -301,7 +301,7 @@ try {
   const continuationText = sourceText("status.agent.providerExitContinues");
 
   const runCase = async (text: string): Promise<CaseResult> => {
-    const notesBefore = standInLog().filter((line) => line.prompt?.includes("OpenBot note")).length;
+    const notesBefore = standInLog().filter((line) => line.prompt?.includes("LucidBot note")).length;
     const errorsBefore = errors.length;
     await runCauseEffect(agents.sendMessage({ agentId: agent.id, text }));
     await waitFor(`the message "${text}" to reach the stand-in`, () =>
@@ -319,7 +319,7 @@ try {
     return {
       status: delivery.status,
       deliveryError: delivery.error ?? null,
-      notes: standInLog().filter((line) => line.prompt?.includes("OpenBot note")).length - notesBefore,
+      notes: standInLog().filter((line) => line.prompt?.includes("LucidBot note")).length - notesBefore,
       continuationLine: after.some((message) => message.text === continuationText),
       completeAnswer: after.some((message) => message.author === "assistant" && message.text === COMPLETE_ANSWER),
       shownErrors: errors

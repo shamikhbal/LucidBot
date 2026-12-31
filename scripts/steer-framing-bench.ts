@@ -61,7 +61,7 @@ function cliPath(provider: Provider): string {
     .filter((name) => /^\d/u.test(name))
     .sort((left, right) => left.localeCompare(right, "en", { numeric: true }))
     .at(-1);
-  if (!newest) throw new Error(`OpenBot has no ${provider} runtime in ${root}.`);
+  if (!newest) throw new Error(`LucidBot has no ${provider} runtime in ${root}.`);
   return join(root, newest, "bin", provider);
 }
 
@@ -203,7 +203,7 @@ async function runCodex(dir: string, events: Event[], steered: { at: number }): 
   const client = codexClient(child);
   try {
     await client.request("initialize", {
-      clientInfo: { name: "openbot", title: "OpenBot", version: "0.1.0" },
+      clientInfo: { name: "openbot", title: "LucidBot", version: "0.1.0" },
       capabilities: { experimentalApi: true },
     });
     client.notify("initialized");

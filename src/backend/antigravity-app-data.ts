@@ -111,14 +111,14 @@ async function useOwnAppData(home: string, copy: AppDataCopy): Promise<boolean> 
     }
     copy.switching = true;
     await rename(staged.folder, own);
-    logger.info("OpenBot copied the Gemini folder to its own folder.", { durationMs: Date.now() - copy.runStartedAt });
+    logger.info("LucidBot copied the Gemini folder to its own folder.", { durationMs: Date.now() - copy.runStartedAt });
     return true;
   } catch (error) {
     const code = errorCode(error);
     if (checked && code !== "ENOSPC") await leaveForNextRun(own, staged.folder);
     else void removeQuietly(staged.folder);
     if (existsSync(own)) return true;
-    logger.warn("OpenBot could not copy the Gemini sign-in to its own folder, so it keeps the shared folder.", {
+    logger.warn("LucidBot could not copy the Gemini sign-in to its own folder, so it keeps the shared folder.", {
       code,
     });
     return false;

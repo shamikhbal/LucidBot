@@ -31,7 +31,7 @@ const LINK_ENDED_STATUSES: ReadonlySet<number> = new Set([401, 403, 404, 410]);
 
 const LINK_ENDED =
   "The link of this file ended or is not known. Call the Sound tool get_audio_result once with the task ID of the clip, then call download_file again. Do not generate the clip again.";
-const NOT_SAVED = "OpenBot could not save this file. Try once more. Do not generate the clip again.";
+const NOT_SAVED = "LucidBot could not save this file. Try once more. Do not generate the clip again.";
 
 interface SoundFile {
   readonly url: string;

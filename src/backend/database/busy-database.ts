@@ -22,7 +22,7 @@ export class BusyDatabasePeriods {
   readonly #periods = new Map<string, BusyPeriod>();
 
   errorToReport(ownerId: string, error: unknown): Error | null {
-    logger.warn("The database was busy; OpenBot tries again later", toLogValue(error));
+    logger.warn("The database was busy; LucidBot tries again later", toLogValue(error));
     const now = Date.now();
     const known = this.#periods.get(ownerId);
     const period =

@@ -529,7 +529,7 @@ try {
   pass("The cut-off skip routine run stays interrupted", skipped.status === "interrupted", skipped.status);
   pass("The skip routine does not run again", turns(SKIP_INSTRUCTION).length === 1);
   pass(
-    "The cut-off skip routine run says that OpenBot restarted",
+    "The cut-off skip routine run says that LucidBot restarted",
     skipped.error === sourceText("error.agent.routineRestarted"),
     String(skipped.error),
   );

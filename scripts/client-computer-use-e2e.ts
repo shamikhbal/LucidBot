@@ -420,7 +420,7 @@ async function main() {
     const readsAgain = (result: ToolResult) =>
       !result.success &&
       text(result).includes("read the window again") &&
-      !text(result).includes("must update OpenBot");
+      !text(result).includes("must update LucidBot");
     const saysStopped = (result: ToolResult) =>
       readsAgain(result) &&
       text(result).startsWith('Computer Use stopped on "bob-mac" and is not back yet') &&
@@ -430,7 +430,7 @@ async function main() {
       text(result).startsWith('Computer Use stopped on "bob-mac" and is back now') &&
       text(result).includes("do only that action again") &&
       !text(result).includes("Settings");
-    const saysSetUp = (result: ToolResult) => !result.success && text(result).includes("must update OpenBot");
+    const saysSetUp = (result: ToolResult) => !result.success && text(result).includes("must update LucidBot");
 
     await Effect.runPromise(runtime.state());
     settings.sharing = true;

@@ -1282,7 +1282,7 @@ try {
   const newsId = stays.body?.id ?? "";
   const listedStays = await callTool("list the news", agent.id, { __tool: "list_routines", routineId: newsId });
   pass(
-    "With no chat selected, the agent hears that the answers stay in OpenBot (#43630)",
+    "With no chat selected, the agent hears that the answers stay in LucidBot (#43630)",
     [stays.body, listedStays.body].every((body) => body?.answersSentToNote?.includes("Send answers to") === true) &&
       stays.body?.answersSentTo === null &&
       listedStays.body?.routines?.[0]?.answersSentTo === null,

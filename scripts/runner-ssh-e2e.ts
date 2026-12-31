@@ -55,7 +55,7 @@ case "$SSH_ORIGINAL_COMMAND" in
     echo "openbot-probe $(command cat "$STATE/probe")" ;;
   *"bash -s"*) printf '%s\\n' "$SSH_ORIGINAL_COMMAND" > "$STATE/install-command"; cat > "$STATE/install-input"
     if [ -f "$STATE/install-fails" ]; then echo "The disk is full." >&2; exit 1; fi
-    echo "Downloading OpenBot 9.9.9..."; touch "$STATE/installed" ;;
+    echo "Downloading LucidBot 9.9.9..."; touch "$STATE/installed" ;;
   *) echo "unexpected command" >&2; exit 1 ;;
 esac
 `;
@@ -937,16 +937,16 @@ async function slowFailures(): Promise<void> {
 
 async function windowsComputer({ ssh, sshd, state }: World): Promise<void> {
   writeFileSync(sshd.file("windows"), "");
-  check("a Windows computer with OpenBot is added", (await addedTo(ssh, { install: false })) === RUNNER_ID);
+  check("a Windows computer with LucidBot is added", (await addedTo(ssh, { install: false })) === RUNNER_ID);
   await run(ssh.disconnect(RUNNER_ID));
   state.registered = false;
   check(
-    "a Windows computer with no OpenBot is only reported",
+    "a Windows computer with no LucidBot is only reported",
     (await addedTo(ssh, { install: false })) === "notInstalled",
   );
   const system = await problemOf(ssh.add({ address: "vps", install: true, trust: null }));
   check(
-    "OpenBot does not install itself on Windows",
+    "LucidBot does not install itself on Windows",
     system.includes("Linux with systemd") && state.claims === 0,
     system,
   );
@@ -981,9 +981,9 @@ async function install({ ssh, sshd, state, homeData }: World): Promise<void> {
     writeFileSync(sshd.file("probe"), probe);
     return await addedTo(ssh, { install: false });
   };
-  check("a computer with no OpenBot is only reported", (await found("linux root none no")) === "notInstalled");
-  check("an OpenBot with no account is only reported", (await found("linux root installed no")) === "signedOut");
-  check("a look for OpenBot installs nothing", state.claims === 0 && !existsSync(sshd.file("installed")));
+  check("a computer with no LucidBot is only reported", (await found("linux root none no")) === "notInstalled");
+  check("a LucidBot with no account is only reported", (await found("linux root installed no")) === "signedOut");
+  check("a look for LucidBot installs nothing", state.claims === 0 && !existsSync(sshd.file("installed")));
   const stages: string[] = [];
   ssh.onProgress(({ stage, detail }) => stages.push(`${stage}${detail ? ` ${detail}` : ""}`));
   writeFileSync(sshd.file("probe"), "linux none none no");
@@ -992,7 +992,7 @@ async function install({ ssh, sshd, state, homeData }: World): Promise<void> {
   writeFileSync(sshd.file("probe"), "other root none no");
   const system = await problemOf(ssh.add({ address: "vps", install: true, trust: null }));
   check("a computer that is not Linux gets a clear problem", system.includes("Linux with systemd"), system);
-  check("a computer that cannot get OpenBot uses no claim", state.claims === 0, state.claims);
+  check("a computer that cannot get LucidBot uses no claim", state.claims === 0, state.claims);
   writeFileSync(sshd.file("probe"), "linux sudo none no");
   writeFileSync(sshd.file("install-fails"), "");
   const disk = await problemOf(ssh.add({ address: "vps", install: true, trust: null }));
@@ -1010,7 +1010,7 @@ async function install({ ssh, sshd, state, homeData }: World): Promise<void> {
   );
   check(
     "the steps show",
-    stages.join("|") === "checking|installing|installing Downloading OpenBot 9.9.9...|waiting|connecting",
+    stages.join("|") === "checking|installing|installing Downloading LucidBot 9.9.9...|waiting|connecting",
     stages,
   );
   check("the claim is not saved", !readFileSync(join(homeData, "openbot-runner-ssh-v1.json"), "utf8").includes(CLAIM));

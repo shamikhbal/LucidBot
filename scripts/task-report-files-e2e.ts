@@ -166,7 +166,7 @@ try {
   );
   const mainThread = store.ensureThreadIdNow(agent.id);
 
-  await step("A generated file that OpenBot cannot save is a typed failure and leaves no message", async () => {
+  await step("A generated file that LucidBot cannot save is a typed failure and leaves no message", async () => {
     const gateway = new AttachmentGateway({
       conversation,
       mailbox,

@@ -390,7 +390,7 @@ try {
   });
   threads = [thread("unreadable")];
   const unread = await nextOf("mango");
-  assert.match(unread, suggestsAnother, "A chat that OpenBot could not read keeps the search open.");
+  assert.match(unread, suggestsAnother, "A chat that LucidBot could not read keeps the search open.");
   assert.equal(skippedChats, 1);
   const manyThreads = async (count: number) => {
     threads = Array.from({ length: count }, (_, index) => thread(`empty-${index}`));

@@ -287,10 +287,10 @@ try {
   writeFileSync(switchedFlag, "");
   await runCauseEffect(agents.updateAgent({ agentId: backup.id, model: "gpt-6-luna" }));
   const returnFrom = turnModels().length;
-  await runCauseEffect(agents.sendMessage({ agentId: backup.id, text: "Reset outside OpenBot." }));
+  await runCauseEffect(agents.sendMessage({ agentId: backup.id, text: "Reset outside LucidBot." }));
   await waitFor("the message to run on the model that the limit held", done);
   const returned = turnModels().slice(returnFrom);
-  assert.deepEqual(returned, ["gpt-6-luna"], "After a reset outside OpenBot, the message runs on the held model.");
+  assert.deepEqual(returned, ["gpt-6-luna"], "After a reset outside LucidBot, the message runs on the held model.");
   assert.equal(modelOf(), "gpt-6-luna", "The agent stays on the model that it tried.");
   assert.ok(
     !agents.getRuntimeSnapshot().usageLimitedModels?.some((limit) => limit.model === "gpt-6-luna"),
@@ -315,7 +315,7 @@ try {
   });
   assert.equal(blind.status, 0, `A hold that the reading cannot see is read again: ${blind.stdout}${blind.stderr}`);
   report.cases.push({
-    name: "a hold that the reading cannot see is read again, and a reset outside OpenBot ends it",
+    name: "a hold that the reading cannot see is read again, and a reset outside LucidBot ends it",
     details: JSON.parse(
       readFileSync(resolve(import.meta.dirname, "../.openbot-build/usage-limit-blind-recheck-e2e/report.json"), "utf8"),
     ).cases,

@@ -145,11 +145,11 @@ try {
       const error = String(sent.result.error);
       const expected: [string, string][] = [
         ["empty.mp4", "The file is empty."],
-        ["missing.mp4", "OpenBot could not read the file."],
+        ["missing.mp4", "LucidBot could not read the file."],
         ["refused.mp4", "The platform refused it: telegram_400."],
-        ["offline.mp4", "OpenBot on this computer is not connected to the OpenBot service now."],
-        ["expired.mp4", "The OpenBot service did not answer this Telegram call in time."],
-        ["lost.mp4", "The OpenBot service did not answer this Telegram call in time."],
+        ["offline.mp4", "LucidBot on this computer is not connected to the LucidBot service now."],
+        ["expired.mp4", "The LucidBot service did not answer this Telegram call in time."],
+        ["lost.mp4", "The LucidBot service did not answer this Telegram call in time."],
       ];
       for (const [name, reason] of expected) assert.ok(error.includes(`${name}: ${reason}`), `${name}: ${error}`);
       assert.ok(error.includes("do not post it again only because of this"), error);

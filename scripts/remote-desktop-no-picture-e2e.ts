@@ -41,7 +41,7 @@ const option = (name: string) => process.argv.find((arg) => arg.startsWith(`--${
 const browserExecutable = option("browser-executable");
 const MARKER = "sunshine-software-encoder";
 const STARTUP_FALLBACK_DIAGNOSTIC =
-  "OpenBot: Sunshine did not start with the hardware encoder. Sunshine uses the software encoder for 7 days.\n";
+  "LucidBot: Sunshine did not start with the hardware encoder. Sunshine uses the software encoder for 7 days.\n";
 const STARTUP_READINESS_TIMEOUT_MS = 500;
 const SIX_DAYS_MS = 6 * 24 * 60 * 60 * 1000;
 const EIGHT_DAYS_MS = 8 * 24 * 60 * 60 * 1000;
@@ -824,7 +824,7 @@ function makeSelfSignedCertificate(directory: string): { cert: Buffer; key: Buff
       "-days",
       "1",
       "-subj",
-      "/CN=OpenBot no-picture startup fallback e2e",
+      "/CN=LucidBot no-picture startup fallback e2e",
       "-keyout",
       join(directory, "fake-sunshine.key"),
       "-out",

@@ -231,16 +231,16 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
         for (let index = 0; index < 850; index++)
           yield* sendChat(replies, "Sam", `Agenda item ${index}. We checked the equipment and discussed travel plans.`);
         yield* replies.hear(
-          (yield* Effect.promise(() => heard("Hey Open Bot, what day did we agree to launch the project?"))).replace(
-            /open ?(?:bot|pot)/iu,
-            "OpenPot",
+          (yield* Effect.promise(() => heard("Hey Lucid Bot, what day did we agree to launch the project?"))).replace(
+            /lucid ?(?:bot|pot)/iu,
+            "LucidPot",
           ),
           "Alex",
         );
         yield* sendChat(replies, "Sam", "We chose Lisbon for the retreat.");
         yield* replies.hear(yield* Effect.promise(() => heard("Hello Chief, where is the retreat?")), "Alex");
         assert.equal(prompts.length, 1);
-        assert(!prompts[0]?.toLowerCase().includes("openpot"));
+        assert(!prompts[0]?.toLowerCase().includes("lucidpot"));
         assert.deepEqual(sent, [sourceText("status.agent.meetThinking")]);
         yield* Deferred.succeed(firstAnswer, undefined);
         yield* Deferred.await(finished);
@@ -294,7 +294,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
         yield* sendChat(initial, "Sam", "@Chiefly skip this", "other");
         yield* sendChat(initial, "Sam", "Hey Chief, tell us about the launch", "first");
         yield* Deferred.await(started);
-        yield* sendChat(initial, "Sam", "@OpenBot where is the retreat?", "second");
+        yield* sendChat(initial, "Sam", "@LucidBot where is the retreat?", "second");
         assert.equal(discussion.pending.length, 1);
       }),
     ).pipe(Effect.timeout(3000)),
@@ -329,7 +329,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
         yield* restored.resume();
         yield* Deferred.await(resumed);
         assert.deepEqual(completed, ["Lisbon", "Ten"]);
-        yield* sendChat(restored, "Sam", "@OpenBot where is the retreat?", "second");
+        yield* sendChat(restored, "Sam", "@LucidBot where is the retreat?", "second");
         yield* restored.retry(id);
         yield* Deferred.await(retried);
         assert(yield* Effect.isFailure(restored.retry(id)));
@@ -345,7 +345,7 @@ async function checkQueuedRequests(organizer: WebContents, guest: WebContents, c
   const settled = Deferred.makeUnsafe<void>();
   const limited: MeetChatReplies = new MeetChatReplies({
     ...port,
-    generate: () => Effect.succeed({ reply: "OpenBot, do you agree?" }),
+    generate: () => Effect.succeed({ reply: "LucidBot, do you agree?" }),
     post: (text) => Effect.sync(() => void loop.push(text)),
     thinking: (active) => (active ? Effect.void : Deferred.succeed(settled, undefined)).pipe(Effect.asVoid),
   });
@@ -526,10 +526,15 @@ async function checkCall(chat: TestChat, organizer: WebContents, guest: WebConte
       await waitFor(async () => messages[count]);
     }
     assert(!chat.statuses.includes(sourceText("status.agent.meetReviewing")));
-    await checkSpokenRequest(chat, organizer, "Hey Open Bot, what day did we agree to launch the project?", /friday/iu);
+    await checkSpokenRequest(
+      chat,
+      organizer,
+      "Hey Lucid Bot, what day did we agree to launch the project?",
+      /friday/iu,
+    );
     phase("verify a typed mention and a reply about earlier shared chat");
     const start = chat.statuses.length;
-    await postFixture(organizer, guest, "@OpenBot which city did we choose for the retreat in the chat?");
+    await postFixture(organizer, guest, "@LucidBot which city did we choose for the retreat in the chat?");
     const reply = await waitFor(
       async () =>
         chat.statuses
@@ -1427,7 +1432,7 @@ async function main() {
     pagePreload: join(root, "browser.cjs"),
   });
   try {
-    phase("open the OpenBot organizer tab");
+    phase("open the LucidBot organizer tab");
     const a = await open(host, origin);
     const instance = process.argv
       .find((arg) => arg.startsWith("--desktop-instance="))

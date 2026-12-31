@@ -293,7 +293,7 @@ async function main(): Promise<void> {
       assert.equal(
         await contents.executeJavaScript("prompt.toString()"),
         "function prompt() { [native code] }",
-        "The page can see that OpenBot replaced prompt.",
+        "The page can see that LucidBot replaced prompt.",
       );
       recordCases("prompt-not-claimed", "prompt-cancels-with-agent-note");
 

@@ -398,12 +398,12 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   ...MCP_SERVER_TOOL_DEFINITIONS,
   {
     name: "list_sites",
-    description: "List static sites on this OpenBot server with limit and used slots.",
+    description: "List static sites on this LucidBot server with limit and used slots.",
     shape: {},
   },
   {
     name: "publish_site",
-    description: "Publish a new static site on explicit user request (source inside workspace or OpenBot Shared).",
+    description: "Publish a new static site on explicit user request (source inside workspace or LucidBot Shared).",
     shape: {
       sourcePath: z.string().min(1).max(INPUT_LIMITS.path),
       title: z.string().min(1).max(120),
@@ -473,7 +473,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "set_backdrop",
     description:
-      "Set a full-screen sandboxed HTML backdrop behind the OpenBot window (on request only; replaces previous). No controls or text; plain center; follow resize; animate via requestAnimationFrame and honor prefers-reduced-motion.",
+      "Set a full-screen sandboxed HTML backdrop behind the LucidBot window (on request only; replaces previous). No controls or text; plain center; follow resize; animate via requestAnimationFrame and honor prefers-reduced-motion.",
     shape: setBackdropToolSchema.shape,
   },
   {
@@ -512,7 +512,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "create_server_install_command",
     description:
-      "Generate a one-time 15-min root SSH install command linking a Linux computer/VPS to the user's OpenBot account. Never save, show, or share it.",
+      "Generate a one-time 15-min root SSH install command linking a Linux computer/VPS to the user's LucidBot account. Never save, show, or share it.",
     shape: serverInstallCommandToolSchema.shape,
   },
   {
@@ -596,7 +596,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: DELEGATE_TASK_TOOL,
     description:
-      "Run a subagent on any model from list_models. It has your connected apps, not OpenBot tools. Pass a self-contained task with no secrets and a short title (no provider/model prefix). Run independent subtasks in parallel; tools: false for pure reasoning.",
+      "Run a subagent on any model from list_models. It has your connected apps, not LucidBot tools. Pass a self-contained task with no secrets and a short title (no provider/model prefix). Run independent subtasks in parallel; tools: false for pure reasoning.",
     shape: delegateTaskToolSchema.shape,
   },
   {
@@ -655,7 +655,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   },
   {
     name: "set_commit_co_author",
-    description: "Toggle the OpenBot git commit co-author trailer for all agents (owner approves).",
+    description: "Toggle the LucidBot git commit co-author trailer for all agents (owner approves).",
     shape: setCommitCoAuthorToolSchema.shape,
   },
   {
@@ -965,7 +965,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "save_api_key",
     description:
-      'Save a pasted key/token/password to OpenBot Vault for all agents (person OpenBot chat only; never repeat key). Returns {"status":"added"|"updated","name","path"}.',
+      'Save a pasted key/token/password to LucidBot Vault for all agents (person LucidBot chat only; never repeat key). Returns {"status":"added"|"updated","name","path"}.',
     shape: saveApiKeyToolSchema.shape,
   },
   {
@@ -984,7 +984,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "show_setting",
     description:
-      "Find OpenBot features, settings, or setup (desktop/web/server/phone); call again with id for a card (user only).",
+      "Find LucidBot features, settings, or setup (desktop/web/server/phone); call again with id for a card (user only).",
     shape: {
       setting: z.string().min(1).max(200).describe("Setting id or feature keywords."),
     },
@@ -992,7 +992,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "send_feedback",
     description:
-      "Preview an OpenBot bug/idea in English for public GitHub submission (diagnostics added; user approves). Set found_by=agent and verification for bugs you find; omit unknowns.",
+      "Preview a LucidBot bug/idea in English for public GitHub submission (diagnostics added; user approves). Set found_by=agent and verification for bugs you find; omit unknowns.",
     shape: {
       kind: z.enum(["bug", "idea"]),
       title: z.string().min(1).max(200).describe("Short summary (bugs: op, symptom, error; no private data)."),
@@ -1008,7 +1008,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
         .enum(["observed", "reproduced", "at_risk", "external", "uncertain"])
         .describe("observed: direct mismatch; reproduced: after safe check; at_risk: crash or possible lost work.")
         .optional(),
-      operation: z.string().max(80).describe("Failed OpenBot tool name.").optional(),
+      operation: z.string().max(80).describe("Failed LucidBot tool name.").optional(),
       found_by: z.enum(FEEDBACK_FINDERS).optional(),
       surface: z.enum(FEEDBACK_SURFACES).optional(),
       same_as: z.number().int().positive().describe("User's existing issue number.").optional(),
@@ -1039,7 +1039,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   },
   {
     name: "send_message",
-    description: "Message OpenBot agents (optional local file paths). Pass replyToMessageId when replying.",
+    description: "Message LucidBot agents (optional local file paths). Pass replyToMessageId when replying.",
     shape: {
       recipientAgentIds: z.array(z.string()).min(1).max(32),
       text: z.string().min(1).max(100_000),
@@ -1055,7 +1055,7 @@ export const OPENBOT_DYNAMIC_TOOLS = {
   type: "namespace",
   name: "openbot",
   description:
-    "Attach files to the current response, keep structured data in the shared SQLite database, and work with persistent OpenBot teammates.",
+    "Attach files to the current response, keep structured data in the shared SQLite database, and work with persistent LucidBot teammates.",
   tools: OPENBOT_TOOL_DEFINITIONS.map((definition) => ({
     type: "function" as const,
     name: definition.name,

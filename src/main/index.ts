@@ -372,10 +372,10 @@ if (commandLineUserDataDirectory) {
 const launchWorkingDirectory = leaveUnusableWorkingDirectory();
 if (launchWorkingDirectory === "moved") {
   if (commandLineUserDataDirectory) pinUserDataDirectory(app.commandLine, app.getPath("userData"));
-  logger.warn("OpenBot could not open its start folder, so it runs in the home folder or the temporary folder.");
+  logger.warn("LucidBot could not open its start folder, so it runs in the home folder or the temporary folder.");
 }
 if (launchWorkingDirectory === "unusable")
-  logger.warn("OpenBot could not open its start folder, the home folder or the temporary folder.");
+  logger.warn("LucidBot could not open its start folder, the home folder or the temporary folder.");
 app.setName("LucidBot");
 const systemTimezone =
   serverMode || hostedServer || localServerChild
@@ -461,12 +461,12 @@ if (hasSingleInstanceLock) {
       previousStartHalt = takeStartHalt(app.getPath("userData"));
       if (previousStartHalt)
         logger.warn(
-          `The previous run of OpenBot ${previousStartHalt.appVersion} stopped its start loop (${previousStartHalt.reason}). This start tries again.`,
+          `The previous run of LucidBot ${previousStartHalt.appVersion} stopped its start loop (${previousStartHalt.reason}). This start tries again.`,
         );
     }
     if (attempts.consecutiveFailures > 0)
       logger.warn(
-        `OpenBot ${attempts.appVersion} did not finish its start ${attempts.consecutiveFailures} times in a row (previous start: ${attempts.previousOutcome}, last failure: ${attempts.lastFailure ?? "none"}).`,
+        `LucidBot ${attempts.appVersion} did not finish its start ${attempts.consecutiveFailures} times in a row (previous start: ${attempts.previousOutcome}, last failure: ${attempts.lastFailure ?? "none"}).`,
       );
     if (process.platform === "darwin" && (attempts.consecutiveFailures > 0 || forcedStartFailure !== null))
       systemPreferences.registerDefaults({ ApplePersistenceIgnoreState: true });
@@ -474,11 +474,11 @@ if (hasSingleInstanceLock) {
   stopAppImageCrashpadHandlerAtExit();
   stopStuckExitAfterLimit(join(app.getPath("userData"), "logs"));
   if (startedOnXWayland === "monitor")
-    logger.warn("The Wayland session had no monitor, so OpenBot uses XWayland until the next start.");
+    logger.warn("The Wayland session had no monitor, so LucidBot uses XWayland until the next start.");
   if (startedOnXWayland === "above-apps")
-    logger.info("The agent dock or the Dynamic Island shows above other apps, so OpenBot uses XWayland.");
+    logger.info("The agent dock or the Dynamic Island shows above other apps, so LucidBot uses XWayland.");
   if (xwaylandRestart?.scale)
-    logger.info(`GDK_SCALE is larger than the monitor scale, so OpenBot uses the scale ${xwaylandRestart.scale}.`);
+    logger.info(`GDK_SCALE is larger than the monitor scale, so LucidBot uses the scale ${xwaylandRestart.scale}.`);
 }
 watchGpuInfo();
 const linuxGpuMode = configureLinuxGpu({
@@ -491,8 +491,8 @@ configureMacGpu({ ownsInstance: hasSingleInstanceLock });
 if (hasSingleInstanceLock && movedForSoftwareRendering)
   logger.info(
     linuxGpuMode.hardwareAcceleration
-      ? "The GPU failed on Wayland, so OpenBot uses XWayland with the GPU."
-      : "Software rendering is on, so OpenBot uses XWayland: on Wayland its window can stay empty.",
+      ? "The GPU failed on Wayland, so LucidBot uses XWayland with the GPU."
+      : "Software rendering is on, so LucidBot uses XWayland: on Wayland its window can stay empty.",
   );
 const windowsGpu = configureWindowsGpu({
   ownsInstance: hasSingleInstanceLock,
@@ -1576,7 +1576,7 @@ function requestDesktopNotificationPermission(
       preference,
       showWelcome: () => {
         if (!Notification.isSupported()) return;
-        showRetainedNotification(new Notification({ title: "OpenBot", body: translate("notification.welcome") }));
+        showRetainedNotification(new Notification({ title: "LucidBot", body: translate("notification.welcome") }));
       },
     }),
   );
@@ -1585,7 +1585,7 @@ function requestDesktopNotificationPermission(
 function haltServerStart(reason: StartHaltReason): Omit<StartHaltRecord, "version"> {
   const appVersion = app.getVersion();
   logger.error(
-    `OpenBot ${appVersion} stopped its start loop (${reason}). It starts again after an update or a restart of the server or of the service.`,
+    `LucidBot ${appVersion} stopped its start loop (${reason}). It starts again after an update or a restart of the server or of the service.`,
   );
   const record = { reason, appVersion, haltedAt: Date.now() };
   writeStartHalt(app.getPath("userData"), record);
@@ -1604,7 +1604,7 @@ async function enterServerSafeMode(halt: Omit<StartHaltRecord, "version">): Prom
     );
     if (shutdownStarted) await Effect.runPromise(serverSafeMode.stop);
   } catch (error) {
-    logger.warn("The safe mode did not start. OpenBot quits.", toLogValue(error));
+    logger.warn("The safe mode did not start. LucidBot quits.", toLogValue(error));
     app.quit();
     return;
   }
@@ -1618,12 +1618,12 @@ async function recoverFromStartLoop(): Promise<
   const summary = startAttempts.summary();
   if (serverStartGuard) {
     if (previousStartHalt) {
-      logger.warn(`OpenBot ${summary.appVersion} is in a start loop. It stopped the loop before, so it tries again.`);
+      logger.warn(`LucidBot ${summary.appVersion} is in a start loop. It stopped the loop before, so it tries again.`);
       return null;
     }
     return { halt: haltServerStart("start_failed") };
   }
-  logger.warn(`OpenBot ${summary.appVersion} is in a start loop. Showing the recovery window.`);
+  logger.warn(`LucidBot ${summary.appVersion} is in a start loop. Showing the recovery window.`);
   const databaseSchemaVersion = summary.damagedDatabase ? null : readDatabaseSchemaVersion(app.getPath("userData"));
   const previousRelease = summary.damagedDatabase
     ? null
@@ -1670,7 +1670,7 @@ async function presentApplication(): Promise<void> {
   }
   if ((process.platform === "darwin" || process.platform === "win32") && app.isPackaged) {
     if (!app.setAsDefaultProtocolClient("lucidbot")) {
-      logger.warn("Unable to register the lucidbot:// scheme. Invitation links will not open OpenBot.");
+      logger.warn("Unable to register the lucidbot:// scheme. Invitation links will not open LucidBot.");
     }
   }
 }
@@ -2380,7 +2380,7 @@ if (!hasSingleInstanceLock) {
       }
       updater.on("status", (status) => {
         if (!shutdownStarted || status.errorCode !== "install_failed") return;
-        logger.error("OpenBot update install failed after shutdown preparation and will exit now.");
+        logger.error("LucidBot update install failed after shutdown preparation and will exit now.");
         exitAfterFailedInstall();
       });
       updater.start();
@@ -2404,7 +2404,7 @@ if (!hasSingleInstanceLock) {
           })
         ) {
           void runCauseEffect(built.centralAuthInitialization.pipe(Effect.flatMap(() => host.start(true)))).catch(
-            (error) => logger.error("Unable to republish this OpenBot:", toLogValue(error)),
+            (error) => logger.error("Unable to republish this LucidBot:", toLogValue(error)),
           );
         } else if (!teamIdentity && built.remoteServers) {
           void runCauseEffect(
@@ -2778,7 +2778,7 @@ if (!hasSingleInstanceLock) {
         return;
       }
       const message = (error instanceof Error ? error.message : String(error)).replace(/[^\P{Cc}\n\t]/gu, "�");
-      logger.error("OpenBot failed to start:", toLogValue(error));
+      logger.error("LucidBot failed to start:", toLogValue(error));
       const damagedDatabase = isDamagedDatabaseFailure(error);
       if (damagedDatabase && openedDataFolder) noteDamagedDatabase(openedDataFolder);
       if (!(error instanceof NewerDatabaseError)) startAttempts?.failed("error", damagedDatabase);
@@ -2894,7 +2894,7 @@ const SHUTDOWN_DEADLINE_MS = serverMode || hostedServer ? 90_000 : 30_000;
 
 function forceExitAfterShutdownDeadline(deadlineMs: number): void {
   setTimeout(() => {
-    logger.error(`OpenBot did not quit within ${deadlineMs} ms and will exit now.`);
+    logger.error(`LucidBot did not quit within ${deadlineMs} ms and will exit now.`);
     runMarker?.quitTimedOut();
     void closeDatabaseCleanlyBeforeExit("The database did not close before the forced exit.").finally(() =>
       exitAfterFailedInstall(),

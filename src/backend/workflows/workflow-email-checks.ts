@@ -92,5 +92,5 @@ export function emailMailboxProblem(node: WorkflowNode, mailboxes: readonly Work
   const paths = new Set([INBOX, ...mailbox.folders.map((entry) => entry.path)]);
   if (!isEmailTrigger(node) || !isSet(folder) || (isString(folder) && paths.has(folder))) return null;
   const watched = [...paths].map((path) => `"${path}"`).join(", ");
-  return `an email trigger never starts for the folder "${String(folder)}". OpenBot sees new mail only in the inbox and in the folders of its sorting rules: ${watched}. Use one of these, or leave folder out for all of them.`;
+  return `an email trigger never starts for the folder "${String(folder)}". LucidBot sees new mail only in the inbox and in the folders of its sorting rules: ${watched}. Use one of these, or leave folder out for all of them.`;
 }

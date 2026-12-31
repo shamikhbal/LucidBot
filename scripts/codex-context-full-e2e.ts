@@ -321,7 +321,7 @@ try {
       assert.equal(result.turnStarts.length, 2, `${entry.name}: the message did not run exactly twice`);
       assert.notEqual(result.turnStarts[1]?.threadId, firstSession, `${entry.name}: the retry kept the full session`);
       assert.ok(result.turnStarts[1]?.carriesHandoff, `${entry.name}: the new session had no chat history`);
-      assert.equal(result.compactStarts, 0, `${entry.name}: OpenBot compacted the full session`);
+      assert.equal(result.compactStarts, 0, `${entry.name}: LucidBot compacted the full session`);
       assert.deepEqual(result.warnings, [entry.text.restarted], `${entry.name}: the restart notice`);
       assert.ok(
         !JSON.stringify(result).includes("Start a new thread"),
@@ -331,7 +331,7 @@ try {
       if (entry.status === "failed")
         assert.equal(result.deliveryError, entry.text.failed, `${entry.name}: the failure text`);
     } else {
-      assert.equal(result.turnStarts.length, 1, `${entry.name}: OpenBot sent the message again`);
+      assert.equal(result.turnStarts.length, 1, `${entry.name}: LucidBot sent the message again`);
       assert.deepEqual(result.warnings, [], `${entry.name}: a restart notice showed`);
       assert.ok(!JSON.stringify(result).includes(fullText), `${entry.name}: the chat-full text showed`);
       const showsRefusal = /^(?:refused|blocked) after/.test(entry.control);

@@ -58,7 +58,7 @@ interface Skipped {
 function scope(app: PluginApp): { kind: Kind; url: string } | { reason: string } {
   const server = app.server;
   if (server.transport !== "http") return { reason: "stdio server" };
-  if (Object.hasOwn(GOOGLE_MCP_SCOPES, server.url)) return { reason: "OpenBot's own Google sign-in app" };
+  if (Object.hasOwn(GOOGLE_MCP_SCOPES, server.url)) return { reason: "LucidBot's own Google sign-in app" };
   const kinds = new Set((server.auth ?? []).map((flow) => flow.kind));
   if (kinds.has("link")) return { kind: "link", url: server.url };
   if (kinds.size === 0) return { kind: "open", url: server.url };

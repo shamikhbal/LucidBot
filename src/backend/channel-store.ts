@@ -2300,7 +2300,7 @@ export class ChannelStore {
     }
     const threadId = savedThreadId ?? `openbot-thread-${randomUUID()}`;
     if (savedThreadId)
-      logger.warn("The saved records of a channel conversation are missing. OpenBot restores them.", {
+      logger.warn("The saved records of a channel conversation are missing. LucidBot restores them.", {
         channelId,
         agentId,
       });

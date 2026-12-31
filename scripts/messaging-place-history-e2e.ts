@@ -414,7 +414,7 @@ try {
     const connection = threads.store.connections()[0]?.connectionId ?? "";
     assert.ok(connection, "The Discord connection is missing.");
 
-    await step("the place list shows the channel that OpenBot can view, and not the hidden one", async () => {
+    await step("the place list shows the channel that LucidBot can view, and not the hidden one", async () => {
       const listed = await call(threads, "messaging_list_places", { connection });
       assert.ok(listed.success, JSON.stringify(listed.result));
       assert.deepEqual(listed.result.places, [
@@ -523,7 +523,7 @@ try {
       return read.result;
     });
 
-    await step("a call that the OpenBot service refuses does not blame Discord or the place ids", async () => {
+    await step("a call that the LucidBot service refuses does not blame Discord or the place ids", async () => {
       const errors: string[] = [];
       try {
         for (const code of ["unauthorized", "unavailable", "unreachable", "http_500"]) {
@@ -547,7 +547,7 @@ try {
       return { errors };
     });
 
-    await step("a file with text that the OpenBot service refuses is not sent a second time", async () => {
+    await step("a file with text that the LucidBot service refuses is not sent a second time", async () => {
       const report = join(root, "report.txt");
       await writeFile(report, "All checks passed.");
       relayRefusal = "unauthorized";
@@ -670,7 +670,7 @@ try {
     });
 
     await step(
-      "history marks each message that mentions OpenBot, also a message with only the mention (#21880)",
+      "history marks each message that mentions LucidBot, also a message with only the mention (#21880)",
       async () => {
         const read = await call(threads, "messaging_history", { connection, place: HELP });
         assert.ok(read.success, JSON.stringify(read.result));
@@ -774,8 +774,8 @@ try {
         { connection, place: CHANNEL, text: "Done.", replyTo: ` "${answer.messageId}" ` },
         { threadId: "thread-own-chat-e2e", turnId: "turn-own-chat-e2e" },
       );
-      assert.equal(post.success, false, "A post with an OpenBot message ID as replyTo was sent.");
-      assert.match(String(post.result.error), /OpenBot message ID/u);
+      assert.equal(post.success, false, "A post with a LucidBot message ID as replyTo was sent.");
+      assert.match(String(post.result.error), /LucidBot message ID/u);
       assert.deepEqual(post.requests, [], "The refused post reached Discord.");
       return { followUp: originOf(followUp), refusedPost: post.result };
     });

@@ -317,7 +317,7 @@ try {
     delivered(await receive(reply, "Order", "It ships today."), "Re: Order", "It ships today."),
   );
 
-  await step("a login password that OpenBot never filled holds the reply and saves a draft without it", async () => {
+  await step("a login password that LucidBot never filled holds the reply and saves a draft without it", async () => {
     const text = `Hello Ada,\nuse ${PASSWORD} to sign in.`;
     assert.equal(redactPostText(text), text);
     return held(await receive(reply, "Order", text), "Re: Order", "Hello Ada,\nuse [redacted] to sign in.");

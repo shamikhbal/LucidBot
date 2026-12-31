@@ -40,7 +40,7 @@ export function writeOpenCodePlugin(
     writeWhenChanged(folder, "index.js", source);
     writeWhenChanged(folder, "package.json", manifest(id));
   } catch (cause) {
-    logger.warn("OpenBot could not write a plugin for OpenCode.", { plugin: id, cause: toLogValue(cause) });
+    logger.warn("LucidBot could not write a plugin for OpenCode.", { plugin: id, cause: toLogValue(cause) });
     return null;
   }
   return pathToFileURL(folder).href;

@@ -499,7 +499,7 @@ try {
     assert.equal(refused.failure.message, sourceText("error.email.signInAgain"));
     const ended = await onlyAccount(service);
     assert.equal(ended.errorCode, "oauth-only");
-    assert.equal(microsoft.refusals, 1, "OpenBot asks Microsoft once after the sign-in ended.");
+    assert.equal(microsoft.refusals, 1, "LucidBot asks Microsoft once after the sign-in ended.");
     assert.equal(ended.signIn, EMAIL_MICROSOFT_SIGN_IN);
     assert.equal(await signIn(service), null);
     const again = await onlyAccount(service);

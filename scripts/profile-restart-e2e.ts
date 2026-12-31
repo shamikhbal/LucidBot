@@ -280,7 +280,7 @@ try {
   const guided = join(root, "setup-guide");
   const account = "a0123456789abcdef";
   const guide = await boot(guided, "missing", async (store) => {
-    const data = { name: "OpenBot", avatarSeed: "setup", description: "Research", avatarHue: null };
+    const data = { name: "LucidBot", avatarSeed: "setup", description: "Research", avatarHue: null };
     const created = await runCauseEffect(store.createAgent({ ...data, setupGuide: true }));
     store.ensureThreadIdNow(created.id);
     await runCauseEffect(

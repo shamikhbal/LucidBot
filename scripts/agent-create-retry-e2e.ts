@@ -705,7 +705,7 @@ try {
     );
     assert.ok(
       (await readdir(join(emptyWorkspace, ".claude/skills"))).length > 1,
-      "The empty project did not get the skills of OpenBot.",
+      "The empty project did not get the skills of LucidBot.",
     );
     assert.deepEqual((await copy(empty, memberToken)).body, { kind: "not-copied", problem: "closed" });
     assert.ok(agentIds().includes(empty), "A failed copy of a member deleted the empty project of the owner.");

@@ -61,7 +61,7 @@ function threeGamePage(source: string, files: readonly GameSource[], library: st
       const file = files.find((entry) => entry.path === path);
       if (!file)
         throw failure(
-          `The game could not be built. ${THREE_GAME_FILE} starts the script ${JSON.stringify(address)}, but the project has no such file, or OpenBot cannot use its name.`,
+          `The game could not be built. ${THREE_GAME_FILE} starts the script ${JSON.stringify(address)}, but the project has no such file, or LucidBot cannot use its name.`,
         );
       const code = Buffer.concat([file.bytes, Buffer.from(`\n//# sourceURL=${path}\n`)]);
       return `${opening}"${dataAddress("text/javascript", code)}"`;
@@ -74,7 +74,7 @@ export function threeGameBuild(libraryPath: string): GameBuildHost["build"] {
     if (existsSync(join(workspace, GODOT_PROJECT_FILE))) return [];
     const source = yield* Effect.tryPromise({
       try: () => readTextFile(join(workspace, THREE_GAME_FILE)),
-      catch: () => failure(`OpenBot could not read ${THREE_GAME_FILE}.`),
+      catch: () => failure(`LucidBot could not read ${THREE_GAME_FILE}.`),
     });
     if (!THREE_LIBRARY_TAG.test(source)) return [];
     const output = join(workspace, WEB_GAME_FILE);
@@ -90,7 +90,7 @@ export function threeGameBuild(libraryPath: string): GameBuildHost["build"] {
       catch: (cause) =>
         cause instanceof GameBuildFailed
           ? cause
-          : failure("OpenBot could not read the game files. Wait until all file changes finish, then try again."),
+          : failure("LucidBot could not read the game files. Wait until all file changes finish, then try again."),
     });
     if (Buffer.byteLength(page) > PAGE_FILE_LIMIT)
       return yield* failure(
@@ -98,7 +98,7 @@ export function threeGameBuild(libraryPath: string): GameBuildHost["build"] {
       );
     if (page !== current)
       yield* writeFileAtomically(output, page).pipe(
-        Effect.mapError(({ cause }) => failure(`OpenBot could not write ${WEB_GAME_FILE}.`, cause)),
+        Effect.mapError(({ cause }) => failure(`LucidBot could not write ${WEB_GAME_FILE}.`, cause)),
       );
     return [];
   });

@@ -94,8 +94,8 @@ async function runScenario(name: Scenario): Promise<void> {
       sandboxProtected: antigravityStatePaths(process.env).protected.includes(join(own, "settings.json")),
       tokenAfterOtherSignIn: "",
     };
-    assert.equal(result.argvFolder, "lucidbot-acp", "The default account starts in OpenBot's own folder.");
-    assert.equal(result.signOutFolder, "lucidbot-acp", "Sign-out runs in OpenBot's own folder.");
+    assert.equal(result.argvFolder, "lucidbot-acp", "The default account starts in LucidBot's own folder.");
+    assert.equal(result.signOutFolder, "lucidbot-acp", "Sign-out runs in LucidBot's own folder.");
     assert.equal(result.token, TOKEN, "The Gemini sign-in is copied.");
     assert.ok(result.settings && result.authState, "The sign-in method is copied.");
     assert.ok(result.database && result.wal && result.brain, "The saved Gemini sessions are copied.");
@@ -103,14 +103,14 @@ async function runScenario(name: Scenario): Promise<void> {
     assert.ok(!result.pipe, "A pipe or socket in the shared folder is not copied.");
     assert.deepEqual(result.staging, [], "No partial copy is left.");
     assert.ok(result.sharedKept, "The shared folder stays as it was.");
-    assert.ok(result.sandboxWritable && result.sandboxProtected, "The sandbox uses OpenBot's own folder.");
+    assert.ok(result.sandboxWritable && result.sandboxProtected, "The sandbox uses LucidBot's own folder.");
     await writeFile(join(shared, "antigravity-oauth-token"), OTHER_TOKEN);
     await startArgv();
     result.tokenAfterOtherSignIn = readFileSync(join(own, "antigravity-oauth-token"), "utf8");
     assert.equal(
       result.tokenAfterOtherSignIn,
       TOKEN,
-      "A later sign-in of another tool does not reach OpenBot's folder.",
+      "A later sign-in of another tool does not reach LucidBot's folder.",
     );
     await saveResult(name, result);
     return;
@@ -130,8 +130,8 @@ async function runScenario(name: Scenario): Promise<void> {
       log: existsSync(join(own, "log")),
     };
     assert.equal(result.argvFolder, "lucidbot-acp", "A linked shared folder is copied.");
-    assert.ok(!result.ownIsLink, "OpenBot's own folder is a folder, not a link to the shared one.");
-    assert.equal(result.tokenAfterOtherSignIn, TOKEN, "A later sign-in in the linked folder does not reach OpenBot.");
+    assert.ok(!result.ownIsLink, "LucidBot's own folder is a folder, not a link to the shared one.");
+    assert.equal(result.tokenAfterOtherSignIn, TOKEN, "A later sign-in in the linked folder does not reach LucidBot.");
     assert.ok(!result.log, "Logs of a linked folder are not copied.");
     await saveResult(name, result);
     return;
@@ -218,7 +218,7 @@ async function runScenario(name: Scenario): Promise<void> {
     if (process.platform !== "win32")
       assert.deepEqual(result.modes, ["700", "700"], "Only the user can open the folders of a continued copy.");
     assert.ok(result.newSession && !result.removedSession, "The next start follows new and removed sessions.");
-    assert.equal(result.sessions, SLOW_SESSIONS + 2, "Every saved session is in OpenBot's own folder.");
+    assert.equal(result.sessions, SLOW_SESSIONS + 2, "Every saved session is in LucidBot's own folder.");
     assert.ok(result.copiedOnce, "The next start does not copy an unchanged session again.");
     assert.deepEqual(result.leftovers, [], "No partial copy is left.");
     await saveResult(name, result);
@@ -244,12 +244,12 @@ async function runScenario(name: Scenario): Promise<void> {
     assert.equal(
       result.overtakenRunFolder,
       "lucidbot-acp",
-      "A run whose wait ends uses OpenBot's folder when another process already made it.",
+      "A run whose wait ends uses LucidBot's folder when another process already made it.",
     );
     assert.equal(
       result.argvFolder,
       "antigravity-acp",
-      "A run does not switch while another OpenBot process still uses the shared folder.",
+      "A run does not switch while another LucidBot process still uses the shared folder.",
     );
     assert.ok(!result.own && result.otherCopy && result.sharedKept, "The copy of a running process stays.");
     await saveResult(name, result);
@@ -258,8 +258,8 @@ async function runScenario(name: Scenario): Promise<void> {
 
   if (name === "fresh") {
     const result = { argvFolder: appDataFlag(await startArgv()), own: existsSync(own) };
-    assert.equal(result.argvFolder, "lucidbot-acp", "A new install starts in OpenBot's own folder.");
-    assert.ok(result.own, "A new install makes OpenBot's own folder.");
+    assert.equal(result.argvFolder, "lucidbot-acp", "A new install starts in LucidBot's own folder.");
+    assert.ok(result.own, "A new install makes LucidBot's own folder.");
     await saveResult(name, result);
     return;
   }
@@ -299,13 +299,13 @@ async function runScenario(name: Scenario): Promise<void> {
     ? "antigravity-acp"
     : "lucidbot-acp";
   assert.equal(result.argvFolder, "antigravity-acp", "A failed copy keeps the shared folder.");
-  assert.ok(!result.own, "A failed copy does not become OpenBot's folder.");
+  assert.ok(!result.own, "A failed copy does not become LucidBot's folder.");
   assert.deepEqual(result.partialSignIns, [], "A failed copy leaves no sign-in behind.");
   assert.ok(result.sharedKept, "A failed copy does not change the shared folder.");
   assert.equal(
     result.sandboxAfterOtherCopy,
     "antigravity-acp",
-    "The run keeps its folder when another process makes OpenBot's folder later.",
+    "The run keeps its folder when another process makes LucidBot's folder later.",
   );
   await saveResult(name, result);
 }

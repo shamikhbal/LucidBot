@@ -493,7 +493,7 @@ async function runRepeatedInstallFailure(platform: "darwin" | "win32") {
 async function runMemberRequestOnAdministratorMac(failedInstalls: number) {
   const directory = await mkdtemp(join(tmpdir(), "openbot-administrator-mac-"));
   const applications = join(directory, "Applications");
-  const appBundlePath = join(applications, "OpenBot.app");
+  const appBundlePath = join(applications, "LucidBot.app");
   const installRecordPath = join(directory, "update-install.json");
   const events: string[] = [];
   await mkdir(appBundlePath, { recursive: true });
@@ -660,7 +660,7 @@ for (const failedInstalls of [0, 1, 2]) {
 }
 
 {
-  const result = await runScenario("an install that OpenBot starts is reported as automatic", "linux", false, true);
+  const result = await runScenario("an install that LucidBot starts is reported as automatic", "linux", false, true);
   assert.equal(result.reportedAutomatic, true);
   results.push(result);
 }
@@ -720,7 +720,7 @@ for (const failedInstalls of [0, 1, 2]) {
 for (const platform of ["linux", "win32"] as const) {
   for (const failure of ["throws", "reports"] as const) {
     const result = await runFailedInstall(
-      `OpenBot opens again when the ${platform} installer ${failure}`,
+      `LucidBot opens again when the ${platform} installer ${failure}`,
       platform,
       failure,
     );
@@ -730,7 +730,7 @@ for (const platform of ["linux", "win32"] as const) {
     assert.equal(result.installerStarts, 1, result.name);
     results.push(result);
   }
-  const result = await runFailedInstall(`OpenBot leaves the restart to the ${platform} installer`, platform, "none");
+  const result = await runFailedInstall(`LucidBot leaves the restart to the ${platform} installer`, platform, "none");
   assert.equal(result.afterTheInstall, "none", result.name);
   assert.equal(result.installerStarts, 1, result.name);
   results.push(result);

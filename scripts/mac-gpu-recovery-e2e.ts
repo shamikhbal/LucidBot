@@ -85,6 +85,6 @@ async function check(
   steps.push({ step, ...run });
   assert.equal(run.first.graphics, true, `${step}: 3D works at the start`);
   assert.equal(run.gpuStops, crashes, `${step}: each GPU process stop is counted`);
-  assert.equal(run.page, "OpenBot", `${step}: the app window still works`);
+  assert.equal(run.page, "LucidBot", `${step}: the app window still works`);
   verify(run);
 }

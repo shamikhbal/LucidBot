@@ -120,14 +120,14 @@ try {
   if (report.promptsAfterLoop !== 1)
     report.failures.push(`the stop started ${report.promptsAfterLoop - 1} more model turns, not none.`);
   if (report.aborts !== 1)
-    report.failures.push(`OpenBot aborted the repeating stream ${report.aborts} times, not once.`);
+    report.failures.push(`LucidBot aborted the repeating stream ${report.aborts} times, not once.`);
   if (logEntries().some((entry) => entry.event === "loop_not_stopped"))
     report.failures.push("the repeating stream ran until the fake Pi gave up.");
 
   expectTurn("the next message", await runCase("AFTER"), "completed", []);
   const nextPrompt = prompts().findLast((prompt) => prompt.includes("AFTER")) ?? "";
   report.stopNoteSent = nextPrompt.includes("<openbot_stop>") && nextPrompt.includes(STOP_NOTE_REASON);
-  if (!report.stopNoteSent) report.failures.push("the next prompt does not tell the agent why OpenBot stopped it.");
+  if (!report.stopNoteSent) report.failures.push("the next prompt does not tell the agent why LucidBot stopped it.");
   report.passed = report.failures.length === 0;
 } catch (error) {
   report.error = error instanceof Error ? (error.stack ?? error.message) : String(error);

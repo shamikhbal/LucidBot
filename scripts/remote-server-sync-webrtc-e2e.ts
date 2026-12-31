@@ -763,7 +763,7 @@ try {
           mailbox.enqueue({
             sender: { kind: "user" },
             recipientAgentIds: [agent.id],
-            text: "Welcome to OpenBot.",
+            text: "Welcome to LucidBot.",
             welcome: true,
           }),
         );

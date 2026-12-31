@@ -51,8 +51,8 @@ function afterName(text: string, name: string) {
 }
 
 function requestAfterName(text: string, name: string, greeted: boolean, participants: Iterable<string>) {
-  const names = ["openbot", "open bot", name.trim()];
-  if (greeted) names.push("openpot", "open pot");
+  const names = ["lucidbot", "lucid bot", name.trim()];
+  if (greeted) names.push("lucidpot", "lucid pot");
   for (const candidate of names) {
     const request = afterName(text, candidate);
     if (request !== undefined) return request;
@@ -140,7 +140,7 @@ function typedRequest(message: string, name: string) {
   const text = message.replace(/^[¡¿]+/u, "");
   for (const start of [withoutGreeting(text), text]) {
     const address = start?.replace(/^@/u, "") ?? "";
-    for (const alias of [name.trim(), "OpenBot", "open bot"]) {
+    for (const alias of [name.trim(), "LucidBot", "lucid bot"]) {
       const request = afterName(address, alias);
       if (request && !longerWord.test(address.slice(alias.length))) return { request, mention: address !== start };
     }

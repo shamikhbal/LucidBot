@@ -48,7 +48,7 @@ async function repairOnce(probe: Session, failedOpenStartedAt: number): Promise<
   if (paused) return false;
   const service = runningNetworkService();
   if (!service) return false;
-  logger.warn(`The network service (pid ${service.pid}) does not answer, so OpenBot restarts it.`);
+  logger.warn(`The network service (pid ${service.pid}) does not answer, so LucidBot restarts it.`);
   const exit = waitForExit();
   try {
     process.kill(service.pid, "SIGKILL");

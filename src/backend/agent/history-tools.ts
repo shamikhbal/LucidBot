@@ -345,13 +345,13 @@ const WAITING_HINT =
   "The user sent these messages in that chat. They wait in its queue and start by themselves: do not do their work here.";
 
 const OWN_CHAT_WAITING_NOTE =
-  "Messages from agents, such as replies of teammates, wait for this chat. This result does not show them. OpenBot gives them to you by itself after this turn ends, so do not check for them again: finish the work that does not need them, then end your turn.";
+  "Messages from agents, such as replies of teammates, wait for this chat. This result does not show them. LucidBot gives them to you by itself after this turn ends, so do not check for them again: finish the work that does not need them, then end your turn.";
 
 function stateNote({ state, hold, outcome }: ThreadWork): string {
   const note =
     state === "running"
       ? "This chat works now. A message from an agent and the steps of the current turn show here only when that turn ends, so a missing entry does not mean that the chat is stuck."
-      : `A message waits in the queue of this chat${hold ? `: it ${TASK_HOLD_REASON[hold]}` : ""}. OpenBot starts it by itself, so do not send it again.`;
+      : `A message waits in the queue of this chat${hold ? `: it ${TASK_HOLD_REASON[hold]}` : ""}. LucidBot starts it by itself, so do not send it again.`;
   return outcome ? `${note} The answers here are from earlier turns.` : note;
 }
 

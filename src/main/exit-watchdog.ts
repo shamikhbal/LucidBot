@@ -16,7 +16,7 @@ const WATCHDOG_SCRIPT = [
   "done",
   'kill -9 "$0"',
   'mkdir -p "$(dirname "$2")"',
-  'printf \'%s WARN [main] OpenBot did not exit within %s s with %s open file requests and was stopped.\\n\' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$3" >> "$2"',
+  'printf \'%s WARN [main] LucidBot did not exit within %s s with %s open file requests and was stopped.\\n\' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$3" >> "$2"',
 ].join("\n");
 
 const WINDOWS_WATCHDOG_ENV = {
@@ -34,7 +34,7 @@ const WINDOWS_WATCHDOG_SCRIPT = [
   `Wait-Process -InputObject $process -Timeout $env:${WINDOWS_WATCHDOG_ENV.limit} -ErrorAction SilentlyContinue`,
   "if ($process.HasExited) { exit 0 }",
   `$log = $env:${WINDOWS_WATCHDOG_ENV.log}`,
-  `$line = '{0}Z WARN [main] OpenBot did not exit within {1} s with {2} open file requests and was stopped.' -f (Get-Date).ToUniversalTime().ToString('s'), $env:${WINDOWS_WATCHDOG_ENV.limit}, $env:${WINDOWS_WATCHDOG_ENV.fileRequests}`,
+  `$line = '{0}Z WARN [main] LucidBot did not exit within {1} s with {2} open file requests and was stopped.' -f (Get-Date).ToUniversalTime().ToString('s'), $env:${WINDOWS_WATCHDOG_ENV.limit}, $env:${WINDOWS_WATCHDOG_ENV.fileRequests}`,
   "try { $null = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $log); Add-Content -LiteralPath $log -Value $line } catch {}",
   "Stop-Process -InputObject $process -Force",
 ].join("\n");

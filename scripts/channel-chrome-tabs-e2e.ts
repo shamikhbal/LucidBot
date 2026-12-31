@@ -380,7 +380,7 @@ try {
   const hasChromeNote = (turnId: string, event: "turn-start" | "steer" = "turn-start") =>
     fakeEvents()
       .findLast((entry) => entry.event === event && entry.turnId === turnId)
-      ?.text?.match(/only when this message asks for their own Chrome.*open the OpenBot side panel in Chrome/su) !=
+      ?.text?.match(/only when this message asks for their own Chrome.*open the LucidBot side panel in Chrome/su) !=
     null;
   const reachesNoChrome = async (
     turnId: string,
@@ -505,7 +505,7 @@ try {
   ];
   check(
     "a message from the app cannot use a tab that the person opened, and the agent learns to name the side panel",
-    refused.every((text) => text.includes("OpenBot side panel") && !seesTabs(text)) &&
+    refused.every((text) => text.includes("LucidBot side panel") && !seesTabs(text)) &&
       chromeCommands.length === refusedBefore,
     refused,
   );
@@ -655,7 +655,7 @@ try {
   const helperPersonTab = await browserTool(askedTurn, "snapshot", { tabId: personTabId });
   check(
     "a person's own request that joins a turn for another agent's message reaches their Chrome",
-    helperNote && chromeTabId(helperOpened).endsWith(":8") && helperPersonTab.includes("OpenBot side panel"),
+    helperNote && chromeTabId(helperOpened).endsWith(":8") && helperPersonTab.includes("LucidBot side panel"),
     [helperNote, helperOpened, helperPersonTab],
   );
 

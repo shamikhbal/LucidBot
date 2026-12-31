@@ -105,7 +105,7 @@ interface CopyState {
 function markerText({ path, size }: RunnerFileEntry): string {
   const asked = JSON.stringify(path.replace(/^Agents\/[^/]+\//u, ""));
   return [
-    `This is not the file. ${path.slice(path.lastIndexOf("/") + 1)} is ${Math.ceil(size / (1024 * 1024))} MB, so OpenBot did not copy it to this computer.`,
+    `This is not the file. ${path.slice(path.lastIndexOf("/") + 1)} is ${Math.ceil(size / (1024 * 1024))} MB, so LucidBot did not copy it to this computer.`,
     `To get it here, call openbot.read_agent with {"path": ${asked}} and no agentId. Then open the file at its usual place.`,
     "",
   ].join("\n");

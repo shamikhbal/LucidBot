@@ -398,9 +398,6 @@
   "nix/package.nix": {
     "openbot-hub": 3
   },
-  "package.json": {
-    "openbot-hub": 3
-  },
   "packages/contracts/src/agent-template-links.ts": {
     "openbot.run": 1
   },
@@ -1261,9 +1258,6 @@
     "openbot-hub": 2
   },
   "src/backend/mcp-oauth-provider.ts": {
-    "openbot.run": 3
-  },
-  "src/backend/mcp-oauth-proxy.ts": {
     "openbot.run": 1
   },
   "src/main/account-service-access.ts": {

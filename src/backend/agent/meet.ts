@@ -682,7 +682,7 @@ export class AgentMeet {
           .replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, " ")
           .slice(0, 60)
           .replace(/\p{Cs}$/u, "")
-          .trim() || "OpenBot";
+          .trim() || "LucidBot";
       const requestId = target ? undefined : yield* browserSync(() => this.#chat.request(agentId, text, sender));
       const publish = (status: string, parent?: string) =>
         browserSync(() => this.#chat.publish(agentId, status, false, undefined, parent));

@@ -196,7 +196,7 @@ export const decodeAgentTaskReadStates = guardedListDecoder(isAgentTaskReadState
 export const decodeAgentTasks = guardedDecoder(isAgentTasksSnapshot, "task list response");
 
 export function decodeArchivedAgentTaskIds(value: unknown): ArchivedAgentTaskIds {
-  if (!isArchivedAgentTaskIds(value)) throw new Error("OpenBot returned an invalid thread archive response.");
+  if (!isArchivedAgentTaskIds(value)) throw new Error("LucidBot returned an invalid thread archive response.");
   return value;
 }
 

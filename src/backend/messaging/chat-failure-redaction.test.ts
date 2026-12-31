@@ -54,10 +54,22 @@ describe("chatFailureReason for a chat that does not fit", () => {
       expect(chatFailureReason(overflow(provider))).toBe(withoutName);
   });
 
-  it("finds the post of another OpenBot in each language", () => {
+  it("finds the post of another LucidBot in each language", () => {
     for (const locale of TRANSLATED_LOCALES)
       for (const text of [overflow("My Lab"), withoutName])
         expect(isOtherOpenBotPost(localizeSourceText(text, locale)), locale).toBe(true);
+  });
+
+  it("finds the same post of an OpenBot that runs beside it", () => {
+    for (const locale of TRANSLATED_LOCALES)
+      for (const text of [overflow("My Lab"), withoutName]) {
+        const post = localizeSourceText(text, locale).replaceAll("LucidBot", "OpenBot");
+        expect(post).toContain("OpenBot");
+        expect(isOtherOpenBotPost(post), locale).toBe(true);
+      }
+    const german = localizeSourceText(sourceText("error.provider.runtimeFilesNotInstalled"), "de");
+    expect(isOtherOpenBotPost(german.replaceAll("LucidBot", "OpenBot"))).toBe(true);
+    expect(isOtherOpenBotPost("OpenBot · Family · 10:15\nThe answer failed.")).toBe(true);
   });
 });
 
@@ -72,7 +84,7 @@ describe("chatFailureReason for a Claude folder failure", () => {
 });
 
 describe("isOtherOpenBotPost for a stall post", () => {
-  it("finds the stall posts of another OpenBot on the same number", () => {
+  it("finds the stall posts of another LucidBot on the same number", () => {
     expect(isOtherOpenBotPost(turnStalled("My Lab"))).toBe(true);
     expect(isOtherOpenBotPost(unreachable("My Lab"))).toBe(true);
     for (const locale of TRANSLATED_LOCALES)
@@ -96,7 +108,7 @@ describe("the free OpenCode limit with a reset time", () => {
     }
   });
 
-  it("finds the post of another OpenBot in each language", () => {
+  it("finds the post of another LucidBot in each language", () => {
     for (const locale of TRANSLATED_LOCALES)
       for (const text of [minutes(1), minutes(2), minutes(5), minutes(21), minutes(40), hours(2), hours(3), hours(100)])
         expect(isOtherOpenBotPost(localizeSourceText(text, locale)), `${locale}: ${text}`).toBe(true);

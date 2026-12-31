@@ -246,7 +246,7 @@ try {
   const idle = () => waitForIdle(agents, agent.id);
   await idle();
 
-  const connection = agents.messaging.store.ensureConnection("discord", "guild-e2e", "OpenBot e2e");
+  const connection = agents.messaging.store.ensureConnection("discord", "guild-e2e", "LucidBot e2e");
   const receive = (id: string, text: string) =>
     runCauseEffect(
       agents.messaging.receive({
@@ -539,9 +539,9 @@ try {
     "install server update",
     "update the VPS",
     "new version of the server",
-    "update OpenBot version",
-    "update OpenBot app version",
-    "update OpenBot version new models",
+    "update LucidBot version",
+    "update LucidBot app version",
+    "update LucidBot version new models",
   ];
   const appUpdateQuery = "install updates automatically";
   const providerUpdateQuery = "update Claude on the server";
@@ -729,7 +729,7 @@ try {
       assert.doesNotMatch(answer.next, /before you answer/, query);
     } else {
       assert.equal(answer.status, "shown");
-      assert.match(answer.setting.place, /OpenBot Settings > Voice/);
+      assert.match(answer.setting.place, /LucidBot Settings > Voice/);
       assert.match(answer.setting.place, /Settings > Voice > Conversation > Pause before sending/);
       assert.match(answer.setting.details, /0\.1 to 10 seconds, 1\.5 by default/);
       assert.match(answer.setting.details, /next voice conversation/);
@@ -787,7 +787,7 @@ try {
   const whatsappQueries = ["WhatsApp unknown senders pairing code", "stop the whatsapp code reply to strangers"];
   const otherQueries = ["pair a phone with a qr code", "unknown senders pairing code", "what is the code font"];
   const whatsappReadOnly = "WhatsApp: Read only";
-  const whatsappReadOnlyQueries = ["whatsapp read only", "let OpenBot reply to a WhatsApp contact again"];
+  const whatsappReadOnlyQueries = ["whatsapp read only", "let LucidBot reply to a WhatsApp contact again"];
   const whatsappPlaceQueries = [...whatsappQueries, ...whatsappReadOnlyQueries, ...otherQueries, "read only"];
   const whatsappStart = toolLogs().length;
   await runCauseEffect(
@@ -1105,7 +1105,7 @@ try {
   pass(
     "The card for Browse through my computer names the desktop app and who can turn it on",
     browserComputerResult.status === "shown" &&
-      browserComputerResult.next.includes("OpenBot desktop app") &&
+      browserComputerResult.next.includes("LucidBot desktop app") &&
       browserComputerResult.next.includes("Only the owner or an admin"),
     JSON.stringify(browserComputerResult),
   );
@@ -1358,7 +1358,7 @@ try {
   };
   const known = await visitWithStatus(
     { kind: "known", original: 77 },
-    `Sent to the OpenBot team: ${statusTitle}\nAlready tracked in issue #77`,
+    `Sent to the LucidBot team: ${statusTitle}\nAlready tracked in issue #77`,
   );
   const knownRow = projectChatMessages([known])[0];
   pass(
@@ -1371,11 +1371,11 @@ try {
       knownRow?.kind === "notice" &&
       knownRow.url === feedbackIssueUrl(77),
   );
-  const reopened = await visitWithStatus({ kind: "open" }, `Sent to the OpenBot team: ${statusTitle}`);
+  const reopened = await visitWithStatus({ kind: "open" }, `Sent to the LucidBot team: ${statusTitle}`);
   pass("A reopened report goes back to Sent", readFeedbackCardText(reopened.text).outcome === null);
   const done = await visitWithStatus(
     { kind: "done", version: "0.94.0" },
-    `Sent to the OpenBot team: ${statusTitle}\nDone in OpenBot 0.94.0`,
+    `Sent to the LucidBot team: ${statusTitle}\nDone in LucidBot 0.94.0`,
   );
   pass(
     "A fixed report shows the version and keeps its title",
@@ -1393,7 +1393,7 @@ try {
   await runCauseEffect(agents.respondToApproval({ requestId: addCard.requestId, decision: "accept" }));
   await logged("comment on the reopened report", addIndex);
   await idle();
-  await visitWithStatus({ kind: "open" }, `Sent to the OpenBot team: ${statusTitle}`);
+  await visitWithStatus({ kind: "open" }, `Sent to the LucidBot team: ${statusTitle}`);
   const cards9002 = database
     .readConversation(agent.id, original.threadId)
     .messages.filter((message) => feedbackSentIssue(message)?.number === 9002);
@@ -1525,7 +1525,7 @@ try {
   await runCauseEffect(service.sendMessage({ agentId: agent.id, text: "Are you back?" }, PERSON));
   await waitFor("the message after the restart", () => lastPrompt().includes("Are you back?"));
   pass(
-    "A message that OpenBot sent again after a restart still gives its reason",
+    "A message that LucidBot sent again after a restart still gives its reason",
     lastPrompt().includes("Message delivery failed (1)") && lastPrompt().includes(REFUSAL_REASON),
   );
   await waitForIdle(service, agent.id);

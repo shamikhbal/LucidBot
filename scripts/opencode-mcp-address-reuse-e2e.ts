@@ -94,7 +94,7 @@ async function checkAddresses(command: string, args: string[]) {
   assert.equal(await status(first.url, parallel.token), 401, "A closed server must refuse its token.");
   assert.notEqual((await open()).token, parallel.token, "A server that listed no tools must get a new token.");
   await runCauseEffect(addresses.close());
-  assert.equal(await status(first.url, first.token), "unreachable", "The port must close with OpenBot.");
+  assert.equal(await status(first.url, first.token), "unreachable", "The port must close with LucidBot.");
 }
 
 const answers: string[] = [];

@@ -275,7 +275,7 @@ async function checkShortcuts(page: Page, client: "web" | "desktop") {
   const modifier = mac ? "Meta" : "Control";
   const primary = { metaKey: mac, ctrlKey: !mac };
   const composer = page.getByRole("textbox", { name: "Message Chief", exact: true });
-  const dialog = page.getByRole("dialog", { name: "Search OpenBot" });
+  const dialog = page.getByRole("dialog", { name: "Search LucidBot" });
   const query = dialog.getByRole("combobox");
   const change = page.getByRole("button", { name: "Change the shortcut for Search everything" });
   const agents = page.getByRole("navigation", { name: "Pages" }).getByRole("button", { name: "Agents", exact: true });
@@ -519,7 +519,7 @@ async function checkDesktop(service: "app" | "test-client") {
   try {
     watchPage(page);
     if (service === "test-client")
-      await page.getByRole("button", { name: "Open server menu for OpenBot Local Dev Host" }).waitFor();
+      await page.getByRole("button", { name: "Open server menu for LucidBot Local Dev Host" }).waitFor();
     assert.equal(
       await page.evaluate((key) => localStorage.getItem(key) === null, shortcutsKey),
       true,

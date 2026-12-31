@@ -522,7 +522,7 @@ try {
   );
   for (const resume of [false, true]) {
     await step(
-      `issue #19889: with the OpenBot settings, a ${resume ? "resumed" : "new"} thread gets the image beside structuredContent from Codex 0.180.0`,
+      `issue #19889: with the LucidBot settings, a ${resume ? "resumed" : "new"} thread gets the image beside structuredContent from Codex 0.180.0`,
       {
         name: resume ? "mixed-image-resumed" : "mixed-image",
         resume,
@@ -541,7 +541,7 @@ try {
 
   const inspected = await runCauseEffect(inspectMcpServer(row("lessons", { url: `${httpOrigin}/lessons` })));
   await step(
-    "issue #44431: OpenBot names exactly the tools that Codex does not give to the model",
+    "issue #44431: LucidBot names exactly the tools that Codex does not give to the model",
     { name: "left-out", rows: [row("lessons", { url: `${httpOrigin}/lessons` })], ask: ASK_TOOLS },
     ({ lessons, leftOut }) => {
       assert.deepEqual(lessons, namesOf(READABLE_LESSONS), "Codex changed the tools that it accepts");

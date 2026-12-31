@@ -799,7 +799,7 @@ try {
       const run = await send(wrong);
       assert.deepEqual(answer(run), [false, undefined], "The answer says that no wait matched.");
       assert.equal(deliveryTask(run.deliveryId), threads.threadForRoutine(owner.id, event.id)?.taskId);
-      assert.ok(!promptText(owner.id, run.deliveryId ?? "").includes("OpenBot note about the wait"));
+      assert.ok(!promptText(owner.id, run.deliveryId ?? "").includes("LucidBot note about the wait"));
       await finish(owner.id, [run.deliveryId]);
     }
     assert.deepEqual([wokenAt(owner.id, chatWait), wokenAt(owner.id, sideWait)], [null, null]);
@@ -829,7 +829,7 @@ try {
 
     const exact = await send(chatWait);
     assert.deepEqual(answer(exact), [undefined, undefined]);
-    assert.ok(!promptText(owner.id, exact.deliveryId ?? "").includes("OpenBot note about the wait"));
+    assert.ok(!promptText(owner.id, exact.deliveryId ?? "").includes("LucidBot note about the wait"));
     const during = await send(change(chatWait, 2));
     assert.deepEqual(answer(during), [false, undefined], "An earlier wake of the wait is in progress.");
     assert.equal(waits.wakeOf(owner.id, chatWait), exact.deliveryId);
@@ -847,7 +847,7 @@ try {
       .prepare("UPDATE agent_waits SET wait_id = ? WHERE wait_id = ?")
       .run(change(chatWait, 4), sideWait);
     const unsure = await send(change(chatWait, 2));
-    assert.deepEqual(answer(unsure), [false, undefined], "Two waits are near, so OpenBot selects none.");
+    assert.deepEqual(answer(unsure), [false, undefined], "Two waits are near, so LucidBot selects none.");
     await finish(owner.id, [unsure.deliveryId]);
 
     waits.cancel(owner.id, chatWait);

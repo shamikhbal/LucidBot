@@ -513,7 +513,7 @@ try {
       unknown: "refused",
       closed: "refused",
     },
-    "A resumed helper uses OpenBot tools at once, and only during its own turn.",
+    "A resumed helper uses LucidBot tools at once, and only during its own turn.",
   );
   assert.deepEqual(
     approvalCards,

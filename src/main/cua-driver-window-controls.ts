@@ -24,7 +24,7 @@ const CONTROL_FIELDS = new Set([
 const UNPROVEN_WINDOW = "accessibility_window_identity_unproven";
 
 const NO_CONTROLS =
-  "The app gives no controls for this window. The driver returned the controls of another window of the app, so OpenBot removed them. Do not use element tokens, element indexes, names or queries for this window, and do not say that the window is missing.";
+  "The app gives no controls for this window. The driver returned the controls of another window of the app, so LucidBot removed them. Do not use element tokens, element indexes, names or queries for this window, and do not say that the window is missing.";
 const USE_THIS_PICTURE = "Use the picture in this answer.";
 const TAKE_A_PICTURE =
   "Call get_window_state with the same pid and window_id, include_accessibility_tree false and include_screenshot true, and use that picture.";

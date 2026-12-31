@@ -818,7 +818,7 @@ async function openDesktopLiveChat(page: Page): Promise<LiveChat> {
   await page.goto(`${storybook}/iframe.html?id=${DESKTOP_LIVE_STORY}&viewMode=story`, { timeout: LIVE_OPEN_WAIT_MS });
   const chat = new LiveChat(page, "chief", "desktop");
   await page
-    .getByRole("button", { name: /^OpenBot team/ })
+    .getByRole("button", { name: /^LucidBot team/ })
     .first()
     .waitFor({ timeout: LIVE_OPEN_WAIT_MS });
   await chat.set({
@@ -827,7 +827,7 @@ async function openDesktopLiveChat(page: Page): Promise<LiveChat> {
   });
   await chat.reads();
   await page
-    .getByRole("button", { name: /^OpenBot team/ })
+    .getByRole("button", { name: /^LucidBot team/ })
     .first()
     .click();
   await chat.shows(ANSWER.id, ANSWER.text, "The chat opens");

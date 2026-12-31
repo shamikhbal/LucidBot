@@ -344,7 +344,7 @@ function agentAnswer(raw: string | undefined): {
   messageId?: string;
   note?: string;
 } {
-  assert.ok(raw, "OpenBot did not answer the agent");
+  assert.ok(raw, "LucidBot did not answer the agent");
   const parsed: { contentItems?: Array<{ text?: string }> } = JSON.parse(raw);
   const text = parsed.contentItems?.[0]?.text;
   assert.ok(text, "the answer has no text");

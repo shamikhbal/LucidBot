@@ -903,7 +903,7 @@ try {
       hangElapsedMs: hung.elapsedMs,
     });
     assert.equal(quiet.status, "completed", `A ${modelId} turn is not ended at the plain limit.`);
-    assert.equal(cancels, 0, `OpenBot does not cancel a ${modelId} turn that is silent past the plain limit.`);
+    assert.equal(cancels, 0, `LucidBot does not cancel a ${modelId} turn that is silent past the plain limit.`);
     assert.equal(hung.value.status, "failed", `A silent ${modelId} turn still fails.`);
     assert.equal(
       hung.value.error,
@@ -975,7 +975,7 @@ try {
     });
     assert.equal(waited.value.status, "completed", "A Cursor turn that waits for a background job is not ended.");
     assert.equal(waited.value.reply, "job done", "The answer after the wait is the turn's answer.");
-    assert.equal(waitCancels, 0, "OpenBot does not cancel a Cursor turn that waits for a background job.");
+    assert.equal(waitCancels, 0, "LucidBot does not cancel a Cursor turn that waits for a background job.");
     assert.equal(hung.value.status, "failed", "A Cursor turn that hangs still fails.");
     assert.equal(
       hung.value.error,
@@ -1202,7 +1202,7 @@ try {
     checks: (await readJsonl<LogEntry>(busyCheckLog)).filter((entry) => entry.event === "check").length,
     stopStatus: busyCheckStop.status,
   };
-  assert.ok(report.antigravityBusyCheck.checks >= 1, "OpenBot checks the silent Antigravity session.");
+  assert.ok(report.antigravityBusyCheck.checks >= 1, "LucidBot checks the silent Antigravity session.");
   assert.equal(busyCheckEndedBeforeStop, false, "A session process that still writes output is kept.");
   assert.equal(busyCheckStop.status, "interrupted", "A stop still ends the turn of the busy session.");
 
@@ -1477,7 +1477,7 @@ try {
   assert.equal(noLoadStop.status, "interrupted", "A stop ends the turn of an agent that cannot load sessions.");
   assert.equal(noLoadNext.status, "completed", "The next turn of that agent completes.");
   assert.equal(report.noLoad.sessionsOpened, 0, "The agent keeps its session.");
-  assert.equal(report.noLoad.loads, 0, "OpenBot does not try to open the session again.");
+  assert.equal(report.noLoad.loads, 0, "LucidBot does not try to open the session again.");
 
   const silentNew = await open("cline", {}, join(root, "silent-new.jsonl"), { FAKE_SILENT_NEW: "1" });
   const silentStart = await timed(() =>
@@ -1575,10 +1575,10 @@ try {
   const closedNext = await runTurn(closed, closedThread, { timeoutMs: 10_000 });
   report.closedHeldSession = await activeSessionReport(closedLog, closedStall, closedNext);
   assert.equal(closedStall.status, "failed", "A silent turn of a strict agent fails at the stall limit.");
-  assert.equal(closedNext.status, "completed", "The next message works after OpenBot closes the held session.");
+  assert.equal(closedNext.status, "completed", "The next message works after LucidBot closes the held session.");
   assert.equal(closedNext.reply, "ok", "The agent answers after the session opens again.");
   assert.equal(report.closedHeldSession.refusedRestores, 1, "The agent refused only the first resume.");
-  assert.equal(report.closedHeldSession.closes, 1, "OpenBot closes the refused session once.");
+  assert.equal(report.closedHeldSession.closes, 1, "LucidBot closes the refused session once.");
   assert.equal(report.closedHeldSession.sameSession, true, "No new session replaces the chat.");
 
   report.passed = true;
