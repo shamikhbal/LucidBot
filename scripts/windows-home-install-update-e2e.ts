@@ -408,7 +408,7 @@ async function fullTemporaryDrive(silent = false): Promise<void> {
     if (silent) {
       check(message === "", `The silent update waited for a click: ${message}`);
     } else {
-      const megabytes = Number(/drive T: to update OpenBot\. Free at least (\d+) MB/u.exec(message)?.[1]);
+      const megabytes = Number(/drive T: to update LucidBot\. Free at least (\d+) MB/u.exec(message)?.[1]);
       check(megabytes > fullDriveMegabytes, `The message does not name the drive and the space: ${message}`);
     }
     check(result.registration.displayName === earlier.displayName, "The stopped update changed the registration.");

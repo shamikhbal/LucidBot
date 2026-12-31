@@ -51,8 +51,8 @@ function afterName(text: string, name: string) {
 }
 
 function requestAfterName(text: string, name: string, greeted: boolean, participants: Iterable<string>) {
-  const names = ["openbot", "open bot", name.trim()];
-  if (greeted) names.push("openpot", "open pot");
+  const names = ["lucidbot", "lucid bot", name.trim()];
+  if (greeted) names.push("lucidpot", "lucid pot");
   for (const candidate of names) {
     const request = afterName(text, candidate);
     if (request !== undefined) return request;
