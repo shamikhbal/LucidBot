@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { TRANSLATED_LOCALES } from "@openbot/i18n/locale";
+import { productText } from "@openbot/i18n/message";
 import { fixedErrorTexts, sourceTranslateOnce } from "@openbot/i18n/source-languages";
 import { CANCEL_TEXT, chatFailureReason, FREE_LIMIT_RESET_KEYS } from "../messaging-types";
 import { whatsAppText } from "./whatsapp-render";
@@ -48,7 +49,7 @@ export function isWhatsAppGroupFailure(text: string): boolean {
   groupFailures ??= new Set(
     TRANSLATED_LOCALES.map((locale) => sourceTranslateOnce(locale)("status.messaging.whatsappGroupFailed")),
   );
-  return groupFailures.has(text.trim());
+  return groupFailures.has(productText(text.trim(), "en"));
 }
 
 export function isFailureNoticeId(id: string): boolean {
@@ -119,7 +120,7 @@ let known: ReturnType<typeof openBotPosts> | undefined;
 export function isOtherOpenBotPost(text: string): boolean {
   known ??= openBotPosts();
   const { posts, menus, named } = known;
-  const trimmed = text.trim();
+  const trimmed = productText(text.trim(), "en");
   return (
     OLD_SPACER.test(text) ||
     (trimmed.startsWith(GROUP_FAILURE_PREFIX) && trimmed.includes("\n")) ||

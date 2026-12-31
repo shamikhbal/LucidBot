@@ -59,6 +59,16 @@ describe("chatFailureReason for a chat that does not fit", () => {
       for (const text of [overflow("My Lab"), withoutName])
         expect(isOtherOpenBotPost(localizeSourceText(text, locale)), locale).toBe(true);
   });
+
+  it("finds the same post of an OpenBot that runs beside it", () => {
+    for (const locale of TRANSLATED_LOCALES)
+      for (const text of [overflow("My Lab"), withoutName]) {
+        const post = localizeSourceText(text, locale).replaceAll("LucidBot", "OpenBot");
+        expect(post).toContain("OpenBot");
+        expect(isOtherOpenBotPost(post), locale).toBe(true);
+      }
+    expect(isOtherOpenBotPost("OpenBot · Family · 10:15\nThe answer failed.")).toBe(true);
+  });
 });
 
 describe("chatFailureReason for a Claude folder failure", () => {

@@ -398,9 +398,6 @@
   "nix/package.nix": {
     "openbot-hub": 3
   },
-  "package.json": {
-    "openbot-hub": 3
-  },
   "packages/contracts/src/agent-template-links.ts": {
     "openbot.run": 1
   },
