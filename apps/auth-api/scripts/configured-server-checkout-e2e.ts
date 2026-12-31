@@ -379,7 +379,7 @@ assert.equal(messages.length, 1);
 const [message] = messages;
 assert(message);
 assert.equal(message.email, owner.email);
-assert.equal(message.content.subject, "Your OpenBot server is ready");
+assert.equal(message.content.subject, "Your LucidBot server is ready");
 assert(message.content.text.includes(name));
 assert(message.content.html.includes("Design &amp; &lt;Research&gt;"));
 for (const part of [message.content.text, message.content.html]) {
