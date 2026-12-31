@@ -211,6 +211,7 @@ export const AudienceLink: Story = {
   args: {
     email: renderAudienceLinkEmail({
       audience: "agencies",
+      siteOrigin: "https://lucidbot.example",
       campaign: { utmSource: "facebook", utmMedium: "paid", utmCampaign: "agencies-test" },
     }),
   },

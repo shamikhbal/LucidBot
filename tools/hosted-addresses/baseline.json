@@ -123,9 +123,6 @@
   "apps/auth-api/src/routes/oauth/mcp-client[.]json.ts": {
     "openbot.run": 3
   },
-  "apps/auth-api/src/routes/v1/computer-link.ts": {
-    "openbot.run": 1
-  },
   "apps/auth-api/src/routes/v1/contact.ts": {
     "openbot.run": 1
   },
@@ -142,7 +139,7 @@
     "openbot.run": 1
   },
   "apps/auth-api/src/server/email-templates.ts": {
-    "openbot.run": 4
+    "openbot.run": 1
   },
   "apps/auth-api/src/server/github-response-cache.ts": {
     "openbot.run": 1
@@ -152,9 +149,6 @@
   },
   "apps/auth-api/src/server/hosted-site-service.ts": {
     "openbot.site": 2
-  },
-  "apps/auth-api/src/server/kamil-emails.ts": {
-    "openbot.run": 3
   },
   "apps/auth-api/src/server/latest-download.ts": {
     "openbot-hub": 1
@@ -176,9 +170,6 @@
   },
   "apps/auth-api/src/server/skill-preview-cache.ts": {
     "openbot.run": 1
-  },
-  "apps/auth-api/src/server/smtp-email-delivery.ts": {
-    "openbot.run": 2
   },
   "apps/auth-api/src/server/ticket-truth.ts": {
     "openbot.run": 1
@@ -297,6 +288,9 @@
     "openbot.run": 2
   },
   "apps/obsidian-plugin/manifest.json": {
+    "openbot.run": 1
+  },
+  "apps/self-host/src/check.ts": {
     "openbot.run": 1
   },
   "apps/site-router/src/index.ts": {

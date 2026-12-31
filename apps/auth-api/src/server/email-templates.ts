@@ -4,11 +4,12 @@ import {
   WEB_APP_BILLING_PARAM,
   WEB_APP_BILLING_PAYMENT,
 } from "@openbot/contracts/billing";
+import { FEEDBACK_REPOSITORY } from "@openbot/contracts/feedback";
 import type { FIRST_TOUCH_CAMPAIGN_FIELDS, FirstTouch } from "@openbot/contracts/first-touch";
 import { LICENSE_DEVICES_PER_USER, type LicensePlan, type LicenseTier } from "@openbot/contracts/license";
 import { sourceText } from "@openbot/i18n/source-english";
 import { type AudienceSlug, audiencePath } from "../lib/audience-paths";
-import { OPENBOT_DOWNLOAD_PAGE_LINKS, OPENBOT_LINKS } from "../lib/landing-links";
+import { OPENBOT_DOWNLOAD_PAGE_LINKS } from "../lib/landing-links";
 
 export interface RenderedEmail {
   subject: string;
@@ -45,6 +46,7 @@ export interface ContactMessageEmailInput {
 
 export interface AudienceLinkEmailInput {
   audience: AudienceSlug;
+  siteOrigin: string;
   campaign: Pick<FirstTouch, (typeof FIRST_TOUCH_CAMPAIGN_FIELDS)[number]>;
 }
 
@@ -105,6 +107,8 @@ export interface PaymentFailedEmailInput {
   nextAttemptAt: number | null;
 }
 
+const REPOSITORY_URL = `https://github.com/${FEEDBACK_REPOSITORY}`;
+const RELEASES_URL = `${REPOSITORY_URL}/releases`;
 const SITE_URL = "https://openbot.run";
 const WEB_APP_URL = `${SITE_URL}/app`;
 const PAYMENT_URL = `${WEB_APP_URL}?${WEB_APP_BILLING_PARAM}=${WEB_APP_BILLING_PAYMENT}`;
@@ -113,11 +117,6 @@ const PRICING_URL = `${SITE_URL}/pricing`;
 const PLAN_NAMES: Record<BillingPlanId, string> = { starter: "Starter", standard: "Standard", pro: "Pro" };
 const LICENSE_TIER_NAMES: Record<LicenseTier, string> = { starter: "Starter", team: "Team" };
 const LOGO_URL = `${SITE_URL}/icon-192x192.png`;
-const FOOTER_LINKS = [
-  { label: "openbot.run", href: SITE_URL },
-  { label: "X", href: OPENBOT_LINKS.x },
-  { label: "GitHub", href: OPENBOT_LINKS.repository },
-] as const;
 const FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Helvetica, Arial, sans-serif";
 const MONO_STACK = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 const PREHEADER_FILLER = "&#8199;&#65279;&#847; ".repeat(60);
@@ -137,14 +136,14 @@ const COLOR = {
 
 export function renderSignInCodeEmail(input: SignInCodeEmailInput): RenderedEmail {
   const minutes = `${input.expiresInMinutes} minute${input.expiresInMinutes === 1 ? "" : "s"}`;
-  const subject = "Your OpenBot sign-in code";
-  const preheader = `${input.code} is your OpenBot sign-in code. It expires in ${minutes}.`;
+  const subject = "Your LucidBot sign-in code";
+  const preheader = `${input.code} is your LucidBot sign-in code. It expires in ${minutes}.`;
   const footer = "If you did not request this code, you can ignore this email. Nobody can sign in without it.";
   return {
     subject,
     preheader,
     text: textBody(
-      ["Use this code to sign in to OpenBot:", "", input.code, "", `This code expires in ${minutes} and works once.`],
+      ["Use this code to sign in to LucidBot:", "", input.code, "", `This code expires in ${minutes} and works once.`],
       footer,
     ),
     html: renderLayout({
@@ -152,7 +151,7 @@ export function renderSignInCodeEmail(input: SignInCodeEmailInput): RenderedEmai
       preheader,
       body: [
         heading("Your sign-in code"),
-        paragraph("Enter this code in OpenBot to finish signing in."),
+        paragraph("Enter this code in LucidBot to finish signing in."),
         codeBlock(input.code),
         paragraph(`The code expires in ${minutes} and works once.`, { muted: true, last: true }),
       ].join(""),
@@ -164,7 +163,7 @@ export function renderSignInCodeEmail(input: SignInCodeEmailInput): RenderedEmai
 export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmail {
   const serverName = input.serverName.trim();
   const access = input.role === "admin" ? "Admin" : "Member";
-  const subject = `Join ${serverName} on OpenBot`;
+  const subject = `Join ${serverName} on LucidBot`;
   const preheader = `${input.inviterEmail} invited you to join ${serverName}.`;
   const footer = "If you did not expect this invitation, you can ignore this email.";
   return {
@@ -172,7 +171,7 @@ export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmai
     preheader,
     text: textBody(
       [
-        `${input.inviterEmail} invited you to join ${serverName} on OpenBot.`,
+        `${input.inviterEmail} invited you to join ${serverName} on LucidBot.`,
         "",
         `Access: ${access}`,
         "",
@@ -189,7 +188,7 @@ export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmai
       body: [
         heading(`Join ${escapeHtml(serverName)}`),
         paragraph(
-          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.inviterEmail)}</strong> invited you to a team on OpenBot.`,
+          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.inviterEmail)}</strong> invited you to a team on LucidBot.`,
         ),
         detailRow("Access", access),
         button("Accept invitation", input.inviteUrl),
@@ -205,7 +204,7 @@ export function renderTeamInviteEmail(input: TeamInviteEmailInput): RenderedEmai
 
 export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): RenderedEmail {
   const serverName = input.serverName.trim();
-  const subject = `Take ownership of ${serverName} on OpenBot`;
+  const subject = `Take ownership of ${serverName} on LucidBot`;
   const preheader = `${input.fromEmail} wants to make you the owner of ${serverName}.`;
   const footer = "If you did not expect this email, you can ignore it. Nothing changes until you accept.";
   return {
@@ -213,12 +212,12 @@ export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): Render
     preheader,
     text: textBody(
       [
-        `${input.fromEmail} wants to make you the owner of ${serverName} on OpenBot.`,
+        `${input.fromEmail} wants to make you the owner of ${serverName} on LucidBot.`,
         "",
-        "Open OpenBot and sign in with this email address to accept or decline:",
+        "Open LucidBot and sign in with this email address to accept or decline:",
         input.appUrl,
         "",
-        "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your OpenBot account, so change its passwords and SSH keys. The request expires after 7 days.",
+        "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your LucidBot account, so change its passwords and SSH keys. The request expires after 7 days.",
       ],
       footer,
     ),
@@ -228,12 +227,12 @@ export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): Render
       body: [
         heading(`Take ownership of ${escapeHtml(serverName)}`),
         paragraph(
-          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.fromEmail)}</strong> wants to make you the owner of a server on OpenBot.`,
+          `<strong style="color:${COLOR.text};font-weight:600;">${escapeHtml(input.fromEmail)}</strong> wants to make you the owner of a server on LucidBot.`,
         ),
         paragraph(
-          "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your OpenBot account, so change its passwords and SSH keys.",
+          "When you accept, the server and its agents, routines and data become yours, and the previous owner loses access. Anyone who can still sign in to the computer that runs the server can use your LucidBot account, so change its passwords and SSH keys.",
         ),
-        button("Open OpenBot", input.appUrl),
+        button("Open LucidBot", input.appUrl),
         paragraph("Sign in with this email address to accept or decline. The request expires after 7 days.", {
           muted: true,
         }),
@@ -249,7 +248,7 @@ export function renderContactMessageEmail(input: ContactMessageEmailInput): Rend
   const fullSubject = `${input.topic} from ${input.name ?? input.email}`;
   const subject = fullSubject.length > 150 ? `${fullSubject.slice(0, 149)}…` : fullSubject;
   const preheader = input.message.slice(0, 120);
-  const footer = `Sent from the contact form on openbot.run. Reply to this email to answer ${input.email}.`;
+  const footer = `Sent from the LucidBot contact form. Reply to this email to answer ${input.email}.`;
   return {
     subject,
     preheader,
@@ -345,7 +344,7 @@ export function renderComputerLinkEmail(): RenderedEmail {
   return {
     subject,
     preheader: intro,
-    text: textBody([intro, "", ...steps.map((step, index) => `${index + 1}. ${step}`), "", DOWNLOAD_URL], footer),
+    text: textBody([intro, "", ...steps.map((step, index) => `${index + 1}. ${step}`), "", RELEASES_URL], footer),
     html: renderLayout({
       title: subject,
       preheader: intro,
@@ -354,8 +353,8 @@ export function renderComputerLinkEmail(): RenderedEmail {
         paragraph(escapeHtml(intro)),
         ...steps.map((step, index) => paragraph(`${index + 1}. ${escapeHtml(step)}`, { gap: 8 })),
         `<div style="height:12px;line-height:12px;">&nbsp;</div>`,
-        button(download, DOWNLOAD_URL),
-        linkFallback(DOWNLOAD_URL),
+        button(download, RELEASES_URL),
+        linkFallback(RELEASES_URL),
       ].join(""),
       footer,
     }),
@@ -363,12 +362,13 @@ export function renderComputerLinkEmail(): RenderedEmail {
 }
 
 export function renderAudienceLinkEmail(input: AudienceLinkEmailInput): RenderedEmail {
-  const page = `${SITE_URL}${audiencePath(input.audience)}`;
+  const page = new URL(audiencePath(input.audience), input.siteOrigin).toString();
   const link = audienceLink(page, input.campaign);
-  const subject = "Your link to OpenBot";
-  const intro = "Open this email on your computer. OpenBot is an app for Mac, Windows and Linux.";
+  const subject = "Your link to LucidBot";
+  const intro = "Open this email on your computer. LucidBot is an app for Mac, Windows and Linux.";
   const next = "The page has the download and shows what to do first.";
-  const footer = "You asked for this link on openbot.run. If you did not ask for it, you can ignore this email.";
+  const footer =
+    "You asked for this link on the LucidBot website. If you did not ask for it, you can ignore this email.";
   return {
     subject,
     preheader: intro,
@@ -377,7 +377,7 @@ export function renderAudienceLinkEmail(input: AudienceLinkEmailInput): Rendered
       title: subject,
       preheader: intro,
       body: [
-        heading("Get OpenBot on your computer"),
+        heading("Get LucidBot on your computer"),
         paragraph(intro),
         paragraph(next),
         button("Open the page", link),
@@ -823,17 +823,7 @@ function formatDate(time: number): string {
 }
 
 function textBody(lines: string[], footer: string): string {
-  return [
-    ...lines,
-    "",
-    footer,
-    "",
-    "-- ",
-    `OpenBot · ${SITE_URL}`,
-    FOOTER_LINKS.slice(1)
-      .map((link) => `${link.label}: ${link.href}`)
-      .join(" · "),
-  ].join("\r\n");
+  return [...lines, "", footer, "", "-- ", `LucidBot · ${REPOSITORY_URL}`].join("\r\n");
 }
 
 interface LayoutInput {
@@ -847,11 +837,7 @@ function renderLayout(input: LayoutInput): string {
   return renderEmailPage({
     ...input,
     body: `<tr>
-          <td style="padding:0 4px 20px;">
-            <a href="${SITE_URL}" style="text-decoration:none;">
-              <img src="${LOGO_URL}" width="32" height="32" alt="OpenBot" style="display:block;border:0;outline:none;border-radius:8px;font-family:${FONT_STACK};font-size:15px;font-weight:600;line-height:32px;color:${COLOR.text};">
-            </a>
-          </td>
+          <td class="ob-text" style="padding:0 4px 20px;font-family:${FONT_STACK};font-size:15px;font-weight:600;line-height:32px;color:${COLOR.text};">LucidBot</td>
         </tr>
         <tr>
           <td class="ob-card" style="background:${COLOR.card};border:1px solid ${COLOR.border};border-radius:16px;padding:36px 36px 32px;font-family:${FONT_STACK};word-break:break-word;overflow-wrap:anywhere;">
@@ -914,7 +900,7 @@ ${styles}</style>
         <tr>
           <td class="ob-faint" style="padding:20px 4px 0;font-family:${FONT_STACK};font-size:12px;line-height:18px;color:${COLOR.faint};">
             <p style="margin:0 0 12px;">${escapeHtml(input.footer)}</p>
-            <p style="margin:0;">${footerLinks()}</p>
+            <p style="margin:0;"><a href="${REPOSITORY_URL}" style="color:${COLOR.faint};text-decoration:underline;">LucidBot on GitHub</a></p>
           </td>
         </tr>
       </table>
@@ -925,13 +911,6 @@ ${styles}</style>
 </div>
 </body>
 </html>`;
-}
-
-function footerLinks(): string {
-  return FOOTER_LINKS.map(
-    (link) =>
-      `<a href="${link.href}" style="color:${COLOR.faint};text-decoration:underline;">${escapeHtml(link.label)}</a>`,
-  ).join(`<span aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
 }
 
 function heading(html: string, options: { gap?: number } = {}): string {
@@ -986,7 +965,7 @@ function linkFallback(url: string): string {
   return `<p class="ob-faint" style="margin:0;font-size:12px;line-height:18px;color:${COLOR.faint};">Button not working? Paste this link into your browser:<br><a href="${escapeHtml(url)}" style="color:${COLOR.faint};word-break:break-all;">${escapeHtml(url)}</a></p>`;
 }
 
-export function escapeHtml(value: string): string {
+function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

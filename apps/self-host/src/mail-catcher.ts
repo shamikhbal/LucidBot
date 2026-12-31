@@ -15,7 +15,7 @@ export async function catchEmail(catcherUrl: string, request: { json: () => Prom
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      From: { Email: config.from },
+      From: { Name: "LucidBot", Email: config.from },
       To: [{ Email: message.email }],
       ...(message.replyTo ? { ReplyTo: [{ Email: message.replyTo }] } : {}),
       Subject: message.content.subject,

@@ -14,7 +14,7 @@ const { ACCOUNT_URL, SIGNAL_URL, MAIL_CATCHER_URL, CHECK_EMAIL, CHECK_SESSION_FI
   })
   .parse(process.env);
 const messagesSchema = z.object({ messages: z.array(z.object({ ID: z.string() })) });
-const messageSchema = z.object({ Text: z.string() });
+const messageSchema = z.object({ Text: z.string(), HTML: z.string() });
 
 async function read<T>(response: Response, status: number, schema: z.ZodType<T>): Promise<T> {
   const body = await response.text();
@@ -37,11 +37,12 @@ async function caughtCode(): Promise<string> {
     const { messages } = await read(await fetch(search), 200, messagesSchema);
     const newest = messages[0];
     if (newest) {
-      const { Text } = await read(
+      const { Text, HTML } = await read(
         await fetch(new URL(`/api/v1/message/${newest.ID}`, MAIL_CATCHER_URL)),
         200,
         messageSchema,
       );
+      assert.doesNotMatch(HTML, /<img|openbot\.run/u, "The email contacts another server when it is opened.");
       const code = /\b[2-9A-Z]{4}-[2-9A-Z]{4}\b/u.exec(Text)?.[0];
       if (code) return code;
     }

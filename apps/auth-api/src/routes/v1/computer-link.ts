@@ -14,10 +14,15 @@ export const Route = createFileRoute("/v1/computer-link")({
         runApiResponse(
           Effect.gen(function* () {
             if (!isSameOriginReportRequest(request)) {
-              return apiError(403, "invalid_computer_link_origin", "Ask for the link on openbot.run.");
+              return apiError(403, "invalid_computer_link_origin", "Ask for the link on the website of this service.");
             }
             const body = yield* readJsonObject(request);
-            yield* sendVisitorComputerLink(requestVisitorComputerLinkServices(), body, requestSourceIp(request));
+            yield* sendVisitorComputerLink(
+              requestVisitorComputerLinkServices(),
+              body,
+              requestSourceIp(request),
+              new URL(request.url).origin,
+            );
             return new Response(null, { status: 204 });
           }),
           authErrorResponse,
