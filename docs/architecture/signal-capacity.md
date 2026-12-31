@@ -180,9 +180,7 @@ running worker to the ports of another one.
 
 `remote/scripts/signal-workers.lib.sh` reads `SIGNAL_WORKERS` and refuses a bad ID, a bad name, an
 ID two times, the ID of the main process, and more than 24 workers. The workers use the coturn and
-the certificate of the machine. The capacity report reads the metrics of each worker and sends
-`signal_workers`, `signal_workers_up`, `signal_worker_sockets`, `signal_worker_peer_connections`,
-`signal_worker_cpu_core_pct_max` and `signal_worker_event_loop_lag_max_ms`.
+the certificate of the machine.
 
 ### Add workers to a machine
 

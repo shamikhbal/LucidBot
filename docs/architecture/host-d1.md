@@ -441,7 +441,7 @@ Reads that stay on `hostD1` (the main D1), with the reason:
 | `license-service.ts` (`getState`), `license-seats.ts` | The assigned seats gate the next seat, and a person must see a new seat at once. |
 | `account-deletion.ts` | The paid server counts block the deletion. |
 | `company-sign-in.ts` | SCIM and company sign-in decisions. |
-| `hosted-server-service.ts`, `hosted-pool-snapshot.ts`, the hosted site service and its cron cleanup | Lifecycle, pool and site decisions that write after the read. |
+| `hosted-server-service.ts`, the hosted site service and its cron cleanup | Lifecycle, pool and site decisions that write after the read. |
 
 The copy is settled when `host_d1_state.synced_at` is less than 3 minutes old and all 23 tables have
 the phase `done` in `host_d1_backfill` at the state epoch. `d1SplitSettled` in `d1-split-reads.ts`
@@ -750,7 +750,6 @@ These statements read one database now. The host part reads `dependencies.hosts`
 | `billing-service.ts` | `buyStorage`, `#planChangeTarget` (`ownedHostedServer`) | `hosted_servers` | `billing_subscriptions` | The subscription read gives the server, then the host read checks the owner, the operator machine and the storage tier. |
 | `billing-service.ts` | `#firstPlanStarted` | `hosted_servers` | `users` | The email read and the server name read run in parallel. The email goes only when both rows exist. |
 | `company-sign-in.ts` | `scimUser` | `company_sign_in_domains`, `company_sign_in_users` | `users` | The user read (by id or by email), then one host read of the domain and the managed user. No user, or an email outside the domains, gives no user. |
-| `hosted-pool-snapshot.ts` | `readHostedPool` | `operator_hosts`, `hosted_servers` | `billing_subscriptions` | The machines and their servers, then one `billing_subscriptions` read grouped by server with `json_each`. No plan read when no machine has a server. |
 | `hosted-server-service.ts` | `create` (unpaid reuse), `tick` (plan changes, abandoned unpaid servers, ended plans) | `hosted_servers` | `billing_subscriptions` | `pickHostedRows`: the candidates on the host database, then the plan facts of their servers (open and entitled) on the main D1, then the full rows of the picked servers. The code keeps the order and the limit of the SQL. No main read with no candidate. |
 | `hosted-server-service.ts` | `reportActivity` (the read when the lifecycle write changes nothing) | `hosted_servers` | `auth_sessions` | The account session read by token hash, then the server read by `auth_session_id`. |
 | `hosted-site-server.ts`, `billing-entitlement.ts` | `resolveHostedSiteBucket`, `adoptUnlinkedHostedSites` (`entitledServerIds`, which replaces `serverPlanEntitledSql`) | `remote_hosts`, `hosted_servers`, `remote_owner_transfers` | `billing_subscriptions` (main), `server_site_limits`, `hosted_sites` (Apps D1) | Each environment now uses the path that production uses with Apps D1 on: the custom limit on Apps D1, then the server check on the host database. The entitled subscriptions of the user's servers on the main D1, then the accepted transfers on the host database only for a subscription that another user pays. The adopt reads the host first, then writes Apps D1. |
