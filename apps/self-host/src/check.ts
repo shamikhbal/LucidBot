@@ -42,7 +42,7 @@ async function caughtCode(): Promise<string> {
         200,
         messageSchema,
       );
-      assert.doesNotMatch(HTML, /<img|openbot\.run/u, "The email contacts another server when it is opened.");
+      assert.doesNotMatch(HTML, /<img|openbot\.run/u, "The email loads an image or links to openbot.run.");
       const code = /\b[2-9A-Z]{4}-[2-9A-Z]{4}\b/u.exec(Text)?.[0];
       if (code) return code;
     }

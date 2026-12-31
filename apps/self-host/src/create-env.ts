@@ -18,6 +18,7 @@ const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256
 const webhook = { REMOTE_AUTH_WEBHOOK_SECRET: secret() };
 const account = {
   ...webhook,
+  ACCOUNT_HOST: accountHost,
   SIGN_IN_ALLOWED_EMAILS: emails,
   EMAIL_FROM: `account@${accountHost}`,
   SKILLS_ADMIN_TOKEN: secret(),
