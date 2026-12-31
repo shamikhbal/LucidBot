@@ -1,10 +1,14 @@
 import { generateKeyPairSync, randomBytes } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [directory, accountHost, signalHost, emails] = process.argv.slice(2);
 if (!directory || !accountHost || !signalHost || !emails) {
   throw new Error("Give the directory, the account host name, the Signal host name and the allowed email addresses.");
+}
+
+if (["account.env", "signal.env"].some((name) => existsSync(join(directory, name)))) {
+  throw new Error(`${directory} already has settings. Move them away first.`);
 }
 
 const secret = () => randomBytes(32).toString("hex");

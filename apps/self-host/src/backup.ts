@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { backup, DatabaseSync } from "node:sqlite";
 
@@ -6,6 +6,7 @@ const KEPT_BACKUPS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TEMPORARY = /^v3\/(?:cache|ratelimit)\//u;
 const BACKUP_NAME = /^backup-(\d+)$/u;
+const PARTIAL = "partial-";
 
 function storedFiles(data: string): string[] {
   return readdirSync(data, { recursive: true, withFileTypes: true })
@@ -25,10 +26,15 @@ export function backupIsDue(backups: string): boolean {
   return Date.now() - (backupTimes(backups).at(-1) ?? 0) >= DAY_MS;
 }
 
+export function removePartialBackups(backups: string): void {
+  for (const name of readdirSync(backups).filter((entry) => entry.startsWith(PARTIAL))) {
+    rmSync(join(backups, name), { recursive: true });
+  }
+}
+
 export async function backUp(data: string, backups: string): Promise<string> {
   const target = join(backups, `backup-${Date.now()}`);
-  const partial = join(backups, "partial");
-  rmSync(partial, { recursive: true, force: true });
+  const partial = mkdtempSync(join(backups, PARTIAL));
   try {
     for (const file of storedFiles(data).filter((name) => name.endsWith(".sqlite"))) {
       mkdirSync(dirname(join(partial, file)), { recursive: true, mode: 0o700 });

@@ -6,7 +6,7 @@ import { unstable_getMiniflareWorkerOptions } from "wrangler";
 import { z } from "zod";
 import { applyLocalD1Migrations } from "../../../scripts/local-worker-storage.ts";
 import { readLocalRuntimeVars } from "../../auth-api/src/server/runtime-env.ts";
-import { backUp, backupIsDue } from "./backup.ts";
+import { backUp, backupIsDue, removePartialBackups } from "./backup.ts";
 import { catchEmail } from "./mail-catcher.ts";
 
 const CONFIG = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/server/wrangler.json");
@@ -40,6 +40,7 @@ const settings = z
   .parse(process.env);
 const persistTo = settings.SELF_HOST_DATA;
 mkdirSync(persistTo, { recursive: true, mode: 0o700 });
+if (settings.SELF_HOST_BACKUPS) removePartialBackups(settings.SELF_HOST_BACKUPS);
 await applyLocalD1Migrations({ config: CONFIG, persistTo });
 
 const { workerOptions, main } = unstable_getMiniflareWorkerOptions(CONFIG);
