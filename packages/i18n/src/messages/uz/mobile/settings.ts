@@ -154,8 +154,7 @@ export const messages = {
   "mobile.settings.credits.move.ownerOnly": "Kreditlarni faqat oʻzingizga tegishli serverda koʻchirishingiz mumkin.",
   "mobile.settings.support.help": "Yordam olish",
   "mobile.settings.support.issues": "GitHub da muammo haqida xabar berish",
-  "mobile.settings.support.helpFooter":
-    "Discord murojaatingiz yoki GitHub muammongizga yordam jurnali faylini biriktiring.",
+  "mobile.settings.support.helpFooter": "GitHub muammongizga yordam jurnali faylini biriktiring.",
   "mobile.settings.support.log": "Yordam jurnali",
   "mobile.settings.support.save": "Jurnal faylini saqlash",
   "mobile.settings.support.events": { one: "{count} hodisa", other: "{count} hodisa" },

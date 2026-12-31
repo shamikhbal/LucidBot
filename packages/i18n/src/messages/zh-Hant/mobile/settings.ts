@@ -52,7 +52,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "切換方向",
   "mobile.settings.support.help": "尋求幫助",
   "mobile.settings.support.issues": "在 GitHub 上報告問題",
-  "mobile.settings.support.helpFooter": "把支援日誌檔案附在 Discord 工單或 GitHub 問題上。",
+  "mobile.settings.support.helpFooter": "把支援日誌檔案附在 GitHub 問題上。",
   "mobile.settings.support.log": "技術支援日誌",
   "mobile.settings.support.save": "儲存日誌檔案",
   "mobile.settings.support.events": {

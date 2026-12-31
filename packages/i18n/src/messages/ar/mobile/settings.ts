@@ -73,7 +73,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "عكس الاتجاه",
   "mobile.settings.support.help": "الحصول على المساعدة",
   "mobile.settings.support.issues": "الإبلاغ عن مشكلة على GitHub",
-  "mobile.settings.support.helpFooter": "أرفق ملف سجل الدعم بتذكرتك على Discord أو بمشكلتك على GitHub.",
+  "mobile.settings.support.helpFooter": "أرفق ملف سجل الدعم بمشكلتك على GitHub.",
   "mobile.settings.support.log": "سجل الدعم",
   "mobile.settings.support.save": "حفظ ملف السجل",
   "mobile.settings.support.events": {

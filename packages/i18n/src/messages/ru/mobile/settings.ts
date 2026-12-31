@@ -67,7 +67,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "Изменить направление",
   "mobile.settings.support.help": "Обратиться за помощью",
   "mobile.settings.support.issues": "Написать о проблеме на GitHub",
-  "mobile.settings.support.helpFooter": "Приложите файл журнала поддержки к обращению в Discord или к issue на GitHub.",
+  "mobile.settings.support.helpFooter": "Приложите файл журнала поддержки к issue на GitHub.",
   "mobile.settings.support.log": "Журнал для поддержки",
   "mobile.settings.support.save": "Сохранить журнал в файл",
   "mobile.settings.support.events": {

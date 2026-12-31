@@ -67,7 +67,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "Zmień kierunek",
   "mobile.settings.support.help": "Uzyskaj pomoc",
   "mobile.settings.support.issues": "Zgłoś problem na GitHubie",
-  "mobile.settings.support.helpFooter": "Dołącz plik dziennika pomocy do zgłoszenia na Discordzie lub GitHubie.",
+  "mobile.settings.support.helpFooter": "Dołącz plik dziennika pomocy do zgłoszenia na GitHubie.",
   "mobile.settings.support.log": "Dziennik pomocy",
   "mobile.settings.support.save": "Zapisz plik dziennika",
   "mobile.settings.support.events": {

@@ -59,7 +59,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "שינוי כיוון",
   "mobile.settings.support.help": "קבלת עזרה",
   "mobile.settings.support.issues": "דיווח על בעיה ב-GitHub",
-  "mobile.settings.support.helpFooter": "יש לצרף את קובץ יומן התמיכה לפנייה ב-Discord או לדיווח ב-GitHub.",
+  "mobile.settings.support.helpFooter": "יש לצרף את קובץ יומן התמיכה לדיווח ב-GitHub.",
   "mobile.settings.support.log": "יומן תמיכה",
   "mobile.settings.support.save": "שמירת קובץ היומן",
   "mobile.settings.support.events": { one: "אירוע אחד", two: "שני אירועים", other: "{count} אירועים" },

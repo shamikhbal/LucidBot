@@ -3,6 +3,8 @@
 > LucidBot removed product analytics from the desktop app, the local host, the web app, the mobile app
 > and the browser extension. They send no product events, no error reports and no install ID.
 > The text below about those events describes the upstream app.
+> LucidBot also does not send bug reports through an account service. An agent gives a link to a filled
+> GitHub form of the fork, and nothing is sent until the user submits it.
 
 OpenBot is local-first, but it is not offline-only. Agent workspaces, conversations, attachments,
 browser data, and team data stay on the computer that runs OpenBot. The one exception is the

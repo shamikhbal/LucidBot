@@ -52,7 +52,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "방향 바꾸기",
   "mobile.settings.support.help": "도움 받기",
   "mobile.settings.support.issues": "GitHub에서 문제 신고",
-  "mobile.settings.support.helpFooter": "Discord 티켓이나 GitHub 이슈에 지원 로그 파일을 첨부해 주세요.",
+  "mobile.settings.support.helpFooter": "GitHub 이슈에 지원 로그 파일을 첨부해 주세요.",
   "mobile.settings.support.log": "지원 로그",
   "mobile.settings.support.save": "로그 파일 저장",
   "mobile.settings.support.events": { other: "이벤트 {count}건" },

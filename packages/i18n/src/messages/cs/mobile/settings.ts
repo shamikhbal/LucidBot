@@ -175,8 +175,7 @@ export const messages = {
   "mobile.settings.credits.move.ownerOnly": "Kredity můžete přesouvat jen na serveru, který vlastníte.",
   "mobile.settings.support.help": "Získat pomoc",
   "mobile.settings.support.issues": "Nahlásit problém na GitHubu",
-  "mobile.settings.support.helpFooter":
-    "K tiketu na Discordu nebo hlášení na GitHubu přiložte soubor protokolu podpory.",
+  "mobile.settings.support.helpFooter": "K hlášení na GitHubu přiložte soubor protokolu podpory.",
   "mobile.settings.support.log": "Protokol podpory",
   "mobile.settings.support.save": "Uložit soubor protokolu",
   "mobile.settings.support.events": {

@@ -55,7 +55,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "Inverser le sens",
   "mobile.settings.support.help": "Obtenir de l’aide",
   "mobile.settings.support.issues": "Signaler un problème sur GitHub",
-  "mobile.settings.support.helpFooter": "Joignez le fichier du journal d’assistance à votre ticket Discord ou GitHub.",
+  "mobile.settings.support.helpFooter": "Joignez le fichier du journal d’assistance à votre ticket GitHub.",
   "mobile.settings.support.log": "Journal d’assistance",
   "mobile.settings.support.save": "Enregistrer le fichier du journal",
   "mobile.settings.support.events": { one: "{count} événement", other: "{count} événements" },

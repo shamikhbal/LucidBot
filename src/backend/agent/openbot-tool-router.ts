@@ -2780,6 +2780,10 @@ export class OpenBotToolRouter {
       return openBotToolFailure(
         "Cannot add a comment now. Sign in to LucidBot and try again. Do not open a new issue.",
       );
+    if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
+      return openBotToolFailure(
+        "Only a person's message, in your LucidBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open a LucidBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/shamikhbal/LucidBot/issues/new/choose.",
+      );
     if (!sender || !facts.version || !facts.os)
       return form(
         "Give the user this link. Tell them to check the text, complete the empty fields, tick the checklist, and submit. Do not open or submit it for them.",
@@ -2810,10 +2814,6 @@ export class OpenBotToolRouter {
       sameAs,
     });
     if (!feedback) return openBotToolFailure("title and text must not be empty.");
-    if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
-      return openBotToolFailure(
-        "Only a person's message, in your LucidBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open a LucidBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/shamikhbal/LucidBot/issues/new/choose.",
-      );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const approval = permissionApproval({
       requestId: request.id,

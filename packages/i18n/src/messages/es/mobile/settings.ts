@@ -58,8 +58,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "Cambiar dirección",
   "mobile.settings.support.help": "Obtener ayuda",
   "mobile.settings.support.issues": "Informar de un problema en GitHub",
-  "mobile.settings.support.helpFooter":
-    "Adjunta el archivo de registro de soporte a tu ticket de Discord o a tu incidencia en GitHub.",
+  "mobile.settings.support.helpFooter": "Adjunta el archivo de registro de soporte a tu incidencia en GitHub.",
   "mobile.settings.support.log": "Registro de soporte",
   "mobile.settings.support.save": "Guardar archivo de registro",
   "mobile.settings.support.events": {

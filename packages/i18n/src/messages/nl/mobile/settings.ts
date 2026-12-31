@@ -58,7 +58,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "Richting omkeren",
   "mobile.settings.support.help": "Hulp krijgen",
   "mobile.settings.support.issues": "Meld een probleem op GitHub",
-  "mobile.settings.support.helpFooter": "Voeg het ondersteuningslogbestand toe aan je Discord-ticket of GitHub-issue.",
+  "mobile.settings.support.helpFooter": "Voeg het ondersteuningslogbestand toe aan je GitHub-issue.",
   "mobile.settings.support.log": "Ondersteuningslog",
   "mobile.settings.support.save": "Logbestand opslaan",
   "mobile.settings.support.events": { one: "{count} gebeurtenis", other: "{count} gebeurtenissen" },

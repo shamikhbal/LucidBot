@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
   bugReportPlatform,
+  FEEDBACK_REPOSITORY,
   type Feedback,
   type FeedbackPhone,
   type FeedbackStatus,
@@ -252,9 +253,9 @@ try {
   await idle();
 
   const connection = agents.messaging.store.ensureConnection("discord", "guild-e2e", "LucidBot e2e");
-  const receive = (id: string, text: string) =>
+  const receive = (id: string, text: string, service = agents) =>
     runCauseEffect(
-      agents.messaging.receive({
+      service.messaging.receive({
         connectionId: connection.connectionId,
         agentId: agent.id,
         platformChannelId: "channel-e2e",
@@ -1511,7 +1512,9 @@ try {
   await waitFor("the fifth message to run", () => lastPrompt().includes("fifth"));
   await runCauseEffect(agents.stop());
   writeFileSync(restartedFile, "");
-  restarted = new AgentService(serviceOptions);
+  const { feedback: accountSender, ...shippedOptions } = serviceOptions;
+  assert.ok(accountSender);
+  restarted = new AgentService(shippedOptions);
   const service = restarted;
   await runCauseEffect(service.initialize());
   await waitFor("the fifth message to fail after the restart", () =>
@@ -1525,6 +1528,27 @@ try {
     lastPrompt().includes("Message delivery failed (1)") && lastPrompt().includes(REFUSAL_REASON),
   );
   await waitForIdle(service, agent.id);
+
+  const linkIndex = toolLogs().length;
+  const cardsBefore = approvals.length;
+  await runCauseEffect(service.sendMessage({ agentId: agent.id, text: callText("Share target") }, PERSON));
+  const ownLink = await logged("send_feedback with no account sender", linkIndex);
+  pass(
+    "With no account sender, the own chat gets a form link to the fork and no card",
+    ownLink.success &&
+      ownLink.text.includes(`https://github.com/${FEEDBACK_REPOSITORY}/issues/new?template=feature_request.yml`) &&
+      approvals.length === cardsBefore,
+    ownLink.text,
+  );
+  await waitForIdle(service, agent.id);
+  const discordLinkIndex = toolLogs().length;
+  await receive("message-no-sender", callText("Share target"), service);
+  const discordLink = await logged("send_feedback from Discord with no account sender", discordLinkIndex);
+  pass(
+    "With no account sender, a Discord message still gets no form link",
+    !discordLink.success && discordLink.text.includes(REFUSAL),
+    discordLink.text,
+  );
   report.passed = true;
 } catch (error) {
   report.error = error instanceof Error ? (error.stack ?? error.message) : String(error);

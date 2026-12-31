@@ -136,7 +136,7 @@ export const messages = {
   "mobile.settings.credits.move.ownerOnly": "Anda hanya dapat memindahkan kredit di server milik Anda.",
   "mobile.settings.support.help": "Dapatkan bantuan",
   "mobile.settings.support.issues": "Laporkan masalah di GitHub",
-  "mobile.settings.support.helpFooter": "Lampirkan file log dukungan ke tiket Discord atau isu GitHub Anda.",
+  "mobile.settings.support.helpFooter": "Lampirkan file log dukungan ke isu GitHub Anda.",
   "mobile.settings.support.log": "Log dukungan",
   "mobile.settings.support.save": "Simpan file log",
   "mobile.settings.support.events": { other: "{count} peristiwa" },

@@ -51,7 +51,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "切换方向",
   "mobile.settings.support.help": "寻求帮助",
   "mobile.settings.support.issues": "在 GitHub 上报告问题",
-  "mobile.settings.support.helpFooter": "把支持日志文件附在 Discord 工单或 GitHub 问题上。",
+  "mobile.settings.support.helpFooter": "把支持日志文件附在 GitHub 问题上。",
   "mobile.settings.support.log": "技术支持日志",
   "mobile.settings.support.save": "存储日志文件",
   "mobile.settings.support.events": {

@@ -52,8 +52,7 @@ export const messages = {
   "mobile.settings.credits.move.swap": "Richtung ändern",
   "mobile.settings.support.help": "Hilfe erhalten",
   "mobile.settings.support.issues": "Problem auf GitHub melden",
-  "mobile.settings.support.helpFooter":
-    "Hänge die Supportprotokolldatei an dein Discord-Ticket oder dein GitHub-Issue an.",
+  "mobile.settings.support.helpFooter": "Hänge die Supportprotokolldatei an dein GitHub-Issue an.",
   "mobile.settings.support.log": "Supportprotokoll",
   "mobile.settings.support.save": "Protokolldatei speichern",
   "mobile.settings.support.events": {

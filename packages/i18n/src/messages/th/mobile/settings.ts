@@ -138,7 +138,7 @@ export const messages = {
   "mobile.settings.credits.move.ownerOnly": "คุณย้ายเครดิตได้เฉพาะบนเซิร์ฟเวอร์ที่คุณเป็นเจ้าของ",
   "mobile.settings.support.help": "รับความช่วยเหลือ",
   "mobile.settings.support.issues": "รายงานปัญหาบน GitHub",
-  "mobile.settings.support.helpFooter": "แนบไฟล์ล็อกสำหรับฝ่ายสนับสนุนไปกับทิกเก็ต Discord หรือ issue บน GitHub",
+  "mobile.settings.support.helpFooter": "แนบไฟล์ล็อกสำหรับฝ่ายสนับสนุนไปกับ issue บน GitHub",
   "mobile.settings.support.log": "ล็อกสำหรับฝ่ายสนับสนุน",
   "mobile.settings.support.save": "บันทึกไฟล์ล็อก",
   "mobile.settings.support.events": { other: "{count} เหตุการณ์" },
