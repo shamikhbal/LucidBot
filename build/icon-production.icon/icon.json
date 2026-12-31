@@ -2,7 +2,7 @@
   "fill-specializations": [
     {
       "value": {
-        "linear-gradient": ["display-p3:0.86726,0.73451,1.00000,1.00000", "display-p3:0.66522,0.56340,0.76704,1.00000"],
+        "linear-gradient": ["display-p3:0.56500,0.71500,0.92500,1.00000", "display-p3:0.42500,0.54500,0.72500,1.00000"],
         "orientation": {
           "start": {
             "x": 0.5,
@@ -62,11 +62,11 @@
             }
           ],
           "hidden": false,
-          "image-name": "eyes.png",
-          "name": "eyes",
+          "image-name": "mark.png",
+          "name": "mark",
           "opacity": 1,
           "position": {
-            "scale": 0.21,
+            "scale": 0.42667,
             "translation-in-points": [0, 0]
           }
         }
