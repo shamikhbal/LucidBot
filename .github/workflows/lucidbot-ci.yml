@@ -32,6 +32,7 @@ jobs:
         with:
           install: ignore-scripts
       - run: bun run lint
+      - run: bun scripts/check-hosted-addresses.ts
 
   typecheck:
     name: Typecheck (${{ matrix.area }})
@@ -46,7 +47,7 @@ jobs:
           - area: services
             command: bun run typecheck:api && bun run typecheck:sites && bun run typecheck:updates && bun run typecheck:remote && bun run typecheck:status
           - area: clients
-            command: bun run typecheck:mobile && bun run typecheck:team-client && bun run typecheck:extension && bun run typecheck:obsidian && bun run typecheck:i18n
+            command: bun run typecheck:mobile && bun run typecheck:team-client && bun run typecheck:extension && bun run typecheck:obsidian && bun run typecheck:i18n && bun run typecheck:logging && bun run typecheck:telemetry && bun run typecheck:user-errors
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
