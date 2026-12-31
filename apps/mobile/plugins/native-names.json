@@ -21,18 +21,18 @@
         "Ask your agent": "Ask your agent",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.",
         "List Agents": "List Agents",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.",
         "Send Message": "Send Message",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.",
         "Message": "Message",
         "What should it say?": "What should it say?",
         "Send ${message} to my agent": "Send ${message} to my agent",
         "Open Agent": "Open Agent",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.",
         "Talk to Agent": "Talk to Agent",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.",
         "Dictate to Agent": "Dictate to Agent",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send."
       }
     }
   },
@@ -58,18 +58,18 @@
         "Ask your agent": "اسأل وكيلك",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "اسأل الوكيل الذي اخترته في الإعدادات > الاختصارات، أو أضف صورة، أو استخدم الإملاء، أو ابدأ محادثة صوتية.",
         "List Agents": "عرض الوكلاء",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "يعرض وكلاءك في OpenBot. الضغط على وكيل يفتح محادثته. زر الرسالة يرسل رسالة دون فتح التطبيق.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "يعرض وكلاءك في LucidBot. الضغط على وكيل يفتح محادثته. زر الرسالة يرسل رسالة دون فتح التطبيق.",
         "Send Message": "إرسال رسالة",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "يرسل رسالة إلى الوكيل الذي اخترته في إعدادات OpenBot > الاختصارات. لا يُفتح التطبيق.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "يرسل رسالة إلى الوكيل الذي اخترته في إعدادات LucidBot > الاختصارات. لا يُفتح التطبيق.",
         "Message": "الرسالة",
         "What should it say?": "ماذا تريد أن تقول الرسالة؟",
         "Send ${message} to my agent": "إرسال ${message} إلى وكيلي",
         "Open Agent": "فتح الوكيل",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "يفتح محادثة الوكيل الذي اخترته في إعدادات OpenBot > الاختصارات.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "يفتح محادثة الوكيل الذي اخترته في إعدادات LucidBot > الاختصارات.",
         "Talk to Agent": "التحدث إلى الوكيل",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "يبدأ محادثة صوتية مع الوكيل الذي اخترته في إعدادات OpenBot > الاختصارات.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "يبدأ محادثة صوتية مع الوكيل الذي اخترته في إعدادات LucidBot > الاختصارات.",
         "Dictate to Agent": "الإملاء للوكيل",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "يسجّل رسالة للوكيل الذي اخترته في إعدادات OpenBot > الاختصارات. شغّله مجددًا للإيقاف والإرسال."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "يسجّل رسالة للوكيل الذي اخترته في إعدادات LucidBot > الاختصارات. شغّله مجددًا للإيقاف والإرسال."
       }
     }
   },
@@ -95,18 +95,18 @@
         "Ask your agent": "Zeptejte se svého agenta",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Zeptejte se agenta zvoleného v Nastavení > Zkratky, přidejte fotku, diktujte nebo zahajte hlasovou konverzaci.",
         "List Agents": "Seznam agentů",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Zobrazí vaše agenty OpenBot. Klepnutím na agenta otevřete jeho chat. Tlačítko zprávy odešle zprávu bez otevření aplikace.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Zobrazí vaše agenty LucidBot. Klepnutím na agenta otevřete jeho chat. Tlačítko zprávy odešle zprávu bez otevření aplikace.",
         "Send Message": "Odeslat zprávu",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Odešle zprávu agentovi, kterého jste vybrali v OpenBot Nastavení > Zkratky. Aplikace se neotevře.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Odešle zprávu agentovi, kterého jste vybrali v LucidBot Nastavení > Zkratky. Aplikace se neotevře.",
         "Message": "Zpráva",
         "What should it say?": "Co má zpráva obsahovat?",
         "Send ${message} to my agent": "Odeslat ${message} mému agentovi",
         "Open Agent": "Otevřít agenta",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Otevře chat agenta, kterého jste vybrali v OpenBot Nastavení > Zkratky.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Otevře chat agenta, kterého jste vybrali v LucidBot Nastavení > Zkratky.",
         "Talk to Agent": "Mluvit s agentem",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Spustí hlasovou konverzaci s agentem, kterého jste vybrali v OpenBot Nastavení > Zkratky.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Spustí hlasovou konverzaci s agentem, kterého jste vybrali v LucidBot Nastavení > Zkratky.",
         "Dictate to Agent": "Diktovat agentovi",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Nahraje zprávu pro agenta, kterého jste vybrali v OpenBot Nastavení > Zkratky. Dalším spuštěním ji zastavíte a odešlete."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Nahraje zprávu pro agenta, kterého jste vybrali v LucidBot Nastavení > Zkratky. Dalším spuštěním ji zastavíte a odešlete."
       }
     }
   },
@@ -132,18 +132,18 @@
         "Ask your agent": "Frag deinen Agent",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Frag den Agent, den du unter Einstellungen > Kurzbefehle gewählt hast, füge ein Foto hinzu, diktiere oder starte ein Sprachgespräch.",
         "List Agents": "Agenten anzeigen",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Zeigt deine OpenBot-Agenten. Tippe auf einen Agent, um seinen Chat zu öffnen. Die Nachrichtentaste sendet eine Nachricht, ohne die App zu öffnen.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Zeigt deine LucidBot-Agenten. Tippe auf einen Agent, um seinen Chat zu öffnen. Die Nachrichtentaste sendet eine Nachricht, ohne die App zu öffnen.",
         "Send Message": "Nachricht senden",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Sendet eine Nachricht an den Agent, den du in OpenBot unter Einstellungen > Kurzbefehle gewählt hast. Die App öffnet sich nicht.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Sendet eine Nachricht an den Agent, den du in LucidBot unter Einstellungen > Kurzbefehle gewählt hast. Die App öffnet sich nicht.",
         "Message": "Nachricht",
         "What should it say?": "Was soll in der Nachricht stehen?",
         "Send ${message} to my agent": "${message} an meinen Agent senden",
         "Open Agent": "Agent öffnen",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Öffnet den Chat des Agents, den du in OpenBot unter Einstellungen > Kurzbefehle gewählt hast.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Öffnet den Chat des Agents, den du in LucidBot unter Einstellungen > Kurzbefehle gewählt hast.",
         "Talk to Agent": "Mit Agent sprechen",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Startet ein Sprachgespräch mit dem Agent, den du in OpenBot unter Einstellungen > Kurzbefehle gewählt hast.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Startet ein Sprachgespräch mit dem Agent, den du in LucidBot unter Einstellungen > Kurzbefehle gewählt hast.",
         "Dictate to Agent": "Agent diktieren",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Nimmt eine Nachricht für den Agenten auf, den du in OpenBot unter Einstellungen > Kurzbefehle gewählt hast. Zum Stoppen und Senden erneut ausführen."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Nimmt eine Nachricht für den Agenten auf, den du in LucidBot unter Einstellungen > Kurzbefehle gewählt hast. Zum Stoppen und Senden erneut ausführen."
       }
     }
   },
@@ -169,18 +169,18 @@
         "Ask your agent": "Pregunta a tu agente",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Pregunta al agente que elegiste en Ajustes > Atajos, añade una foto, dicta o inicia una conversación de voz.",
         "List Agents": "Ver agentes",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Muestra tus agentes de OpenBot. Toca un agente para abrir su chat. El botón de mensaje envía un mensaje sin abrir la app.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Muestra tus agentes de LucidBot. Toca un agente para abrir su chat. El botón de mensaje envía un mensaje sin abrir la app.",
         "Send Message": "Enviar mensaje",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Envía un mensaje al agente que elegiste en OpenBot, en Ajustes > Atajos. La app no se abre.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Envía un mensaje al agente que elegiste en LucidBot, en Ajustes > Atajos. La app no se abre.",
         "Message": "Mensaje",
         "What should it say?": "¿Qué debe decir el mensaje?",
         "Send ${message} to my agent": "Enviar ${message} a mi agente",
         "Open Agent": "Abrir agente",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Abre el chat del agente que elegiste en OpenBot, en Ajustes > Atajos.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Abre el chat del agente que elegiste en LucidBot, en Ajustes > Atajos.",
         "Talk to Agent": "Hablar con el agente",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Inicia una conversación de voz con el agente que elegiste en OpenBot, en Ajustes > Atajos.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Inicia una conversación de voz con el agente que elegiste en LucidBot, en Ajustes > Atajos.",
         "Dictate to Agent": "Dictar al agente",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Graba un mensaje para el agente que elegiste en OpenBot, en Ajustes > Atajos. Ejecútalo de nuevo para parar y enviar."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Graba un mensaje para el agente que elegiste en LucidBot, en Ajustes > Atajos. Ejecútalo de nuevo para parar y enviar."
       }
     }
   },
@@ -206,18 +206,18 @@
         "Ask your agent": "Demander à votre agent",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Interrogez l’agent choisi dans Réglages > Raccourcis, ajoutez une photo, dictez ou démarrez une conversation vocale.",
         "List Agents": "Voir les agents",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Affiche vos agents OpenBot. Touchez un agent pour ouvrir sa discussion. Le bouton de message envoie un message sans ouvrir l’app.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Affiche vos agents LucidBot. Touchez un agent pour ouvrir sa discussion. Le bouton de message envoie un message sans ouvrir l’app.",
         "Send Message": "Envoyer un message",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Envoie un message à l’agent choisi dans OpenBot, Réglages > Raccourcis. L’app ne s’ouvre pas.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Envoie un message à l’agent choisi dans LucidBot, Réglages > Raccourcis. L’app ne s’ouvre pas.",
         "Message": "Message",
         "What should it say?": "Que doit dire le message ?",
         "Send ${message} to my agent": "Envoyer ${message} à mon agent",
         "Open Agent": "Ouvrir l’agent",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Ouvre la discussion de l’agent choisi dans OpenBot, Réglages > Raccourcis.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Ouvre la discussion de l’agent choisi dans LucidBot, Réglages > Raccourcis.",
         "Talk to Agent": "Parler à l’agent",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Lance une conversation vocale avec l’agent choisi dans OpenBot, Réglages > Raccourcis.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Lance une conversation vocale avec l’agent choisi dans LucidBot, Réglages > Raccourcis.",
         "Dictate to Agent": "Dicter à l’agent",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Enregistre un message pour l’agent choisi dans OpenBot, Réglages > Raccourcis. Relancez-le pour arrêter et envoyer."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Enregistre un message pour l’agent choisi dans LucidBot, Réglages > Raccourcis. Relancez-le pour arrêter et envoyer."
       }
     }
   },
@@ -243,18 +243,18 @@
         "Ask your agent": "שאלה לסוכן שלך",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "אפשר לשאול את הסוכן שבחרת בהגדרות > קיצורים, להוסיף תמונה, להכתיב או להתחיל שיחה קולית.",
         "List Agents": "הצגת הסוכנים",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "מציג את הסוכנים שלך ב-OpenBot. הקשה על סוכן פותחת את הצ׳אט שלו. כפתור ההודעה שולח הודעה בלי לפתוח את האפליקציה.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "מציג את הסוכנים שלך ב-LucidBot. הקשה על סוכן פותחת את הצ׳אט שלו. כפתור ההודעה שולח הודעה בלי לפתוח את האפליקציה.",
         "Send Message": "שליחת הודעה",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "שולח הודעה לסוכן שבחרת ב-OpenBot בהגדרות > קיצורים. האפליקציה לא נפתחת.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "שולח הודעה לסוכן שבחרת ב-LucidBot בהגדרות > קיצורים. האפליקציה לא נפתחת.",
         "Message": "הודעה",
         "What should it say?": "מה לכתוב בהודעה?",
         "Send ${message} to my agent": "שליחת ${message} לסוכן שלי",
         "Open Agent": "פתיחת הסוכן",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "פותח את הצ׳אט של הסוכן שבחרת ב-OpenBot בהגדרות > קיצורים.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "פותח את הצ׳אט של הסוכן שבחרת ב-LucidBot בהגדרות > קיצורים.",
         "Talk to Agent": "שיחה עם הסוכן",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "מתחיל שיחה קולית עם הסוכן שבחרת ב-OpenBot בהגדרות > קיצורים.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "מתחיל שיחה קולית עם הסוכן שבחרת ב-LucidBot בהגדרות > קיצורים.",
         "Dictate to Agent": "הכתבה לסוכן",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "מקליט הודעה לסוכן שבחרתם ב-OpenBot בהגדרות > קיצורים. הפעילו שוב כדי לעצור ולשלוח."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "מקליט הודעה לסוכן שבחרתם ב-LucidBot בהגדרות > קיצורים. הפעילו שוב כדי לעצור ולשלוח."
       }
     }
   },
@@ -280,18 +280,18 @@
         "Ask your agent": "Tanya agen Anda",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Tanya agen yang Anda pilih di Pengaturan > Pintasan, tambahkan foto, dikte, atau mulai percakapan suara.",
         "List Agents": "Daftar Agen",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Menampilkan agen OpenBot Anda. Ketuk agen untuk membuka obrolannya. Tombol pesan mengirim pesan tanpa membuka aplikasi.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Menampilkan agen LucidBot Anda. Ketuk agen untuk membuka obrolannya. Tombol pesan mengirim pesan tanpa membuka aplikasi.",
         "Send Message": "Kirim Pesan",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Mengirim pesan ke agen yang Anda pilih di Pengaturan OpenBot > Pintasan. Aplikasi tidak terbuka.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Mengirim pesan ke agen yang Anda pilih di Pengaturan LucidBot > Pintasan. Aplikasi tidak terbuka.",
         "Message": "Pesan",
         "What should it say?": "Apa isi pesannya?",
         "Send ${message} to my agent": "Kirim ${message} ke agen saya",
         "Open Agent": "Buka Agen",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Membuka obrolan agen yang Anda pilih di Pengaturan OpenBot > Pintasan.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Membuka obrolan agen yang Anda pilih di Pengaturan LucidBot > Pintasan.",
         "Talk to Agent": "Bicara dengan Agen",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Memulai percakapan suara dengan agen yang Anda pilih di Pengaturan OpenBot > Pintasan.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Memulai percakapan suara dengan agen yang Anda pilih di Pengaturan LucidBot > Pintasan.",
         "Dictate to Agent": "Dikte ke Agen",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Merekam pesan untuk agen yang Anda pilih di Pengaturan OpenBot > Pintasan. Jalankan lagi untuk berhenti dan mengirim."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Merekam pesan untuk agen yang Anda pilih di Pengaturan LucidBot > Pintasan. Jalankan lagi untuk berhenti dan mengirim."
       }
     }
   },
@@ -317,18 +317,18 @@
         "Ask your agent": "Chiedi al tuo agente",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Chiedi all’agente scelto in Impostazioni > Comandi rapidi, aggiungi una foto, detta o avvia una conversazione vocale.",
         "List Agents": "Mostra agenti",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Mostra i tuoi agenti OpenBot. Tocca un agente per aprire la sua chat. Il pulsante del messaggio invia un messaggio senza aprire l’app.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Mostra i tuoi agenti LucidBot. Tocca un agente per aprire la sua chat. Il pulsante del messaggio invia un messaggio senza aprire l’app.",
         "Send Message": "Invia messaggio",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Invia un messaggio all’agente scelto in OpenBot, Impostazioni > Comandi rapidi. L’app non si apre.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Invia un messaggio all’agente scelto in LucidBot, Impostazioni > Comandi rapidi. L’app non si apre.",
         "Message": "Messaggio",
         "What should it say?": "Cosa deve dire il messaggio?",
         "Send ${message} to my agent": "Invia ${message} al mio agente",
         "Open Agent": "Apri agente",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Apre la chat dell’agente scelto in OpenBot, Impostazioni > Comandi rapidi.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Apre la chat dell’agente scelto in LucidBot, Impostazioni > Comandi rapidi.",
         "Talk to Agent": "Parla con l’agente",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Avvia una conversazione vocale con l’agente scelto in OpenBot, Impostazioni > Comandi rapidi.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Avvia una conversazione vocale con l’agente scelto in LucidBot, Impostazioni > Comandi rapidi.",
         "Dictate to Agent": "Detta all’agente",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Registra un messaggio per l’agente scelto in OpenBot, Impostazioni > Comandi rapidi. Eseguilo di nuovo per fermare e inviare."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Registra un messaggio per l’agente scelto in LucidBot, Impostazioni > Comandi rapidi. Eseguilo di nuovo per fermare e inviare."
       }
     }
   },
@@ -354,18 +354,18 @@
         "Ask your agent": "エージェントに質問",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "設定 > ショートカットで選んだエージェントへの質問、写真の追加、音声入力、音声会話ができます。",
         "List Agents": "エージェントを表示",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "OpenBot のエージェントを表示します。エージェントをタップするとチャットが開きます。メッセージボタンを使うと、アプリを開かずに送信できます。",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "LucidBot のエージェントを表示します。エージェントをタップするとチャットが開きます。メッセージボタンを使うと、アプリを開かずに送信できます。",
         "Send Message": "メッセージを送信",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "OpenBot の設定 > ショートカットで選んだエージェントにメッセージを送信します。アプリは開きません。",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "LucidBot の設定 > ショートカットで選んだエージェントにメッセージを送信します。アプリは開きません。",
         "Message": "メッセージ",
         "What should it say?": "メッセージの内容は？",
         "Send ${message} to my agent": "${message}をエージェントに送信",
         "Open Agent": "エージェントを開く",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot の設定 > ショートカットで選んだエージェントのチャットを開きます。",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot の設定 > ショートカットで選んだエージェントのチャットを開きます。",
         "Talk to Agent": "エージェントと話す",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot の設定 > ショートカットで選んだエージェントと音声会話を始めます。",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot の設定 > ショートカットで選んだエージェントと音声会話を始めます。",
         "Dictate to Agent": "エージェントに音声入力",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "OpenBot の設定 > ショートカットで選んだエージェントへのメッセージを録音します。もう一度実行すると停止して送信します。"
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "LucidBot の設定 > ショートカットで選んだエージェントへのメッセージを録音します。もう一度実行すると停止して送信します。"
       }
     }
   },
@@ -391,18 +391,18 @@
         "Ask your agent": "에이전트에게 묻기",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "설정 > 단축어에서 고른 에이전트에게 묻거나, 사진을 추가하거나, 받아쓰거나, 음성 대화를 시작하세요.",
         "List Agents": "에이전트 보기",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "OpenBot 에이전트를 보여 줘요. 에이전트를 탭하면 채팅이 열려요. 메시지 버튼을 누르면 앱을 열지 않고 메시지를 보내요.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "LucidBot 에이전트를 보여 줘요. 에이전트를 탭하면 채팅이 열려요. 메시지 버튼을 누르면 앱을 열지 않고 메시지를 보내요.",
         "Send Message": "메시지 보내기",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "OpenBot 설정 > 단축어에서 고른 에이전트에게 메시지를 보내요. 앱은 열리지 않아요.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "LucidBot 설정 > 단축어에서 고른 에이전트에게 메시지를 보내요. 앱은 열리지 않아요.",
         "Message": "메시지",
         "What should it say?": "어떤 내용을 보낼까요?",
         "Send ${message} to my agent": "내 에이전트에게 ${message} 보내기",
         "Open Agent": "에이전트 열기",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot 설정 > 단축어에서 고른 에이전트의 채팅을 열어요.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot 설정 > 단축어에서 고른 에이전트의 채팅을 열어요.",
         "Talk to Agent": "에이전트와 대화",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot 설정 > 단축어에서 고른 에이전트와 음성 대화를 시작해요.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot 설정 > 단축어에서 고른 에이전트와 음성 대화를 시작해요.",
         "Dictate to Agent": "에이전트에게 음성 입력",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "OpenBot 설정 > 단축어에서 선택한 에이전트에게 보낼 메시지를 녹음합니다. 다시 실행하면 멈추고 보냅니다."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "LucidBot 설정 > 단축어에서 선택한 에이전트에게 보낼 메시지를 녹음합니다. 다시 실행하면 멈추고 보냅니다."
       }
     }
   },
@@ -428,18 +428,18 @@
         "Ask your agent": "Vraag je agent",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Vraag iets aan de agent die je koos bij Instellingen > Opdrachten, voeg een foto toe, dicteer of start een spraakgesprek.",
         "List Agents": "Toon agents",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Toont je OpenBot-agents. Tik op een agent om de chat te openen. De berichtknop stuurt een bericht zonder de app te openen.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Toont je LucidBot-agents. Tik op een agent om de chat te openen. De berichtknop stuurt een bericht zonder de app te openen.",
         "Send Message": "Stuur bericht",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Stuurt een bericht naar de agent die je in OpenBot koos bij Instellingen > Opdrachten. De app wordt niet geopend.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Stuurt een bericht naar de agent die je in LucidBot koos bij Instellingen > Opdrachten. De app wordt niet geopend.",
         "Message": "Bericht",
         "What should it say?": "Wat moet er in het bericht staan?",
         "Send ${message} to my agent": "Stuur ${message} naar mijn agent",
         "Open Agent": "Open agent",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Opent de chat van de agent die je in OpenBot koos bij Instellingen > Opdrachten.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Opent de chat van de agent die je in LucidBot koos bij Instellingen > Opdrachten.",
         "Talk to Agent": "Praat met agent",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Start een spraakgesprek met de agent die je in OpenBot koos bij Instellingen > Opdrachten.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Start een spraakgesprek met de agent die je in LucidBot koos bij Instellingen > Opdrachten.",
         "Dictate to Agent": "Dicteren aan agent",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Neemt een bericht op voor de agent die je hebt gekozen in OpenBot Instellingen > Opdrachten. Voer opnieuw uit om te stoppen en te versturen."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Neemt een bericht op voor de agent die je hebt gekozen in LucidBot Instellingen > Opdrachten. Voer opnieuw uit om te stoppen en te versturen."
       }
     }
   },
@@ -465,18 +465,18 @@
         "Ask your agent": "Zapytaj agenta",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Zapytaj agenta wybranego w Ustawienia > Skróty, dodaj zdjęcie, dyktuj lub rozpocznij rozmowę głosową.",
         "List Agents": "Pokaż agentów",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Pokazuje Twoich agentów OpenBot. Stuknij agenta, aby otworzyć jego czat. Przycisk wiadomości wysyła wiadomość bez otwierania aplikacji.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Pokazuje Twoich agentów LucidBot. Stuknij agenta, aby otworzyć jego czat. Przycisk wiadomości wysyła wiadomość bez otwierania aplikacji.",
         "Send Message": "Wyślij wiadomość",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Wysyła wiadomość do agenta wybranego w OpenBot w Ustawienia > Skróty. Aplikacja się nie otwiera.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Wysyła wiadomość do agenta wybranego w LucidBot w Ustawienia > Skróty. Aplikacja się nie otwiera.",
         "Message": "Wiadomość",
         "What should it say?": "Co ma być w wiadomości?",
         "Send ${message} to my agent": "Wyślij ${message} do mojego agenta",
         "Open Agent": "Otwórz agenta",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Otwiera czat agenta wybranego w OpenBot w Ustawienia > Skróty.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Otwiera czat agenta wybranego w LucidBot w Ustawienia > Skróty.",
         "Talk to Agent": "Porozmawiaj z agentem",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Zaczyna rozmowę głosową z agentem wybranym w OpenBot w Ustawienia > Skróty.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Zaczyna rozmowę głosową z agentem wybranym w LucidBot w Ustawienia > Skróty.",
         "Dictate to Agent": "Dyktuj agentowi",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Nagrywa wiadomość do agenta wybranego w OpenBot: Ustawienia > Skróty. Uruchom ponownie, aby zatrzymać i wysłać."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Nagrywa wiadomość do agenta wybranego w LucidBot: Ustawienia > Skróty. Uruchom ponownie, aby zatrzymać i wysłać."
       }
     }
   },
@@ -502,18 +502,18 @@
         "Ask your agent": "Pergunte ao seu agente",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Pergunte ao agente que você escolheu em Ajustes > Atalhos, adicione uma foto, dite ou inicie uma conversa por voz.",
         "List Agents": "Ver agentes",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Mostra seus agentes do OpenBot. Toque em um agente para abrir o chat dele. O botão de mensagem envia uma mensagem sem abrir o app.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Mostra seus agentes do LucidBot. Toque em um agente para abrir o chat dele. O botão de mensagem envia uma mensagem sem abrir o app.",
         "Send Message": "Enviar mensagem",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Envia uma mensagem ao agente que você escolheu no OpenBot em Ajustes > Atalhos. O app não abre.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Envia uma mensagem ao agente que você escolheu no LucidBot em Ajustes > Atalhos. O app não abre.",
         "Message": "Mensagem",
         "What should it say?": "O que a mensagem deve dizer?",
         "Send ${message} to my agent": "Enviar ${message} ao meu agente",
         "Open Agent": "Abrir agente",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Abre o chat do agente que você escolheu no OpenBot em Ajustes > Atalhos.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Abre o chat do agente que você escolheu no LucidBot em Ajustes > Atalhos.",
         "Talk to Agent": "Falar com o agente",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Inicia uma conversa por voz com o agente que você escolheu no OpenBot em Ajustes > Atalhos.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Inicia uma conversa por voz com o agente que você escolheu no LucidBot em Ajustes > Atalhos.",
         "Dictate to Agent": "Ditar ao agente",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Grava uma mensagem para o agente que você escolheu no OpenBot em Ajustes > Atalhos. Execute de novo para parar e enviar."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Grava uma mensagem para o agente que você escolheu no LucidBot em Ajustes > Atalhos. Execute de novo para parar e enviar."
       }
     }
   },
@@ -539,18 +539,18 @@
         "Ask your agent": "Спросить агента",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Спросите агента, выбранного в разделе «Настройки > Быстрые команды», добавьте фото, диктуйте или начните голосовой разговор.",
         "List Agents": "Показать агентов",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Показывает ваших агентов OpenBot. Коснитесь агента, чтобы открыть его чат. Кнопка сообщения отправляет сообщение, не открывая приложение.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "Показывает ваших агентов LucidBot. Коснитесь агента, чтобы открыть его чат. Кнопка сообщения отправляет сообщение, не открывая приложение.",
         "Send Message": "Отправить сообщение",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "Отправляет сообщение агенту, выбранному в OpenBot: Настройки > Быстрые команды. Приложение не открывается.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "Отправляет сообщение агенту, выбранному в LucidBot: Настройки > Быстрые команды. Приложение не открывается.",
         "Message": "Сообщение",
         "What should it say?": "Что написать в сообщении?",
         "Send ${message} to my agent": "Отправить ${message} моему агенту",
         "Open Agent": "Открыть агента",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "Открывает чат агента, выбранного в OpenBot: Настройки > Быстрые команды.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "Открывает чат агента, выбранного в LucidBot: Настройки > Быстрые команды.",
         "Talk to Agent": "Поговорить с агентом",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "Начинает голосовой разговор с агентом, выбранным в OpenBot: Настройки > Быстрые команды.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "Начинает голосовой разговор с агентом, выбранным в LucidBot: Настройки > Быстрые команды.",
         "Dictate to Agent": "Диктовать агенту",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "Записывает сообщение для агента, выбранного в OpenBot: Настройки > Быстрые команды. Запустите ещё раз, чтобы остановить и отправить."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "Записывает сообщение для агента, выбранного в LucidBot: Настройки > Быстрые команды. Запустите ещё раз, чтобы остановить и отправить."
       }
     }
   },
@@ -576,18 +576,18 @@
         "Ask your agent": "ถามเอเจนต์ของคุณ",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "ถามเอเจนต์ที่คุณเลือกในการตั้งค่า > คำสั่งลัด เพิ่มรูป บอกให้พิมพ์ หรือเริ่มการสนทนาด้วยเสียง",
         "List Agents": "แสดงเอเจนต์",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "แสดงเอเจนต์ OpenBot ของคุณ แตะเอเจนต์เพื่อเปิดแชท ปุ่มข้อความจะส่งข้อความโดยไม่เปิดแอป",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "แสดงเอเจนต์ LucidBot ของคุณ แตะเอเจนต์เพื่อเปิดแชท ปุ่มข้อความจะส่งข้อความโดยไม่เปิดแอป",
         "Send Message": "ส่งข้อความ",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "ส่งข้อความถึงเอเจนต์ที่คุณเลือกใน OpenBot ที่การตั้งค่า > คำสั่งลัด โดยไม่เปิดแอป",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "ส่งข้อความถึงเอเจนต์ที่คุณเลือกใน LucidBot ที่การตั้งค่า > คำสั่งลัด โดยไม่เปิดแอป",
         "Message": "ข้อความ",
         "What should it say?": "ต้องการส่งข้อความว่าอะไร",
         "Send ${message} to my agent": "ส่ง ${message} ถึงเอเจนต์ของฉัน",
         "Open Agent": "เปิดเอเจนต์",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "เปิดแชทของเอเจนต์ที่คุณเลือกใน OpenBot ที่การตั้งค่า > คำสั่งลัด",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "เปิดแชทของเอเจนต์ที่คุณเลือกใน LucidBot ที่การตั้งค่า > คำสั่งลัด",
         "Talk to Agent": "คุยกับเอเจนต์",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "เริ่มสนทนาด้วยเสียงกับเอเจนต์ที่คุณเลือกใน OpenBot ที่การตั้งค่า > คำสั่งลัด",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "เริ่มสนทนาด้วยเสียงกับเอเจนต์ที่คุณเลือกใน LucidBot ที่การตั้งค่า > คำสั่งลัด",
         "Dictate to Agent": "พูดให้เอเจนต์พิมพ์",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "บันทึกข้อความถึงเอเจนต์ที่คุณเลือกใน OpenBot การตั้งค่า > คำสั่งลัด เรียกใช้อีกครั้งเพื่อหยุดและส่ง"
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "บันทึกข้อความถึงเอเจนต์ที่คุณเลือกใน LucidBot การตั้งค่า > คำสั่งลัด เรียกใช้อีกครั้งเพื่อหยุดและส่ง"
       }
     }
   },
@@ -613,18 +613,18 @@
         "Ask your agent": "Agent'ına sor",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Ayarlar > Kestirmeler bölümünde seçtiğin agent'a sor, fotoğraf ekle, dikte et veya sesli konuşma başlat.",
         "List Agents": "Ajanları göster",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "OpenBot ajanlarını gösterir. Bir ajana dokununca sohbeti açılır. Mesaj düğmesi, uygulamayı açmadan mesaj gönderir.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "LucidBot ajanlarını gösterir. Bir ajana dokununca sohbeti açılır. Mesaj düğmesi, uygulamayı açmadan mesaj gönderir.",
         "Send Message": "Mesaj gönder",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "OpenBot Ayarlar > Kestirmeler bölümünde seçtiğin ajana mesaj gönderir. Uygulama açılmaz.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "LucidBot Ayarlar > Kestirmeler bölümünde seçtiğin ajana mesaj gönderir. Uygulama açılmaz.",
         "Message": "Mesaj",
         "What should it say?": "Mesajda ne yazsın?",
         "Send ${message} to my agent": "Ajanıma ${message} gönder",
         "Open Agent": "Ajanı aç",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot Ayarlar > Kestirmeler bölümünde seçtiğin ajanın sohbetini açar.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot Ayarlar > Kestirmeler bölümünde seçtiğin ajanın sohbetini açar.",
         "Talk to Agent": "Ajanla konuş",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot Ayarlar > Kestirmeler bölümünde seçtiğin ajanla sesli konuşma başlatır.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot Ayarlar > Kestirmeler bölümünde seçtiğin ajanla sesli konuşma başlatır.",
         "Dictate to Agent": "Ajana dikte et",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "OpenBot Ayarlar > Kestirmeler bölümünde seçtiğiniz ajan için bir mesaj kaydeder. Durdurup göndermek için yeniden çalıştırın."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "LucidBot Ayarlar > Kestirmeler bölümünde seçtiğiniz ajan için bir mesaj kaydeder. Durdurup göndermek için yeniden çalıştırın."
       }
     }
   },
@@ -650,18 +650,18 @@
         "Ask your agent": "Agentingizdan soʻrang",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "Sozlamalar > Yorliqlar boʻlimida tanlangan agentdan soʻrang, rasm qoʻshing, aytib yozing yoki ovozli suhbat boshlang.",
         "List Agents": "Agentlar roʻyxati",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "OpenBot agentlaringizni koʻrsatadi. Agentni bosish uning chatini ochadi. Xabar tugmasi xabar yuboradi va ilova ochilmaydi.",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "LucidBot agentlaringizni koʻrsatadi. Agentni bosish uning chatini ochadi. Xabar tugmasi xabar yuboradi va ilova ochilmaydi.",
         "Send Message": "Xabar yuborish",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "OpenBot Sozlamalar > Yorliqlar boʻlimida tanlagan agentingizga xabar yuboradi. Ilova ochilmaydi.",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "LucidBot Sozlamalar > Yorliqlar boʻlimida tanlagan agentingizga xabar yuboradi. Ilova ochilmaydi.",
         "Message": "Xabar",
         "What should it say?": "Nima deb yozilsin?",
         "Send ${message} to my agent": "Agentimga ${message} yuborish",
         "Open Agent": "Agentni ochish",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot Sozlamalar > Yorliqlar boʻlimida tanlagan agentingiz chatini ochadi.",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot Sozlamalar > Yorliqlar boʻlimida tanlagan agentingiz chatini ochadi.",
         "Talk to Agent": "Agent bilan gaplashish",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "OpenBot Sozlamalar > Yorliqlar boʻlimida tanlagan agentingiz bilan ovozli suhbat boshlaydi.",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "LucidBot Sozlamalar > Yorliqlar boʻlimida tanlagan agentingiz bilan ovozli suhbat boshlaydi.",
         "Dictate to Agent": "Agentga aytib yozish",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "OpenBot Sozlamalar > Yorliqlar boʻlimida tanlangan agent uchun xabar yozib oladi. Toʻxtatish va yuborish uchun uni qayta ishga tushiring."
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "LucidBot Sozlamalar > Yorliqlar boʻlimida tanlangan agent uchun xabar yozib oladi. Toʻxtatish va yuborish uchun uni qayta ishga tushiring."
       }
     }
   },
@@ -687,18 +687,18 @@
         "Ask your agent": "询问你的助手",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "询问你在“设置 > 快捷指令”中选择的助手、添加照片、听写或开始语音对话。",
         "List Agents": "显示智能体",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "显示你的 OpenBot 智能体。轻点智能体可打开其聊天。信息按钮可直接发送信息，无需打开 App。",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "显示你的 LucidBot 智能体。轻点智能体可打开其聊天。信息按钮可直接发送信息，无需打开 App。",
         "Send Message": "发送信息",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "向你在 OpenBot 的“设置 > 快捷指令”中选择的智能体发送信息。App 不会打开。",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "向你在 LucidBot 的“设置 > 快捷指令”中选择的智能体发送信息。App 不会打开。",
         "Message": "信息",
         "What should it say?": "要发送什么内容？",
         "Send ${message} to my agent": "将${message}发送给我的智能体",
         "Open Agent": "打开智能体",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "打开你在 OpenBot 的“设置 > 快捷指令”中选择的智能体的聊天。",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "打开你在 LucidBot 的“设置 > 快捷指令”中选择的智能体的聊天。",
         "Talk to Agent": "与智能体对话",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "与你在 OpenBot 的“设置 > 快捷指令”中选择的智能体开始语音对话。",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "与你在 LucidBot 的“设置 > 快捷指令”中选择的智能体开始语音对话。",
         "Dictate to Agent": "向智能体听写",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "录制发给你在 OpenBot 设置 > 快捷指令中所选智能体的消息。再次运行即可停止并发送。"
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "录制发给你在 LucidBot 设置 > 快捷指令中所选智能体的消息。再次运行即可停止并发送。"
       }
     }
   },
@@ -724,18 +724,18 @@
         "Ask your agent": "詢問你的助手",
         "Ask the agent that you chose in Settings > Shortcuts, add a photo, dictate or start a voice conversation.": "詢問你在「設定 > 快捷指令」中選擇的助手、新增照片、聽寫或開始語音對話。",
         "List Agents": "顯示智慧體",
-        "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "顯示你的 OpenBot 智慧體。輕點智慧體可開啟其聊天。資訊按鈕可直接傳送資訊，無需開啟 App。",
+        "Shows your LucidBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open.": "顯示你的 LucidBot 智慧體。輕點智慧體可開啟其聊天。資訊按鈕可直接傳送資訊，無需開啟 App。",
         "Send Message": "傳送資訊",
-        "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open.": "向你在 OpenBot 的「設定 > 快捷指令」中選擇的智慧體傳送資訊。App 不會開啟。",
+        "Sends a message to the agent that you chose in LucidBot Settings > Shortcuts. The app does not open.": "向你在 LucidBot 的「設定 > 快捷指令」中選擇的智慧體傳送資訊。App 不會開啟。",
         "Message": "資訊",
         "What should it say?": "要傳送什麼內容？",
         "Send ${message} to my agent": "將${message}傳送給我的智慧體",
         "Open Agent": "開啟智慧體",
-        "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts.": "開啟你在 OpenBot 的「設定 > 快捷指令」中選擇的智慧體的聊天。",
+        "Opens the chat of the agent that you chose in LucidBot Settings > Shortcuts.": "開啟你在 LucidBot 的「設定 > 快捷指令」中選擇的智慧體的聊天。",
         "Talk to Agent": "與智慧體對話",
-        "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts.": "與你在 OpenBot 的「設定 > 快捷指令」中選擇的智慧體開始語音對話。",
+        "Starts a voice conversation with the agent that you chose in LucidBot Settings > Shortcuts.": "與你在 LucidBot 的「設定 > 快捷指令」中選擇的智慧體開始語音對話。",
         "Dictate to Agent": "向智慧體聽寫",
-        "Records a message for the agent that you chose in OpenBot Settings > Shortcuts. Run it again to stop and send.": "錄製發給你在 OpenBot 設定 > 快捷指令中所選智慧體的訊息。再次執行即可停止並發送。"
+        "Records a message for the agent that you chose in LucidBot Settings > Shortcuts. Run it again to stop and send.": "錄製發給你在 LucidBot 設定 > 快捷指令中所選智慧體的訊息。再次執行即可停止並發送。"
       }
     }
   }

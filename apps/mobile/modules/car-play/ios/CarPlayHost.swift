@@ -2,7 +2,7 @@ import CarPlay
 import UIKit
 import os
 
-private let carPlayLog = Logger(subsystem: "run.openbot.mobile", category: "CarPlay")
+private let carPlayLog = Logger(subsystem: "io.github.shamikhbal.lucidbot.mobile", category: "CarPlay")
 
 private typealias CarStepCompletion = (Bool, Error?) -> Void
 

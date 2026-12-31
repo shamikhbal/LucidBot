@@ -4,7 +4,7 @@ import UIKit
 import WatchConnectivity
 import os
 
-let watchVoiceLog = Logger(subsystem: "run.openbot.mobile", category: "WatchVoice")
+let watchVoiceLog = Logger(subsystem: "io.github.shamikhbal.lucidbot.mobile", category: "WatchVoice")
 
 final class WatchVoiceLink: RemoteVoiceLink, @unchecked Sendable {
   static let shared = WatchVoiceLink()
@@ -205,7 +205,7 @@ final class WatchVoiceLink: RemoteVoiceLink, @unchecked Sendable {
       let previous = task
       task = .invalid
       if hold {
-        task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch voice") { [weak self] in
+        task = UIApplication.shared.beginBackgroundTask(withName: "LucidBot watch voice") { [weak self] in
           self?.holdApp(false)
         }
       }

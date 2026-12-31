@@ -3,7 +3,7 @@ import Foundation
 
 final class SignInReturnListenException: Exception, @unchecked Sendable {
   override var reason: String {
-    "OpenBot could not listen for the sign-in return"
+    "LucidBot could not listen for the sign-in return"
   }
 }
 

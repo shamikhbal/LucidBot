@@ -13,7 +13,7 @@ struct LiveActivityAttributes: ActivityAttributes {
   }
 }
 
-private let voiceActivityLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceIntent")
+private let voiceActivityLog = Logger(subsystem: "io.github.shamikhbal.lucidbot.mobile", category: "VoiceIntent")
 
 enum ShortcutVoiceActivity {
   enum Kind: String {
@@ -164,7 +164,7 @@ enum ShortcutVoiceActivity {
   @MainActor
   static func keepAppRunning() {
     var task = UIBackgroundTaskIdentifier.invalid
-    task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot voice launch") {
+    task = UIApplication.shared.beginBackgroundTask(withName: "LucidBot voice launch") {
       UIApplication.shared.endBackgroundTask(task)
       task = .invalid
     }

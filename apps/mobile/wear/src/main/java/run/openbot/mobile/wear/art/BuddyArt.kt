@@ -50,23 +50,34 @@ data class BuddyBadge(val count: Int, val color: Int) {
 }
 
 object BuddyArt {
-  val TOP: Int = Color.rgb(0.886f, 0.773f, 0.980f)
-  val BOTTOM: Int = Color.rgb(0.682f, 0.576f, 0.792f)
+  val TOP: Int = Color.rgb(0.659f, 0.773f, 0.910f)
+  val BOTTOM: Int = Color.rgb(0.431f, 0.565f, 0.722f)
   val INK: Int = Color.rgb(0.016f, 0f, 0.027f)
 
   private val LEFT =
     floatArrayOf(
-      43.55f, 93.61f, 64.69f, 81.41f, 36.48f, 108.04f, 79.67f, 83.11f, 35.93f, 122.88f, 91.58f, 90.74f, 38.9f, 132.69f,
-      97.66f, 98.76f, 42.44f, 138.88f, 100.43f, 105.4f, 46.9f, 143.83f, 101.97f, 112.04f, 55.08f, 149.51f, 101.83f,
-      122.52f, 73.01f, 152.43f, 94.14f, 140.23f,
+      161.6f, 154.1f, 157.4f, 161.9f, 152.2f, 169f, 146f, 175.3f, 139f, 180.7f, 131.3f, 185.1f, 123.1f, 188.3f,
+      114.5f, 190.4f, 105.7f, 191.2f, 96.9f, 190.9f, 88.2f, 189.2f, 79.8f, 186.5f, 71.9f, 182.5f, 64.7f, 177.5f,
+      58.1f, 171.6f, 52.5f, 164.8f, 47.9f, 157.2f, 44.4f, 149.1f, 42f, 140.6f, 40.9f, 131.9f, 40.9f, 123f, 42.3f,
+      114.3f, 44.8f, 105.8f, 48.4f, 97.8f, 53.2f, 90.4f, 58.9f, 83.6f, 65.5f, 77.8f, 72.9f, 72.9f, 80.9f, 69.1f,
+      89.3f, 66.5f, 98f, 65f, 81.6f, 70.3f, 67.3f, 80.2f, 56.4f, 93.7f, 49.8f, 109.8f, 48f, 127.2f, 51.3f, 144.4f,
+      59.3f, 159.9f, 71.4f, 172.6f, 86.6f, 181.2f, 103.6f, 185.2f, 121f, 184.2f, 137.3f, 178.2f, 151.2f, 167.9f,
+      161.6f, 154.1f, 151.2f, 165.9f, 137.8f, 174.4f, 122.6f, 179f, 106.5f, 179.2f, 91f, 175.1f, 77.1f, 166.8f, 66f,
+      155.1f, 58.5f, 140.8f, 55.2f, 125f, 56.4f, 109f, 61.8f, 93.9f, 71.1f, 80.9f, 83.5f, 71.1f, 98f, 65f, 85.4f,
+      71.8f, 74.9f, 81.7f, 67.2f, 94.1f, 63f, 108.1f, 62.5f, 122.8f, 65.8f, 137.2f, 72.8f, 150.3f, 82.9f, 161.1f,
+      95.4f, 168.9f, 109.5f, 173.3f, 124.1f, 173.8f, 138.3f, 170.6f, 151.1f, 163.8f, 161.6f, 154.1f, 151f, 161.8f,
+      138.8f, 166.8f, 125.7f, 168.6f, 112.4f, 167.3f, 99.8f, 162.8f, 88.6f, 155.4f, 79.5f, 145.5f, 73.1f, 133.7f,
+      69.7f, 120.7f, 69.6f, 107.3f, 72.6f, 94.3f, 78.6f, 82.5f, 87.3f, 72.6f, 98f, 65f, 92.2f, 70.1f, 87.1f, 75.9f,
+      82.9f, 82.3f, 79.7f, 89.3f, 77.5f, 96.7f, 76.3f, 104.3f, 76.2f, 112f, 77.2f, 119.6f, 79.2f, 127f, 82.3f, 134.1f,
+      86.3f, 140.6f, 91.2f, 146.6f, 96.9f, 151.8f, 103.2f, 156.1f, 110.1f, 159.5f, 117.4f, 161.9f, 125f, 163.3f,
+      132.7f, 163.5f, 140.4f, 162.7f, 147.8f, 160.9f, 154.9f, 158f, 161.6f, 154.1f,
     )
   private val RIGHT =
     floatArrayOf(
-      145.65f, 93.61f, 166.79f, 81.41f, 140.83f, 101.52f, 175.58f, 81.46f, 138.3f, 109.53f, 183.18f, 83.63f, 137.55f,
-      117.43f, 189.67f, 87.33f, 139.67f, 129.39f, 197.88f, 95.78f, 142.92f, 136.32f, 201.52f, 102.48f, 149.03f, 143.86f,
-      204.07f, 112.08f, 159.14f, 150.37f, 203.51f, 124.75f, 169.28f, 152.61f, 199.82f, 134.98f,
+      172f, 52f, 177.7f, 76.3f, 202f, 82f, 177.7f, 87.7f, 172f, 112f, 166.3f, 87.7f, 142f, 82f, 166.3f, 76.3f, 172f,
+      52f, 172f, 112f, 172f, 82f, 142f, 82f, 202f, 82f,
     )
-  private val BOUNDS = RectF(31f, 76f, 209f, 158f)
+  private val BOUNDS = RectF(31f, 47f, 207f, 196f)
   private const val LINE_WIDTH = 9.5f
   private const val AWAY_ALPHA = 128
   private const val ICON_ZOOM = 1.35f
@@ -114,7 +125,7 @@ object BuddyArt {
       return
     }
     val x = centerX + if (mood == BuddyMood.Busy) side * 0.05f else 0f
-    val frame = RectF(x - side * 0.33f, centerY - side * 0.15f, x + side * 0.33f, centerY + side * 0.15f)
+    val frame = RectF(x - side * 0.33f, centerY - side * 0.19f, x + side * 0.33f, centerY + side * 0.19f)
     canvas.withSave {
       if (mood == BuddyMood.Alert) scale(1.12f, 1.12f, frame.centerX(), frame.centerY())
       openEyes(this, frame, ink)

@@ -1,3 +1,4 @@
+import { APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
 import { StatusBar } from "expo-status-bar";
 import { Typography } from "heroui-native";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -12,6 +13,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { type EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
+import Svg, { Polyline } from "react-native-svg";
 
 import { useReducedMotion } from "@/shared/lib/motion";
 import { isAndroid } from "@/shared/lib/platform";
@@ -169,6 +171,7 @@ export function BloubStage({ nativeSplashHidden, onLayout }: { nativeSplashHidde
   const raise = useSharedValue(0);
   const moodScale = useSharedValue(1);
   const splashScale = useSharedValue(isAndroid ? ANDROID_SPLASH_EYES_SCALE : 1);
+  const logo = useSharedValue(1);
   const dim = useSharedValue(dimmed ? 1 : 0);
 
   useEffect(() => {
@@ -195,7 +198,8 @@ export function BloubStage({ nativeSplashHidden, onLayout }: { nativeSplashHidde
   useEffect(() => {
     if (!nativeSplashHidden) return;
     splashScale.set(withTiming(1, { duration: reduced ? 160 : 520, easing: SPLASH_EASE_OUT }));
-  }, [nativeSplashHidden, reduced, splashScale]);
+    logo.set(withTiming(0, { duration: reduced ? 160 : 300, easing: SPLASH_EASE_OUT }));
+  }, [logo, nativeSplashHidden, reduced, splashScale]);
   useEffect(() => {
     glow.set(withTiming(1, { duration: 600, easing: SPLASH_EASE_OUT }));
   }, [glow]);
@@ -229,6 +233,8 @@ export function BloubStage({ nativeSplashHidden, onLayout }: { nativeSplashHidde
     transform: [{ translateY: span - (edge.get() - lift.get()) }],
   }));
   const dimStyle = useAnimatedStyle(() => ({ opacity: dim.get() }));
+  const logoStyle = useAnimatedStyle(() => ({ opacity: logo.get() }));
+  const faceStyle = useAnimatedStyle(() => ({ opacity: 1 - logo.get() }));
   const eyesStyle = useAnimatedStyle(() => {
     const frame = bloubEyesFrame(edge.get() - lift.get(), height, top);
     return {
@@ -289,14 +295,31 @@ export function BloubStage({ nativeSplashHidden, onLayout }: { nativeSplashHidde
           </View>
         </Animated.View>
         <Animated.View pointerEvents="none" style={[styles.eyes, { left: (size.width - EYES_WIDTH) / 2 }, eyesStyle]}>
-          <BloubEyes
-            mood={mood}
-            active={request !== null}
-            reduced={reduced}
-            gazeX={gazeX}
-            gazeY={gazeY}
-            eyeColor={eyeColor}
-          />
+          <Animated.View style={[styles.logo, logoStyle]}>
+            <Svg width={APP_LOGO_SIZE} height={APP_LOGO_SIZE} viewBox={`0 0 ${APP_LOGO_SIZE} ${APP_LOGO_SIZE}`}>
+              {[APP_LOGO_EYE_POINTS.left, APP_LOGO_EYE_POINTS.right].map((points) => (
+                <Polyline
+                  key={points}
+                  points={points}
+                  fill="none"
+                  stroke={eyeColor}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={9.5}
+                />
+              ))}
+            </Svg>
+          </Animated.View>
+          <Animated.View style={[StyleSheet.absoluteFill, faceStyle]}>
+            <BloubEyes
+              mood={mood}
+              active={request !== null}
+              reduced={reduced}
+              gazeX={gazeX}
+              gazeY={gazeY}
+              eyeColor={eyeColor}
+            />
+          </Animated.View>
         </Animated.View>
       </View>
       {request ? (
@@ -325,4 +348,9 @@ const styles = StyleSheet.create({
   },
   glow: { position: "absolute", left: 0, right: 0, top: 0 },
   eyes: { position: "absolute", top: 0, width: EYES_WIDTH, height: EYES_HEIGHT },
+  logo: {
+    position: "absolute",
+    left: (EYES_WIDTH - APP_LOGO_SIZE) / 2,
+    top: (EYES_HEIGHT - APP_LOGO_SIZE) / 2,
+  },
 });

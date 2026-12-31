@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "OpenBot",
-    "slug": "openbot",
+    "name": "LucidBot",
+    "slug": "lucidbot",
     "platforms": ["ios", "android"],
     "version": "1.4.20",
     "orientation": "default",
@@ -9,12 +9,11 @@
     "scheme": "lucidbot",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "run.openbot.mobile",
-      "appleTeamId": "8A47NKRZSJ",
+      "bundleIdentifier": "io.github.shamikhbal.lucidbot.mobile",
       "supportsTablet": true,
       "associatedDomains": ["applinks:openbot.run"],
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Allow OpenBot to connect to your desktop during local development.",
+        "NSLocalNetworkUsageDescription": "Allow LucidBot to connect to your desktop during local development.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true,
           "NSExceptionDomains": {
@@ -29,9 +28,9 @@
         },
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["fetch", "audio"],
-        "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"],
-        "NSHealthShareUsageDescription": "Allow OpenBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
-        "NSHealthUpdateUsageDescription": "Allow OpenBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
+        "BGTaskSchedulerPermittedIdentifiers": ["io.github.shamikhbal.lucidbot.mobile.refresh"],
+        "NSHealthShareUsageDescription": "Allow LucidBot to read the Apple Health data that an agent asks for when you allow it. Your phone adds up the data and sends the result to that agent.",
+        "NSHealthUpdateUsageDescription": "Allow LucidBot to save the entries that an agent asks to log in Apple Health, such as a weight, a meal or a workout, when you allow it."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true
@@ -39,7 +38,7 @@
       "icon": "./assets/icons/app-icon.icon"
     },
     "android": {
-      "package": "run.openbot.mobile",
+      "package": "io.github.shamikhbal.lucidbot.mobile",
       "icon": "./assets/icons/app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/android-adaptive-eyes.png",
@@ -78,13 +77,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#CDADEC",
-          "image": "./assets/splash/eyes.png",
+          "backgroundColor": "#7BA4D6",
+          "image": "./assets/splash/logo.png",
           "imageWidth": 240,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#756183",
-            "image": "./assets/splash/eyes.png"
+            "backgroundColor": "#4C6179",
+            "image": "./assets/splash/logo.png"
           },
           "android": {
             "imageWidth": 188
@@ -94,8 +93,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
+          "cameraPermission": "Allow LucidBot to use your camera to scan QR codes.",
+          "microphonePermission": "Allow LucidBot to use the microphone to dictate messages.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -103,16 +102,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "cameraPermission": "Allow OpenBot to use your camera to add photos.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "photosPermission": "Allow LucidBot to access the photos you choose to share.",
+          "cameraPermission": "Allow LucidBot to use your camera to add photos.",
+          "microphonePermission": "Allow LucidBot to use the microphone to dictate messages."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "savePhotosPermission": "Allow OpenBot to save images and videos you download from a chat to your photo library.",
+          "photosPermission": "Allow LucidBot to access the photos you choose to share.",
+          "savePhotosPermission": "Allow LucidBot to save images and videos you download from a chat to your photo library.",
           "granularPermissions": ["photo"]
         }
       ],
@@ -139,13 +138,13 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow OpenBot to use Face ID to unlock the app."
+          "faceIDPermission": "Allow LucidBot to use Face ID to unlock the app."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow OpenBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
+          "locationWhenInUsePermission": "Allow LucidBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -174,8 +173,8 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.run.openbot.mobile",
-            "extensionBundleIdentifier": "run.openbot.mobile.ShareExtension",
+            "appGroupId": "group.io.github.shamikhbal.lucidbot.mobile",
+            "extensionBundleIdentifier": "io.github.shamikhbal.lucidbot.mobile.ShareExtension",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -251,23 +250,23 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
-          "speechRecognitionPermission": "Allow OpenBot to turn your speech into message text."
+          "microphonePermission": "Allow LucidBot to use the microphone to dictate messages.",
+          "speechRecognitionPermission": "Allow LucidBot to turn your speech into message text."
         }
       ],
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "cameraPermission": "Allow LucidBot to use your camera to scan QR codes.",
+          "microphonePermission": "Allow LucidBot to use the microphone to dictate messages."
         }
       ],
       "./plugins/with-widget-intents",
       [
         "expo-widgets",
         {
-          "bundleIdentifier": "run.openbot.mobile.ExpoWidgetsTarget",
-          "groupIdentifier": "group.run.openbot.mobile",
+          "bundleIdentifier": "io.github.shamikhbal.lucidbot.mobile.ExpoWidgetsTarget",
+          "groupIdentifier": "group.io.github.shamikhbal.lucidbot.mobile",
           "enablePushNotifications": true,
           "frequentUpdates": true,
           "enableAndroid": true,
@@ -409,8 +408,8 @@
         "./plugins/with-notification-service",
         {
           "targetName": "OpenBotNotificationService",
-          "bundleIdentifier": "run.openbot.mobile.NotificationService",
-          "groupIdentifier": "group.run.openbot.mobile"
+          "bundleIdentifier": "io.github.shamikhbal.lucidbot.mobile.NotificationService",
+          "groupIdentifier": "group.io.github.shamikhbal.lucidbot.mobile"
         }
       ],
       "./plugins/with-shortcuts",
@@ -423,12 +422,8 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "eeec730f-c8f4-42c0-a750-64df8af14940"
-      }
+      "router": {}
     },
-    "owner": "openbot",
     "runtimeVersion": {
       "policy": "fingerprint"
     },

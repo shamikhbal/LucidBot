@@ -1,7 +1,7 @@
 import Foundation
 import WidgetKit
 
-let watchAppGroup = "group.run.openbot.mobile"
+let watchAppGroup = "group.io.github.shamikhbal.lucidbot.mobile"
 
 struct ComplicationAgent: Codable, Equatable {
   var serverId: String

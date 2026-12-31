@@ -3,11 +3,11 @@ import ExpoModulesCore
 import UIKit
 import os
 
-private let refreshLog = Logger(subsystem: "run.openbot.mobile", category: "BackgroundRefresh")
-private let refreshIdentifier = "run.openbot.mobile.refresh"
+private let refreshLog = Logger(subsystem: "io.github.shamikhbal.lucidbot.mobile", category: "BackgroundRefresh")
+private let refreshIdentifier = "io.github.shamikhbal.lucidbot.mobile.refresh"
 private let refreshEvent = "onRefresh"
 private let expireEvent = "onExpire"
-private let intervalKey = "run.openbot.mobile.backgroundRefreshMinutes"
+private let intervalKey = "io.github.shamikhbal.lucidbot.mobile.backgroundRefreshMinutes"
 private let listenerWaitSeconds: TimeInterval = 10
 
 final class BackgroundRefreshNotScheduled: GenericException<String>, @unchecked Sendable {

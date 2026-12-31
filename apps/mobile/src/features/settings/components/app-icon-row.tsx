@@ -22,7 +22,7 @@ export function AppIconRow({ value }: { value: AppLogoColor }) {
         >
           <Image
             source={eyesAsset}
-            style={{ width: 14, height: 7 }}
+            style={{ width: 20, height: 20 }}
             tintColor={look.eyes}
             contentFit="contain"
             accessible={false}

@@ -184,7 +184,7 @@ async function waitForStore(): Promise<string[]> {
     process.stdout.write(`${new Date().toISOString()} ${name} build ${build}: ${state}\n`);
     if (state === "VALID" || state === "completed" || state === "draft") {
       const place = store === "ios" ? "TestFlight" : `Google Play (${options.track}, ${state})`;
-      report(`OpenBot ${version} for ${name}, build ${build}, is on ${place}.`);
+      report(`LucidBot ${version} for ${name}, build ${build}, is on ${place}.`);
       return [];
     }
     if (state === "INVALID" || state === "FAILED" || state === "halted") {

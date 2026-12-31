@@ -35,7 +35,7 @@ import run.openbot.mobile.wear.R
 import run.openbot.mobile.wear.core.TextKey
 
 private val NOTE_INSET = 14.dp
-private const val BRAND = "OpenBot"
+private const val BRAND = "LucidBot"
 
 @Composable
 fun StartingScreen() {

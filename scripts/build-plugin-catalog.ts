@@ -12,6 +12,7 @@ import {
   type SkillCategory,
 } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { productText } from "@openbot/i18n/message";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import { biomeFormatted } from "./biome-format";
 
@@ -194,7 +195,7 @@ export async function loadPluginCatalog(
   if (missing.length > 0) throw new Error(`Plugin catalog order lists missing directories: ${missing.join(", ")}.`);
   const plugins: PluginDetail[] = [];
   for (const slug of spec.order) {
-    const raw = JSON.parse(await readFile(join(sourceRoot, "plugins", slug, "plugin.json"), "utf8"));
+    const raw = JSON.parse(productText(await readFile(join(sourceRoot, "plugins", slug, "plugin.json"), "utf8"), "en"));
     plugins.push(validatePlugin(slug, raw, spec.featured.includes(slug), spec.updatedAt));
   }
   return { spec, plugins };

@@ -7,8 +7,8 @@ import { createOpenBotLogger } from "@openbot/logging";
 import { bootedSimulatorIds, hasMobileRuntime } from "./dev-mobile";
 import { option } from "./script-arguments";
 
-const BUNDLE_ID = "run.openbot.mobile";
-const APP_GROUP = "group.run.openbot.mobile";
+const BUNDLE_ID = "io.github.shamikhbal.lucidbot.mobile";
+const APP_GROUP = "group.io.github.shamikhbal.lucidbot.mobile";
 const PAYLOAD_KEY = "expo-sharing";
 const SHARE_LINK = "lucidbot://expo-sharing";
 const OUT = resolve(import.meta.dirname, "../.openbot-build/mobile-share-e2e");

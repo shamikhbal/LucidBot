@@ -47,8 +47,6 @@ const LAST = COUNT - 1;
 const SNAP = { duration: 400, dampingRatio: 0.8, reduceMotion: ReduceMotion.System } as const;
 const DIGIT_SPRING = { duration: 350, dampingRatio: 0.9, reduceMotion: ReduceMotion.System } as const;
 const RUBBER = 0.35;
-const EYES_WIDTH = 0.72;
-const EYES_ASPECT = 1584 / 3480;
 const DIGIT_HEIGHT = 34;
 const SLOPE = 0.42;
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -267,8 +265,6 @@ function CarouselIcon({
   });
   const blur = useDerivedValue(() => (reduced ? 0 : Math.min(Math.abs(index - progress.get()), 2) * 5));
   const opacity = useDerivedValue(() => 1 - clamp((Math.abs(index - progress.get()) - 1.5) / 0.6, 0, 1));
-  const eyesWidth = size * EYES_WIDTH;
-  const eyesHeight = eyesWidth * EYES_ASPECT;
   return (
     <Group
       transform={transform}
@@ -290,14 +286,7 @@ function CarouselIcon({
         ) : null}
       </RoundedRect>
       {eyes ? (
-        <Image
-          image={eyes}
-          x={(size - eyesWidth) / 2}
-          y={size / 2 - eyesHeight / 2}
-          width={eyesWidth}
-          height={eyesHeight}
-          fit="contain"
-        >
+        <Image image={eyes} x={0} y={0} width={size} height={size} fit="contain">
           <BlendColor color={look.eyes} mode="srcIn" />
         </Image>
       ) : null}

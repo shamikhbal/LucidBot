@@ -133,7 +133,7 @@ class ShareIntoViewController: UIViewController {
       try? await Task.sleep(nanoseconds: 900_000_000)
       cancel()
     case let .failed(unconfirmed, detail):
-      NSLog("OpenBot share extension: send failed at %@", detail)
+      NSLog("LucidBot share extension: send failed at %@", detail)
       model.phase = .failed(unconfirmed: unconfirmed)
     }
   }

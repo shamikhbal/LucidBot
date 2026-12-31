@@ -170,7 +170,7 @@ export function xAppListing(connected: boolean, name: string, tagline: string): 
     name,
     description: tagline,
     category: null,
-    creatorName: "OpenBot",
+    creatorName: "LucidBot",
     imageUrl: null,
     featured: false,
     connected,
