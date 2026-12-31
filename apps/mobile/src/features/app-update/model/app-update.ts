@@ -188,10 +188,9 @@ export async function installAppUpdate(update: AppUpdate, reloadColor: string): 
   await openStorePage();
 }
 
-export async function openStorePage({ review = false }: { review?: boolean } = {}): Promise<void> {
-  const query = review && isIOS ? "?action=write-review" : "";
+export async function openStorePage(): Promise<void> {
   const [url, webUrl] = isIOS ? [IOS_STORE_URL, IOS_STORE_WEB_URL] : [ANDROID_STORE_URL, ANDROID_STORE_WEB_URL];
-  await Linking.openURL(`${url}${query}`).catch(() => Linking.openURL(`${webUrl}${query}`));
+  await Linking.openURL(url).catch(() => Linking.openURL(webUrl));
 }
 
 async function fetchReleaseNotes(apiUrl: string, after: string | null, signal: AbortSignal) {

@@ -515,16 +515,6 @@ function AuthenticatedStack() {
         })}
       >
         <Stack.Screen name="connected" options={{ animation: "fade", gestureEnabled: false, title: "" }} />
-        <Stack.Screen
-          name="rate-app"
-          options={{
-            presentation: "containedTransparentModal",
-            animation: "none",
-            gestureEnabled: false,
-            headerShown: false,
-            contentStyle: { backgroundColor: "transparent" },
-          }}
-        />
         <Stack.Screen name="chat/[agentId]" options={chatPage} />
         <Stack.Screen name="chat-link" options={largeTitlePage} />
         <Stack.Screen name="side-question/[agentId]" options={chatPage} />

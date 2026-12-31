@@ -296,9 +296,6 @@
   "apps/mobile/src/features/settings/screens/about-settings-screen.tsx": {
     "openbot.run": 2
   },
-  "apps/mobile/src/features/settings/screens/support-settings-screen.tsx": {
-    "discord.openbot.run": 1
-  },
   "apps/obsidian-plugin/manifest.json": {
     "openbot.run": 1
   },
@@ -376,9 +373,6 @@
   },
   "packages/contracts/src/credits.ts": {
     "openbot.run": 1
-  },
-  "packages/contracts/src/feedback.ts": {
-    "openbot-hub": 2
   },
   "packages/contracts/src/game-studio.ts": {
     "openbot.site": 1,
@@ -1185,15 +1179,11 @@
     "openbot.site": 1
   },
   "src/backend/agent/openbot-tool-router.ts": {
-    "openbot-hub": 4,
     "openbot.run": 4
   },
   "src/backend/agent/setting-links.ts": {
     "openbot.run": 16,
     "openbot.site": 1
-  },
-  "src/backend/agent/tool-guidance.ts": {
-    "openbot-hub": 2
   },
   "src/backend/mcp-oauth-provider.ts": {
     "openbot.run": 1
@@ -1213,24 +1203,13 @@
     "openbot-hub": 1
   },
   "src/main/ipc/app-handlers.ts": {
-    "discord.openbot.run": 1,
-    "openbot-hub": 2,
-    "openbot.run": 7
-  },
-  "src/main/missing-data-question.ts": {
-    "openbot-hub": 1
-  },
-  "src/main/newer-database-recovery.ts": {
-    "openbot-hub": 2
+    "openbot.run": 2
   },
   "src/main/provider-runtime-releases.ts": {
     "openbot-hub": 2
   },
   "src/main/routine-feed-ics.ts": {
     "routines.openbot.run": 1
-  },
-  "src/renderer/src/features/conversation/social-follow-prompt.tsx": {
-    "openbot.run": 1
   },
   "src/renderer/src/features/onboarding/FirstRunFlow.tsx": {
     "openbot.run": 2
@@ -1308,7 +1287,6 @@
     "openbot.run": 2
   },
   "src/renderer/src/features/web-client/web-provider-admin.ts": {
-    "discord.openbot.run": 1,
     "openbot.run": 2
   },
   "src/renderer/src/preview/fixtures.ts": {

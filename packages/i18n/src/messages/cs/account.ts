@@ -3,7 +3,6 @@ import type { messages as source } from "../en/account";
 
 export const messages = {
   "account.menu.billing": "Fakturace",
-  "account.menu.sendFeedback": "Odeslat zpětnou vazbu",
   "account.menu.signOut": "Odhlásit se",
   "account.menu.signingOut": "Odhlašování…",
   "account.menu.updateFailed": "OpenBot se nepodařilo aktualizovat.",

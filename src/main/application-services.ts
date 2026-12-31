@@ -396,7 +396,7 @@ import {
   ExternalLinkOpener,
   type ExternalLinkPreferenceStore,
 } from "./external-link-opener";
-import { feedbackFacts, feedbackSender } from "./feedback";
+import { feedbackFacts } from "./feedback";
 import { createGameStudioHost, type GameStudioHost } from "./game-studio-host";
 import { GameWebTest } from "./game-web-test";
 import { geminiLiveHost } from "./gemini-live-host";
@@ -3720,14 +3720,6 @@ export async function createApplicationServices({
     }),
     feedbackFacts: feedbackFacts(
       hostedServer ? "Hosted server" : serverModeEnvironment || localServerChild ? "Server" : "Desktop app",
-    ),
-    feedback: feedbackSender(
-      localServerChild
-        ? localServerMarketplace
-        : {
-            signedIn: () => centralAuth.getState().status === "signed_in",
-            requestAuthorized: (path, init, decoder) => centralAuth.requestAuthorized(path, init, decoder),
-          },
     ),
     creditMedia: createCreditMediaGateway({
       auth: centralAuth,

@@ -205,6 +205,11 @@ const serviceOptions: ConstructorParameters<typeof AgentService>[0] = {
       }),
     withdraw: () => Effect.die(new Error("No report is removed in this check.")),
   },
+  serverClaims: {
+    signedIn: () => true,
+    signInFromTerminal: false,
+    create: () => Effect.die(new Error("No install command is made in this check.")),
+  },
 };
 const agents = new AgentService(serviceOptions);
 let restarted: InstanceType<typeof AgentService> | null = null;
@@ -1202,8 +1207,8 @@ try {
   }
 
   const otherIndex = toolLogs().length;
-  const removal = `${CALL_MARK} <<ARGS${JSON.stringify({ __tool: "withdraw_feedback", issue: 9001 })}ARGS>>`;
-  const other = await nextCard("the card of another action", () => say(removal));
+  const install = `${CALL_MARK} <<ARGS${JSON.stringify({ __tool: "create_server_install_command", name: "Test server" })}ARGS>>`;
+  const other = await nextCard("the card of another action", () => say(install));
   const unrelatedText = "What does this card do?";
   await say(unrelatedText);
   await steerDelivered(unrelatedText);
@@ -1212,7 +1217,7 @@ try {
     agents.pendingApproval(other.requestId) !== undefined && toolLogs().length === otherIndex,
   );
   await runCauseEffect(agents.respondToApproval({ requestId: other.requestId, decision: "decline" }));
-  await logged("declined removal", otherIndex);
+  await logged("declined install command", otherIndex);
   pass("The messages sent no report", sent.length === sentBefore);
   await idle();
   const refusedIndex = toolLogs().length;

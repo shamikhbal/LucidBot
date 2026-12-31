@@ -992,7 +992,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   {
     name: "send_feedback",
     description:
-      "Preview a LucidBot bug/idea in English for public GitHub submission (diagnostics added; user approves). Set found_by=agent and verification for bugs you find; omit unknowns.",
+      "Get a GitHub form link with a LucidBot bug/idea in English (diagnostics added; user submits). Set found_by=agent and verification for bugs you find; omit unknowns.",
     shape: {
       kind: z.enum(["bug", "idea"]),
       title: z.string().min(1).max(200).describe("Short summary (bugs: op, symptom, error; no private data)."),
@@ -1011,13 +1011,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
       operation: z.string().max(80).describe("Failed LucidBot tool name.").optional(),
       found_by: z.enum(FEEDBACK_FINDERS).optional(),
       surface: z.enum(FEEDBACK_SURFACES).optional(),
-      same_as: z.number().int().positive().describe("User's existing issue number.").optional(),
     },
-  },
-  {
-    name: "withdraw_feedback",
-    description: "Remove a user's sent GitHub feedback report when asked (user approves).",
-    shape: { issue: z.number().int().min(1) },
   },
   {
     name: "react_to_user_message",

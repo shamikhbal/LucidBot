@@ -35,7 +35,7 @@ The architecture notes are in one file for each topic:
   - [Instance transfer](architecture/agents.md#instance-transfer)
   - [Agent templates](architecture/agents.md#agent-templates)
 - [Analytics](architecture/analytics.md)
-  - [Website analytics](architecture/analytics.md#website-analytics)
+  - [Website](architecture/analytics.md#website)
   - [Agent usage analytics](architecture/analytics.md#agent-usage-analytics)
 - [Runners](architecture/runners.md)
 - [Several accounts on one desktop](architecture/saved-accounts.md)

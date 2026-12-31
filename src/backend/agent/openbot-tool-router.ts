@@ -624,7 +624,7 @@ function commandResults(results: readonly CommandWaitResult[], multiple: boolean
   return openBotToolResult({ ...answer, status: "still_running", next: STILL_RUNNING_ADVICE });
 }
 
-export type FeedbackSendResult =
+type FeedbackSendResult =
   | { readonly status: "closed" }
   | {
       readonly status: "sent";
@@ -2812,7 +2812,7 @@ export class OpenBotToolRouter {
     if (!feedback) return openBotToolFailure("title and text must not be empty.");
     if (!this.#requestedByPerson(senderAgentId, params.turnId, params.threadId))
       return openBotToolFailure(
-        "Only a person's message, in your LucidBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open a LucidBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/openbot-hub/openbot/issues/new/choose.",
+        "Only a person's message, in your LucidBot chat or a thread they opened, can send feedback. Describe the problem in your reply instead. Do not open a LucidBot issue with GitHub tools, gh, or a browser: the repository closes issues that do not use its forms. A person can report it at https://github.com/shamikhbal/LucidBot/issues/new/choose.",
       );
     if (!sender.signedIn()) return form(FEEDBACK_SIGNED_OUT_NEXT);
     const approval = permissionApproval({
@@ -2959,15 +2959,15 @@ export class OpenBotToolRouter {
         );
       case "notYours":
         return openBotToolFailure(
-          "This account did not send a report on that issue, or the report was sent before LucidBot could remove reports. Tell the user that only the LucidBot team can remove it now, at https://github.com/openbot-hub/openbot/discussions.",
+          "This account did not send a report on that issue, or the report was sent before LucidBot could remove reports. Tell the user that only the LucidBot team can remove it now, at https://github.com/shamikhbal/LucidBot/issues.",
         );
       case "unavailable":
         return openBotToolFailure(
-          "LucidBot cannot remove a whole issue now. Tell the user to try again later, or to ask the LucidBot team at https://github.com/openbot-hub/openbot/discussions.",
+          "LucidBot cannot remove a whole issue now. Tell the user to try again later, or to ask the LucidBot team at https://github.com/shamikhbal/LucidBot/issues.",
         );
       case "moved":
         return openBotToolFailure(
-          "The issue moved to another public repository, so LucidBot cannot remove the report. Tell the user to ask the LucidBot team at https://github.com/openbot-hub/openbot/discussions.",
+          "The issue moved to another public repository, so LucidBot cannot remove the report. Tell the user to ask the LucidBot team at https://github.com/shamikhbal/LucidBot/issues.",
         );
       case "limited":
         return openBotToolFailure("Too many tries. Wait one minute, then try again once.");

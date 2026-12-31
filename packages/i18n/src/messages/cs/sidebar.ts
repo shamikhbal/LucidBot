@@ -287,9 +287,4 @@ export const messages = {
   "sidebar.machine.alertTo": "Upozornění se posílá: {name}",
   "sidebar.machine.details": "Zobrazit podrobnosti",
   "sidebar.machine.dismiss": "Skrýt do dalšího upozornění",
-  "sidebar.community.title": "Přisedněte si.",
-  "sidebar.community.body": "V budoucnosti s AI je místo i pro vás. Přidejte se ke komunitě na Discordu a X.",
-  "sidebar.community.joinDiscord": "Přidat se na Discord",
-  "sidebar.community.followX": "Sledovat OpenBot na X",
-  "sidebar.community.dismiss": "Zavřít pozvánku do komunity",
 } as const satisfies PartialTranslation<typeof source>;

@@ -76,7 +76,6 @@ import {
 } from "./conversation-read-state";
 import type { AgentSendMessageResult, ConversationMessagePins } from "./conversation-types";
 import { useDirectMessages } from "./direct-messages-context";
-import { noteAgentMessageSent } from "./github-star-prompt";
 import {
   appendCoalescedDeltaEntry,
   type CoalescedDelta,
@@ -86,7 +85,6 @@ import {
   trimCoalescedDeltaThrough,
   withLiveText,
 } from "./live-text";
-import { noteSocialFollowMessageSent } from "./social-follow-prompt";
 import { absentSentMessageIds, deliveryUncertain } from "./stores/pending-send-store";
 
 const LATEST_PAGE_SIZE = 50;
@@ -1831,8 +1829,6 @@ const Conversation = createSimpleContext({
           result: "succeeded",
           delivery_count: receipt.deliveries.length,
         });
-        noteAgentMessageSent();
-        noteSocialFollowMessageSent();
         if (!landingPreview) noteSidebarPromoMessageSent();
         return { messageId: receipt.deliveries[0]?.id ?? receipt.messageId };
       } catch (error) {

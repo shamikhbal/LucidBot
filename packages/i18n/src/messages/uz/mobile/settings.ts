@@ -153,9 +153,6 @@ export const messages = {
   "mobile.settings.credits.move.failed": "Kreditlarni koʻchirib boʻlmadi.",
   "mobile.settings.credits.move.ownerOnly": "Kreditlarni faqat oʻzingizga tegishli serverda koʻchirishingiz mumkin.",
   "mobile.settings.support.help": "Yordam olish",
-  "mobile.settings.support.discord": "Discord da murojaat ochish",
-  "mobile.settings.support.discordHint": "Yordam olishning eng tezkor yoʻli",
-  "mobile.settings.support.message": "X da bizga yozish",
   "mobile.settings.support.issues": "GitHub da muammo haqida xabar berish",
   "mobile.settings.support.helpFooter":
     "Discord murojaatingiz yoki GitHub muammongizga yordam jurnali faylini biriktiring.",

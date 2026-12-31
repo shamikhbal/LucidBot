@@ -54,9 +54,6 @@ export const messages = {
   "mobile.settings.credits.move.to": "Hedef",
   "mobile.settings.credits.move.swap": "Yönü değiştir",
   "mobile.settings.support.help": "Yardım alın",
-  "mobile.settings.support.discord": "Discord'da destek talebi aç",
-  "mobile.settings.support.discordHint": "Yardım almanın en hızlı yolu",
-  "mobile.settings.support.message": "Bize X üzerinden yazın",
   "mobile.settings.support.issues": "GitHub'da sorun bildirin",
   "mobile.settings.support.helpFooter":
     "Destek günlüğü dosyasını Discord'daki destek talebinize veya GitHub'daki sorun kaydınıza ekleyin.",

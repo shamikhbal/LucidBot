@@ -15,7 +15,6 @@ const SIDEBAR_PROMO_DISMISSED_PREFIX = "openbot:sidebar-promo-dismissed:";
 export const SIDEBAR_PROMO_DISMISSED_KEYS = {
   "chrome-extension": "openbot:chrome-extension-card-dismissed",
   "mobile-app": "openbot:mobile-app-card-dismissed",
-  community: "openbot:community-card-dismissed",
 } as const;
 
 export type SidebarPromoKind = "priority" | "evergreen";

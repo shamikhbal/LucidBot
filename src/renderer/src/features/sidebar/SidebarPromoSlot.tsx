@@ -2,7 +2,6 @@ import type { MobilePlatformLogoVariant } from "@openbot/brand";
 import type { ExternalDestination, SentMessageStats } from "@openbot/contracts/ipc";
 import type { AgentProfile } from "@openbot/ui/data";
 import { SidebarChromeExtensionCard } from "@openbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@openbot/ui/features/sidebar/SidebarCommunityCard";
 import { SidebarMobileAppCard } from "@openbot/ui/features/sidebar/SidebarMobileAppCard";
 import { type SidebarPromoCard, SidebarPromoDeck } from "@openbot/ui/features/sidebar/SidebarPromoDeck";
 import { WrappedPromoCard } from "@openbot/ui/features/wrapped/WrappedEntry";
@@ -93,20 +92,6 @@ const SIDEBAR_PROMO_CATALOG: readonly SidebarPromoDefinition[] = [
       <SidebarMobileAppCard
         agents={context.agents}
         onInstall={(phone) => context.openMobileInstall?.(phone)}
-        onDismiss={controls.dismiss}
-      />
-    ),
-  },
-  {
-    id: "community",
-    kind: "evergreen",
-    surfaces: ["desktop", "web"],
-    dismissStorageKey: SIDEBAR_PROMO_DISMISSED_KEYS.community,
-    eligible: () => true,
-    render: (context, controls) => (
-      <SidebarCommunityCard
-        onJoinDiscord={() => context.openExternal("discord")}
-        onFollowX={() => context.openExternal("x")}
         onDismiss={controls.dismiss}
       />
     ),

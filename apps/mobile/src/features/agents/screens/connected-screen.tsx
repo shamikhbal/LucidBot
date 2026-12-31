@@ -104,7 +104,6 @@ import { useApplyThreadRead } from "@/features/chat/components/use-agent-thread-
 import { LowPowerBlock, LowPowerSpacer, useLowPowerBanner } from "@/features/low-power/components/low-power-banner";
 import { OnboardingFlow } from "@/features/onboarding/components/onboarding-flow";
 import { useHomeOnboarding } from "@/features/onboarding/context/home-onboarding-context";
-import { useRatingAskGate } from "@/features/rating-ask/model/use-rating-ask-gate";
 import { drawerPerfProbe } from "@/features/screen-metrics/drawer-perf-probe";
 import { perfMarks } from "@/features/screen-metrics/perf-marks";
 import { workloadProbe } from "@/features/screen-metrics/workload-probe";
@@ -626,9 +625,6 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
   const updateShows = searchShows && !lowPowerBanner.notice;
   const updateHeader = useAppUpdateHeader(updateShows && appUpdate?.kind === "store" ? appUpdate : null);
   const otaBanner = useOtaUpdateBanner(updateShows && appUpdate?.kind === "ready" ? appUpdate : null);
-  useRatingAskGate(
-    !pane && searchShows && !search.open && !updateHeader.shown && !otaBanner.update && !lowPowerBanner.notice,
-  );
   const { open: searchOpen, closeSearch } = search;
   useEffect(() => {
     if (!searchShows && searchOpen) closeSearch();

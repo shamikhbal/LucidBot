@@ -57,9 +57,6 @@ export const messages = {
   "mobile.settings.credits.move.to": "A",
   "mobile.settings.credits.move.swap": "Cambiar dirección",
   "mobile.settings.support.help": "Obtener ayuda",
-  "mobile.settings.support.discord": "Abrir un ticket en Discord",
-  "mobile.settings.support.discordHint": "La forma más rápida de obtener ayuda",
-  "mobile.settings.support.message": "Escríbenos en X",
   "mobile.settings.support.issues": "Informar de un problema en GitHub",
   "mobile.settings.support.helpFooter":
     "Adjunta el archivo de registro de soporte a tu ticket de Discord o a tu incidencia en GitHub.",

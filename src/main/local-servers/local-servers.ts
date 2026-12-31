@@ -4,7 +4,6 @@ import { mkdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { Readable, Writable } from "node:stream";
-import { parseFeedback } from "@openbot/contracts/feedback";
 import type { HostKeyHandover } from "@openbot/contracts/host-key-handover";
 import type { ServerClaim } from "@openbot/contracts/hosted-servers";
 import {
@@ -228,51 +227,6 @@ function isServerClaimRequest(request: LocalServerMarketplaceRequest, url: URL):
 
 const CONNECT_STARTS: ReadonlySet<string> = new Set(["/v2/slack/authorize", "/v2/discord/authorize"]);
 
-const decodeFeedbackNumber = Schema.decodeUnknownSync(
-  Schema.fromJsonString(Schema.Struct({ number: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)) })),
-);
-
-const decodeFeedbackCommentOnly = Schema.decodeUnknownSync(
-  Schema.fromJsonString(Schema.Struct({ commentOnly: Schema.optional(Schema.Boolean) })),
-);
-
-function sentFeedbackBody(body: string | undefined): string {
-  const feedback = parseFeedback(JSON.parse(body ?? ""));
-  if (!feedback) throw new Error("The feedback is not valid.");
-  const { commentOnly } = decodeFeedbackCommentOnly(body);
-  return JSON.stringify(commentOnly === undefined ? feedback : { ...feedback, commentOnly });
-}
-
-function feedbackNumberBody(body: string | undefined): string {
-  return JSON.stringify({ number: decodeFeedbackNumber(body).number });
-}
-
-const FEEDBACK_WRITES: ReadonlyMap<string, (body: string | undefined) => string> = new Map([
-  ["/v1/feedback", sentFeedbackBody],
-  ["/v1/feedback/withdraw", feedbackNumberBody],
-  ["/v1/feedback/follow-up", feedbackNumberBody],
-]);
-
-function allowedFeedbackWrite(
-  request: LocalServerMarketplaceRequest,
-  path: string,
-  decodeBody: (body: string | undefined) => string,
-): { path: string; init: RequestInit } | null {
-  if (request.method !== "POST" || request.download) return null;
-  try {
-    return {
-      path,
-      init: {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: decodeBody(request.body),
-      },
-    };
-  } catch {
-    return null;
-  }
-}
-
 type AccountErrorDetail = Pick<
   Extract<LocalServerCommand, { type: "marketplace" }>,
   "status" | "code" | "retryAfterSeconds" | "transportFailure"
@@ -337,8 +291,6 @@ function allowedMarketplaceRead(
 ): { path: string; init: RequestInit } | null {
   if (CONNECT_STARTS.has(url.pathname))
     return url.search === "" ? allowedConnectStart(request, url.pathname, hostId) : null;
-  const feedbackBody = FEEDBACK_WRITES.get(url.pathname);
-  if (feedbackBody) return url.search === "" ? allowedFeedbackWrite(request, url.pathname, feedbackBody) : null;
   const allowed = MARKETPLACE_READS.some(
     (read) => read.method === request.method && read.download === request.download && read.path.test(url.pathname),
   );

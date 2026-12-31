@@ -322,9 +322,7 @@ function RailPreview(props: {
               onOpenWhatsNew={fn()}
               onOpenChangelog={fn()}
               onOpenGuides={fn()}
-              onOpenDiscord={fn()}
               onReportProblem={fn()}
-              onSendFeedback={fn()}
             />
           }
         />
