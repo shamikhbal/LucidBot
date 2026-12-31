@@ -96,7 +96,6 @@ import { Route as ProvidersRssDotxmlRouteImport } from './routes/providers/rss[.
 import { Route as SlackConnectRouteImport } from './routes/slack/connect'
 import { Route as V1ComputerLinkRouteImport } from './routes/v1/computer-link'
 import { Route as V1ContactRouteImport } from './routes/v1/contact'
-import { Route as V1FeedbackRouteImport } from './routes/v1/feedback'
 import { Route as V1MeRouteImport } from './routes/v1/me'
 import { Route as ContactArContactRouteImport } from './routes/_contact/ar/contact'
 import { Route as ContactCsContactRouteImport } from './routes/_contact/cs/contact'
@@ -171,9 +170,6 @@ import { Route as V1BrowserExtensionXRulesRouteImport } from './routes/v1/browse
 import { Route as V1ExtensionSignInPollRouteImport } from './routes/v1/extension-sign-in/poll'
 import { Route as V1ExtensionSignInSnoozeRouteImport } from './routes/v1/extension-sign-in/snooze'
 import { Route as V1ExtensionSignInStartRouteImport } from './routes/v1/extension-sign-in/start'
-import { Route as V1FeedbackFollowUpRouteImport } from './routes/v1/feedback/follow-up'
-import { Route as V1FeedbackSimilarRouteImport } from './routes/v1/feedback/similar'
-import { Route as V1FeedbackWithdrawRouteImport } from './routes/v1/feedback/withdraw'
 import { Route as V1GithubInstallationTokensRouteImport } from './routes/v1/github/installation-tokens'
 import { Route as V1GithubPublicRepositoriesRouteImport } from './routes/v1/github/public-repositories'
 import { Route as V1GoogleAppsCreditsRouteImport } from './routes/v1/google-apps/credits'
@@ -801,11 +797,6 @@ const V1ContactRoute = V1ContactRouteImport.update({
   path: '/v1/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const V1FeedbackRoute = V1FeedbackRouteImport.update({
-  id: '/v1/feedback',
-  path: '/v1/feedback',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const V1MeRoute = V1MeRouteImport.update({
   id: '/v1/me',
   path: '/v1/me',
@@ -1179,21 +1170,6 @@ const V1ExtensionSignInStartRoute = V1ExtensionSignInStartRouteImport.update({
   id: '/v1/extension-sign-in/start',
   path: '/v1/extension-sign-in/start',
   getParentRoute: () => rootRouteImport,
-} as any)
-const V1FeedbackFollowUpRoute = V1FeedbackFollowUpRouteImport.update({
-  id: '/follow-up',
-  path: '/follow-up',
-  getParentRoute: () => V1FeedbackRoute,
-} as any)
-const V1FeedbackSimilarRoute = V1FeedbackSimilarRouteImport.update({
-  id: '/similar',
-  path: '/similar',
-  getParentRoute: () => V1FeedbackRoute,
-} as any)
-const V1FeedbackWithdrawRoute = V1FeedbackWithdrawRouteImport.update({
-  id: '/withdraw',
-  path: '/withdraw',
-  getParentRoute: () => V1FeedbackRoute,
 } as any)
 const V1GithubInstallationTokensRoute =
   V1GithubInstallationTokensRouteImport.update({
@@ -2328,7 +2304,6 @@ export interface FileRoutesByFullPath {
   '/slack/connect': typeof SlackConnectRoute
   '/v1/computer-link': typeof V1ComputerLinkRoute
   '/v1/contact': typeof V1ContactRoute
-  '/v1/feedback': typeof V1FeedbackRouteWithChildren
   '/v1/me': typeof V1MeRouteWithChildren
   '/brand/': typeof BrandIndexRoute
   '/changelog/': typeof ChangelogIndexRoute
@@ -2410,9 +2385,6 @@ export interface FileRoutesByFullPath {
   '/v1/extension-sign-in/poll': typeof V1ExtensionSignInPollRoute
   '/v1/extension-sign-in/snooze': typeof V1ExtensionSignInSnoozeRoute
   '/v1/extension-sign-in/start': typeof V1ExtensionSignInStartRoute
-  '/v1/feedback/follow-up': typeof V1FeedbackFollowUpRoute
-  '/v1/feedback/similar': typeof V1FeedbackSimilarRoute
-  '/v1/feedback/withdraw': typeof V1FeedbackWithdrawRoute
   '/v1/github/installation-tokens': typeof V1GithubInstallationTokensRoute
   '/v1/github/public-repositories': typeof V1GithubPublicRepositoriesRoute
   '/v1/google-apps/credits': typeof V1GoogleAppsCreditsRoute
@@ -2684,7 +2656,6 @@ export interface FileRoutesByTo {
   '/slack/connect': typeof SlackConnectRoute
   '/v1/computer-link': typeof V1ComputerLinkRoute
   '/v1/contact': typeof V1ContactRoute
-  '/v1/feedback': typeof V1FeedbackRouteWithChildren
   '/v1/me': typeof V1MeRouteWithChildren
   '/brand': typeof BrandIndexRoute
   '/changelog': typeof ChangelogIndexRoute
@@ -2766,9 +2737,6 @@ export interface FileRoutesByTo {
   '/v1/extension-sign-in/poll': typeof V1ExtensionSignInPollRoute
   '/v1/extension-sign-in/snooze': typeof V1ExtensionSignInSnoozeRoute
   '/v1/extension-sign-in/start': typeof V1ExtensionSignInStartRoute
-  '/v1/feedback/follow-up': typeof V1FeedbackFollowUpRoute
-  '/v1/feedback/similar': typeof V1FeedbackSimilarRoute
-  '/v1/feedback/withdraw': typeof V1FeedbackWithdrawRoute
   '/v1/github/installation-tokens': typeof V1GithubInstallationTokensRoute
   '/v1/github/public-repositories': typeof V1GithubPublicRepositoriesRoute
   '/v1/google-apps/credits': typeof V1GoogleAppsCreditsRoute
@@ -3044,7 +3012,6 @@ export interface FileRoutesById {
   '/slack/connect': typeof SlackConnectRoute
   '/v1/computer-link': typeof V1ComputerLinkRoute
   '/v1/contact': typeof V1ContactRoute
-  '/v1/feedback': typeof V1FeedbackRouteWithChildren
   '/v1/me': typeof V1MeRouteWithChildren
   '/_home/': typeof HomeIndexRoute
   '/brand/': typeof BrandIndexRoute
@@ -3127,9 +3094,6 @@ export interface FileRoutesById {
   '/v1/extension-sign-in/poll': typeof V1ExtensionSignInPollRoute
   '/v1/extension-sign-in/snooze': typeof V1ExtensionSignInSnoozeRoute
   '/v1/extension-sign-in/start': typeof V1ExtensionSignInStartRoute
-  '/v1/feedback/follow-up': typeof V1FeedbackFollowUpRoute
-  '/v1/feedback/similar': typeof V1FeedbackSimilarRoute
-  '/v1/feedback/withdraw': typeof V1FeedbackWithdrawRoute
   '/v1/github/installation-tokens': typeof V1GithubInstallationTokensRoute
   '/v1/github/public-repositories': typeof V1GithubPublicRepositoriesRoute
   '/v1/google-apps/credits': typeof V1GoogleAppsCreditsRoute
@@ -3403,7 +3367,6 @@ export interface FileRouteTypes {
     | '/slack/connect'
     | '/v1/computer-link'
     | '/v1/contact'
-    | '/v1/feedback'
     | '/v1/me'
     | '/brand/'
     | '/changelog/'
@@ -3485,9 +3448,6 @@ export interface FileRouteTypes {
     | '/v1/extension-sign-in/poll'
     | '/v1/extension-sign-in/snooze'
     | '/v1/extension-sign-in/start'
-    | '/v1/feedback/follow-up'
-    | '/v1/feedback/similar'
-    | '/v1/feedback/withdraw'
     | '/v1/github/installation-tokens'
     | '/v1/github/public-repositories'
     | '/v1/google-apps/credits'
@@ -3759,7 +3719,6 @@ export interface FileRouteTypes {
     | '/slack/connect'
     | '/v1/computer-link'
     | '/v1/contact'
-    | '/v1/feedback'
     | '/v1/me'
     | '/brand'
     | '/changelog'
@@ -3841,9 +3800,6 @@ export interface FileRouteTypes {
     | '/v1/extension-sign-in/poll'
     | '/v1/extension-sign-in/snooze'
     | '/v1/extension-sign-in/start'
-    | '/v1/feedback/follow-up'
-    | '/v1/feedback/similar'
-    | '/v1/feedback/withdraw'
     | '/v1/github/installation-tokens'
     | '/v1/github/public-repositories'
     | '/v1/google-apps/credits'
@@ -4118,7 +4074,6 @@ export interface FileRouteTypes {
     | '/slack/connect'
     | '/v1/computer-link'
     | '/v1/contact'
-    | '/v1/feedback'
     | '/v1/me'
     | '/_home/'
     | '/brand/'
@@ -4201,9 +4156,6 @@ export interface FileRouteTypes {
     | '/v1/extension-sign-in/poll'
     | '/v1/extension-sign-in/snooze'
     | '/v1/extension-sign-in/start'
-    | '/v1/feedback/follow-up'
-    | '/v1/feedback/similar'
-    | '/v1/feedback/withdraw'
     | '/v1/github/installation-tokens'
     | '/v1/github/public-repositories'
     | '/v1/google-apps/credits'
@@ -4458,7 +4410,6 @@ export interface RootRouteChildren {
   SlackConnectRoute: typeof SlackConnectRoute
   V1ComputerLinkRoute: typeof V1ComputerLinkRoute
   V1ContactRoute: typeof V1ContactRoute
-  V1FeedbackRoute: typeof V1FeedbackRouteWithChildren
   V1MeRoute: typeof V1MeRouteWithChildren
   BrandIndexRoute: typeof BrandIndexRoute
   ChangelogIndexRoute: typeof ChangelogIndexRoute
@@ -5247,13 +5198,6 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V1ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/v1/feedback': {
-      id: '/v1/feedback'
-      path: '/v1/feedback'
-      fullPath: '/v1/feedback'
-      preLoaderRoute: typeof V1FeedbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/v1/me': {
       id: '/v1/me'
       path: '/v1/me'
@@ -5771,27 +5715,6 @@ declare module '@tanstack/solid-router' {
       fullPath: '/v1/extension-sign-in/start'
       preLoaderRoute: typeof V1ExtensionSignInStartRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/v1/feedback/follow-up': {
-      id: '/v1/feedback/follow-up'
-      path: '/follow-up'
-      fullPath: '/v1/feedback/follow-up'
-      preLoaderRoute: typeof V1FeedbackFollowUpRouteImport
-      parentRoute: typeof V1FeedbackRoute
-    }
-    '/v1/feedback/similar': {
-      id: '/v1/feedback/similar'
-      path: '/similar'
-      fullPath: '/v1/feedback/similar'
-      preLoaderRoute: typeof V1FeedbackSimilarRouteImport
-      parentRoute: typeof V1FeedbackRoute
-    }
-    '/v1/feedback/withdraw': {
-      id: '/v1/feedback/withdraw'
-      path: '/withdraw'
-      fullPath: '/v1/feedback/withdraw'
-      preLoaderRoute: typeof V1FeedbackWithdrawRouteImport
-      parentRoute: typeof V1FeedbackRoute
     }
     '/v1/github/installation-tokens': {
       id: '/v1/github/installation-tokens'
@@ -7333,22 +7256,6 @@ const TeamsRouteChildren: TeamsRouteChildren = {
 
 const TeamsRouteWithChildren = TeamsRoute._addFileChildren(TeamsRouteChildren)
 
-interface V1FeedbackRouteChildren {
-  V1FeedbackFollowUpRoute: typeof V1FeedbackFollowUpRoute
-  V1FeedbackSimilarRoute: typeof V1FeedbackSimilarRoute
-  V1FeedbackWithdrawRoute: typeof V1FeedbackWithdrawRoute
-}
-
-const V1FeedbackRouteChildren: V1FeedbackRouteChildren = {
-  V1FeedbackFollowUpRoute: V1FeedbackFollowUpRoute,
-  V1FeedbackSimilarRoute: V1FeedbackSimilarRoute,
-  V1FeedbackWithdrawRoute: V1FeedbackWithdrawRoute,
-}
-
-const V1FeedbackRouteWithChildren = V1FeedbackRoute._addFileChildren(
-  V1FeedbackRouteChildren,
-)
-
 interface V1MeRouteChildren {
   V1MeAnalyticsRoute: typeof V1MeAnalyticsRoute
   V1MeAvatarRoute: typeof V1MeAvatarRoute
@@ -7619,7 +7526,6 @@ const rootRouteChildren: RootRouteChildren = {
   SlackConnectRoute: SlackConnectRoute,
   V1ComputerLinkRoute: V1ComputerLinkRoute,
   V1ContactRoute: V1ContactRoute,
-  V1FeedbackRoute: V1FeedbackRouteWithChildren,
   V1MeRoute: V1MeRouteWithChildren,
   BrandIndexRoute: BrandIndexRoute,
   ChangelogIndexRoute: ChangelogIndexRoute,

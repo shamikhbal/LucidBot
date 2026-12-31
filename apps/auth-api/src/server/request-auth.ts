@@ -1,6 +1,5 @@
 import { env, waitUntil } from "cloudflare:workers";
 import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@openbot/contracts/credit-media";
-import { FEEDBACK_REPOSITORY } from "@openbot/contracts/feedback";
 import { HOSTING_DEVELOPER_KEY_HEADER } from "@openbot/contracts/hosted-servers";
 import { HOSTED_SITE_HOST_ID_HEADER, HOSTED_SITE_HOST_TOKEN_HEADER } from "@openbot/contracts/hosted-sites";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
@@ -45,13 +44,6 @@ import {
   createTeamInviteEmailDelivery,
 } from "./email-delivery";
 import { ExtensionSignInError, ExtensionSignInService } from "./extension-sign-in";
-import {
-  COUNT_FEEDBACK,
-  DELETE_EARLIER_FEEDBACK_DAYS,
-  FEEDBACK_DAILY_LIMIT,
-  UNCOUNT_FEEDBACK,
-} from "./feedback-daily-counts";
-import { feedbackOwner } from "./feedback-owner";
 import { GitHubInstallationTokens, GitHubInstallationTokensError } from "./github-installation-tokens";
 import { edgeGitHubResponseCache } from "./github-response-cache";
 import { type GoogleAppsCreditsRoute, GoogleAppsCreditsService } from "./google-apps-credits";
@@ -551,83 +543,10 @@ export const enforceGitHubTokenRateLimit = Effect.fn("GitHub.enforceTokenRateLim
   }
 });
 
-export const enforceFeedbackChangeRateLimit = Effect.fn("GitHub.enforceFeedbackChangeRateLimit")(function* (
-  change: "follow-up" | "withdraw",
-  userId: string,
-) {
-  const limiter = requireWorkerBindings(env).FEEDBACK_RATE_LIMITER;
-  const unavailable = () =>
-    new GitHubInstallationTokensError(503, "feedback_unavailable", "Feedback is not available.");
-  if (!limiter) return yield* unavailable();
-  const result = yield* Effect.tryPromise({
-    try: () => limiter.limit({ key: `${change}:${userId}` }),
-    catch: unavailable,
-  });
-  if (!result.success) {
-    return yield* new GitHubInstallationTokensError(429, "rate_limited", "Too many requests. Try again later.");
-  }
-});
-
-export function requestFeedbackOwner(userId: string) {
-  const privateKey = requireWorkerBindings(env).GITHUB_APP_PRIVATE_KEY?.trim();
-  if (!privateKey)
-    return Effect.fail(
-      new GitHubInstallationTokensError(503, "github_app_unavailable", "The LucidBot GitHub App is not configured."),
-    );
-  return feedbackOwner(privateKey, userId);
-}
-
-export function requestFeedbackWithdrawnRepository(): string | null {
-  const repository = requireWorkerBindings(env).FEEDBACK_WITHDRAWN_REPOSITORY?.trim();
-  if (!repository || !/^[\w.-]+\/[\w.-]+$/u.test(repository)) return null;
-  const owner = (name: string) => name.split("/")[0]?.toLowerCase();
-  return owner(repository) === owner(FEEDBACK_REPOSITORY) ? repository : null;
-}
-
-export const enforceFeedbackRateLimit = Effect.fn("GitHub.enforceFeedbackRateLimit")(function* (userId: string) {
-  const bindings = requireWorkerBindings(env);
-  const limiter = bindings.FEEDBACK_RATE_LIMITER;
-  const unavailable = () =>
-    new GitHubInstallationTokensError(503, "feedback_unavailable", "Feedback is not available.");
-  if (!limiter) return yield* unavailable();
-  const result = yield* Effect.tryPromise({ try: () => limiter.limit({ key: `user:${userId}` }), catch: unavailable });
-  if (!result.success) {
-    return yield* new GitHubInstallationTokensError(429, "rate_limited", "Too much feedback. Try again later.");
-  }
-  const day = new Date().toISOString().slice(0, 10);
-  const [, counted] = yield* Effect.tryPromise({
-    try: () =>
-      bindings.DB.batch([
-        bindings.DB.prepare(DELETE_EARLIER_FEEDBACK_DAYS).bind(userId, day),
-        bindings.DB.prepare(COUNT_FEEDBACK).bind(userId, day, FEEDBACK_DAILY_LIMIT),
-      ]),
-    catch: unavailable,
-  });
-  if (!counted?.results.length) {
-    return yield* new GitHubInstallationTokensError(
-      429,
-      "feedback_daily_limit",
-      "Too much feedback today. Try again tomorrow.",
-    );
-  }
-  return day;
-});
-
-export const uncountFeedback = Effect.fn("GitHub.uncountFeedback")(function* (userId: string, day: string) {
-  const bindings = requireWorkerBindings(env);
-  yield* Effect.tryPromise(() => bindings.DB.prepare(UNCOUNT_FEEDBACK).bind(userId, day).run()).pipe(Effect.ignore);
-});
-
-function secondsToNextUtcDay(now = Date.now()): number {
-  const day = 86_400_000;
-  return Math.ceil((day - (now % day)) / 1000);
-}
-
 export function githubInstallationTokensErrorResponse(error: unknown): Response {
   if (error instanceof GitHubInstallationTokensError) {
     const response = apiError(error.status, error.code, error.message);
-    if (error.status === 429)
-      response.headers.set("Retry-After", String(error.code === "feedback_daily_limit" ? secondsToNextUtcDay() : 60));
+    if (error.status === 429) response.headers.set("Retry-After", "60");
     return response;
   }
   return authErrorResponse(error);

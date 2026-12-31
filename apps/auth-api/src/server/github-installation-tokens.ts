@@ -1,10 +1,4 @@
 import {
-  FEEDBACK_QUESTIONS,
-  type FeedbackCheck,
-  type FeedbackFollowUp,
-  type FeedbackStatus,
-} from "@openbot/contracts/feedback";
-import {
   GITHUB_ROUTE_EVENTS,
   GITHUB_ROUTE_REPOSITORIES_LIMIT,
   type GitHubRouteRepository,
@@ -98,83 +92,9 @@ const installationRepositoriesSchema = Schema.Struct({
   repositories: Schema.Array(Schema.Struct({ id: Schema.Number, full_name: Schema.String, private: Schema.Boolean })),
 });
 const accessTokenSchema = Schema.Struct({ token: Schema.NonEmptyString, expires_at: Schema.String });
-const repositoryInstallationSchema = Schema.Struct({ id: Schema.Number });
-const issueSchema = Schema.Struct({ number: Schema.Number, html_url: Schema.String });
-const issueStateSchema = Schema.Struct({
-  number: Schema.Number,
-  html_url: Schema.String,
-  state: Schema.String,
-  locked: Schema.Boolean,
-  body: Schema.optional(Schema.NullOr(Schema.String)),
-  pull_request: Schema.optional(Schema.Unknown),
-  user: Schema.NullOr(Schema.Struct({ login: Schema.String })),
-});
-const commentSchema = Schema.Struct({ id: Schema.Number });
-const authorSchema = Schema.NullOr(Schema.Struct({ login: Schema.String }));
-const feedbackIssueSchema = Schema.Struct({
-  node_id: Schema.String,
-  repository_url: Schema.String,
-  body: Schema.optional(Schema.NullOr(Schema.String)),
-  pull_request: Schema.optional(Schema.Unknown),
-  user: authorSchema,
-});
-const followUpIssueSchema = Schema.Struct({
-  number: Schema.Number,
-  repository_url: Schema.String,
-  state: Schema.String,
-  state_reason: Schema.optional(Schema.NullOr(Schema.String)),
-  locked: Schema.Boolean,
-  pull_request: Schema.optional(Schema.Unknown),
-  user: authorSchema,
-  body: Schema.NullOr(Schema.String),
-  comments: Schema.Number,
-});
-const followUpCommentsSchema = Schema.Array(
-  Schema.Struct({
-    id: Schema.Number,
-    author_association: Schema.String,
-    user: authorSchema,
-    body: Schema.NullOr(Schema.String),
-  }),
-);
-const feedbackCommentsSchema = Schema.Array(
-  Schema.Struct({ id: Schema.Number, body: Schema.optional(Schema.NullOr(Schema.String)), user: authorSchema }),
-);
-const repositoryNodeSchema = Schema.Struct({ node_id: Schema.String });
-const graphqlSchema = Schema.Struct({ errors: Schema.optional(Schema.Array(Schema.Unknown)) });
-const duplicateSchema = Schema.Struct({
-  data: Schema.Struct({
-    repository: Schema.Struct({
-      issue: Schema.Struct({
-        duplicateOf: Schema.NullOr(
-          Schema.Struct({ number: Schema.Number, repository: Schema.Struct({ nameWithOwner: Schema.String }) }),
-        ),
-      }),
-    }),
-  }),
-});
-const FIXED_IN_MARK = /<!-- xardas:fixed-in (\d+(?:\.\d+){1,3}) -->/u;
-const MAX_COMMENT_PAGES = 10;
-
-const FEEDBACK_APP = "openbotgit";
-
-interface GitHubIssue {
-  number: number;
-  url: string;
-}
-
-export type WithdrawnFeedback = "issue" | "comment" | "gone";
-
-export type FeedbackSender = (body: string) => Effect.Effect<boolean, GitHubInstallationTokensError>;
-
-function notSentBy(): GitHubInstallationTokensError {
-  return new GitHubInstallationTokensError(404, "feedback_not_yours", "This account sent no report on this issue.");
-}
 
 type Credential = { kind: "user"; token: string } | { kind: "app" } | { kind: "installation"; token: string };
 const APP: Credential = { kind: "app" };
-const READ_ISSUES = { issues: "read" } as const;
-const WRITE_ISSUES = { issues: "write" } as const;
 
 interface WritableRepository {
   id: number;
@@ -234,7 +154,6 @@ export class GitHubInstallationTokens {
   #key: CryptoKey | null = null;
   #appToken: { jwt: string; expiresAt: number } | null = null;
   #appId: number | null = null;
-  readonly #repositoryInstallations = new Map<string, number>();
   readonly #listingTokens = new Map<number, { token: string; expiresAt: number }>();
 
   constructor(options: GitHubInstallationTokensOptions) {
@@ -341,219 +260,6 @@ export class GitHubInstallationTokens {
     );
     return listed.flat();
   }).bind(this);
-
-  readonly openIssue = Effect.fn("GitHubInstallationTokens.openIssue")(function* (
-    this: GitHubInstallationTokens,
-    repository: string,
-    issue: { title: string; body: string; labels: readonly string[] },
-  ): Effect.fn.Return<GitHubIssue, GitHubInstallationTokensError> {
-    const token = yield* this.#repositoryToken(repository, WRITE_ISSUES);
-    const opened = yield* this.#post(`/repos/${repository}/issues`, token, issue, issueSchema);
-    return { number: opened.number, url: opened.html_url };
-  }).bind(this);
-
-  readonly commentIssue = Effect.fn("GitHubInstallationTokens.commentIssue")(function* (
-    this: GitHubInstallationTokens,
-    repository: string,
-    number: number,
-    comment: string,
-    sentBy: FeedbackSender,
-  ): Effect.fn.Return<GitHubIssue, GitHubInstallationTokensError> {
-    const token = yield* this.#repositoryToken(repository, WRITE_ISSUES);
-    const target = yield* this.#send(
-      `/repos/${repository}/issues/${number}`,
-      token,
-      { method: "GET" },
-      issueStateSchema,
-      [404, 410],
-    );
-    if (
-      target?.state !== "open" ||
-      target.locked ||
-      target.pull_request !== undefined ||
-      target.user?.login !== `${FEEDBACK_APP}[bot]` ||
-      !(yield* sentBy(target.body ?? ""))
-    )
-      return yield* new GitHubInstallationTokensError(409, "issue_not_open", "The issue is not open.");
-    yield* this.#post(`/repos/${repository}/issues/${number}/comments`, token, { body: comment }, commentSchema);
-    return { number: target.number, url: target.html_url };
-  }).bind(this);
-
-  readonly withdrawFeedback = Effect.fn("GitHubInstallationTokens.withdrawFeedback")(function* (
-    this: GitHubInstallationTokens,
-    repository: string,
-    number: number,
-    sentBy: FeedbackSender,
-    privateRepository: string | null,
-  ): Effect.fn.Return<WithdrawnFeedback, GitHubInstallationTokensError> {
-    const token = yield* this.#repositoryToken(repository, WRITE_ISSUES);
-    const issue = yield* this.#send(
-      `/repos/${repository}/issues/${number}`,
-      token,
-      { method: "GET" },
-      feedbackIssueSchema,
-      [404, 410],
-    );
-    if (!issue) return "gone";
-    const inRepository = (name: string) => issue.repository_url.toLowerCase().endsWith(`/repos/${name.toLowerCase()}`);
-    if (!inRepository(repository)) {
-      if (privateRepository && inRepository(privateRepository)) return "gone";
-      return yield* new GitHubInstallationTokensError(
-        409,
-        "feedback_moved",
-        "The issue moved to another public repository.",
-      );
-    }
-    if (issue.pull_request !== undefined) return yield* notSentBy();
-    if (issue.user?.login === `${FEEDBACK_APP}[bot]` && (yield* sentBy(issue.body ?? ""))) {
-      if (!privateRepository)
-        return yield* new GitHubInstallationTokensError(
-          503,
-          "feedback_withdraw_unavailable",
-          "A sent issue cannot be removed now.",
-        );
-      const both = yield* this.#repositoryToken(repository, WRITE_ISSUES, [privateRepository]);
-      const target = yield* this.#get(`/repos/${privateRepository}`, both, repositoryNodeSchema);
-      const moved = yield* this.#post(
-        "/graphql",
-        both,
-        {
-          query:
-            "mutation($issue: ID!, $repository: ID!) { transferIssue(input: { issueId: $issue, repositoryId: $repository }) { issue { number } } }",
-          variables: { issue: issue.node_id, repository: target.node_id },
-        },
-        graphqlSchema,
-      );
-      if (moved.errors?.length)
-        return yield* new GitHubInstallationTokensError(502, "github_failed", "GitHub did not move the issue.");
-      return "issue";
-    }
-    const own: number[] = [];
-    for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
-      const comments = yield* this.#get(
-        `/repos/${repository}/issues/${number}/comments?per_page=${PAGE_SIZE}&page=${page}`,
-        token,
-        feedbackCommentsSchema,
-      );
-      for (const comment of comments)
-        if (comment.user?.login === `${FEEDBACK_APP}[bot]` && (yield* sentBy(comment.body ?? ""))) own.push(comment.id);
-      if (comments.length < PAGE_SIZE) break;
-    }
-    if (own.length === 0) return yield* notSentBy();
-    for (const id of own)
-      yield* this.#send(
-        `/repos/${repository}/issues/comments/${id}`,
-        token,
-        { method: "DELETE" },
-        Schema.Unknown,
-        [204, 404],
-      );
-    return "comment";
-  }).bind(this);
-
-  readonly feedbackFollowUp = Effect.fn("GitHubInstallationTokens.feedbackFollowUp")(function* (
-    this: GitHubInstallationTokens,
-    repository: string,
-    number: number,
-    sentBy: FeedbackSender,
-  ): Effect.fn.Return<FeedbackCheck, GitHubInstallationTokensError> {
-    const token = yield* this.#repositoryToken(repository, READ_ISSUES);
-    const path = `/repos/${repository}/issues/${number}`;
-    const issue = yield* this.#send(path, token, { method: "GET" }, followUpIssueSchema, [404, 410]);
-    if (
-      !issue ||
-      issue.number !== number ||
-      issue.pull_request !== undefined ||
-      !issue.repository_url.toLowerCase().endsWith(`/repos/${repository.toLowerCase()}`) ||
-      issue.user?.login !== `${FEEDBACK_APP}[bot]` ||
-      !(yield* sentBy(issue.body ?? ""))
-    )
-      return { followUp: null, status: null };
-    if (issue.state !== "open")
-      return { followUp: null, status: yield* this.#closedFeedbackStatus(repository, issue, token) };
-    const followUp = issue.locked ? null : yield* this.#openQuestion(path, issue.comments, token, sentBy);
-    return { followUp, status: { kind: "open" } };
-  }).bind(this);
-
-  readonly #closedFeedbackStatus = Effect.fn("GitHubInstallationTokens.closedFeedbackStatus")(function* (
-    this: GitHubInstallationTokens,
-    repository: string,
-    issue: typeof followUpIssueSchema.Type,
-    token: Credential,
-  ): Effect.fn.Return<FeedbackStatus | null, GitHubInstallationTokensError> {
-    if (issue.state_reason === "duplicate") {
-      const [owner, name] = repository.split("/");
-      const answer = yield* this.#post(
-        "/graphql",
-        token,
-        {
-          query:
-            "query($owner: String!, $name: String!, $number: Int!) { repository(owner: $owner, name: $name) { issue(number: $number) { duplicateOf { number repository { nameWithOwner } } } } }",
-          variables: { owner, name, number: issue.number },
-        },
-        duplicateSchema,
-      );
-      const original = answer.data.repository.issue.duplicateOf;
-      const here = original?.repository.nameWithOwner.toLowerCase() === repository.toLowerCase();
-      return { kind: "known", original: original && here ? original.number : null };
-    }
-    if (issue.state_reason !== "completed") return null;
-    if (!issue.comments) return { kind: "done", version: null };
-    const comments = yield* this.#get(
-      `/repos/${repository}/issues/${issue.number}/comments?per_page=${PAGE_SIZE}&page=${Math.ceil(issue.comments / PAGE_SIZE)}`,
-      token,
-      followUpCommentsSchema,
-    );
-    const mark = comments
-      .filter((comment) => comment.user?.login === "github-actions[bot]")
-      .map((comment) => FIXED_IN_MARK.exec(comment.body ?? "")?.[1])
-      .findLast((version) => version !== undefined);
-    return { kind: "done", version: mark ?? null };
-  });
-
-  readonly #openQuestion = Effect.fn("GitHubInstallationTokens.openQuestion")(function* (
-    this: GitHubInstallationTokens,
-    path: string,
-    count: number,
-    token: Credential,
-    sentBy: FeedbackSender,
-  ): Effect.fn.Return<FeedbackFollowUp | null, GitHubInstallationTokensError> {
-    const last = Math.ceil(count / PAGE_SIZE);
-    let request: FeedbackFollowUp | null = null;
-    for (let page = last; page >= Math.max(1, last - 1); page--) {
-      const comments = yield* this.#get(
-        `${path}/comments?per_page=${PAGE_SIZE}&page=${page}`,
-        token,
-        followUpCommentsSchema,
-      );
-      for (const comment of comments.toReversed()) {
-        const body = comment.body ?? "";
-        if (comment.user?.login === `${FEEDBACK_APP}[bot]` && (yield* sentBy(body))) return request;
-        if (request || (comment.author_association !== "OWNER" && comment.author_association !== "MEMBER")) continue;
-        const question = FEEDBACK_QUESTIONS.find((key) => body.trim().endsWith(`<!-- openbot-request:${key} -->`));
-        if (question) request = { id: comment.id, question };
-      }
-    }
-    return request;
-  });
-
-  readonly #repositoryToken = Effect.fn("GitHubInstallationTokens.repositoryToken")(function* (
-    this: GitHubInstallationTokens,
-    repository: string,
-    permissions: Readonly<Record<string, string>>,
-    others: readonly string[] = [],
-  ): Effect.fn.Return<Credential, GitHubInstallationTokensError> {
-    const names = [repository, ...others].map((fullName) => fullName.split("/")[1]);
-    let installationId = this.#repositoryInstallations.get(repository);
-    if (installationId === undefined) {
-      installationId = (yield* this.#get(`/repos/${repository}/installation`, APP, repositoryInstallationSchema)).id;
-      this.#repositoryInstallations.set(repository, installationId);
-    }
-    const minted = yield* this.#mint(installationId, { repositories: names, permissions }).pipe(
-      Effect.tapError(() => Effect.sync(() => this.#repositoryInstallations.delete(repository))),
-    );
-    return { kind: "installation", token: minted.token };
-  });
 
   readonly #issueForInstallation = Effect.fn("GitHubInstallationTokens.issueForInstallation")(function* (
     this: GitHubInstallationTokens,
@@ -716,15 +422,6 @@ export class GitHubInstallationTokens {
     return this.#request(path, credential, { method: "GET" }, schema);
   }
 
-  #post<T>(
-    path: string,
-    credential: Credential,
-    body: unknown,
-    schema: Schema.Decoder<T>,
-  ): Effect.Effect<T, GitHubInstallationTokensError> {
-    return this.#request(path, credential, postInit(body), schema);
-  }
-
   #mint(
     installationId: number,
     body: unknown,
@@ -738,32 +435,15 @@ export class GitHubInstallationTokens {
     );
   }
 
-  #request<T>(
-    path: string,
-    credential: Credential,
-    init: RequestInit,
-    schema: Schema.Decoder<T>,
-    read: PayloadReader = readText,
-  ): Effect.Effect<T, GitHubInstallationTokensError> {
-    return this.#send(path, credential, init, schema, [], read).pipe(
-      Effect.flatMap((value) =>
-        value === null
-          ? Effect.fail(new GitHubInstallationTokensError(502, "github_failed", "GitHub sent an unexpected answer."))
-          : Effect.succeed(value),
-      ),
-    );
-  }
-
-  readonly #send = Effect.fn("GitHubInstallationTokens.send")(function* <T>(
+  readonly #request = Effect.fn("GitHubInstallationTokens.request")(function* <T>(
     this: GitHubInstallationTokens,
     path: string,
     credential: Credential,
     init: RequestInit,
     schema: Schema.Decoder<T>,
-    nullStatuses: readonly number[],
     read: PayloadReader = readText,
     revalidate = true,
-  ): Effect.fn.Return<T | null, GitHubInstallationTokensError> {
+  ): Effect.fn.Return<T, GitHubInstallationTokensError> {
     const route = path.split("?")[0];
     const invalidResponse = () =>
       new GitHubInstallationTokensError(502, "github_failed", `GitHub sent an unexpected answer for ${route}.`);
@@ -801,11 +481,7 @@ export class GitHubInstallationTokens {
       yield* Effect.tryPromise(() => response.body?.cancel() ?? Promise.resolve()).pipe(Effect.ignore);
       const known = yield* decodeJson(schema, cached.value).pipe(Effect.option);
       if (Option.isSome(known)) return known.value;
-      return yield* this.#send(path, credential, init, schema, nullStatuses, read, false);
-    }
-    if (nullStatuses.includes(response.status)) {
-      yield* Effect.tryPromise(() => response.body?.cancel() ?? Promise.resolve()).pipe(Effect.ignore);
-      return null;
+      return yield* this.#request(path, credential, init, schema, read, false);
     }
     if (!response.ok)
       return yield* new GitHubInstallationTokensError(
