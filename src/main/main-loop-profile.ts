@@ -20,9 +20,6 @@ const PACKAGE_NAME = /^(?:@[a-z0-9][\w.-]{0,27}\/)?[a-z0-9][\w.-]{0,27}$/;
 
 const FRAME_PATTERN =
   /^(?:\((?:program|garbage collector|external|anonymous)\)|(?:[A-Za-z_$][\w$.]{0,59}|\(anonymous\)) (?:native|node:(?:[a-z_]{1,60}|(?:internal|electron)\/[a-z0-9_/]{1,50})|npm:(?:@[a-z0-9][\w.-]{0,27}\/)?[a-z0-9][\w.-]{0,27}|app:[\w.-]{1,60}:\d{1,8}))$/;
-const RENDERER_FRAME_PATTERN =
-  /^(?:\((?:program|garbage collector|external|anonymous)\)|(?:[A-Za-z_$][\w$.]{0,59}|\(anonymous\)) (?:native|app:[\w.-]{1,60}:\d{1,8}:\d{1,8}))$/;
-const RENDERER_APP_ORIGIN = "openbot-app://app/";
 const STACK_SEPARATOR = " < ";
 const MAX_STACK_LENGTH = 900;
 
@@ -68,15 +65,6 @@ export function isProfileFrame(value: unknown): value is string {
 export function isProfileStack(value: unknown): value is string {
   if (typeof value !== "string" || value.length > MAX_STACK_LENGTH) return false;
   return value === "" || value.split(STACK_SEPARATOR).every(isProfileFrame);
-}
-
-export function isRendererProfileFrame(value: unknown): value is string {
-  return typeof value === "string" && RENDERER_FRAME_PATTERN.test(value);
-}
-
-export function isRendererProfileStack(value: unknown): value is string {
-  if (typeof value !== "string" || value.length > MAX_STACK_LENGTH) return false;
-  return value === "" || value.split(STACK_SEPARATOR).every(isRendererProfileFrame);
 }
 
 function framePlace(url: string, lineNumber: number, appRoot: string): string | null {
@@ -126,33 +114,8 @@ export function profileFrameLabel(callFrame: CpuProfileCallFrame, appRoot: strin
   return FRAME_PATTERN.test(label) ? label : EXTERNAL;
 }
 
-function rendererFramePlace(url: string, lineNumber: number, columnNumber: number): string | null {
-  if (url === "") return "native";
-  if (!url.startsWith(RENDERER_APP_ORIGIN)) return null;
-  const path = url.slice(RENDERER_APP_ORIGIN.length).split(/[?#]/)[0] ?? "";
-  const file = path.slice(path.lastIndexOf("/") + 1);
-  if (!FILE_NAME.test(file) || file.length > 50) return null;
-  const position = (value: number) => Math.max(0, Math.min(99_999_999, Math.trunc(value) + 1));
-  return `app:${file}:${position(lineNumber)}:${position(columnNumber)}`;
-}
-
-function rendererProfileFrameLabel(callFrame: CpuProfileCallFrame): string {
-  const { functionName, url, lineNumber, columnNumber } = callFrame;
-  if (ENGINE_NAMES.has(functionName)) return functionName;
-  const place = rendererFramePlace(url, lineNumber, columnNumber ?? 0);
-  if (place === null) return EXTERNAL;
-  const name = FUNCTION_NAME.test(functionName) && functionName.length <= MAX_NAME_LENGTH ? functionName : ANONYMOUS;
-  if (place === "native" && name === ANONYMOUS) return EXTERNAL;
-  const label = `${name} ${place}`;
-  return RENDERER_FRAME_PATTERN.test(label) ? label : EXTERNAL;
-}
-
 export function summarizeCpuProfile(profile: CpuProfile, appRoot: string): MainLoopProfileSummary {
   return summarizeProfile(profile, (callFrame) => profileFrameLabel(callFrame, appRoot));
-}
-
-export function summarizeRendererProfile(profile: CpuProfile): MainLoopProfileSummary {
-  return summarizeProfile(profile, rendererProfileFrameLabel);
 }
 
 function summarizeProfile(

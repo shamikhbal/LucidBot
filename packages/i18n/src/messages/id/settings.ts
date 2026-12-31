@@ -277,7 +277,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Koneksi cepat ke server",
   "settings.keepRemoteSessions.description":
     "Pertahankan koneksi ke server yang Anda ikuti saat aplikasi ditutup. OpenBot akan terbuka sekitar satu detik lebih cepat. Saat Anda keluar dari OpenBot, layanan OpenBot tidak menutup koneksi.",
-  "settings.permissions.title": "Izin",
   "settings.notifications.whatYouHear": "Jenis notifikasi",
   "settings.notifications.allDevices": "Semua perangkat saya",
   "settings.notificationMatrix.muteOptions": "Opsi senyap untuk {name}",
@@ -459,18 +458,6 @@ export const messages = {
   "settings.agentDock.agents.title": "Agen di dok",
   "settings.agentDock.agents.description": "Agen di {server}. Tiap server memiliki dok sendiri.",
   "settings.agentDock.agents.empty": "Server ini belum memiliki agen.",
-  "settings.analytics.title": "Tautkan analitik ke akun saya",
-  "settings.analytics.description":
-    "Aktif: metadata penggunaan dan keandalan dikirim ke layanan analitik yang dikelola sendiri oleh OpenBot beserta ID akun dan email Anda, situs web yang Anda dan agen kunjungi, penggunaan alat, dan ringkasan harian konfigurasi Anda. Nonaktif: hanya data penggunaan dasar, seperti jumlah giliran dan token, yang dikirim beserta ID instalasi acak. Obrolan, file, dan prompt tidak pernah dikirim.",
-  "settings.analytics.webDescription":
-    "Aktif: metadata penggunaan dan keandalan dikirim ke layanan analitik yang dikelola sendiri oleh OpenBot beserta ID akun dan email Anda. Nonaktif: metadata yang sama dikirim hanya dengan ID instalasi acak. Obrolan, file, dan prompt tidak pernah dikirim. Pengaturan ini berlaku untuk browser ini.",
-  "settings.telemetryOff.title": "Nonaktifkan semua telemetri",
-  "settings.telemetryOff.description":
-    "Aplikasi ini dan server di komputer ini tidak mengirim data penggunaan atau laporan kesalahan. OpenBot menghapus ID instalasi acak.",
-  "settings.telemetryOff.confirmTitle": "Nonaktifkan semua telemetri?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot menghentikan semua pengiriman data penggunaan dan laporan kesalahan dari aplikasi ini dan server di komputer ini. Kami tidak dapat melihat kegagalan sehingga perbaikannya mungkin lebih lambat.",
-  "settings.telemetryOff.confirm": "Nonaktifkan",
   "settings.tab.general.title": "Umum",
   "settings.tab.general.description": "Pilih cara kerja obrolan dan data yang dibagikan OpenBot.",
   "settings.tab.notifications.title": "Notifikasi",

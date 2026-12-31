@@ -306,10 +306,6 @@ export const messages = {
   "mobile.settings.notificationRules.saveFailedBody": "检查与服务器的连接，然后重试。",
   "mobile.settings.notificationRules.unsupported": "更新此服务器上的 OpenBot 以使用这些通知设置。",
   "mobile.settings.privacy.title": "隐私与安全",
-  "mobile.settings.privacy.footer":
-    "这台手机的功能使用情况与连接结果始终会发送到 OpenBot 的分析服务。开启：连同你的账号 ID 和邮箱。关闭：仅随一个随机安装 ID。不会发送消息内容和文件。",
-  "mobile.settings.privacy.analytics": "将分析数据关联到我的账号",
-  "mobile.settings.privacy.retry": "重新保存隐私设置",
   "mobile.settings.conversations.title": "对话设置",
   "mobile.settings.conversations.hiddenChats": "隐藏的聊天",
   "mobile.settings.conversations.largeFiles": "自动下载大文件",

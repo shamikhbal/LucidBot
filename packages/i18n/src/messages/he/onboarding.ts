@@ -98,11 +98,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "ל-OpenBot לא הצליח לפתוח את {name}. כדאי לבדוק שהמחשב דולק ושהאפליקציה OpenBot פתוחה בו. אפשר גם להתחיל מחדש במחשב הזה.",
   "onboarding.consent.notice": "המשך מהווה הסכמה ל-{terms} ואישור קריאה של {privacy}.",
-  "onboarding.consent.analyticsTitle": "עזרה בשיפור OpenBot",
-  "onboarding.consent.analyticsDetail": "שיתוף נתוני שימוש עם החשבון שלך. אף פעם לא צ'אטים או קבצים.",
-  "onboarding.consent.thanksTitle": "תודה! הצוות חייב לך טובה.",
-  "onboarding.consent.thanksToast": "תודה על העזרה בשיפור OpenBot 💜",
-  "onboarding.consent.thanksToastDetail": "אפשר לשנות זאת בכל עת בהגדרות.",
   "onboarding.consent.termsLink": "תנאי השירות",
   "onboarding.consent.privacyLink": "מדיניות הפרטיות",
   "onboarding.opening": "פותח את OpenBot…",

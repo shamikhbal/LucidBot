@@ -377,9 +377,6 @@ because an older host refuses the unknown field.
 | Overload, lost process or no answer | 1 minute |
 | Network error or busy account during a step | No delay or change of provider |
 
-OpenPanel events include session and request results, counts, timing and approved model identifiers.
-They exclude requests, replies, audio, pictures, window titles, URLs and coordinates.
-
 #### Joined servers
 
 The client hides Glide when the host lacks `glide-v1`. The Team API checks the capability on

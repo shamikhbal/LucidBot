@@ -331,10 +331,6 @@ export const messages = {
   "mobile.settings.notificationRules.unsupported":
     "Werk OpenBot op deze server bij om deze meldingsinstellingen te gebruiken.",
   "mobile.settings.privacy.title": "Privacy en beveiliging",
-  "mobile.settings.privacy.footer":
-    "Functiegebruik en verbindingsresultaten van deze telefoon gaan altijd naar de analyse van OpenBot. Aan: met je account-ID en e-mailadres. Uit: alleen met een willekeurige installatie-ID. Berichtinhoud en bestanden worden niet verstuurd.",
-  "mobile.settings.privacy.analytics": "Analyse aan mijn account koppelen",
-  "mobile.settings.privacy.retry": "Opslaan van privacyinstelling opnieuw proberen",
   "mobile.settings.conversations.title": "Gesprekken",
   "mobile.settings.conversations.hiddenChats": "Verborgen chats",
   "mobile.settings.conversations.largeFiles": "Grote bestanden automatisch downloaden",

@@ -924,7 +924,6 @@ EAS CLI prompts for signing credentials when needed.
 
 The build loads `Plain text` and `Sensitive` variables from the EAS `production` environment.
 Variables with `Secret` visibility must be supplied in the local environment.
-See [OpenPanel configuration](#openpanel-product-analytics) for the required analytics variables.
 
 To upload, open Apple's Transporter app, sign in, add the `.ipa`, and select **Deliver**.
 After Apple processes the build, select it in App Store Connect under **TestFlight** and assign
@@ -995,9 +994,7 @@ One-time setup:
    Each extension needs the App Group `group.io.github.shamikhbal.lucidbot.mobile`. When a release adds a
    target, set up its profile interactively once (`bunx eas-cli credentials -p ios`) before CI builds
    it. Keep the saved push key; do not let EAS make a new one.
-4. Keep the OpenPanel variables in EAS `production` with `Plain text` or `Sensitive` visibility.
-   `Secret` variables are unavailable to this local build. Do not copy these values into source.
-5. Ensure App Store Connect has the app `io.github.shamikhbal.lucidbot.mobile` and the intended TestFlight group.
+4. Ensure App Store Connect has the app `io.github.shamikhbal.lucidbot.mobile` and the intended TestFlight group.
 
 After this workflow is merged into `main`, authenticate GitHub CLI with `gh auth login`, then run
 from the repository root:
@@ -1089,13 +1086,12 @@ One-time setup:
    access to `io.github.shamikhbal.lucidbot.mobile` with the release permissions for testing tracks.
 4. Keep the Android upload keystore configured in EAS as the default build credentials. CI downloads
    it. Play App Signing keeps the app signing key; the EAS keystore is the upload key.
-5. Keep the OpenPanel variables in EAS `production`, as for iOS.
-6. Google Play accepts API uploads only after the app has one bundle. For the first release, dispatch
+5. Google Play accepts API uploads only after the app has one bundle. For the first release, dispatch
    the workflow with `upload` cleared, download the `android-*` artifact, and upload the `.aab` in
    Play Console under **Test and release → Testing → Internal testing**. Until the app has a
    published release, Play accepts only draft releases: dispatch with `release_status` set to `draft`
    and roll out the release in Play Console.
-7. Commit `apps/mobile/google-services.json`, the Firebase file of the Android app
+6. Commit `apps/mobile/google-services.json`, the Firebase file of the Android app
    `io.github.shamikhbal.lucidbot.mobile`. `app.config.js` adds it when it exists. Without it the build has no Firebase,
    and Android gets no notifications. The file has public identifiers only. The account service has
    the key that sends (`FCM_SERVICE_ACCOUNT` in [the account service](../auth-api/README.md)).
@@ -1455,7 +1451,7 @@ other files stay for the next store version. See
      is `openbot-mobile-ota-publish`. The access key ID is the ID of the token, and the secret
      access key is the SHA-256 of its value.
    - `EXPO_TOKEN`: the same token as in `release-ios`. The workflow reads the public values of the
-     EAS environment with it, such as the OpenPanel client. It does not use EAS Update.
+     EAS environment with it. It does not use EAS Update.
    The workflow also reads the repository variable `CLOUDFLARE_ACCOUNT_ID`.
 4. The release workflows make the `mobile-build/` tags. No tag rule may stop GitHub Actions from
    making them.
@@ -1485,146 +1481,7 @@ of the first version that uses this server, and after a change to `updates` in `
 4. Open a chat with a diagram, a PDF and an HTML page, to check the DOM components of the update.
 5. Run `bun run mobile:ota:rollback -- --platform all` and confirm that the change goes away.
 
-## OpenPanel product analytics
+## Product analytics
 
-The app uses the official [`@openpanel/react-native` SDK](https://openpanel.dev/docs/sdks/react-native)
-and `expo-application`, following the [React Native guide](https://openpanel.dev/guides/react-native-analytics).
-The endpoint is fixed to `https://analytics.openbot.run/api`. No analytics credentials are committed.
-
-### Production configuration
-
-1. In the self-hosted OpenPanel dashboard, open the existing **Openbot** project used by desktop and the website.
-   Do not create or select a separate **Openbot Mobile** project.
-   Create a separate client for OpenBot Mobile with **write** access only. Copy its Client ID and
-   Client Secret. Do not use an organization/root client or a client with read access.
-2. In the Expo dashboard, open the **openbot** project → **Environment variables**, select the
-   **production** environment, and add:
-
-   | Variable | Value |
-   | --- | --- |
-   | `EXPO_PUBLIC_OPENPANEL_CLIENT_ID` | The mobile client's Client ID |
-   | `EXPO_PUBLIC_OPENPANEL_CLIENT_SECRET` | The mobile client's write-only Client Secret |
-   | `EXPO_PUBLIC_APP_ENV` | `production` |
-
-   The production build profile also sets `EXPO_PUBLIC_APP_ENV=production`. Development and preview
-   profiles set their own environment and never send events. Set the variable in the EAS environment
-   too, so production OTA updates use the same gate. Keep the credentials out of development/preview.
-3. Generate the next production native build through the usual approved release process. The new
-   `expo-application` native dependency requires a new binary; do not send this change as an OTA
-   update to a binary that lacks it. Build and deployment are separate operations, not part of setup.
-4. In that build, leave **Settings → General → Privacy → Share product analytics** enabled.
-   Before pairing, events stay in memory and do not appear in OpenPanel. Pair the phone.
-   OpenPanel's Real-time view should then show `mobile_app_opened` and pairing events with
-   `surface=mobile`, the account ID, and the email on its profile. Open a conversation and send
-   a message. Confirm connection and message events, then disable the setting and confirm that new actions do not send events. Repeat on iOS and Android.
-
-React Native requires a Client Secret according to OpenPanel's native SDK guide. In this direct
-native integration it is an **embedded write credential**, not a confidential server secret.
-Expo's `EXPO_PUBLIC_` values are visible in the shipped bundle. Use only a dedicated write client;
-never embed a key for Export, Insights, Manage, or an OpenBot account/session. EAS visibility can hide
-values in its UI but does not hide them in the app. See [OpenPanel client access levels](https://openpanel.dev/docs/api/authentication)
-and [Expo environment variables](https://docs.expo.dev/guides/environment-variables/).
-
-For a local production configuration, put the same variables in the ignored
-`apps/mobile/.env.local`. Ordinary development mode still disables analytics. A missing Client ID,
-missing Client Secret, non-production environment, or web runtime disables the client without
-blocking the app. Tests replace native modules and the HTTP transport; they do not contact OpenPanel.
-
-SDK 1.4.1 declares old peer ranges (`expo-application` 5–7 and `expo-constants` 14–18).
-Expo SDK 58 uses the SDK number for these package versions. Keep the Expo-compatible versions
-installed by `expo install`; do not downgrade them to silence that peer warning. Native verification
-of both platforms is required before release.
-
-### Event catalog
-
-Every event has `surface=mobile`, `platform=ios|android`, `environment=production`,
-`event_schema_version=10`, `app_version` and `build_number`. Operation outcomes use `result` and,
-where available, `duration_ms`. Failure codes are fixed categories, never raw error text.
-
-| Event | Meaning |
-| --- | --- |
-| `mobile_app_opened` | Cold start or return from background, with `signed_in`; iOS inactive overlays do not count as a new visit |
-| `mobile_app_started` | From generation 7, once per cold start in the foreground: the milliseconds from the start of the JavaScript bundle load (React Native `performance.rnStartupTiming.startTime`; the native launch before it is not included) to the loaded first-screen settings (`preferences_ms`), the loaded session (`session_ms`) and the first screen without the splash cover (`content_ms`), with `signed_in`. Not sent when the app launched in the background or went to the background before the first screen, or above 10 minutes |
-| `mobile_pairing_action` | Sign-in scanner opened, camera permission result, QR redemption result, scanner cancelled; `entry_point` is `qr` or `link` (a pairing link) |
-| `mobile_connection_action` | Initial connection attempt, reconnection attempt, or connection lost; result, duration and bounded loading stage. From generation 5, the milliseconds from the start of the attempt to the Signal socket (`signal_socket_ms`), the Signal answer (`signal_ms`), the open data channels (`channels_ms`) and the host sign-in (`auth_ms`), when the attempt made a new peer connection; `route`, the candidate types and transports of the selected WebRTC path (for example `relay/tcp -> host/udp`; for a relay candidate, the transport from the phone to the relay); and `vpn` (`off`, `on`, `proxy` for a tunnel address in `198.18.0.0/15` as Clash-type proxy apps use, or `unknown`), also on `lost`. No address or VPN name is sent. From generation 6, `ticket_ms` (the account service answered the connection ticket), `bridge_ms` (the connection web view was ready, sent only when the attempt waited for it), `compatibility_ms` (the host answered the compatibility check) and, on the first attempt after the app started, `launch_ms` (from the start of the JavaScript bundle load, React Native `performance.rnStartupTiming.startTime`, to the start of the attempt; not sent above 10 minutes). From generation 8, `transport`: `native` when the app runtime managed the connection, `web_view` when it used the hidden connection web view. From generation 9, `route` can also be `websocket` for the encrypted WebSocket relay. Failed attempts include `failure_phase`. See the phases below. |
-| `conversation_opened` | One visible-visit outcome and time to readable conversation, including cached/offline reads; failures when no readable conversation is available |
-| `message_send` | Host receipt or failure, attachment count, reply flag, provider/model/reasoning metadata when known |
-| `agent_input_action` | Submission of a structured prompt answer or an approval decision (`accept` or `decline`); no answer contents, command or path |
-| `attachment_action` | Local file selection, upload, removal; result, count and coarse size bucket when known |
-| `agent_action` | Create, update, duplicate or delete; `refusal` on a failed create |
-| `routine_action` | Create, update or delete, including enabling/disabling through update |
-| `memory_action` | Create, update or delete |
-| `search_action` | One summary when a search screen closes after using a query/filter; final result count, no query |
-| `team_action` | Select, join or leave a server |
-| `server_opened` | From generation 6, a switch to another server: `server_kind` (always `remote`), `connection_state` of the picked server at the pick (`unknown`, `connecting`, `online`, `offline` or `error`), `duration_ms` until its agent list shows while the server is online, `saved_ms` until its saved agent list shows while the server is not online yet (sent only when that came first), and `result` (`succeeded`, or `cancelled` when another server was picked first) |
-| `conversation_action` | Pin/unpin or hide/unhide, including preference-save failures |
-| `usage_viewed` | Open the agent Usage section or the server Usage page; `scope` is `agent` or `server` |
-| `account_sign_out` | Sign-out result under the initiating account |
-| `account_sign_in_started` | Email sign-in code request (also a resend); `method=email`, `result` is `code_sent` or `failed`, duration |
-| `account_sign_in_completed` | Email sign-in code check; `method=email`, result, duration |
-| `hosted_server_plans_action` | Hosted server plans sheet `viewed` and `closed`, or a server in setup opened (`setup_opened`); `entry_point` is `drawer` or `onboarding` when known. The mobile sheet has no purchase |
-| `computer_setup_action` | From generation 10, the "Set up your computer" step: `action` is `link_shared`, `link_copied`, `link_emailed`, `checked`, `connected`, `other_account` or `resumed`; `result` is `succeeded`, `failed`, `cancelled`, `rate_limited`, `not_found` or `offline` when the action has one |
-| `onboarding_step` | First-run `step` (`hello`, `server`, `computer` from generation 10, `agent`, `look`, `name`, `role`, `task`, `ready`) with `action` `viewed`, `next`, `back` or `skipped` |
-| `onboarding_completed` | First run ended; `skipped` is true when the user skipped it |
-| `notification_settings_action` | Notifications turned on or off, preview, thread replies or Live Activities switched (`enabled`), or the phone's permission prompt answered (`permission` is `granted`, `denied` or `undetermined`) |
-| `live_activity_action` | The app started or ended a Live Activity or an Android Live Update; updates are not counted |
-| `voice_conversation_action` | Voice mode `start`, or `end` with its duration and `turn_count`; `server_kind=remote` |
-| `voice_turn` | One dictation session: result, listening time in `audio_duration_seconds`, time from stop to final text in `duration_ms`, and `transcription` (`local` or `cloud`) when known; no words |
-| `agent_template_action` | Agent template install from a link; `action=installed`, `entry_point=deep_link`, result, duration |
-| `analytics_preference_changed` | `enabled=false`, sent once before collection stops when the user turns analytics off; the app waits at most 2 seconds for it |
-
-For a failed connection, `failure_phase` gives the step where the attempt stopped. The app uses the
-error reference and the steps that finished. The `cause_code` field gives a fixed category for
-the cause. For example, a timeout gives `timeout` and a refused sign-in gives `authentication`.
-If the app cannot identify the cause, it sends `unknown`. It sends no error text or reference.
-
-| Phase | Meaning |
-| --- | --- |
-| `before_signal` | The app did not finish setup or get a ticket. |
-| `signal_socket` | The app tried to open the Signal socket. |
-| `signal` | The app opened the socket but could not complete signaling. |
-| `host_unavailable` | Signal reported that the host was unavailable. |
-| `ice` | The app could not set up a WebRTC path. |
-| `channels` | The app could not open the data channels. |
-| `auth` | The app could not authenticate the connection. |
-| `after_auth` | The app could not load the workspace after authentication, or lost a connection. |
-
-Use a mobile activation funnel from open → successful QR redemption → successful connection →
-conversation load or message send. Measure signed-in D1/D7 retention by OpenBot account ID. Eligible
-pre-session events join that account after sign-in. Unclaimed and expired attempts are not sent, so
-this funnel does not measure all abandoned pairing attempts.
-A message receipt means the host accepted the message, not that the agent finished its work.
-Connection retries are separate attempts; countdown ticks and background suspension are not failures.
-
-The app does not emit host `system_turn_*` events again. Host lifecycle remains attributed to the
-host owner and does not identify which client started the work. Analytics does not change Team API.
-
-The local phone-wide preference is loaded before SDK creation. If it cannot be read, collection
-stays off. Opt-out clears pending events and blocks later sends; it cannot retract a request already
-sent. Account changes reset identity in order, and late results from an old account are discarded.
-Error notifications and failed-action diagnostics use a persistent local queue. Other product
-events still have no disk queue. Transport failures can lose those product events, and collection
-never blocks product actions. Session replay, automatic screen capture, route IDs, QR values, tokens,
-file names, contents, URLs and raw errors are excluded. The SDK's Android referrer and path metadata
-are removed again at the final send filter. Account ID and normalized email identify the profile;
-email is not an event property. The phone preference is independent of desktop/host analytics.
-
-Pre-session events stay in memory for at most 30 minutes from the first buffered event, with a
-limit of 100 events (the oldest is removed when full). Session creation sends eligible events once,
-with their original timestamps, after identifying the account. Reconnects do not replay them.
-Opt-out and process exit discard the buffer. Sign-out ends the previous account's operation scopes;
-new signed-out activity can be claimed by the next sign-in. There is no disk queue.
-Existing anonymous events already sent by older builds are not reassigned by this fix.
-If mobile credentials belong to another project, replace both production variables with credentials
-for a write-only client in **Openbot**, then ship a build or compatible update with those values.
-
-Mobile schema generation 2 adds safe error diagnostics. Native error alerts and chat send errors
-emit `notification_shown`; existing failed actions emit a separate `client_operation_failed`.
-Only fixed cause, source, operation, and provider/model fields are sent. No alert text is sent.
-
-Mobile schema generation 3 adds sign-in, hosted server plans, first-run, notification settings,
-Live Activity, voice, agent template and opt-out events, `entry_point` on pairing, and `scope` on
-`usage_viewed`. The generation comes from `ANALYTICS_GENERATIONS.mobile` in `@openbot/telemetry`.
-The file queue holds at most 1,000 reports, 1 MiB, and seven days, and sends only after a local
-write succeeds. Foreground and host reconnection trigger retries. Opt-out and account changes
-clear this queue. See [the analytics contract](../../ANALYTICS.md#reliable-error-reports).
+The app sends no product analytics and no error reports. `src/features/analytics` keeps typed functions
+that do nothing, so that merges from upstream stay small.

@@ -20,18 +20,11 @@ import {
 } from "react";
 import { mobileAnalytics } from "@/features/analytics/mobile-analytics";
 import {
-  followAccountAnalytics,
-  loadAnalyticsPreference,
-  type SendAnalyticsChoice,
-  sendAnalyticsChoice,
-} from "@/features/analytics/preference";
-import {
   logoutMobileSession,
   type MobileProfileChange,
   type MobileSession,
   MobileSessionExpiredError,
   readMobileSession,
-  recordMobileAnalyticsRegion,
   retryMobileSessionRevocations,
   sameCredential,
   updateMobileProfile,
@@ -87,7 +80,6 @@ interface MobileSessionContextValue {
   connect: (session: MobileSession) => void;
   signOut: () => Promise<void>;
   updateProfile: (change: MobileProfileChange) => Promise<MobileSession>;
-  sendAnalyticsChoice: () => Promise<void>;
   accountCheckIntervalMs: () => number;
   subscribeAccountLive: (listener: (event: MobileAccountLiveEvent) => void) => () => void;
   subscribeHostPresence: (listener: HostPresenceListener) => () => void;
@@ -198,7 +190,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
       deleteAllQuestionProgress();
     }
     if (sessionRef.current && !session) deletePhoneCopy();
-    mobileAnalytics.setUser(session?.user ?? null);
     sessionRef.current = session;
     setSessionState(session);
   }, []);
@@ -219,7 +210,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     let active = true;
     const scope = sessionScope.current;
-    void untilForeground().then(loadAnalyticsPreference);
     prefetchWorkspaceCacheKey();
     const read = () =>
       readMobileSession().then(async (stored) => {
@@ -346,30 +336,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
     [handleSessionError, setCurrentSession],
   );
 
-  const sendAnalytics = useCallback<SendAnalyticsChoice>(
-    async (enabled, ageMs) => (await updateProfile({ analyticsEnabled: enabled, ageMs })).user.analyticsEnabled ?? null,
-    [updateProfile],
-  );
-  const sendUnsentAnalytics = useCallback(() => sendAnalyticsChoice(sendAnalytics), [sendAnalytics]);
-
-  const accountAnalytics = sessionState?.user.analyticsEnabled;
-  const signedIn = Boolean(sessionState);
-  useEffect(() => {
-    if (!signedIn) return;
-    void followAccountAnalytics(accountAnalytics, sendAnalytics).catch(() => undefined);
-  }, [signedIn, accountAnalytics, sendAnalytics]);
-
-  const analyticsRegionUserId = useRef<string | null>(null);
-  const userId = sessionState?.user.id;
-  useEffect(() => {
-    const current = sessionRef.current;
-    if (!userId || !current || analyticsRegionUserId.current === userId) return;
-    analyticsRegionUserId.current = userId;
-    void recordMobileAnalyticsRegion(current).catch(() => {
-      if (analyticsRegionUserId.current === userId) analyticsRegionUserId.current = null;
-    });
-  }, [userId]);
-
   const value = useMemo<MobileSessionContextValue>(
     () => ({
       loading: sessionState === undefined,
@@ -380,7 +346,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
       connect: setCurrentSession,
       signOut,
       updateProfile,
-      sendAnalyticsChoice: sendUnsentAnalytics,
       accountCheckIntervalMs,
       subscribeAccountLive,
       subscribeHostPresence,
@@ -392,7 +357,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
       setCurrentSession,
       signOut,
       updateProfile,
-      sendUnsentAnalytics,
       handleSessionError,
       refreshProfile,
       accountCheckIntervalMs,

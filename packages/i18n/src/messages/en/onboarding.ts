@@ -98,11 +98,6 @@ export const messages = defineMessages("onboarding", {
   "onboarding.existing.openFailed":
     "OpenBot could not open {name}. Make sure that the computer is on and OpenBot is open there. You can also start new on this computer.",
   "onboarding.consent.notice": "By continuing, you accept the {terms} and acknowledge the {privacy}.",
-  "onboarding.consent.analyticsTitle": "Help make OpenBot better",
-  "onboarding.consent.analyticsDetail": "Share usage with your account. Never chats or files.",
-  "onboarding.consent.thanksTitle": "Thank you! The team owes you one.",
-  "onboarding.consent.thanksToast": "Thanks for helping make OpenBot better 💜",
-  "onboarding.consent.thanksToastDetail": "You can change this at any time in Settings.",
   "onboarding.consent.termsLink": "Terms of Service",
   "onboarding.consent.privacyLink": "Privacy Policy",
   "onboarding.opening": "Opening OpenBot…",

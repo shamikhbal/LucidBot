@@ -282,7 +282,6 @@ try {
     chatWindowTarget: () => null,
     getAgentService: () => agents ?? null,
     getHostService: () => null,
-    getHostAnalytics: () => null,
     getRemoteServerManager: () => manager,
     showMainWindow: () => undefined,
     getTranslate: () => english,
@@ -1053,7 +1052,6 @@ try {
           if (reminder.serverId === LOCAL_SERVER_ID) computerReminders.push(forwarders.notifyRequestReminder(reminder));
           else remoteReminders.push(reminder);
         },
-        requestAnswered: () => {},
         logger: { warn: () => {} },
         every: (_intervalMs, run) => {
           clock.check = run;

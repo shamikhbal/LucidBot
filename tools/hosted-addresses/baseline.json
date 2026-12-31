@@ -234,7 +234,6 @@
     "www.openbot.run": 1
   },
   "apps/browser-extension/vite.config.ts": {
-    "analytics.openbot.run": 1,
     "api.openbot.run": 1,
     "openbot.run": 1
   },
@@ -307,9 +306,6 @@
   },
   "apps/mobile/modules/watch/ios/OpenBotWatch.podspec": {
     "openbot.run": 1
-  },
-  "apps/mobile/src/features/analytics/mobile-analytics.ts": {
-    "analytics.openbot.run": 1
   },
   "apps/mobile/src/features/app-update/model/app-update.ts": {
     "openbot.run": 2
@@ -1065,9 +1061,6 @@
     "api.openbot.run": 1,
     "openbot.run": 1
   },
-  "packages/telemetry/src/transport.ts": {
-    "analytics.openbot.run": 1
-  },
   "packages/ui/src/features/servers/JoinServerDialog.tsx": {
     "openbot.run": 1
   },
@@ -1263,11 +1256,7 @@
   "src/main/account-service-access.ts": {
     "api.openbot.run": 1
   },
-  "src/main/analytics.ts": {
-    "analytics.openbot.run": 1
-  },
   "src/main/content-security-policy.ts": {
-    "analytics.openbot.run": 1,
     "openbot.run": 2,
     "openbot.site": 1
   },
@@ -1294,13 +1283,6 @@
   },
   "src/main/routine-feed-ics.ts": {
     "routines.openbot.run": 1
-  },
-  "src/renderer/src/analytics.ts": {
-    "analytics.openbot.run": 1,
-    "openbot.run": 1
-  },
-  "src/renderer/src/error-reports.ts": {
-    "openbot.run": 1
   },
   "src/renderer/src/features/conversation/social-follow-prompt.tsx": {
     "openbot.run": 1

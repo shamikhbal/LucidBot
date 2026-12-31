@@ -288,7 +288,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Snelle verbinding met servers",
   "settings.keepRemoteSessions.description":
     "Houd de verbinding met de servers waaraan je deelneemt tussen starts open. OpenBot start dan ongeveer een seconde sneller. Als je OpenBot afsluit, sluit de OpenBot-service de verbinding niet.",
-  "settings.permissions.title": "Machtigingen",
   "settings.notifications.whatYouHear": "Waarover je meldingen krijgt",
   "settings.notifications.allDevices": "Al mijn apparaten",
   "settings.notificationMatrix.muteOptions": "Dempopties voor {name}",
@@ -474,18 +473,6 @@ export const messages = {
   "settings.agentDock.agents.title": "Agents in het dock",
   "settings.agentDock.agents.description": "De agents van {server}. Elke server heeft een eigen dock.",
   "settings.agentDock.agents.empty": "Deze server heeft nog geen agents.",
-  "settings.analytics.title": "Analyse aan mijn account koppelen",
-  "settings.analytics.description":
-    "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van OpenBot, met de websites die jij en je agents bezoeken, het gebruik van tools en een dagelijks overzicht van je installatie. Uit: alleen basisgebruik, zoals beurten en aantallen tokens, gaat met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd.",
-  "settings.analytics.webDescription":
-    "Aan: metadata over gebruik en betrouwbaarheid gaat met je account-ID en e-mailadres naar de zelfgehoste analyse van OpenBot. Uit: dezelfde metadata gaat alleen met een willekeurige installatie-ID. Chats, bestanden en prompts worden nooit verstuurd. Deze instelling geldt voor deze browser.",
-  "settings.telemetryOff.title": "Alle telemetrie uitzetten",
-  "settings.telemetryOff.description":
-    "Deze app en de server op deze computer sturen geen gebruiksgegevens en geen foutrapporten. OpenBot verwijdert de willekeurige installatie-ID.",
-  "settings.telemetryOff.confirmTitle": "Alle telemetrie uitzetten?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot stuurt geen gebruiksgegevens en foutrapporten meer van deze app en van de server op deze computer. Als er iets misgaat, zien we het niet en lossen we het minder snel op.",
-  "settings.telemetryOff.confirm": "Uitzetten",
   "settings.tab.general.title": "Algemeen",
   "settings.tab.general.description": "Bepaal hoe chats werken en wat OpenBot deelt.",
   "settings.tab.notifications.title": "Meldingen",

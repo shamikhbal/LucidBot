@@ -74,7 +74,6 @@ const Auth = createSimpleContext({
     function applyCentralAuthState(state: CentralAuthState): void {
       lastAccountId = signedInAccount()?.id ?? lastAccountId;
       if (state.status === "signed_in" && lastAccountId && lastAccountId !== state.user.id) forgetUnsavedAppData();
-      desktopAnalytics.setUser(state.status === "signed_in" ? state.user : null);
       if (state.status !== "signed_in") knownMobileDevices = null;
       const completedCodeChallenge = centralAuth().status === "code_sent" && state.status === "signed_in";
       if (state.status !== "signed_in") {

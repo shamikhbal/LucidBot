@@ -105,12 +105,6 @@ export const messages = {
     "OpenBot {name} ni ocha olmadi. Kompyuter yoqilgani va unda OpenBot ochiqligiga ishonch hosil qiling. Shuningdek, bu kompyuterda yangidan boshlashingiz mumkin.",
   "onboarding.consent.notice":
     "Davom etish orqali siz {terms} ni qabul qilasiz va {privacy} bilan tanishganingizni tasdiqlaysiz.",
-  "onboarding.consent.analyticsTitle": "OpenBot ni yaxshilashga yordam bering",
-  "onboarding.consent.analyticsDetail":
-    "Foydalanish maʼlumotlarini hisobingiz bilan ulashing. Chatlar yoki fayllar hech qachon yuborilmaydi.",
-  "onboarding.consent.thanksTitle": "Rahmat! Jamoa sizdan minnatdor.",
-  "onboarding.consent.thanksToast": "OpenBot ni yaxshilashga yordam berganingiz uchun rahmat 💜",
-  "onboarding.consent.thanksToastDetail": "Buni istalgan vaqtda Sozlamalarda oʻzgartirishingiz mumkin.",
   "onboarding.consent.termsLink": "Xizmat shartlari",
   "onboarding.consent.privacyLink": "Maxfiylik siyosati",
   "onboarding.opening": "OpenBot ochilmoqda…",

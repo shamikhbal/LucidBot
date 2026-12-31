@@ -392,10 +392,6 @@ export const messages = {
   "mobile.settings.notificationRules.saveFailedBody": "ตรวจสอบการเชื่อมต่อกับเซิร์ฟเวอร์แล้วลองอีกครั้ง",
   "mobile.settings.notificationRules.unsupported": "อัปเดต OpenBot บนเซิร์ฟเวอร์นี้เพื่อใช้การตั้งค่าการแจ้งเตือนนี้",
   "mobile.settings.privacy.title": "ความเป็นส่วนตัวและความปลอดภัย",
-  "mobile.settings.privacy.footer":
-    "การใช้ฟีเจอร์และผลการเชื่อมต่อจากโทรศัพท์เครื่องนี้จะส่งไปยังระบบวิเคราะห์ของ OpenBot เสมอ เปิด: พร้อม ID บัญชีและอีเมลของคุณ ปิด: พร้อม ID การติดตั้งแบบสุ่มเท่านั้น จะไม่ส่งเนื้อหาข้อความและไฟล์",
-  "mobile.settings.privacy.analytics": "เชื่อมโยงข้อมูลวิเคราะห์กับบัญชีของฉัน",
-  "mobile.settings.privacy.retry": "ลองบันทึกการตั้งค่าความเป็นส่วนตัวอีกครั้ง",
   "mobile.settings.conversations.title": "บทสนทนา",
   "mobile.settings.conversations.hiddenChats": "แชทที่ซ่อนไว้",
   "mobile.settings.conversations.largeFiles": "ดาวน์โหลดไฟล์ขนาดใหญ่อัตโนมัติ",

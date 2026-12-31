@@ -182,7 +182,6 @@ async function child(userData: string) {
       },
       members: { answer: () => false },
       marketplace: { answer: () => false, setSignedIn: () => {} },
-      setTelemetryOff: () => Effect.void,
       recheckComputerUse: () => undefined,
       publisher: {
         publish: () => Effect.sync(() => writeFileSync(publishedMark, "")),
@@ -262,7 +261,6 @@ async function check() {
     },
     trash: () => Promise.reject(new Error("Unexpected trash request.")),
     log: { info: () => undefined, warn: (message) => process.stderr.write(`${message}\n`) },
-    telemetryOff: () => false,
   });
   async function published() {
     const deadline = Date.now() + 30000;

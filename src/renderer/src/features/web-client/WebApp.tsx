@@ -32,18 +32,7 @@ import { AppLoadingScreen } from "@openbot/ui/features/account/AppLoadingScreen"
 import { currentText } from "@openbot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, createStore, flush, onSettled, Show } from "solid-js";
-import type { DesktopAnalyticsProperties } from "../../analytics";
-import {
-  configureWebReports,
-  reportNotification,
-  setWebAccountPending,
-  setWebReportsEnabled,
-  webAccountPending,
-  webAnalyticsDefault,
-  webKeepsOff,
-  webReportsAgreed,
-  webReportsEnabled,
-} from "../../error-reports";
+import { reportNotification } from "../../error-reports";
 import { StaticI18nProvider } from "../../i18n-context";
 import { startupLoadingScene } from "../../startup-animation-preference";
 import { syncTextStyle } from "../../text-style-preference";
@@ -57,8 +46,7 @@ import { clearSavedSends } from "../conversation/stores/pending-send-storage";
 import { clearStorageUsageCache } from "../files/storage-usage";
 import { forgetFirstRun } from "../first-morning/first-morning-store";
 import { forgetUnsavedAppData } from "../game-studio/studio-app-data";
-import { AnalyticsConsentRow, ConsentNotice } from "../onboarding/AnalyticsConsent";
-import { createOnboardingTeam, onboardingSessionSeed } from "../onboarding/onboarding-avatars";
+import { ConsentNotice } from "../onboarding/AnalyticsConsent";
 import { SignInScene } from "../onboarding/SignInScene";
 import { keepLoadedSchedules } from "../schedule/schedule-cache";
 import { connectionBarToastOffset } from "../servers/connection-bar";
@@ -74,7 +62,6 @@ import { WebLanguageStep } from "./WebLanguageStep";
 import { phoneAppScreenWanted, WebPhoneAppScreen } from "./WebPhoneAppScreen";
 import { WebSlowLoadNotice } from "./WebSlowLoadNotice";
 import type { WebWorkspace } from "./WebWorkspace";
-import { createWebAccountCalls } from "./web-account";
 import { startWebAccountLive } from "./web-account-live";
 import { deleteSavedAgentPictures } from "./web-agent-pictures";
 import { createWebAppearancePreference } from "./web-appearance-preference";
@@ -216,21 +203,17 @@ function takeEmailLink(): EmailLink | null {
   return link;
 }
 
-type BillingReturn = DesktopAnalyticsProperties<"billing_return_viewed">;
-
 interface BillingLink {
-  event: BillingReturn | null;
+  payment: boolean;
 }
 
 function takeBillingLink(): BillingLink | null {
   const url = new URL(window.location.href);
   const kind = url.searchParams.get(WEB_APP_BILLING_PARAM);
   if (kind === null) return null;
-  const outcome = url.searchParams.get("cancelled") === "1" ? "cancelled" : "completed";
   for (const name of [WEB_APP_BILLING_PARAM, "cancelled"]) url.searchParams.delete(name);
   window.history.replaceState(window.history.state, "", url);
-  if (kind === WEB_APP_BILLING_PAYMENT) return { event: null };
-  return { event: kind === "license" || kind === "portal" ? { outcome, kind } : { outcome } };
+  return { payment: kind === WEB_APP_BILLING_PAYMENT };
 }
 
 function takeStartLink(): WebAppStart | null {
@@ -263,30 +246,6 @@ function WebAppContent() {
     login: { status: "signed_out" },
     resendAt: 0,
   });
-  createEffect(
-    () => ({ account: state.account, loaded: state.loaded }),
-    ({ account, loaded }) => {
-      if (!loaded) return;
-      configureWebReports(account);
-      import("./web-analytics")
-        .then((module) => {
-          module.configureWebAnalytics(account);
-          if (!account || !billingReturnEvent) return;
-          module.trackBillingReturn(billingReturnEvent);
-          billingReturnEvent = null;
-        })
-        .catch(() => undefined);
-    },
-  );
-  const analyticsOnHere = webAnalyticsDefault();
-  const [analyticsAgreed, setAnalyticsAgreed] = createSignal(webReportsAgreed());
-  const [analyticsChoice, setAnalyticsChoice] = createSignal(webReportsEnabled());
-  let analyticsTouched = false;
-  function resetAnalyticsBox() {
-    setAnalyticsAgreed(webReportsAgreed());
-    setAnalyticsChoice(webReportsEnabled());
-    analyticsTouched = false;
-  }
   restorePendingLinks();
   const [agentTemplateId, setAgentTemplateId] = createSignal(takeAgentTemplateLink());
   const [inviteUrl, setInviteUrl] = createSignal(takeInviteLink());
@@ -309,9 +268,6 @@ function WebAppContent() {
   const initialHostingReturn = takeHostingReturn();
   const [billingReturn, setBillingReturn] = createSignal(initialBillingLink !== null);
   const [hostingReturn, setHostingReturn] = createSignal(initialHostingReturn);
-  let billingReturnEvent: BillingReturn | null =
-    initialBillingLink?.event ??
-    (initialHostingReturn ? { outcome: initialHostingReturn.paid ? "completed" : "cancelled", kind: "plan" } : null);
   let companySignInReturnError = takeCompanySignInError();
   const addressHadLink =
     agentTemplateId() !== null ||
@@ -366,7 +322,6 @@ function WebAppContent() {
       clearStoredQueueEdit();
       clearStoredThreadQueueEdit();
     }
-    resetAnalyticsBox();
   }
   const accountFetch: typeof fetch = async (input, init) => {
     const generation = sessionGeneration;
@@ -386,7 +341,6 @@ function WebAppContent() {
     }
     return response;
   };
-  const accountCalls = createWebAccountCalls(accountFetch, checkSession);
   async function request(
     path: string,
     body?:
@@ -472,22 +426,6 @@ function WebAppContent() {
       chatColor: isAvatarColor(value.user.chatColor) ? value.user.chatColor : null,
     };
   }
-  let analyticsRegionUserId: string | null = null;
-  function recordAnalyticsRegion(userId: string) {
-    if (analyticsRegionUserId === userId) return;
-    analyticsRegionUserId = userId;
-    void accountCalls.recordAnalyticsRegion().catch(() => {
-      if (analyticsRegionUserId === userId) analyticsRegionUserId = null;
-    });
-  }
-  async function followAccountAnalytics(answer: boolean | null | undefined) {
-    const module = await import("./web-analytics");
-    if (webAccountPending()) return module.sendWebAnalyticsChoice(accountCalls);
-    if (answer === null || answer === undefined || answer === webReportsEnabled()) return;
-    if (answer && webKeepsOff()) return;
-    setWebReportsEnabled(answer);
-    module.followWebReportsPreference();
-  }
   async function checkSession() {
     const generation = sessionGeneration;
     void loadWorkspace().catch(() => undefined);
@@ -510,8 +448,6 @@ function WebAppContent() {
         setState((draft) => {
           draft.account = account;
         });
-        void followAccountAnalytics(account.analyticsEnabled).catch(() => undefined);
-        recordAnalyticsRegion(account.id);
       }
     } catch (error) {
       if (!disposed && generation === sessionGeneration) {
@@ -549,11 +485,6 @@ function WebAppContent() {
   let emailStart: { email: string; idempotencyKey: string; startedAt: number } | null = null;
   async function start(email: string) {
     if (Date.now() < state.resendAt) throw new Error(text.t("webClient.login.wait"));
-    if (!analyticsAgreed()) {
-      setWebReportsEnabled(analyticsChoice());
-      if (analyticsTouched) setWebAccountPending(analyticsChoice());
-      import("./web-analytics").then((module) => module.followWebReportsPreference()).catch(() => undefined);
-    }
     const attempt =
       emailStart?.email === email && Date.now() - emailStart.startedAt < EMAIL_START_KEY_LIFE_MS
         ? emailStart
@@ -630,7 +561,7 @@ function WebAppContent() {
         mcpInstallRequest: mcpInstallRequest(),
         emailLink: emailLink(),
         start: startLink(),
-        paymentLink: initialBillingLink?.event === null && billingReturn(),
+        paymentLink: initialBillingLink?.payment === true && billingReturn(),
       });
       window.location.assign(value.authorizationUrl);
       return;
@@ -674,8 +605,6 @@ function WebAppContent() {
     setState((draft) => {
       draft.account = account;
     });
-    void followAccountAnalytics(account.analyticsEnabled).catch(() => undefined);
-    recordAnalyticsRegion(account.id);
   }
   async function logout() {
     await request("logout", {});
@@ -702,7 +631,6 @@ function WebAppContent() {
     };
   });
   const variant: AppVariant = import.meta.env.DEV ? "dev" : "production";
-  const consentAgents = createOnboardingTeam(onboardingSessionSeed(), 3);
   const languagePreference = createWebLanguagePreference();
   const appearancePreference = createWebAppearancePreference();
   onSettled(() => syncWebChatBackground());
@@ -764,19 +692,6 @@ function WebAppContent() {
                           draft.resendAt = 0;
                         });
                       }}
-                      consent={
-                        <Show when={!analyticsAgreed() && !analyticsOnHere}>
-                          <AnalyticsConsentRow
-                            class="web-consent-row"
-                            checked={analyticsChoice()}
-                            agents={consentAgents}
-                            onChange={(checked) => {
-                              analyticsTouched = true;
-                              setAnalyticsChoice(checked);
-                            }}
-                          />
-                        </Show>
-                      }
                       notice={
                         <ConsentNotice
                           onOpenTerms={() => window.open("/terms", "_blank", "noopener")}

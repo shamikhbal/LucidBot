@@ -333,10 +333,6 @@ export const messages = {
   "mobile.settings.notificationRules.unsupported":
     "Aggiorna OpenBot su questo server per usare queste impostazioni delle notifiche.",
   "mobile.settings.privacy.title": "Privacy e sicurezza",
-  "mobile.settings.privacy.footer":
-    "L'uso delle funzioni e i risultati delle connessioni di questo telefono vanno sempre alle analisi di OpenBot. Attivo: con l'ID del tuo account e l'email. Disattivo: solo con un ID di installazione casuale. Il contenuto dei messaggi e i file non vengono inviati.",
-  "mobile.settings.privacy.analytics": "Collega le analisi al mio account",
-  "mobile.settings.privacy.retry": "Riprova a salvare l’impostazione della privacy",
   "mobile.settings.conversations.title": "Conversazioni",
   "mobile.settings.conversations.hiddenChats": "Chat nascoste",
   "mobile.settings.conversations.largeFiles": "Scarica automaticamente i file grandi",

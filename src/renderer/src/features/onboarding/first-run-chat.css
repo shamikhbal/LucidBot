@@ -688,29 +688,6 @@
   -webkit-app-region: no-drag;
 }
 
-.setup-meet .setup-footer .first-run-choice-improve {
-  border: 0;
-  border-radius: var(--openbot-radius-md);
-  margin-inline-start: calc(-1 * var(--openbot-space-2));
-  padding: var(--openbot-space-1-5) var(--openbot-space-2);
-  transition: background-color var(--openbot-duration-fast) ease-out;
-}
-
-.setup-meet .setup-footer .first-run-choice-improve:hover {
-  background: color-mix(in srgb, var(--openbot-text-primary) 5%, transparent);
-}
-
-.setup-meet .setup-footer .first-run-choice-improve .ui-checkbox {
-  --openbot-border-strong: var(--openbot-text-muted);
-}
-
-.setup-meet .setup-footer .first-run-choice-improve-pop {
-  top: 0;
-  bottom: 0;
-  inset-inline: 100% auto;
-  align-items: center;
-}
-
 .setup-meet .setup-footer .first-run-consent-notice {
   width: auto;
   margin: 0;

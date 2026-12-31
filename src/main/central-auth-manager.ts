@@ -99,9 +99,7 @@ import { isMissingFileError } from "../backend/file-errors";
 import { CERTIFICATE_NAME_MISMATCH_CODES, UNTRUSTED_CERTIFICATE_CODES } from "../backend/tls-certificate-errors";
 import { authCall, authDecode, CentralAuthOperationError, CentralAuthTransport } from "./central-auth-effects";
 import {
-  type AccountAnalyticsSetting,
   decodeAcceptedRemoteInvite,
-  decodeAccountAnalyticsSetting,
   decodeCentralAuthUser,
   decodeCreatedRemoteInvite,
   decodeEmailChallenge,
@@ -2861,35 +2859,6 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
     (operation) => this.#owned(operation),
   ).bind(this);
 
-  readonly updateAnalytics = Effect.fn("CentralAuth.updateAnalytics")(
-    function* (
-      this: CentralAuthManager,
-      enabled: boolean,
-      ageMs: number,
-    ): Effect.fn.Return<CentralAuthState, CentralAuthOperationError, CentralAuthTransport> {
-      const sessionToken = this.#sessionToken;
-      if (!sessionToken)
-        return yield* new CentralAuthOperationError({
-          cause: new AuthApiError(401, "unauthorized", sourceText("error.auth.signInRequired")),
-        });
-      const user = yield* this.#authorizedRequestEffect(
-        "/v1/me/analytics",
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ enabled, ageMs }),
-        },
-        decodeCentralAuthUser,
-      );
-      if (this.#sessionToken !== sessionToken || this.#state.status !== "signed_in") return this.getState();
-      return this.#setState({
-        status: "signed_in",
-        user: { ...this.#state.user, analyticsEnabled: user.analyticsEnabled ?? null },
-      });
-    },
-    (operation) => this.#owned(operation),
-  ).bind(this);
-
   readonly updateFollowUpPreferences = Effect.fn("CentralAuth.updateFollowUpPreferences")(
     function* (
       this: CentralAuthManager,
@@ -2935,26 +2904,6 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
         status: "signed_in",
         user: { ...this.#state.user, followUpPreferences: user.followUpPreferences },
       });
-    },
-    (operation) => this.#owned(operation),
-  ).bind(this);
-
-  readonly readAnalyticsSetting = Effect.fn("CentralAuth.readAnalyticsSetting")(
-    function* (
-      this: CentralAuthManager,
-      recordRegion: boolean,
-    ): Effect.fn.Return<AccountAnalyticsSetting, CentralAuthOperationError, CentralAuthTransport> {
-      return yield* this.#authorizedRequestEffect(
-        "/v1/me/analytics",
-        recordRegion
-          ? {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
-            }
-          : { method: "GET" },
-        decodeAccountAnalyticsSetting,
-      );
     },
     (operation) => this.#owned(operation),
   ).bind(this);

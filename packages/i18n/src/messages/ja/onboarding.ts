@@ -106,11 +106,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot は {name} を開けませんでした。そのコンピューターの電源が入っていて、OpenBot が開いているか確認してください。このコンピューターで新しく始めることもできます。",
   "onboarding.consent.notice": "続行すると、{terms}に同意し、{privacy}を確認したものとみなされます。",
-  "onboarding.consent.analyticsTitle": "OpenBot の改善に協力する",
-  "onboarding.consent.analyticsDetail": "使用状況をアカウントと共有します。チャットやファイルは送信しません。",
-  "onboarding.consent.thanksTitle": "ありがとうございます！チーム一同、感謝しています。",
-  "onboarding.consent.thanksToast": "OpenBot の改善にご協力いただきありがとうございます 💜",
-  "onboarding.consent.thanksToastDetail": "この設定は「設定」からいつでも変更できます。",
   "onboarding.consent.termsLink": "利用規約",
   "onboarding.consent.privacyLink": "プライバシーポリシー",
   "onboarding.opening": "OpenBot を起動中…",

@@ -3,8 +3,7 @@ import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { AnalyticsConsentRow, ConsentNotice } from "../src/features/onboarding/AnalyticsConsent";
-import { createOnboardingTeam } from "../src/features/onboarding/onboarding-avatars";
+import { ConsentNotice } from "../src/features/onboarding/AnalyticsConsent";
 import { SignInScene } from "../src/features/onboarding/SignInScene";
 import "../src/features/web-client/web-client.css";
 
@@ -110,25 +109,9 @@ export const CompanySignIn: Story = {
   },
 };
 
-const consentAgents = createOnboardingTeam("account-login-story", 3);
-
 export const WebClient: Story = {
   render: (storyArgs) => {
-    const [checked, setChecked] = createSignal(true);
-    return (
-      <AccountLogin
-        {...storyArgs}
-        consent={
-          <AnalyticsConsentRow
-            class="web-consent-row"
-            checked={checked()}
-            agents={consentAgents}
-            onChange={setChecked}
-          />
-        }
-        notice={<ConsentNotice onOpenTerms={fn()} onOpenPrivacy={fn()} />}
-      />
-    );
+    return <AccountLogin {...storyArgs} notice={<ConsentNotice onOpenTerms={fn()} onOpenPrivacy={fn()} />} />;
   },
 };
 

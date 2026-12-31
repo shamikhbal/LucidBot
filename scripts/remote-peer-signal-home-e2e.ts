@@ -16,9 +16,6 @@ import {
 } from "@openbot/contracts/team-protocol";
 import type { ServerWebSocket } from "bun";
 import { Effect } from "effect";
-import { MobileAnalytics } from "../apps/mobile/src/features/analytics/analytics-core";
-import { MobileConnectionAnalytics } from "../apps/mobile/src/features/analytics/connection";
-import type { SafeProperties } from "../apps/mobile/src/features/analytics/events";
 import { bytesToBase64Url } from "../packages/team-client/src/base64";
 import { createEd25519Identity, signEd25519 } from "../packages/team-client/src/ed25519";
 import {
@@ -230,97 +227,6 @@ async function cancelBeforeTicket(action: "background" | "disconnect" | "reject"
   } finally {
     ticket.resolve();
     await peer.dispose();
-  }
-}
-
-async function mobileFailures() {
-  const sent: SafeProperties[] = [];
-  const analytics = new MobileAnalytics(() => ({
-    track(name, properties) {
-      if (name === "mobile_connection_action") sent.push(properties);
-      return undefined;
-    },
-    identify: () => undefined,
-    clear: () => undefined,
-  }));
-  analytics.setEnabled(true);
-  analytics.setUser({ id: "phone-test", email: "phone@example.test" });
-  const started = performance.now();
-  const trace = new MobileConnectionAnalytics(
-    analytics,
-    () => "off",
-    () => started,
-  );
-  let first = true;
-  for (const [home, phase, cause] of [
-    ["ticket/401", "before_signal", "authentication"],
-    ["ticket/429", "before_signal", "rate_limit"],
-    ["directory", "before_signal", "network"],
-    ["moved", "signal", "network"],
-    ["changed", "signal", "network"],
-    ["refused/host_unavailable", "host_unavailable", "unknown"],
-    ["refused/authentication_required", "signal", "authentication"],
-    ["refused/permission_denied", "signal", "permission"],
-    ["refused/host_busy", "signal", "conflict"],
-    ["refused/protocol_error", "signal", "invalid_request"],
-    ["refused/rate_limited", "signal", "rate_limit"],
-    ["refused/session_revoked", "signal", "authentication"],
-    ["refused/private_code", "signal", "unknown"],
-    ["closed", "signal", "network"],
-  ] as const) {
-    const limited = Promise.withResolvers<void>();
-    const actions: RemoteTeamPeerActions = {
-      async getBootstrap() {
-        if (home.startsWith("ticket/"))
-          throw Object.assign(new Error("private ticket error"), { status: Number(home.slice("ticket/".length)) });
-        if (home === "directory")
-          throw Object.assign(new Error("private directory error"), { reference: "network/directory" });
-        trace.phase("ticket");
-        return { sessionId: "private-session", signalUrl: homeUrl(home), ticket: "private-ticket" };
-      },
-      async endSession() {},
-      async onConnectionUpdate(update) {
-        if (update.reference === "signal/rate_limited") limited.resolve();
-      },
-      async onTeamEvent() {},
-      async onDiagnostic({ step, detail }) {
-        trace.diagnostic(step, detail);
-      },
-    };
-    const peer = createRemoteTeamPeer({ current: actions }, { clientKind: "phone" });
-    const finish = trace.attempt();
-    try {
-      const start = events.length;
-      const attempt = peer.execute({ id: "connect", type: "connect", hostId: HOST_ID, hostPublicKey: "host-key" });
-      if (home === "moved" || home === "changed") {
-        const hello = await within(nextEvent((event) => event.kind === "hello" && event.home === home, start));
-        if (!hello) throw new Error("The phone did not open Signal before the network changed.");
-        if (home === "moved") peer.networkMoved();
-        else peer.networkChanged();
-      }
-      if (home === "refused/rate_limited") {
-        if ((await within(limited.promise)) === null) throw new Error("Signal did not report the rate limit.");
-        await peer.execute({ id: "disconnect", type: "disconnect" });
-      }
-      const result = await within(attempt);
-      if (!result || result.ok) throw new Error(`Expected a failed phone connection for ${home}.`);
-      finish("failed", "connection", result.reference);
-      await analytics.settled();
-      const event = sent.shift();
-      check(
-        `phone connection for ${home} reports the failure without the server text or reference`,
-        event?.failure_phase === phase &&
-          event.cause_code === cause &&
-          (event.launch_ms !== undefined) === first &&
-          (event.signal_socket_ms !== undefined) === (phase === "signal" || phase === "host_unavailable") &&
-          event.signal_ms === undefined &&
-          !/private|signal\/|http\/|network\/|host-e2e|phone@example/u.test(JSON.stringify(event)),
-        { phase: event?.failure_phase, cause: event?.cause_code },
-      );
-      first = false;
-    } finally {
-      await peer.dispose();
-    }
   }
 }
 
@@ -1101,7 +1007,6 @@ async function run() {
   );
 
   for (const action of ["background", "disconnect", "reject"] as const) await cancelBeforeTicket(action);
-  await mobileFailures();
   await authStallRelayFallback();
   await signalRefusalOnOpenLink();
   server.stop(true);

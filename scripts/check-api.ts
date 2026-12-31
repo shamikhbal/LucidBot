@@ -42,7 +42,6 @@ const MEASURED_SECONDS: Readonly<Record<string, number>> = {
   "test:uploaded-content": 28,
   "test:mobile-connected-devices": 1,
   "test:account-deletion": 1,
-  "test:server-analytics-linking": 1,
   "test:watch-sessions": 1,
   "test:smtp-stall": 129,
   "test:vies-check": 6,

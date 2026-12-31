@@ -1,5 +1,9 @@
 # Privacy
 
+> LucidBot removed product analytics from the desktop app, the local host, the web app, the mobile app
+> and the browser extension. They send no product events, no error reports and no install ID.
+> The text below about those events describes the upstream app.
+
 OpenBot is local-first, but it is not offline-only. Agent workspaces, conversations, attachments,
 browser data, and team data stay on the computer that runs OpenBot. The one exception is the
 encrypted copy that the signed-in mobile app keeps of what it shows (see the mobile section below).

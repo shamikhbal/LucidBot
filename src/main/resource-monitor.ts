@@ -17,7 +17,6 @@ import {
 } from "electron";
 import { drainCommitDurations } from "../backend/database/sqlite-transaction";
 import { providerProcessIds } from "../backend/provider-processes";
-import type { AnalyticsResourceSource } from "./analytics";
 import { AnalyticsOperationFailure, toAnalyticsOperationFailure } from "./analytics-effects";
 import { EventLoopDelayMonitor } from "./event-loop-delay";
 import {
@@ -27,7 +26,6 @@ import {
   summarizeCpuProfile,
 } from "./main-loop-profile";
 import { readPreferenceFile, writePreferenceFile } from "./preference-file";
-import { type RendererLongTaskProfile, RendererProfiler } from "./renderer-profile";
 import {
   addCount,
   type ChildType,
@@ -54,7 +52,6 @@ import {
   recordCommitDurations,
   recordPeak,
   recordValue,
-  resourceEventProperties,
   SLOW_DATABASE_STATEMENT_MS,
   type StatementTimings,
   summarizeDay,
@@ -74,7 +71,6 @@ const PROFILE_LONGER_STALL_FACTOR = 10;
 const PS_TIMEOUT_MS = 5_000;
 const PS_MAX_BUFFER = 8 * 1024 * 1024;
 const MAX_ACTIVE_TURNS = 1_000;
-const WINDOW_GONE_WAIT_MS = 10_000;
 const MAX_PENDING_GONE = 1_000;
 const MAX_PENDING_RENDERER_COUNT = 1_000_000;
 const MAX_PENDING_INPUT_DELAYS = 1_000;
@@ -108,20 +104,6 @@ export interface MainLoopStallProfile extends MainLoopProfileSummary {
   hostKind: DeviceClass["hostKind"];
 }
 
-export interface RendererStallProfile extends RendererLongTaskProfile {
-  hostKind: DeviceClass["hostKind"];
-}
-
-export interface WindowGone {
-  reason: GoneReason;
-  hostKind: DeviceClass["hostKind"];
-}
-
-export interface RendererTimingSource {
-  contents: WebContents;
-  mainWindow: boolean;
-}
-
 interface ResourceSample {
   at: string;
   rssMb: Partial<Record<ProcessGroup | "total", number>>;
@@ -137,7 +119,7 @@ interface ResourceSample {
   providerTreeSupported: boolean;
 }
 
-export class ResourceMonitor implements AnalyticsResourceSource {
+export class ResourceMonitor {
   readonly #options: ResourceMonitorOptions;
   readonly #summaryPath: string;
   readonly #samplesFile: { directory: string; path: string; maxBytes: number };
@@ -149,17 +131,12 @@ export class ResourceMonitor implements AnalyticsResourceSource {
   #profileStartStallMs = 0;
   #profileKeptStallMs = 0;
   #lastStallProfile: (MainLoopStallProfile & { at: string }) | null = null;
-  #onStallProfile: (profile: MainLoopStallProfile) => void = () => {};
-  readonly #rendererProfiler = new RendererProfiler();
-  #onRendererProfile: (profile: RendererStallProfile) => void = () => {};
-  #onWindowGone: (gone: WindowGone) => void = () => {};
   readonly #loop = new EventLoopDelayMonitor(LOOP_RESOLUTION_MS);
   readonly #activeTurns = new Set<string>();
   readonly #writes = Semaphore.makeUnsafe(1);
   readonly #scope = Scope.makeUnsafe();
   #day: ResourceDay = emptyDay(localDay(new Date()));
   #previous: ResourceDay | null = null;
-  #previousHandled = false;
   #lastSample: ResourceSample | null = null;
   #lastSampleAt: number | null = null;
   #previousCpuSeconds: Map<number, number> | null = null;
@@ -176,10 +153,8 @@ export class ResourceMonitor implements AnalyticsResourceSource {
   #persistedAt = 0;
   #timer: NodeJS.Timeout | null = null;
   #sampling = false;
-  #windowGoneTimer: NodeJS.Timeout | null = null;
   #closed = false;
   #loaded = false;
-  #onDayClosed: () => void = () => {};
 
   constructor(options: ResourceMonitorOptions) {
     this.#options = options;
@@ -199,17 +174,8 @@ export class ResourceMonitor implements AnalyticsResourceSource {
     });
   }
 
-  start(
-    onDayClosed: () => void,
-    onStallProfile: (profile: MainLoopStallProfile) => void,
-    onRendererProfile: (profile: RendererStallProfile) => void,
-    onWindowGone: (gone: WindowGone) => void,
-  ): void {
+  start(): void {
     if (this.#closed || this.#timer) return;
-    this.#onStallProfile = onStallProfile;
-    this.#onRendererProfile = onRendererProfile;
-    this.#onWindowGone = onWindowGone;
-    this.#onDayClosed = onDayClosed;
     app.on("render-process-gone", this.#rendererGone);
     app.on("child-process-gone", this.#childGone);
     powerMonitor.on("suspend", this.#suspend);
@@ -223,38 +189,20 @@ export class ResourceMonitor implements AnalyticsResourceSource {
           Effect.sync(() => {
             this.#loaded = true;
             this.#schedule();
-            this.#onDayClosed();
           }),
         ),
       ),
     );
   }
 
-  observeRendererTiming(
-    report: { longTasks: number; inputs: number; inputDelaysMs: readonly number[] },
-    source: RendererTimingSource,
-  ): void {
+  observeRendererTiming(report: { longTasks: number; inputs: number; inputDelaysMs: readonly number[] }): void {
     if (this.#closed) return;
-    this.#profileRenderer(source, report.longTasks);
     const pending = this.#rendererTiming;
     pending.longTasks = Math.min(MAX_PENDING_RENDERER_COUNT, pending.longTasks + report.longTasks);
     const kept = report.inputDelaysMs.slice(0, Math.max(0, MAX_PENDING_INPUT_DELAYS - pending.inputDelaysMs.length));
     pending.inputDelaysMs.push(...kept);
     const dropped = report.inputDelaysMs.length - kept.length;
     pending.inputs = Math.min(MAX_PENDING_RENDERER_COUNT, pending.inputs + report.inputs - dropped);
-  }
-
-  #profileRenderer(source: RendererTimingSource, longTasks: number): void {
-    this.#fork(
-      this.#rendererProfiler.observe(source.contents, longTasks, source.mainWindow).pipe(
-        Effect.tap((profile) =>
-          Effect.sync(() => {
-            if (profile && !this.#closed) this.#onRendererProfile({ ...profile, hostKind: this.#device.hostKind });
-          }),
-        ),
-        Effect.asVoid,
-      ),
-    );
   }
 
   observeAgentEvent(event: AgentEvent): void {
@@ -265,20 +213,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
     } else if (event.type === "turn-completed") {
       this.#activeTurns.delete(event.turnId);
     }
-  }
-
-  previousDay(): { day: string; properties: ReturnType<typeof resourceEventProperties> } | null {
-    const previous = this.#previous;
-    if (!previous || previous.samples === 0 || this.#previousHandled) return null;
-    return { day: previous.day, properties: resourceEventProperties(previous, this.#device) };
-  }
-
-  clearPreviousDay(day: string): Effect.Effect<void, AnalyticsOperationFailure> {
-    return Effect.suspend(() => {
-      if (this.#previous?.day !== day || this.#previousHandled) return Effect.void;
-      this.#previousHandled = true;
-      return this.#persist().pipe(toAnalyticsOperationFailure);
-    });
   }
 
   diagnostics() {
@@ -296,7 +230,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
     if (this.#closed) return;
     this.#closed = true;
     this.#unschedule();
-    if (this.#windowGoneTimer) clearTimeout(this.#windowGoneTimer);
     app.off("render-process-gone", this.#rendererGone);
     app.off("child-process-gone", this.#childGone);
     powerMonitor.off("suspend", this.#suspend);
@@ -304,7 +237,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
     app.off("browser-window-focus", this.#measureLoop);
     this.#loop.disable();
     this.#profiler.discard();
-    this.#rendererProfiler.discard();
     yield* Scope.close(this.#scope, Exit.void);
     if (this.#loaded) yield* this.#persist().pipe(Effect.ignore);
   });
@@ -338,7 +270,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
 
   readonly #suspend = () => {
     this.#profiler.discard();
-    this.#rendererProfiler.discard();
     this.#unschedule();
   };
   readonly #resume = () => {
@@ -387,12 +318,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
     this.#options.trace.record({ kind: "crash", name, durationMs: 0, outcome: known });
     Effect.runFork(this.#options.trace.flush());
     if (this.#gone.length < MAX_PENDING_GONE) this.#gone.push({ kind, reason: known, type, appWindow });
-    if (appWindow) this.#reportWindowGoneUnlessClosing({ reason: known, hostKind: this.#device.hostKind });
-  }
-
-  #reportWindowGoneUnlessClosing(gone: WindowGone): void {
-    this.#windowGoneTimer ??= setTimeout(() => this.#onWindowGone(gone), WINDOW_GONE_WAIT_MS);
-    this.#windowGoneTimer.unref();
   }
 
   #countGone(day: ResourceDay): void {
@@ -418,7 +343,7 @@ export class ResourceMonitor implements AnalyticsResourceSource {
       Option.getOrThrow(decodeResourceSummaryFile(value)),
     ).pipe(Effect.option);
     if (Option.isNone(saved)) return;
-    const { current, previous, previousHandled } = saved.value;
+    const { current, previous } = saved.value;
     if (current.day === this.#day.day) {
       this.#day = structuredClone(current);
     } else if (current.samples > 0) {
@@ -426,7 +351,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
       return;
     }
     this.#previous = previous ? structuredClone(previous) : null;
-    this.#previousHandled = previousHandled;
   });
 
   #persist(): Effect.Effect<void, AnalyticsOperationFailure> {
@@ -438,7 +362,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
             version: 1,
             current: this.#day,
             previous: this.#previous,
-            previousHandled: this.#previousHandled,
           });
         }),
       )
@@ -468,7 +391,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
       yield* this.#writes
         .withPermit(appendRotatingLines(this.#profilesFile, [JSON.stringify(this.#lastStallProfile)]))
         .pipe(Effect.ignore);
-      this.#onStallProfile(summary);
       return;
     }
     if (!stalled || mainLoopMs.phase === "startup" || mainLoopMs.phase === "resume") return;
@@ -488,7 +410,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
     if (this.#day.day !== today) {
       if (this.#day.samples > 0) {
         this.#previous = this.#day;
-        this.#previousHandled = false;
       }
       this.#day = emptyDay(today);
       closedDay = true;
@@ -664,7 +585,6 @@ export class ResourceMonitor implements AnalyticsResourceSource {
       .withPermit(appendRotatingLines(this.#samplesFile, [JSON.stringify(sample)]))
       .pipe(Effect.ignore, Effect.uninterruptible);
     if (closedDay || Date.now() - this.#persistedAt >= PERSIST_INTERVAL_MS) yield* this.#persist().pipe(Effect.ignore);
-    if (closedDay) this.#onDayClosed();
   });
 }
 

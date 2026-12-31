@@ -260,7 +260,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "การเชื่อมต่อเซิร์ฟเวอร์แบบเร็ว",
   "settings.keepRemoteSessions.description":
     "คงการเชื่อมต่อกับเซิร์ฟเวอร์ที่เข้าร่วมไว้ระหว่างการเปิดแอปแต่ละครั้ง OpenBot จะเริ่มเร็วขึ้นประมาณหนึ่งวินาที เมื่อคุณออกจาก OpenBot บริการ OpenBot จะไม่ปิดการเชื่อมต่อ",
-  "settings.permissions.title": "สิทธิ์",
   "settings.notifications.whatYouHear": "สิ่งที่คุณได้รับแจ้ง",
   "settings.notifications.allDevices": "อุปกรณ์ทั้งหมดของฉัน",
   "settings.notificationMatrix.muteOptions": "ตัวเลือกปิดเสียงสำหรับ {name}",
@@ -428,18 +427,6 @@ export const messages = {
   "settings.agentDock.agents.title": "เอเจนต์บนแท่น",
   "settings.agentDock.agents.description": "เอเจนต์ของ {server} แต่ละเซิร์ฟเวอร์มีแท่นของตัวเอง",
   "settings.agentDock.agents.empty": "เซิร์ฟเวอร์นี้ยังไม่มีเอเจนต์",
-  "settings.analytics.title": "ลิงก์ข้อมูลวิเคราะห์กับบัญชีของฉัน",
-  "settings.analytics.description":
-    "เปิด: ข้อมูลเมตาด้านการใช้งานและความเสถียรจะส่งไปยังระบบวิเคราะห์ที่ OpenBot โฮสต์เอง พร้อม ID บัญชีและอีเมลของคุณ เว็บไซต์ที่คุณและเอเจนต์เข้าชม การใช้เครื่องมือ และสรุปการตั้งค่ารายวัน ปิด: จะส่งเฉพาะการใช้งานพื้นฐาน เช่น จำนวนรอบและจำนวนโทเค็น พร้อม ID การติดตั้งแบบสุ่ม แชท ไฟล์ และพรอมต์จะไม่ถูกส่งเลย",
-  "settings.analytics.webDescription":
-    "เปิด: ข้อมูลเมตาด้านการใช้งานและความเสถียรจะส่งไปยังระบบวิเคราะห์ที่ OpenBot โฮสต์เอง พร้อม ID บัญชีและอีเมลของคุณ ปิด: ข้อมูลเมตาเดียวกันจะส่งพร้อม ID การติดตั้งแบบสุ่มเท่านั้น แชท ไฟล์ และพรอมต์จะไม่ถูกส่งเลย การตั้งค่านี้มีผลกับเบราว์เซอร์นี้",
-  "settings.telemetryOff.title": "ปิดการวัดผลทั้งหมด",
-  "settings.telemetryOff.description":
-    "แอปนี้และเซิร์ฟเวอร์บนคอมพิวเตอร์เครื่องนี้จะไม่ส่งข้อมูลการใช้งานหรือรายงานข้อผิดพลาด OpenBot จะลบ ID การติดตั้งแบบสุ่ม",
-  "settings.telemetryOff.confirmTitle": "ปิดการวัดผลทั้งหมดไหม",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot จะหยุดส่งข้อมูลการใช้งานและรายงานข้อผิดพลาดจากแอปนี้และจากเซิร์ฟเวอร์บนคอมพิวเตอร์เครื่องนี้ เมื่อมีปัญหาเราจะมองไม่เห็น จึงแก้ไขได้ช้าลง",
-  "settings.telemetryOff.confirm": "ปิด",
   "settings.tab.general.title": "ทั่วไป",
   "settings.tab.general.description": "เลือกวิธีการทำงานของแชทและสิ่งที่ OpenBot แชร์",
   "settings.tab.notifications.title": "การแจ้งเตือน",

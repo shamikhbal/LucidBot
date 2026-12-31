@@ -222,7 +222,6 @@ function localService(state: DefaultServer, options: Partial<ConstructorParamete
     },
     log: { info: () => undefined, warn: () => undefined },
     platform: process.platform,
-    telemetryOff: () => false,
     ...options,
   });
 }

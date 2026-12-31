@@ -665,8 +665,6 @@ try {
         env: {
           ...process.env,
           MOBILE_OTA_REMOTE: remote,
-          EXPO_PUBLIC_OPENPANEL_CLIENT_ID: "e2e",
-          EXPO_PUBLIC_OPENPANEL_CLIENT_SECRET: "e2e",
           GITHUB_STEP_SUMMARY: "",
         },
       },

@@ -100,12 +100,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot tidak dapat membuka {name}. Pastikan komputernya menyala dan OpenBot terbuka di sana. Anda juga dapat memulai dari awal di komputer ini.",
   "onboarding.consent.notice": "Dengan melanjutkan, Anda menyetujui {terms} dan menyatakan telah membaca {privacy}.",
-  "onboarding.consent.analyticsTitle": "Bantu kami menyempurnakan OpenBot",
-  "onboarding.consent.analyticsDetail":
-    "Bagikan data penggunaan beserta akun Anda. Obrolan dan file tidak pernah dibagikan.",
-  "onboarding.consent.thanksTitle": "Terima kasih! Tim kami sangat menghargainya.",
-  "onboarding.consent.thanksToast": "Terima kasih telah membantu menyempurnakan OpenBot 💜",
-  "onboarding.consent.thanksToastDetail": "Anda bisa mengubahnya kapan saja di Pengaturan.",
   "onboarding.consent.termsLink": "Ketentuan Layanan",
   "onboarding.consent.privacyLink": "Kebijakan Privasi",
   "onboarding.opening": "Membuka OpenBot…",

@@ -741,7 +741,6 @@ const WEB_PREFERENCE_SETTINGS: ReadonlySet<AppSettingLinkId> = new Set<AppSettin
   "general.agent-steps",
   "general.acp-notes",
   "general.compact-message-actions",
-  "general.analytics",
   "appearance.theme",
   "appearance.language",
   "appearance.chat-color",

@@ -1,5 +1,5 @@
 import { AGENT_PROVIDERS, AGENT_REASONING_EFFORTS, isAgentModel } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { isCauseCode } from "@openbot/telemetry";
 import { NEW_AGENT_REFUSALS } from "../agents/model/new-agent-refusal";
 
@@ -138,27 +138,11 @@ export const MOBILE_EVENTS = {
   analytics_preference_changed: { enabled: isBoolean },
 } as const;
 
-type Rule = readonly string[] | ((value: unknown) => boolean);
 type Value<R> = R extends readonly (infer S)[] ? S : R extends (value: unknown) => value is infer T ? T : number;
 export type MobileEventName = keyof typeof MOBILE_EVENTS;
 export type MobileEventProperties<N extends MobileEventName> = {
   [K in keyof (typeof MOBILE_EVENTS)[N]]?: Value<(typeof MOBILE_EVENTS)[N][K]>;
 };
-export type SafeProperties = Record<string, string | number | boolean>;
-
-export function sanitizeMobileEvent(name: MobileEventName, properties: DynamicRecord): SafeProperties {
-  const rules: Record<string, Rule> = MOBILE_EVENTS[name];
-  const safe: SafeProperties = {};
-  for (const [key, value] of Object.entries(properties)) {
-    if (!Object.hasOwn(rules, key)) continue;
-    const rule = rules[key];
-    if (!rule) continue;
-    const valid = typeof rule === "function" ? rule(value) : isString(value) && rule.includes(value);
-    if (valid && (isString(value) || isNumber(value) || isBoolean(value))) safe[key] = value;
-  }
-  return safe;
-}
-
 export function attachmentSizeBucket(bytes: number) {
   if (bytes < 100_000) return "under_100kb";
   if (bytes < 1_000_000) return "under_1mb";

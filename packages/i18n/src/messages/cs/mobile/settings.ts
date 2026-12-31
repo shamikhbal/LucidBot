@@ -459,10 +459,6 @@ export const messages = {
   "mobile.settings.notificationRules.unsupported":
     "Aktualizujte OpenBot na tomto serveru, abyste mohli používat tato nastavení oznámení.",
   "mobile.settings.privacy.title": "Soukromí a zabezpečení",
-  "mobile.settings.privacy.footer":
-    "Údaje o používání funkcí a výsledcích připojení z tohoto telefonu se vždy odesílají do analytiky OpenBot. Zapnuto: s ID vašeho účtu a e-mailem. Vypnuto: pouze s náhodným ID instalace. Obsah zpráv ani soubory se neodesílají.",
-  "mobile.settings.privacy.analytics": "Propojit analytiku s mým účtem",
-  "mobile.settings.privacy.retry": "Zkusit znovu uložit nastavení soukromí",
   "mobile.settings.conversations.title": "Konverzace",
   "mobile.settings.conversations.hiddenChats": "Skryté chaty",
   "mobile.settings.conversations.largeFiles": "Automaticky stahovat velké soubory",

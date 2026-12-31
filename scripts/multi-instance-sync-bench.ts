@@ -309,7 +309,6 @@ function measureIpcEvents() {
     chatWindowTarget: (window) => (window === chatWindow ? CHAT_WINDOW_TARGET : null),
     getAgentService: () => null,
     getHostService: () => null,
-    getHostAnalytics: () => null,
     getRemoteServerManager: () => null,
     showMainWindow: () => undefined,
     getTranslate: () => translateFor("en"),

@@ -624,9 +624,6 @@ LAN interface. Restart the runner after changing networks so newly generated QR 
 current address. Until the restart, the desktop host also keeps the old Signal address, and its
 Signal socket closes with code 1006 again and again.
 
-Production mobile analytics setup and required OpenPanel credentials are documented in
-[OpenBot Mobile](apps/mobile/README.md#openpanel-product-analytics).
-
 `mobile:go:tunnel` exposes only the Expo development server. It does not expose the local account
 API, Signal, or TURN. A phone on 5G cannot use the default LAN addresses. For a test across networks,
 use a VPN that connects both devices, or provide HTTPS and WSS endpoints that forward to this dev

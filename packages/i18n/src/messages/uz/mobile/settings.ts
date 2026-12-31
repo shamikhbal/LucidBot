@@ -429,10 +429,6 @@ export const messages = {
   "mobile.settings.notificationRules.unsupported":
     "Ushbu bildirishnoma sozlamalaridan foydalanish uchun serverda OpenBot ni yangilang.",
   "mobile.settings.privacy.title": "Maxfiylik va xavfsizlik",
-  "mobile.settings.privacy.footer":
-    "Ushbu telefondan funksiyalardan foydalanish va ulanish natijalari har doim OpenBot tahliliga yuboriladi. Yoqiq: hisob ID va elektron pochtangiz bilan. Oʻchiq: faqat tasodifiy oʻrnatish ID si bilan. Xabar mazmuni va fayllar yuborilmaydi.",
-  "mobile.settings.privacy.analytics": "Tahlilni hisobimga bogʻlash",
-  "mobile.settings.privacy.retry": "Maxfiylik sozlamasini saqlashni qayta urinish",
   "mobile.settings.conversations.title": "Suhbatlar",
   "mobile.settings.conversations.hiddenChats": "Yashirin chatlar",
   "mobile.settings.conversations.largeFiles": "Katta fayllarni avtomatik yuklab olish",

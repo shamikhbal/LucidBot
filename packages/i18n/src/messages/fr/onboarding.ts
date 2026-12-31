@@ -102,11 +102,6 @@ export const messages = {
   "onboarding.existing.openFailed":
     "OpenBot n’a pas pu ouvrir {name}. Vérifiez que l’ordinateur est allumé et qu’OpenBot y est ouvert. Vous pouvez aussi recommencer sur cet ordinateur.",
   "onboarding.consent.notice": "En continuant, vous acceptez les {terms} et prenez connaissance de la {privacy}.",
-  "onboarding.consent.analyticsTitle": "Aidez-nous à améliorer OpenBot",
-  "onboarding.consent.analyticsDetail": "Partagez l’usage avec votre compte. Jamais vos chats ni fichiers.",
-  "onboarding.consent.thanksTitle": "Merci ! L’équipe vous en doit une.",
-  "onboarding.consent.thanksToast": "Merci de nous aider à améliorer OpenBot 💜",
-  "onboarding.consent.thanksToastDetail": "Vous pouvez modifier ce choix à tout moment dans les Réglages.",
   "onboarding.consent.termsLink": "Conditions d’utilisation",
   "onboarding.consent.privacyLink": "Politique de confidentialité",
   "onboarding.opening": "Ouverture d’OpenBot…",

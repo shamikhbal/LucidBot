@@ -297,7 +297,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "חיבור מהיר לשרתים",
   "settings.keepRemoteSessions.description":
     "שמירת החיבור לשרתים שהצטרפו אליהם בין הפעלות. OpenBot מתחיל מהר יותר בערך בשנייה. כשיוצאים מ-OpenBot, שירות OpenBot אינו סוגר את החיבור.",
-  "settings.permissions.title": "הרשאות",
   "settings.notifications.whatYouHear": "על מה מתקבלות התראות",
   "settings.notifications.allDevices": "כל המכשירים שלי",
   "settings.notificationMatrix.muteOptions": "אפשרויות השתקה עבור {name}",
@@ -482,18 +481,6 @@ export const messages = {
   "settings.agentDock.agents.title": "סוכנים במעגן",
   "settings.agentDock.agents.description": "הסוכנים של {server}. לכל שרת יש מעגן משלו.",
   "settings.agentDock.agents.empty": "עדיין אין סוכנים בשרת הזה.",
-  "settings.analytics.title": "קישור הניתוח לחשבון שלי",
-  "settings.analytics.description":
-    "פעיל: מטא-נתונים על שימוש ואמינות נשלחים לניתוח הנתונים המאורח בעצמו של OpenBot יחד עם מזהה החשבון והאימייל שלך, עם האתרים שבהם מבקרים המשתמש והסוכנים, שימוש בכלים וסיכום יומי של ההגדרות שלך. כבוי: רק שימוש בסיסי, כמו תורות וספירת אסימונים, נשלח עם מזהה התקנה אקראי. צ'אטים, קבצים והנחיות לא נשלחים לעולם.",
-  "settings.analytics.webDescription":
-    "פעיל: מטא-נתונים על שימוש ואמינות נשלחים לניתוח הנתונים המאורח בעצמו של OpenBot יחד עם מזהה החשבון והאימייל שלך. כבוי: אותם מטא-נתונים נשלחים עם מזהה התקנה אקראי בלבד. צ'אטים, קבצים והנחיות לא נשלחים לעולם. ההגדרה הזו חלה על הדפדפן הזה.",
-  "settings.telemetryOff.title": "כיבוי כל הטלמטריה",
-  "settings.telemetryOff.description":
-    "האפליקציה הזו והשרת במחשב הזה לא שולחים נתוני שימוש או דוחות שגיאה. OpenBot מוחק את מזהה ההתקנה האקראי.",
-  "settings.telemetryOff.confirmTitle": "לכבות את כל הטלמטריה?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot מפסיק לשלוח נתוני שימוש ודוחות שגיאה מהאפליקציה הזו ומהשרת במחשב הזה. כשמשהו נכשל לא נראה אותו, ולכן נתקן אותו לאט יותר.",
-  "settings.telemetryOff.confirm": "כיבוי",
   "settings.tab.general.title": "כללי",
   "settings.tab.general.description": "בחירה איך צ'אטים פועלים ומה OpenBot משתף.",
   "settings.tab.notifications.title": "התראות",

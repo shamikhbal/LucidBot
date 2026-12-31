@@ -50,7 +50,6 @@ import type {
   SaveSetupInput,
   SetAgentDockInteractiveInput,
   SetAgentDockXWaylandInput,
-  SetAnalyticsPreferenceInput,
   SetAppAppearancePreferenceInput,
   SetAppInterfaceSizePreferenceInput,
   SetAppLanguagePreferenceInput,
@@ -59,7 +58,6 @@ import type {
   SetEnabledSkillInput,
   SetHostedSiteLiveBudgetInput,
   SetupHistoryProvider,
-  TelemetryPreference,
   UninstallSkillInput,
   UnsavedWorkKind,
   UpdatePreferenceChange,
@@ -147,17 +145,6 @@ export function parseSetup(input: unknown): SaveSetupInput {
 export function parseProviderId(input: unknown): AgentProviderId {
   if (!isAgentProvider(input)) throw new Error("Unknown provider.");
   return input;
-}
-
-export function parseAnalyticsPreference(input: unknown): SetAnalyticsPreferenceInput {
-  if (!isDynamicRecord(input) || !isBoolean(input.enabled)) throw new Error("Analytics preference is required.");
-  if (input.chosen !== undefined && !isBoolean(input.chosen)) throw new Error("Analytics choice is not valid.");
-  return { enabled: input.enabled, ...(input.chosen ? { chosen: true } : {}) };
-}
-
-export function parseTelemetryPreference(input: unknown): TelemetryPreference {
-  if (!isDynamicRecord(input) || !isBoolean(input.off)) throw new Error("Telemetry preference is required.");
-  return { off: input.off };
 }
 
 function isCount(value: unknown, max: number): value is number {

@@ -40,7 +40,6 @@ const args: FirstRunFlowProps = {
   crmAvailable: true,
   routinesAvailable: true,
   onSave: fn(async (_provider: AgentProviderId) => undefined),
-  onAnalyticsChoice: fn(),
   mobileConnect,
   joinScreen: (onBack) => (
     <InitialSetup

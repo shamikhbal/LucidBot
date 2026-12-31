@@ -317,7 +317,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Szybkie połączenie z serwerami",
   "settings.keepRemoteSessions.description":
     "Zachowuj połączenie z dołączonymi serwerami między uruchomieniami. OpenBot startuje około sekundy szybciej. Gdy zamkniesz OpenBot, usługa OpenBot nie zamyka połączenia.",
-  "settings.permissions.title": "Uprawnienia",
   "settings.notifications.whatYouHear": "O czym dostajesz powiadomienia",
   "settings.notifications.allDevices": "Wszystkie moje urządzenia",
   "settings.notificationMatrix.muteOptions": "Opcje wyciszenia dla {name}",
@@ -509,18 +508,6 @@ export const messages = {
   "settings.agentDock.agents.title": "Agenci w doku",
   "settings.agentDock.agents.description": "Agenci serwera {server}. Każdy serwer ma własny dok.",
   "settings.agentDock.agents.empty": "Ten serwer nie ma jeszcze agentów.",
-  "settings.analytics.title": "Łącz analitykę z moim kontem",
-  "settings.analytics.description":
-    "Włączone: metadane użycia i niezawodności trafiają do samodzielnie hostowanej analityki OpenBot wraz z ID konta i adresem e-mail, a także strony odwiedzane przez Ciebie i Twoich agentów, użycie narzędzi i dzienne podsumowanie konfiguracji. Wyłączone: trafia tylko podstawowe użycie, takie jak tury i liczba tokenów, z losowym ID instalacji. Czaty, pliki i prompty nigdy nie są wysyłane.",
-  "settings.analytics.webDescription":
-    "Włączone: metadane użycia i niezawodności trafiają do samodzielnie hostowanej analityki OpenBot wraz z ID konta i adresem e-mail. Wyłączone: te same metadane trafiają tylko z losowym ID instalacji. Czaty, pliki i prompty nigdy nie są wysyłane. To ustawienie dotyczy tej przeglądarki.",
-  "settings.telemetryOff.title": "Wyłącz całą telemetrię",
-  "settings.telemetryOff.description":
-    "Ta aplikacja i serwer na tym komputerze nie wysyłają danych o użyciu ani raportów błędów. OpenBot usuwa losowy identyfikator instalacji.",
-  "settings.telemetryOff.confirmTitle": "Wyłączyć całą telemetrię?",
-  "settings.telemetryOff.confirmDescription":
-    "OpenBot przestaje wysyłać dane o użyciu i raporty błędów z tej aplikacji i z serwera na tym komputerze. Gdy coś nie działa, nie widzimy tego, więc naprawimy to wolniej.",
-  "settings.telemetryOff.confirm": "Wyłącz",
   "settings.tab.general.title": "Ogólne",
   "settings.tab.general.description": "Określ, jak działają czaty i co udostępnia OpenBot.",
   "settings.tab.notifications.title": "Powiadomienia",

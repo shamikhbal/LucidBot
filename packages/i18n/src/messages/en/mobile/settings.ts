@@ -416,10 +416,6 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.notificationRules.saveFailedBody": "Check the connection to the server and try again.",
   "mobile.settings.notificationRules.unsupported": "Update OpenBot on this server to use these notification settings.",
   "mobile.settings.privacy.title": "Privacy and security",
-  "mobile.settings.privacy.footer":
-    "Feature use and connection results from this phone always go to OpenBot’s analytics. On: with your account ID and email. Off: with a random install ID only. Message contents and files are not sent.",
-  "mobile.settings.privacy.analytics": "Link analytics to my account",
-  "mobile.settings.privacy.retry": "Retry saving privacy setting",
   "mobile.settings.conversations.title": "Conversations",
   "mobile.settings.conversations.hiddenChats": "Hidden chats",
   "mobile.settings.conversations.largeFiles": "Download large files automatically",

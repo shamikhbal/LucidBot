@@ -325,10 +325,6 @@ export const messages = {
   "mobile.settings.notificationRules.saveFailedBody": "בדוק את החיבור לשרת ונסה שוב.",
   "mobile.settings.notificationRules.unsupported": "עדכן את OpenBot בשרת הזה כדי להשתמש בהגדרות ההתראות האלה.",
   "mobile.settings.privacy.title": "פרטיות ואבטחה",
-  "mobile.settings.privacy.footer":
-    "שימוש בתכונות ותוצאות חיבור מהטלפון הזה נשלחים תמיד לניתוחי OpenBot. פעיל: עם מזהה החשבון והאימייל שלך. כבוי: עם מזהה התקנה אקראי בלבד. תוכן הודעות וקבצים אינם נשלחים.",
-  "mobile.settings.privacy.analytics": "קישור הניתוחים לחשבון שלי",
-  "mobile.settings.privacy.retry": "ניסיון חוזר לשמירת הגדרת הפרטיות",
   "mobile.settings.conversations.title": "שיחות",
   "mobile.settings.conversations.hiddenChats": "צ'אטים מוסתרים",
   "mobile.settings.conversations.largeFiles": "הורדה אוטומטית של קבצים גדולים",

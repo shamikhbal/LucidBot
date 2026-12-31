@@ -305,7 +305,6 @@ export const messages = {
   "settings.keepRemoteSessions.title": "Conexão rápida a servidores",
   "settings.keepRemoteSessions.description":
     "Mantenha a conexão com os servidores em que você entrou entre as inicializações. O OpenBot inicia cerca de um segundo mais rápido. Ao sair do OpenBot, o serviço do OpenBot não fecha a conexão.",
-  "settings.permissions.title": "Permissões",
   "settings.notifications.whatYouHear": "Sobre o que você é avisado",
   "settings.notifications.allDevices": "Todos os meus dispositivos",
   "settings.notificationMatrix.muteOptions": "Opções de silêncio de {name}",
@@ -493,18 +492,6 @@ export const messages = {
   "settings.agentDock.agents.title": "Agentes no dock",
   "settings.agentDock.agents.description": "Os agentes de {server}. Cada servidor tem seu próprio dock.",
   "settings.agentDock.agents.empty": "Este servidor ainda não tem agentes.",
-  "settings.analytics.title": "Vincular a análise à minha conta",
-  "settings.analytics.description":
-    "Ativado: metadados de uso e confiabilidade vão para a análise auto-hospedada do OpenBot com o ID e o e-mail da sua conta, os sites que você e seus agentes visitam, o uso de ferramentas e um resumo diário da sua configuração. Desativado: só o uso básico, como turnos e contagem de tokens, vai com um ID de instalação aleatório. Chats, arquivos e prompts nunca são enviados.",
-  "settings.analytics.webDescription":
-    "Ativado: os metadados de uso e confiabilidade vão para o serviço de análise hospedado pelo próprio OpenBot com o ID e o e-mail da sua conta. Desativado: os mesmos metadados vão só com um ID de instalação aleatório. Chats, arquivos e prompts nunca são enviados. Esta configuração se aplica a este navegador.",
-  "settings.telemetryOff.title": "Desativar toda a telemetria",
-  "settings.telemetryOff.description":
-    "Este app e o servidor deste computador não enviam dados de uso nem relatórios de erro. O OpenBot apaga o ID de instalação aleatório.",
-  "settings.telemetryOff.confirmTitle": "Desativar toda a telemetria?",
-  "settings.telemetryOff.confirmDescription":
-    "O OpenBot para de enviar dados de uso e relatórios de erro deste app e do servidor deste computador. Quando algo falhar, não veremos, então a correção pode demorar mais.",
-  "settings.telemetryOff.confirm": "Desativar",
   "settings.tab.general.title": "Geral",
   "settings.tab.general.description": "Escolha como os chats funcionam e o que o OpenBot compartilha.",
   "settings.tab.notifications.title": "Notificações",

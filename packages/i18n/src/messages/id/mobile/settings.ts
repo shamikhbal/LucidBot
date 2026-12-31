@@ -404,10 +404,6 @@ export const messages = {
   "mobile.settings.notificationRules.unsupported":
     "Perbarui OpenBot di server ini untuk menggunakan pengaturan notifikasi ini.",
   "mobile.settings.privacy.title": "Privasi dan keamanan",
-  "mobile.settings.privacy.footer":
-    "Data penggunaan fitur dan hasil koneksi dari ponsel ini selalu dikirim ke layanan analitik OpenBot. Jika aktif, data menyertakan ID akun dan email Anda. Jika nonaktif, data hanya menyertakan ID instalasi acak. Isi pesan dan file tidak dikirim.",
-  "mobile.settings.privacy.analytics": "Tautkan analitik ke akun saya",
-  "mobile.settings.privacy.retry": "Coba simpan lagi pengaturan privasi",
   "mobile.settings.conversations.title": "Percakapan",
   "mobile.settings.conversations.hiddenChats": "Obrolan tersembunyi",
   "mobile.settings.conversations.largeFiles": "Unduh file besar secara otomatis",
