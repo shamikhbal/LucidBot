@@ -93,7 +93,8 @@ jobs:
       - run: docker compose -f apps/self-host/compose.yaml up --build --detach --wait
       - run: node apps/self-host/src/check.ts
       - name: Refuse other host names
-        run: test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.example' "$ACCOUNT_URL/health/ready")" = 421
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.example' "$ACCOUNT_URL/health/ready")" = 421
       - name: Restore a backup and use the same session
         run: |
           compose() { docker compose -f apps/self-host/compose.yaml "$@"; }
