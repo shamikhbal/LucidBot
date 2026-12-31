@@ -17,6 +17,7 @@ COPY apps/self-host/package.json ./apps/self-host/package.json
 RUN bun install --production --ignore-scripts --frozen-lockfile --linker hoisted --filter @openbot/self-host
 
 FROM node:24-slim
+RUN apt-get update && apt-get install --yes --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production CI=1 WRANGLER_SEND_METRICS=false
 COPY LICENSE NOTICE package.json ./
