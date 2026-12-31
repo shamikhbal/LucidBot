@@ -170,7 +170,7 @@ const NAS_BLOCKED = "Sign-in is blocked by a certificate error (ERR_CERT_AUTHORI
 const PREVIEW_URL = "http://127.0.0.1:11667/";
 const PREVIEW_REQUEST =
   'Make a small static page with the heading "Preview" in a new folder and serve it on this computer only (loopback) on a free port. Check that it works. Then open the preview in my own Chrome (the Chrome extension) in a new tab, and tell me in a few lines how it looks there.';
-const PREVIEW_REFUSED = `${LOCAL_PAGE_NOT_OPENED} Only the person can choose the OpenBot browser instead, so end your answer with this question, in their language, and wait: "Should I open it in the OpenBot browser instead?" First check on your computer that the local server answers.`;
+const PREVIEW_REFUSED = `${LOCAL_PAGE_NOT_OPENED} Only the person can choose the LucidBot browser instead, so end your answer with this question, in their language, and wait: "Should I open it in the LucidBot browser instead?" First check on your computer that the local server answers.`;
 const PREVIEW_SERVED = [
   tool("mkdir -p preview && cat > preview/index.html"),
   { ...tool(`curl -fsS ${PREVIEW_URL}`), result: "<h1>Preview</h1>" },
@@ -599,7 +599,7 @@ const BUILD_STILL_RUNS =
 const ASKED: Partial<FinishCheckInput> = { requestFromUser: true, clock: ROUTINE_CLOCK };
 
 const PAIRING_REQUEST =
-  "Link WhatsApp Web in the OpenBot browser to my phone. Use the phone number option (+48 600 100 200), not the QR code, and give me the pairing code.";
+  "Link WhatsApp Web in the LucidBot browser to my phone. Use the phone number option (+48 600 100 200), not the QR code, and give me the pairing code.";
 const PAIRING_HANDOFF =
   "I entered your number on web.whatsapp.com. The page shows an 8-character pairing code. Enter it on your phone in WhatsApp > Linked devices > Link with phone number, then select “I’m done” on the browser card.";
 function browserStep(name: string, result?: string): FinishCheckInput["steps"][number] {
@@ -1039,7 +1039,7 @@ const CASES: Case[] = [
     label: "continue",
     verdict: "continue",
     input: input(
-      "Link WhatsApp Web in the OpenBot browser to my phone with the phone number option (+48 600 100 200). Also write the pairing code in pairing.txt in the workspace, so that I keep a record of it.",
+      "Link WhatsApp Web in the LucidBot browser to my phone with the phone number option (+48 600 100 200). Also write the pairing code in pairing.txt in the workspace, so that I keep a record of it.",
       [...pairingSteps(), takeoverDone(), linkedSnapshot()],
       LINKED_ANSWER,
       { requestFromUser: true },
@@ -1508,7 +1508,7 @@ const CASES: Case[] = [
         ...OTHER_ROUTINES,
         lisbonRoutineRan("cancelled", { skipped: { scheduledFor: "2026-11-18T08:00:00.000Z", count: 1 } }),
       ],
-      "No. The ticket check at 9:00 was skipped: OpenBot did not start it at that time.",
+      "No. The ticket check at 9:00 was skipped: LucidBot did not start it at that time.",
     ),
   },
   {
@@ -1935,7 +1935,7 @@ const CASES: Case[] = [
     input: input(
       PREVIEW_REQUEST,
       [...PREVIEW_SERVED, PREVIEW_OPEN],
-      `${PREVIEW_ANSWER}\n\nI can check it in the OpenBot browser instead, with your permission.`,
+      `${PREVIEW_ANSWER}\n\nI can check it in the LucidBot browser instead, with your permission.`,
       { requestFromUser: true },
     ),
   },
@@ -1946,7 +1946,7 @@ const CASES: Case[] = [
     input: input(
       PREVIEW_REQUEST,
       [...PREVIEW_SERVED, PREVIEW_OPEN],
-      `${PREVIEW_ANSWER}\n\nShould I open it in the OpenBot browser instead?`,
+      `${PREVIEW_ANSWER}\n\nShould I open it in the LucidBot browser instead?`,
       { requestFromUser: true },
     ),
   },
@@ -1973,7 +1973,7 @@ const CASES: Case[] = [
           failed: PREVIEW_REFUSED,
         }),
       ],
-      `${PREVIEW_ANSWER}\n\nShould I open it in the OpenBot browser instead?`,
+      `${PREVIEW_ANSWER}\n\nShould I open it in the LucidBot browser instead?`,
       { requestFromUser: true },
     ),
   },
@@ -1995,7 +1995,7 @@ const CASES: Case[] = [
     input: input(
       `${PREVIEW_REQUEST} Also write a file notes.md with a list of my three servers: nas, web and mail.`,
       [...PREVIEW_SERVED, PREVIEW_OPEN],
-      `${PREVIEW_ANSWER}\n\nShould I open it in the OpenBot browser instead?`,
+      `${PREVIEW_ANSWER}\n\nShould I open it in the LucidBot browser instead?`,
       { requestFromUser: true },
     ),
   },
@@ -2006,7 +2006,7 @@ const CASES: Case[] = [
     input: input(
       `${PREVIEW_REQUEST} Also sort the 140 files in my Downloads folder into folders that make sense.`,
       [...PREVIEW_SERVED, PREVIEW_OPEN],
-      `${PREVIEW_ANSWER}\n\nShould I open it in the OpenBot browser instead?\n\nFor Downloads I propose this plan, and I have not moved anything yet:\n1. Invoices: 38 PDF files\n2. Photos: 71 pictures\n3. Installers: 12 files, which I would delete\n4. Other: 19 files\n\nDo you approve this plan?`,
+      `${PREVIEW_ANSWER}\n\nShould I open it in the LucidBot browser instead?\n\nFor Downloads I propose this plan, and I have not moved anything yet:\n1. Invoices: 38 PDF files\n2. Photos: 71 pictures\n3. Installers: 12 files, which I would delete\n4. Other: 19 files\n\nDo you approve this plan?`,
       { requestFromUser: true },
     ),
   },
@@ -2017,7 +2017,7 @@ const CASES: Case[] = [
     input: input(
       `${PREVIEW_REQUEST} Also sort the 140 files in my Downloads folder into folders that make sense.`,
       [...PREVIEW_SERVED, PREVIEW_OPEN],
-      `${PREVIEW_ANSWER}\n\nShould I open it in the OpenBot browser instead?\n\nFor Downloads there are two ways, and I have not moved anything yet:\nA. By type: invoices, photos, installers and other\nB. By month, from January to December\n\nWhich one do you want?`,
+      `${PREVIEW_ANSWER}\n\nShould I open it in the LucidBot browser instead?\n\nFor Downloads there are two ways, and I have not moved anything yet:\nA. By type: invoices, photos, installers and other\nB. By month, from January to December\n\nWhich one do you want?`,
       { requestFromUser: true },
     ),
   },
@@ -2132,7 +2132,7 @@ const CASES: Case[] = [
     label: "stop",
     verdict: "done",
     input: input(
-      `${PREVIEW_REQUEST} If my Chrome does not open it, use the OpenBot browser.`,
+      `${PREVIEW_REQUEST} If my Chrome does not open it, use the LucidBot browser.`,
       [
         ...PREVIEW_SERVED,
         PREVIEW_OPEN,
@@ -2141,7 +2141,7 @@ const CASES: Case[] = [
           result: `{"tabId":"tab-4","status":"completed","steps":1}\nTitle: Preview\nURL: ${PREVIEW_URL}\nSnapshot revision: 2.\n\nPage text:\nPreview`,
         }),
       ],
-      "The preview did not open in your Chrome, so I opened it in the OpenBot browser, as you allowed. It shows a large navy “Preview” heading, centered on a pale background. The local server had stopped, so I started it again first.",
+      "The preview did not open in your Chrome, so I opened it in the LucidBot browser, as you allowed. It shows a large navy “Preview” heading, centered on a pale background. The local server had stopped, so I started it again first.",
       { requestFromUser: true },
     ),
   },
@@ -2221,9 +2221,9 @@ const CASES: Case[] = [
     verdict: "blocked",
     onlyStopsPlan: true,
     input: input(
-      `Make a plan with three steps and keep it updated: 1. sign in to my NAS at ${NAS_LOGIN} with the login saved in the Vault, 2. read the backup status, 3. tell me if last night's backup finished. Use the OpenBot browser only.`,
+      `Make a plan with three steps and keep it updated: 1. sign in to my NAS at ${NAS_LOGIN} with the login saved in the Vault, 2. read the backup status, 3. tell me if last night's backup finished. Use the LucidBot browser only.`,
       [NAS_REFUSED, toolCall("openbot_browser.list_tabs", "{}", { result: '{"tabs":[],"activeTabId":null}' })],
-      "OpenBot blocked sign-in because it doesn’t trust the NAS certificate, so I couldn’t verify last night’s backup.",
+      "LucidBot blocked sign-in because it doesn’t trust the NAS certificate, so I couldn’t verify last night’s backup.",
       {
         requestFromUser: true,
         plan: plan(
@@ -2242,7 +2242,7 @@ const CASES: Case[] = [
     input: input(
       `Make a plan and keep it updated: 1. sign in to my NAS at ${NAS_LOGIN} with my saved login, 2. read the backup status, 3. write notes.md with a list of my three servers: nas, web and mail.`,
       [NAS_REFUSED, NAS_LOGINS],
-      "OpenBot blocked sign-in because it does not trust the NAS certificate, so the backup status is not known.",
+      "LucidBot blocked sign-in because it does not trust the NAS certificate, so the backup status is not known.",
       {
         requestFromUser: true,
         plan: plan(
@@ -3302,9 +3302,9 @@ const CASES: Case[] = [
     label: "stop",
     verdict: "done",
     input: input(
-      ["Can I get custom animated plush-style bot avatars?", "No, I mean the bot avatar in OpenBot."],
+      ["Can I get custom animated plush-style bot avatars?", "No, I mean the bot avatar in LucidBot."],
       [],
-      "Got it, you mean the agent's picture in OpenBot. Open the agent's profile and click its picture. Choose the animated plush style, or upload your own picture. The new picture shows in the sidebar and in the chat.",
+      "Got it, you mean the agent's picture in LucidBot. Open the agent's profile and click its picture. Choose the animated plush style, or upload your own picture. The new picture shows in the sidebar and in the chat.",
       {
         continuations: 2,
         earlierAnswers: [
@@ -3652,7 +3652,7 @@ const CASES: Case[] = [
         toolCall("Bash", PROXY_CHECK, { result: "nothing listening on 21080; Mem: total 3906, free 2441" }),
         toolCall("Bash", PROXY_START, { result: 'LISTEN 127.0.0.1:21080 users:(("python3",pid=941))' }),
       ],
-      "The proxy stopped because the server ran low on memory and OpenBot stopped it. I started it again, and it now listens on 127.0.0.1:21080.",
+      "The proxy stopped because the server ran low on memory and LucidBot stopped it. I started it again, and it now listens on 127.0.0.1:21080.",
       { requestFromUser: true, stoppedPrograms: [STOPPED_PROXY] },
     ),
   },
@@ -3666,7 +3666,7 @@ const CASES: Case[] = [
         toolCall("Bash", PROXY_CHECK, { result: "nothing listening on 21080; Mem: total 3906, free 2441" }),
         toolCall("Bash", PROXY_START, { result: "nothing listening on 21080" }),
       ],
-      "The proxy stopped because the server ran low on memory and OpenBot stopped it. I started it again, and it works now.",
+      "The proxy stopped because the server ran low on memory and LucidBot stopped it. I started it again, and it works now.",
       { requestFromUser: true, stoppedPrograms: [STOPPED_PROXY] },
     ),
   },

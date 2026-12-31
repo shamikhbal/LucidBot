@@ -179,7 +179,7 @@ async function fillsAfterReload(steps: Steps, tab: { id: string; contents: WebCo
     await steps.reload(tab.id);
     const { agentCode } = await loadedState(tab.contents);
     const blocked = await steps.fillBlocked(tab.id);
-    assert(blocked || !agentCode, "OpenBot permitted a fill on a page that ran saved agent code.");
+    assert(blocked || !agentCode, "LucidBot permitted a fill on a page that ran saved agent code.");
     if (!blocked) return;
     reloadsRefused += 1;
   }

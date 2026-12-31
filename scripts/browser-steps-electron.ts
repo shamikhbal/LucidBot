@@ -1157,7 +1157,7 @@ async function main(): Promise<void> {
     });
     measurements.busyNavigateMs = Date.now() - busyStarted;
     assert.equal(busyNavigate.success, false, "A navigation to a page that never answers did not fail.");
-    assert(toolText(busyNavigate).includes("OpenBot stopped the page"), toolText(busyNavigate));
+    assert(toolText(busyNavigate).includes("LucidBot stopped the page"), toolText(busyNavigate));
     assert(busy.contents.isCrashed(), "The page that never answers kept its renderer.");
     assert(measurements.busyNavigateMs < 30_000, "Stopping the page that never answers took too long.");
     const afterBusy = await readPage("navigate", { tabId: busy.tab.id, url: `${origin}/form` });

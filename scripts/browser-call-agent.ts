@@ -653,8 +653,8 @@ async function checkDeferredArchive(root: string, browser: BrowserHost, followUp
       await runCauseEffect(service.initialize({ beforeProviderStart }));
       const link = "https://meet.google.com/abc-defg-hij";
       for (const text of [link, `join here ${link}`, `/meet ${link}`, "/meet leave"]) {
-        await assert.rejects(runCauseEffect(service.sendMessage({ agentId, text })), /is off in OpenBot/u);
-        await assert.rejects(runCauseEffect(service.sendQueuedMessage({ agentId, text })), /is off in OpenBot/u);
+        await assert.rejects(runCauseEffect(service.sendMessage({ agentId, text })), /is off in LucidBot/u);
+        await assert.rejects(runCauseEffect(service.sendQueuedMessage({ agentId, text })), /is off in LucidBot/u);
       }
       assert.equal(state(), "idle");
     } finally {
@@ -1113,7 +1113,7 @@ export async function testTranscript(
           const text = scenario === "signed-in" ? "Spróbuj ponownie" : "try again now";
           const retry = () => runCauseEffect(agents.sendMessage({ agentId, text }, sender));
           if (scenario !== "blocked" && scenario !== "signed-in") {
-            await assert.rejects(retry(), /is off in OpenBot/);
+            await assert.rejects(retry(), /is off in LucidBot/);
             continue;
           }
           const failed = new Promise<void>((resolve) => {
@@ -1138,7 +1138,7 @@ export async function testTranscript(
         const sender = senderId ? { id: senderId, name: "Other member" } : undefined;
         await assert.rejects(
           runCauseEffect(agents.sendMessage({ agentId: agent.id, text }, sender)),
-          /is off in OpenBot/,
+          /is off in LucidBot/,
         );
       },
       avatar: async (page) => {

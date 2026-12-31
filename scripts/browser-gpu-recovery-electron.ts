@@ -132,7 +132,7 @@ async function run() {
     stopGpu();
     before = stopped;
     const startedAt = Date.now();
-    await assert.rejects(runCauseEffect(host.screenshot(tab.id)), /OpenBot stopped drawing its windows/);
+    await assert.rejects(runCauseEffect(host.screenshot(tab.id)), /LucidBot stopped drawing its windows/);
     timings.agentErrorMs = Date.now() - startedAt;
     assert.ok(timings.agentErrorMs < 12_500, `The agent waited ${timings.agentErrorMs} ms.`);
     recordCases("The agent learns that the whole app stopped drawing");

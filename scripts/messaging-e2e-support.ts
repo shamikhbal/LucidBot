@@ -137,7 +137,7 @@ export function readyDiscordState(applicationId: string, guildIds: readonly stri
   state.handle(
     discordGateway("READY", {
       v: 10,
-      user: { id: applicationId, username: "OpenBot", bot: true },
+      user: { id: applicationId, username: "LucidBot", bot: true },
       application: { id: applicationId, flags: 0 },
       guilds: guildIds.map((id) => ({ id, unavailable: true })),
       session_id: "session",

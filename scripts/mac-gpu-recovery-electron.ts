@@ -45,7 +45,7 @@ async function stopGpu(): Promise<void> {
 
 void app.whenReady().then(async () => {
   const main = new BrowserWindow({ show: false });
-  await main.loadURL("data:text/html,<h1>OpenBot</h1>");
+  await main.loadURL("data:text/html,<h1>LucidBot</h1>");
   const first = await playGame();
   for (let stop = 0; stop < crashes; stop += 1) await stopGpu();
   const afterStops = await playGame();
