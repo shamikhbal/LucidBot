@@ -2140,6 +2140,7 @@ try {
         },
         { agentId: main.id, routineId: routine.id },
       );
+      await page.waitForFunction(() => localStorage.getItem("openbot:first-morning") === null);
       assert.equal((await morningRoutines(page, main.id)).length, 1);
     },
   );

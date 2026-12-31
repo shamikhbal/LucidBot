@@ -482,7 +482,7 @@ export const messages = {
   "settings.agentDock.agents.description": "הסוכנים של {server}. לכל שרת יש מעגן משלו.",
   "settings.agentDock.agents.empty": "עדיין אין סוכנים בשרת הזה.",
   "settings.tab.general.title": "כללי",
-  "settings.tab.general.description": "בחירה איך צ'אטים פועלים ומה OpenBot משתף.",
+  "settings.tab.general.chatsDescription": "בחירה איך צ'אטים פועלים.",
   "settings.tab.notifications.title": "התראות",
   "settings.tab.notifications.description": "בחירת האופן ש-OpenBot מתריע.",
   "settings.tab.voice.title": "קול",

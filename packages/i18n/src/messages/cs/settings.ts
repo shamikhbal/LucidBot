@@ -509,7 +509,7 @@ export const messages = {
   "settings.agentDock.agents.description": "Agenti serveru {server}. Každý server má vlastní panel.",
   "settings.agentDock.agents.empty": "Tento server zatím nemá žádné agenty.",
   "settings.tab.general.title": "Obecné",
-  "settings.tab.general.description": "Vyberte, jak fungují chaty a co OpenBot sdílí.",
+  "settings.tab.general.chatsDescription": "Vyberte, jak fungují chaty.",
   "settings.tab.notifications.title": "Oznámení",
   "settings.tab.notifications.description": "Vyberte, jak vás OpenBot upozorňuje.",
   "settings.tab.voice.title": "Hlas",

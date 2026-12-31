@@ -80,7 +80,7 @@ export const navItems: ReadonlyArray<SettingsNavItem> = [
   {
     value: "general",
     titleKey: "settings.tab.general.title",
-    descriptionKey: "settings.tab.general.description",
+    descriptionKey: "settings.tab.general.chatsDescription",
     icon: Settings,
     rows: [
       { titleKey: "settings.sendShortcut.title", descriptionKey: "settings.sendShortcut.description" },

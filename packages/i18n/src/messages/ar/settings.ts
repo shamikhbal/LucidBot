@@ -525,7 +525,7 @@ export const messages = {
   "settings.agentDock.agents.description": "وكلاء {server}. لكل خادم شريطه الخاص.",
   "settings.agentDock.agents.empty": "لا يوجد وكلاء على هذا الخادم بعد.",
   "settings.tab.general.title": "عام",
-  "settings.tab.general.description": "اختر كيف تعمل المحادثات وما يشاركه OpenBot.",
+  "settings.tab.general.chatsDescription": "اختر كيف تعمل المحادثات.",
   "settings.tab.notifications.title": "الإشعارات",
   "settings.tab.notifications.description": "اختر كيف ينبّهك OpenBot.",
   "settings.tab.voice.title": "الصوت",

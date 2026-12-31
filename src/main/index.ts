@@ -1698,9 +1698,6 @@ function forwardCentralAuth(state: CentralAuthState): void {
     previousCentralAuthStatus === "error" ||
     previousCentralAuthStatus === "signed_in";
   previousCentralAuthStatus = state.status;
-  if (state.status === "signed_in") {
-  } else if (state.status === "signed_out") {
-  }
   services?.host.unbindChangedAccount(state.status === "signed_in" ? state.user : null);
   sendCentralAuth(state);
   services?.remoteServers?.openSignedInAccount();

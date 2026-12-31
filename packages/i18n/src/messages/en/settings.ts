@@ -464,7 +464,7 @@ export const messages = defineMessages("settings", {
   "settings.agentDock.agents.description": "The agents of {server}. Each server has its own dock.",
   "settings.agentDock.agents.empty": "This server has no agents yet.",
   "settings.tab.general.title": "General",
-  "settings.tab.general.description": "Choose how chats work and what OpenBot shares.",
+  "settings.tab.general.chatsDescription": "Choose how chats work.",
   "settings.tab.notifications.title": "Notifications",
   "settings.tab.notifications.description": "Choose how OpenBot alerts you.",
   "settings.tab.voice.title": "Voice",

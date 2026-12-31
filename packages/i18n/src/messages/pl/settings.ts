@@ -509,7 +509,7 @@ export const messages = {
   "settings.agentDock.agents.description": "Agenci serwera {server}. Każdy serwer ma własny dok.",
   "settings.agentDock.agents.empty": "Ten serwer nie ma jeszcze agentów.",
   "settings.tab.general.title": "Ogólne",
-  "settings.tab.general.description": "Określ, jak działają czaty i co udostępnia OpenBot.",
+  "settings.tab.general.chatsDescription": "Określ, jak działają czaty.",
   "settings.tab.notifications.title": "Powiadomienia",
   "settings.tab.notifications.description": "Wybierz, jak OpenBot cię powiadamia.",
   "settings.tab.voice.title": "Głos",

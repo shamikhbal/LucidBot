@@ -446,7 +446,7 @@ export const messages = {
   "settings.agentDock.agents.description": "{server}의 에이전트입니다. 서버마다 독이 따로 있습니다.",
   "settings.agentDock.agents.empty": "이 서버에는 아직 에이전트가 없습니다.",
   "settings.tab.general.title": "일반",
-  "settings.tab.general.description": "채팅 동작과 OpenBot이 공유하는 내용을 설정해요.",
+  "settings.tab.general.chatsDescription": "채팅 동작을 설정해요.",
   "settings.tab.notifications.title": "알림",
   "settings.tab.notifications.description": "OpenBot이 알려주는 방식을 선택해요.",
   "settings.tab.voice.title": "음성",
