@@ -406,16 +406,6 @@ export function feedbackIssue(feedback: Feedback): { title: string; body: string
   };
 }
 
-export function feedbackComment(feedback: Feedback): string {
-  const sections = [["Title", feedback.title, true] as const, ...textSections(feedback), ...factSections(feedback)];
-  return [
-    "More details about this report from the person who sent it.",
-    ...sectionsMarkdown(sections, feedback),
-    "---",
-    feedbackFooter(feedback),
-  ].join("\n\n");
-}
-
 const TECHNICAL_TERM = /^(?:api|mcp|ios|vpn|ssh|cli|dns|acp|tcp|udp|tls|url|cpu|gpu|pdf|sso|otp|[45]\d{2})$/u;
 
 function feedbackTitleWords(title: string): string[] {

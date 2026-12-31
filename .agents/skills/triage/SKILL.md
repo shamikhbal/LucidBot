@@ -141,9 +141,5 @@ Keep triage in this chat. Do not draft or post comments, change labels,
 close issues, push, or open a PR unless the user asks.
 
 If asked to request details on an open `from-app` issue, ask one question.
-End the comment with one matching marker on its own line. Use
-`<!-- openbot-request:steps -->`, `<!-- openbot-request:frequency -->`,
-`<!-- openbot-request:regression -->`, `<!-- openbot-request:error -->`,
-`<!-- openbot-request:recovery -->` or `<!-- openbot-request:surface -->`.
 Do not ask for raw logs, credentials, or private content. No reply means
 the cause is still unknown.
