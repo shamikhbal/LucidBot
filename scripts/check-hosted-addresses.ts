@@ -5,7 +5,9 @@ import { z } from "zod";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const BASELINE = join(ROOT, "tools/hosted-addresses/baseline.json");
-const ADDRESS = /(?:[a-z0-9_-]+\.)*openbot\.(?:run|site)\b|openbot-hub/giu;
+const ADDRESS =
+  /(?:[a-z0-9_-]+\\?\.)*openbot\\?\.(?:\(\?:)?(?:run|site)\b|openbot-hub|nightly-labs\/openbot|internal9671\.workers\.dev/giu;
+const REGEX_SYNTAX = /\\|\(\?:/gu;
 const SHIPPED_PATHS = [
   "src",
   "packages",
@@ -16,11 +18,13 @@ const SHIPPED_PATHS = [
   "nix",
   "resources",
   "marketplace",
-  "scripts/hosting",
-  "scripts/install-server.sh",
+  "scripts",
+  "*.lock.json",
   "electron-builder*.yml",
   "electron.vite.config.ts",
   "package.json",
+  ":!scripts/check-hosted-addresses.ts",
+  ":!scripts/*-e2e*",
   ":!*.test.*",
   ":!*.stories.*",
   ":!apps/auth-api/test",
@@ -46,7 +50,7 @@ function currentCounts(): Counts {
   for (const path of shippedFiles()) {
     const found: Record<string, number> = {};
     for (const [match] of readFileSync(join(ROOT, path), "latin1").matchAll(ADDRESS)) {
-      const address = match.toLowerCase();
+      const address = match.toLowerCase().replaceAll(REGEX_SYNTAX, "");
       found[address] = (found[address] ?? 0) + 1;
     }
     const addresses = Object.entries(found).sort(([left], [right]) => (left < right ? -1 : 1));

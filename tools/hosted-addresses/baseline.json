@@ -28,6 +28,9 @@
   "apps/auth-api/scripts/configured-server-checkout-e2e.ts": {
     "openbot.run": 1
   },
+  "apps/auth-api/scripts/cookie-consent-e2e.ts": {
+    "internal9671.workers.dev": 1
+  },
   "apps/auth-api/scripts/d1-request-session-e2e.ts": {
     "report.openbot.site": 1
   },
@@ -70,6 +73,9 @@
   "apps/auth-api/scripts/studio-apps-e2e.ts": {
     "fox.openbot.site": 1,
     "openbot.site": 1
+  },
+  "apps/auth-api/scripts/truth-restore-drill.ts": {
+    "internal9671.workers.dev": 1
   },
   "apps/auth-api/src/components/report-site/ReportSitePage.tsx": {
     "example.openbot.site": 1
@@ -168,7 +174,7 @@
     "openbot.site": 1
   },
   "apps/auth-api/src/server/hosted-site-service.ts": {
-    "openbot.site": 1
+    "openbot.site": 2
   },
   "apps/auth-api/src/server/kamil-emails.ts": {
     "openbot.run": 3
@@ -327,7 +333,7 @@
     "openbot.run": 1
   },
   "apps/site-router/src/index.ts": {
-    "openbot.site": 1
+    "openbot.site": 2
   },
   "apps/site-router/wrangler.jsonc": {
     "openbot.run": 1,
@@ -338,6 +344,7 @@
     "signal.openbot.run": 3
   },
   "apps/slack-app/development/manifest.json": {
+    "internal9671.workers.dev": 1,
     "signal.openbot.run": 2
   },
   "apps/slack-app/production/manifest.json": {
@@ -369,11 +376,17 @@
   "build/entitlements.mac.plist": {
     "openbot.run": 1
   },
+  "docker/Dockerfile": {
+    "nightly-labs/openbot": 1
+  },
   "docker/compose.yaml": {
     "openbot-hub": 1
   },
   "docker/instances/compose.yaml": {
     "openbot-hub": 1
+  },
+  "docker/instances/openbot-instance": {
+    "nightly-labs/openbot": 1
   },
   "docker/umbrel/openbot/docker-compose.yml": {
     "openbot-hub": 1
@@ -383,6 +396,9 @@
     "openbot.run": 3
   },
   "electron-builder.yml": {
+    "openbot-hub": 1
+  },
+  "native-runtime.lock.json": {
     "openbot-hub": 1
   },
   "nix/package.nix": {
@@ -404,6 +420,7 @@
     "openbot-hub": 2
   },
   "packages/contracts/src/game-studio.ts": {
+    "openbot.site": 1,
     "play.openbot.site": 1
   },
   "packages/contracts/src/hosted-servers.ts": {
@@ -443,6 +460,9 @@
   },
   "packages/contracts/src/team-protocol/near-wallet-v1.ts": {
     "nearintents.openbot.run": 1
+  },
+  "packages/contracts/src/validation.ts": {
+    "-host.openbot.run": 1
   },
   "packages/i18n/src/messages/ar/billing.ts": {
     "openbot.run": 1
@@ -1092,6 +1112,9 @@
   "remote/nginx/openbot-remote-nginx-reload.path": {
     "signal.openbot.run": 1
   },
+  "remote/nginx/openbot-remote-stream.conf": {
+    "openbot.run": 1
+  },
   "remote/nginx/signal.openbot.run.conf": {
     "signal.openbot.run": 4,
     "signal2.openbot.run": 3
@@ -1099,18 +1122,62 @@
   "resources/managed-skills/openbot-site-hosting/SKILL.md": {
     "openbot.site": 1
   },
-  "scripts/hosting/fleet-watch-e2e.ts": {
-    "signal-us.openbot.run": 1,
-    "signal1.openbot.run": 1
+  "scripts/android-apk-release.ts": {
+    "openbot.run": 2
   },
-  "scripts/hosting/leaseweb-bootstrap-e2e.ts": {
+  "scripts/backfill-openpanel-identities.ts": {
+    "analytics.openbot.run": 1
+  },
+  "scripts/build-plugin-catalog.ts": {
     "openbot.run": 1
+  },
+  "scripts/ci-runners/config": {
+    "openbot-hub": 1
+  },
+  "scripts/ci-runners/job-guard.sh": {
+    "openbot-hub": 1
+  },
+  "scripts/ci-runners/provision-image.sh": {
+    "openbot-hub": 2
+  },
+  "scripts/cla.ts": {
+    "openbot.run": 3
+  },
+  "scripts/cloudflare-access-headers.ts": {
+    "api.openbot.run": 2
+  },
+  "scripts/comment-moderation.ts": {
+    "openbot-hub": 1,
+    "openbot.run": 1
+  },
+  "scripts/dev-services.ts": {
+    "internal9671.workers.dev": 1
+  },
+  "scripts/discord-announcement.ts": {
+    "openbot.run": 1
+  },
+  "scripts/discord-mobile-release-announcement.ts": {
+    "openbot.run": 2
+  },
+  "scripts/discord-release-announcement.ts": {
+    "openbot.run": 1
+  },
+  "scripts/github-app/manifest.json": {
+    "openbot-hub": 1,
+    "signal.openbot.run": 1
+  },
+  "scripts/github-releases.ts": {
+    "openbot-hub": 1
+  },
+  "scripts/host-manager-macos.ts": {
+    "openbot-hub": 2
   },
   "scripts/hosting/leaseweb-client.ts": {
     "openbot-hub": 3
   },
   "scripts/hosting/leaseweb-pool.ts": {
-    "api.openbot.run": 1
+    "api.openbot.run": 1,
+    "internal9671.workers.dev": 1
   },
   "scripts/hosting/openbot": {
     "openbot-hub": 1,
@@ -1126,11 +1193,58 @@
     "api.openbot.run": 1
   },
   "scripts/hosting/setup-account-server.ts": {
-    "api.openbot.run": 1
+    "api.openbot.run": 1,
+    "internal9671.workers.dev": 1
   },
   "scripts/install-server.sh": {
     "openbot-hub": 2,
     "openbot.run": 1
+  },
+  "scripts/near-wallet-live-smoke.ts": {
+    "api.openbot.run": 1
+  },
+  "scripts/nix-sources.ts": {
+    "openbot-hub": 1
+  },
+  "scripts/norbiai-review-case-prs.json": {
+    "openbot.run": 13
+  },
+  "scripts/openpanel.ts": {
+    "analytics.openbot.run": 1
+  },
+  "scripts/pool-operator/setup.sh": {
+    "openbot-hub": 1
+  },
+  "scripts/prepare-dev-environment.ts": {
+    "openbot-hub": 1
+  },
+  "scripts/production-catalog.ts": {
+    "openbot.run": 2
+  },
+  "scripts/publish-production-catalog.ts": {
+    "api.openbot.run": 1
+  },
+  "scripts/publish-studio-explore-catalog.ts": {
+    "openbot.site": 1
+  },
+  "scripts/seed-dev-state.ts": {
+    "openbot.run": 2
+  },
+  "scripts/status-page-smoke.ts": {
+    "openbot-hub": 4,
+    "status.openbot.run": 1
+  },
+  "scripts/stripe-bootstrap.ts": {
+    "openbot.run": 1
+  },
+  "scripts/studio-templates.ts": {
+    "openbot-hub": 1
+  },
+  "scripts/team-webrtc-live-smoke.mjs": {
+    "signal.openbot.run": 1
+  },
+  "scripts/umbrel-app.ts": {
+    "openbot-hub": 1
   },
   "src/backend/agent/connection-check.ts": {
     "openbot.run": 1
