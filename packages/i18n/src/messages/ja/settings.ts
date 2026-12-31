@@ -452,7 +452,7 @@ export const messages = {
   "settings.agentDock.agents.description": "{server} のエージェントです。サーバーごとに専用のドックがあります。",
   "settings.agentDock.agents.empty": "このサーバーにはまだエージェントがいません。",
   "settings.tab.general.title": "一般",
-  "settings.tab.general.description": "チャットの動作と OpenBot が共有する内容を設定します。",
+  "settings.tab.general.chatsDescription": "チャットの動作を設定します。",
   "settings.tab.notifications.title": "通知",
   "settings.tab.notifications.description": "OpenBot からの知らせ方を選びます。",
   "settings.tab.voice.title": "音声",

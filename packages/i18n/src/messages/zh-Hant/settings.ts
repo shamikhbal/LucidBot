@@ -429,7 +429,7 @@ export const messages = {
   "settings.agentDock.agents.description": "{server} 的智慧體。每台伺服器都有自己的停靠欄。",
   "settings.agentDock.agents.empty": "這台伺服器還沒有智慧體。",
   "settings.tab.general.title": "常規",
-  "settings.tab.general.description": "選擇聊天的工作方式以及 OpenBot 共享的內容。",
+  "settings.tab.general.chatsDescription": "選擇聊天的工作方式。",
   "settings.tab.notifications.title": "通知提醒",
   "settings.tab.notifications.description": "選擇 OpenBot 如何提醒你。",
   "settings.tab.voice.title": "語音功能",

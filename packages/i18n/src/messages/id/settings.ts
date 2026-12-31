@@ -459,7 +459,7 @@ export const messages = {
   "settings.agentDock.agents.description": "Agen di {server}. Tiap server memiliki dok sendiri.",
   "settings.agentDock.agents.empty": "Server ini belum memiliki agen.",
   "settings.tab.general.title": "Umum",
-  "settings.tab.general.description": "Pilih cara kerja obrolan dan data yang dibagikan OpenBot.",
+  "settings.tab.general.chatsDescription": "Pilih cara kerja obrolan.",
   "settings.tab.notifications.title": "Notifikasi",
   "settings.tab.notifications.description": "Pilih cara OpenBot memberi tahu Anda.",
   "settings.tab.voice.title": "Suara",

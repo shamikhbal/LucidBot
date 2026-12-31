@@ -478,7 +478,7 @@ export const messages = {
   "settings.agentDock.agents.description": "{server} agentlari. Har bir serverning oʻz paneli bor.",
   "settings.agentDock.agents.empty": "Ushbu serverda hali agentlar yoʻq.",
   "settings.tab.general.title": "Umumiy",
-  "settings.tab.general.description": "Chatlar qanday ishlashi va OpenBot nimalarni ulashishini tanlang.",
+  "settings.tab.general.chatsDescription": "Chatlar qanday ishlashini tanlang.",
   "settings.tab.notifications.title": "Bildirishnomalar",
   "settings.tab.notifications.description": "OpenBot sizni qanday ogohlantirishini tanlang.",
   "settings.tab.voice.title": "Ovoz",

@@ -230,6 +230,60 @@ async function cancelBeforeTicket(action: "background" | "disconnect" | "reject"
   }
 }
 
+async function mobileFailures() {
+  for (const home of [
+    "ticket/401",
+    "ticket/429",
+    "directory",
+    "moved",
+    "changed",
+    "refused/host_unavailable",
+    "refused/authentication_required",
+    "refused/permission_denied",
+    "refused/host_busy",
+    "refused/protocol_error",
+    "refused/rate_limited",
+    "refused/session_revoked",
+    "refused/private_code",
+    "closed",
+  ] as const) {
+    const limited = Promise.withResolvers<void>();
+    const actions: RemoteTeamPeerActions = {
+      async getBootstrap() {
+        if (home.startsWith("ticket/"))
+          throw Object.assign(new Error("private ticket error"), { status: Number(home.slice("ticket/".length)) });
+        if (home === "directory")
+          throw Object.assign(new Error("private directory error"), { reference: "network/directory" });
+        return { sessionId: "private-session", signalUrl: homeUrl(home), ticket: "private-ticket" };
+      },
+      async endSession() {},
+      async onConnectionUpdate(update) {
+        if (update.reference === "signal/rate_limited") limited.resolve();
+      },
+      async onTeamEvent() {},
+    };
+    const peer = createRemoteTeamPeer({ current: actions }, { clientKind: "phone" });
+    try {
+      const start = events.length;
+      const attempt = peer.execute({ id: "connect", type: "connect", hostId: HOST_ID, hostPublicKey: "host-key" });
+      if (home === "moved" || home === "changed") {
+        const hello = await within(nextEvent((event) => event.kind === "hello" && event.home === home, start));
+        if (!hello) throw new Error("The phone did not open Signal before the network changed.");
+        if (home === "moved") peer.networkMoved();
+        else peer.networkChanged();
+      }
+      if (home === "refused/rate_limited") {
+        if ((await within(limited.promise)) === null) throw new Error("Signal did not report the rate limit.");
+        await peer.execute({ id: "disconnect", type: "disconnect" });
+      }
+      const result = await within(attempt);
+      check(`phone connection for ${home} fails`, result?.ok === false, { reference: result?.reference });
+    } finally {
+      await peer.dispose();
+    }
+  }
+}
+
 async function authStallRelayFallback() {
   const hostIdentity = await Effect.runPromise(
     createEd25519Identity((size) => crypto.getRandomValues(new Uint8Array(size))),
@@ -1007,6 +1061,7 @@ async function run() {
   );
 
   for (const action of ["background", "disconnect", "reject"] as const) await cancelBeforeTicket(action);
+  await mobileFailures();
   await authStallRelayFallback();
   await signalRefusalOnOpenLink();
   server.stop(true);

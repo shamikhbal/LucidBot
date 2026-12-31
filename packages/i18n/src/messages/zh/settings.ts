@@ -428,7 +428,7 @@ export const messages = {
   "settings.agentDock.agents.description": "{server} 的智能体。每台服务器都有自己的停靠栏。",
   "settings.agentDock.agents.empty": "这台服务器还没有智能体。",
   "settings.tab.general.title": "常规",
-  "settings.tab.general.description": "选择聊天的工作方式以及 OpenBot 共享的内容。",
+  "settings.tab.general.chatsDescription": "选择聊天的工作方式。",
   "settings.tab.notifications.title": "通知提醒",
   "settings.tab.notifications.description": "选择 OpenBot 如何提醒你。",
   "settings.tab.voice.title": "语音功能",

@@ -428,7 +428,7 @@ export const messages = {
   "settings.agentDock.agents.description": "เอเจนต์ของ {server} แต่ละเซิร์ฟเวอร์มีแท่นของตัวเอง",
   "settings.agentDock.agents.empty": "เซิร์ฟเวอร์นี้ยังไม่มีเอเจนต์",
   "settings.tab.general.title": "ทั่วไป",
-  "settings.tab.general.description": "เลือกวิธีการทำงานของแชทและสิ่งที่ OpenBot แชร์",
+  "settings.tab.general.chatsDescription": "เลือกวิธีการทำงานของแชท",
   "settings.tab.notifications.title": "การแจ้งเตือน",
   "settings.tab.notifications.description": "เลือกวิธีที่ OpenBot แจ้งเตือนคุณ",
   "settings.tab.voice.title": "เสียง",
