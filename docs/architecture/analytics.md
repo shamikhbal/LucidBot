@@ -5,55 +5,15 @@ analytics. Their call sites use typed functions that do nothing: `src/renderer/s
 `apps/mobile/src/features/analytics` and `apps/browser-extension/src/analytics.ts`. Keep these
 functions, so that merges from upstream stay small. Do not add a client that sends.
 
-## Website analytics
+## Website
 
-Public website tracking lives in `apps/auth-api/src/lib/analytics.ts`. It runs only on the
-production `openbot.run` hostname. Landing and invitation events carry a bounded
-`source_platform`, the existing `acquisition_source` category, and a domain-only referrer.
-
-A recognized `utm_source` tag takes precedence over the referring domain. Exact domain and
-subdomain matches select known platforms; URL paths and substring matches do not. Unrecognized
-platforms use `unknown`. No referral signal retains the coarse `direct` category, which does
-not prove a visitor typed the address.
-
-An article reports its own path, so one article can be told from another. `safeScreenPath` and the
-`slug` property check resolve the path against the `src/lib/news.ts` and `src/lib/guides.ts`
-registries, so the reportable set stays closed: an unknown slug reports `/` and is dropped from the
-payload. `articleFromPath` gives the delegated click listener the same lookup, which is what lets it
-track article cards at all; their hrefs carry a slug and cannot be matched by the exact-href
-allowlist the other links use. The hero selector reports its detected platform through
-`trackDownloadSelected` before the page component calls `start`, so a short bounded queue holds
-events until the client exists rather than dropping the first one.
-
-`landingCampaignPath` rebuilds the reported screen path with only the five allowlisted `utm_*` tags,
-lowercased and bounded to 64 safe characters; every other parameter and the hash are dropped by
-construction. The path travels on every event of the page load, not only `screen_view`, because
-OpenPanel reads campaign attribution from whichever event creates the session, and the two events
-are sent concurrently.
-See [PRIVACY.md](../../PRIVACY.md) for the data boundary.
+The website keeps typed functions that do nothing in `apps/auth-api/src/lib/analytics.ts`, for the same
+reason. The account service has no analytics client and no sales ledger.
 
 `rememberLandingFirstTouch` saves the first visit in `localStorage` (`@openbot/contracts/first-touch`
-owns the shape, the parser and the 90-day age). The web client sends it with `email/verify`, and
-`/billing/return` sends it with the Checkout Session ID to `POST /api/browser/checkout-attribution`.
-`AccountAttribution` (`src/server/account-attribution.ts`) checks it again, keeps the first value
-for each account in D1 `account_attribution`, and sends `account_attributed`. `BillingSales` copies
-it to the `payment_succeeded` and `revenue` ledger events. The flow and its limits are in
-[ANALYTICS.md](../../ANALYTICS.md#first-touch-attribution).
-
-The OpenPanel Growth dashboard uses a session funnel from `landing_viewed` to
-`landing_download_clicked`. A download click is not a completed download or installation.
-Break down the funnel by `acquisition_source`, then `source_platform` once schema version 8
-events reach OpenPanel. Historical events do not contain the new platform property.
-
-The `/download/<os>/latest` Worker handler falls back to the releases page when the GitHub manifest cannot be
-read. That fallback is written to the Worker log, not to OpenPanel: a server event has no session,
-and the landing dashboards are defined on sessions.
-
-For download-click reports, `platform` means the requested macOS, Windows, or Linux download;
-`placement` means the button location. These properties exist only on the download step.
-Use them to compare click counts, not as a shared visit-to-click funnel breakdown.
-The invitation-page funnel is separate: `join_page_action` with `action=view` followed by
-`action=download` or `action=open_app`.
+owns the shape, the parser and the 90-day age). The web client sends it with `email/verify`.
+`AccountAttribution` (`src/server/account-attribution.ts`) checks it again and keeps the first value
+for each account in D1 `account_attribution`. It stays on your account server.
 
 ## Resource sampling
 

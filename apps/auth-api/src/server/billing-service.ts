@@ -45,7 +45,6 @@ import type {
 } from "@openbot/contracts/hosted-servers";
 import {
   LICENSE_METADATA,
-  LICENSE_METADATA_KIND,
   type LicenseOrder,
   licensePeriodAmount,
   ORDER_METADATA,
@@ -73,7 +72,6 @@ import {
   stripeFailure,
   stripeRequest,
 } from "./billing-errors";
-import { isBillingHistoryLifecycleAction } from "./billing-history";
 import type { BillingOss } from "./billing-oss";
 import {
   type BillingPurchase,
@@ -84,13 +82,7 @@ import {
   subscriptionEnd,
 } from "./billing-purchase";
 import { BillingReferral } from "./billing-referral";
-import {
-  type BillingSales,
-  type BillingSalesSynced,
-  isDisputeInquiry,
-  paymentReversal,
-  withoutTax,
-} from "./billing-sales";
+import { isDisputeInquiry, paymentReversal } from "./billing-sales";
 import {
   applyStripeVatCheck,
   billingDetailsOf,
@@ -361,7 +353,6 @@ export interface BillingServiceOptions {
   onServerRefunded?: (refund: ServerRefund) => Effect.Effect<void, HostedFailure>;
   onLicenseChanged?: (userId: string) => Effect.Effect<void, RemoteFailure>;
   analytics?: AccountAnalytics;
-  sales?: BillingSales;
   onFirstPlanStarted?: (start: FirstPlanStart) => void;
   onSeatChanged?: LicenseServiceOptions["onSeatChanged"];
   onPersonRemoved?: LicenseServiceOptions["onPersonRemoved"];
@@ -467,7 +458,6 @@ export class BillingService {
   readonly #secretKey: string;
   readonly #webhookSecret: string | null;
   readonly #analytics: AccountAnalytics;
-  readonly #sales: BillingSales | null;
   readonly #onFirstPlanStarted: ((start: FirstPlanStart) => void) | null;
   readonly #onPurchase: ((purchase: BillingPurchase) => void) | null;
   readonly #vies: ViesClient;
@@ -491,7 +481,6 @@ export class BillingService {
     const now = options.now ?? Date.now;
     const onSubscriptionSynced = options.onSubscriptionSynced ?? null;
     this.#analytics = options.analytics ?? NO_ACCOUNT_ANALYTICS;
-    this.#sales = options.sales ?? null;
     this.#onFirstPlanStarted = options.onFirstPlanStarted ?? null;
     this.#onPurchase = options.onPurchase ?? null;
     this.#vies = options.vies ?? new ViesClient(options.fetch, null);
@@ -548,7 +537,6 @@ export class BillingService {
       referralCoupon: (userId) => this.#referral.couponFor(userId),
       keptReferralCoupon: (subscriptionId) => this.#referral.keptCoupon(subscriptionId),
       analytics: this.#analytics,
-      sales: this.#sales,
       ...(options.onLicenseChanged ? { onLicenseChanged: options.onLicenseChanged } : {}),
       issueCredits: (subscriptionId) => this.#issueLicenseCredits(subscriptionId).pipe(Effect.provide(this.#layer)),
       seatGrants: (subscriptionId) => this.#seatGrants(subscriptionId).pipe(Effect.provide(this.#layer)),
@@ -772,7 +760,6 @@ export class BillingService {
       const tax = yield* this.#checkoutTax(customerId);
       const referralCouponId = yield* this.#referral.couponFor(request.user.id);
       const returnUrl = checkoutReturnUrl(request.origin, request.target, request.serverId);
-      const returnToken = this.#sales ? crypto.randomUUID() : null;
       const trialEnd = order ? this.license.trialEnd() : null;
       const orderMetadata = order
         ? {
@@ -811,76 +798,36 @@ export class BillingService {
             : {}),
           ...(request.promotionCode ? { promotionCode: request.promotionCode } : {}),
           ...(referralCouponId ? { referralCouponId } : {}),
-          successUrl:
-            returnToken && request.target !== "web"
-              ? `${returnUrl}${returnUrl.includes("?") ? "&" : "?"}checkout={CHECKOUT_SESSION_ID}`
-              : returnUrl,
-          cancelUrl: returnToken
-            ? `${request.origin}/billing/checkout-return?token=${encodeURIComponent(returnToken)}`
-            : `${returnUrl}${returnUrl.includes("?") ? "&" : "?"}cancelled=1`,
+          successUrl: returnUrl,
+          cancelUrl: `${returnUrl}${returnUrl.includes("?") ? "&" : "?"}cancelled=1`,
           nowSeconds: Math.floor(dependencies.now() / 1_000),
         }),
       );
       if (order) yield* this.license.keepOrderPage(customerId, session.id);
       const defaultInterval = this.defaultInterval(request.user.id);
-      if (this.#sales && returnToken) {
-        const destination = new URL(returnUrl);
-        destination.searchParams.set("cancelled", "1");
-        yield* this.#sales
-          .checkout({
-            sessionId: session.id,
-            returnToken,
-            userId: request.user.id,
-            serverId: request.serverId,
-            plan: request.plan,
-            interval: request.interval,
-            currency: request.currency,
-            amount,
-            returnUrl: `${destination.pathname}${destination.search}`,
-            createdAt: dependencies.now(),
-            defaultInterval,
-            ...(request.entryPoint ? { entryPoint: request.entryPoint } : {}),
-          })
-          .pipe(Effect.mapError(() => new BillingOperationError({})));
-      } else
+      dependencies.analytics.track(request.user.id, {
+        name: "billing_action",
+        action: "checkout_started",
+        product: "server",
+        plan: request.plan,
+        interval: request.interval,
+        defaultInterval,
+        currency: request.currency,
+        amount,
+        ...(request.entryPoint ? { entryPoint: request.entryPoint } : {}),
+      });
+      if (order && licensePlan) {
+        const licenseAmount = licensePeriodAmount(licensePlan, order.users, request.currency);
         dependencies.analytics.track(request.user.id, {
           name: "billing_action",
           action: "checkout_started",
-          product: "server",
-          plan: request.plan,
+          product: "license",
+          users: order.users,
           interval: request.interval,
           defaultInterval,
           currency: request.currency,
-          amount,
-          ...(request.entryPoint ? { entryPoint: request.entryPoint } : {}),
+          amount: licenseAmount,
         });
-      if (order && licensePlan) {
-        const licenseAmount = licensePeriodAmount(licensePlan, order.users, request.currency);
-        if (this.#sales)
-          yield* this.#sales
-            .licenseCheckout({
-              sessionId: session.id,
-              userId: request.user.id,
-              users: order.users,
-              interval: request.interval,
-              defaultInterval,
-              currency: request.currency,
-              amount: licenseAmount,
-              createdAt: dependencies.now(),
-              order: true,
-            })
-            .pipe(Effect.catch(() => Effect.sync(() => console.warn("billing: license checkout fact was not saved"))));
-        else
-          dependencies.analytics.track(request.user.id, {
-            name: "billing_action",
-            action: "checkout_started",
-            product: "license",
-            users: order.users,
-            interval: request.interval,
-            defaultInterval,
-            currency: request.currency,
-            amount: licenseAmount,
-          });
       }
       return { sessionId: session.id, url: session.url };
     },
@@ -1619,8 +1566,6 @@ export class BillingService {
       }
       if (isCreditCheckoutEvent(event)) return yield* this.#recordEvent(event, now);
       if (isCreditInvoiceEvent(event)) {
-        if (event.type === "invoice.paid" && this.#sales)
-          yield* this.#sales.paidCreditInvoice(event).pipe(Effect.mapError(() => new BillingOperationError({})));
         if (this.#oss) yield* this.#oss.record(event);
         return yield* this.#recordEvent(event, now);
       }
@@ -1662,25 +1607,13 @@ export class BillingService {
             readAt: synced.readAt,
           }),
         );
-      const sold: BillingSalesSynced | null =
-        synced?.kind === "license"
-          ? {
-              product: "license",
-              userId: synced.userId,
-              users: synced.users,
-              interval: synced.interval,
-              currency: synced.currency,
-            }
-          : synced?.kind === "plan"
-            ? synced
-            : null;
-      if (this.#sales) {
-        yield* this.#sales.webhook(event, sold, payment).pipe(Effect.mapError(() => new BillingOperationError({})));
-      }
       if (this.#oss) yield* this.#oss.record(event);
-      yield* this.#referral.record(event, payment, sold?.userId ?? null);
+      yield* this.#referral.record(
+        event,
+        payment,
+        synced?.kind === "license" || synced?.kind === "plan" ? synced.userId : null,
+      );
       yield* this.#recordEvent(event, now);
-      if (!this.#sales) yield* this.#trackEvent(event, synced?.kind === "custom_server" ? null : synced);
       const mismatch = event.type === "checkout.session.completed" ? checkoutCountryMismatch(event.data.object) : null;
       if (mismatch) this.#alertVat([mismatch]);
     },
@@ -1700,46 +1633,6 @@ export class BillingService {
         dependencies.database.prepare(PRUNE_BILLING_WEBHOOK_EVENTS_SQL).bind(now - WEBHOOK_EVENT_RETENTION_MS),
       ]),
     );
-  });
-
-  readonly #trackEvent = Effect.fn("BillingService.trackEvent")(function* (
-    this: BillingService,
-    event: StripeEvent,
-    synced: SyncedSubscription | LicenseSync | null,
-  ): Effect.fn.Return<void, BillingError | BillingOperationError, BillingDependencies> {
-    const dependencies = yield* BillingDependencies;
-    const object = event.data.object;
-    if (event.type === "checkout.session.expired") {
-      const userId = isDynamicRecord(object.metadata) ? object.metadata[BILLING_METADATA.userId] : null;
-      const user = isString(userId)
-        ? yield* billingCall(() =>
-            dependencies.database.prepare("SELECT id FROM users WHERE id = ?").bind(userId).first<{ id: string }>(),
-          )
-        : null;
-      if (user)
-        dependencies.analytics.track(user.id, {
-          name: "billing_action",
-          action: "checkout_expired",
-          product: isLicenseCheckout(event) ? "license" : "server",
-        });
-      return;
-    }
-    if (!synced || (event.type !== "invoice.paid" && event.type !== "invoice.payment_failed")) return;
-    const paid = event.type === "invoice.paid";
-    const amount = paid ? object.amount_paid : object.amount_due;
-    const currency = isString(object.currency) ? object.currency.toLowerCase() : null;
-    dependencies.analytics.track(synced.userId, {
-      name: "billing_action",
-      action: paid ? "payment_succeeded" : "payment_failed",
-      product: synced.kind === "license" ? "license" : "server",
-      ...(synced.kind === "license" ? { users: synced.users } : { plan: synced.plan }),
-      interval: synced.interval,
-      currency: synced.currency,
-      amount:
-        currency === synced.currency && isBillingAmount(amount)
-          ? withoutTax(amount, object.total, object.total_excluding_tax)
-          : null,
-    });
   });
 
   readonly #syncSubscription = Effect.fn("BillingService.syncSubscription")(function* (
@@ -1914,26 +1807,6 @@ export class BillingService {
           }
         : {};
     if (action) this.#trackChange(action, previous, current, reactivated, planEnd, cancelFeedback);
-    if (action && this.#sales && isBillingHistoryLifecycleAction(action))
-      yield* this.#sales
-        .lifecycle({
-          subscriptionId: subscription.id,
-          userId: ownerId,
-          action,
-          product: "server",
-          plan: key.plan,
-          interval: key.interval,
-          currency,
-          amount,
-          status: subscription.status,
-          periodEnd: subscriptionPeriodEnd(subscription),
-          cancelAtPeriodEnd,
-          direction: action === "plan_changed" ? planChangeDirection(previous, current) : null,
-          ...(reactivated === undefined ? {} : { reactivated }),
-          ...planEnd,
-          changedAt: readAt,
-        })
-        .pipe(Effect.catch(() => Effect.sync(() => console.warn("billing: billing history change was not saved"))));
     let event = purchaseEvent(action);
     if (configured) {
       if (event === "started" && subscription.status !== "active") event = null;
@@ -2338,12 +2211,6 @@ function customServerReturnUrl(origin: string, target: BillingReturnTarget): str
 function portalReturnUrl(origin: string, target: BillingReturnTarget): string {
   if (target === "web") return `${origin}/app?billing=portal`;
   return `${origin}/billing/return?kind=portal`;
-}
-
-function isLicenseCheckout(event: StripeEvent): boolean {
-  if (!event.type.startsWith("checkout.session.")) return false;
-  const metadata = event.data.object.metadata;
-  return isDynamicRecord(metadata) && metadata[LICENSE_METADATA.kind] === LICENSE_METADATA_KIND;
 }
 
 function failedRenewalInvoice(event: StripeEvent, currency: BillingCurrency): FailedLicenseInvoice | null {

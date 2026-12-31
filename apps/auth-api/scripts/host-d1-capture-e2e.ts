@@ -4,7 +4,6 @@ import { join, resolve } from "node:path";
 import { Effect, Schema } from "effect";
 import { getPlatformProxy } from "wrangler";
 import { applyLocalD1Migrations } from "../../../scripts/local-worker-storage.ts";
-import { NO_ACCOUNT_ANALYTICS } from "../src/server/account-analytics";
 import { tickD1Split } from "../src/server/d1-split-copy";
 import { setD1SplitDefer } from "../src/server/d1-split-mode";
 import {
@@ -17,7 +16,6 @@ import {
 } from "../src/server/host-d1";
 import { HOST_D1, HOST_D1_TABLES } from "../src/server/host-d1-tables";
 import { observedD1, observedD1Session, primaryD1, replicaD1 } from "../src/server/observed-d1";
-import { recordServerUsage } from "../src/server/server-usage";
 import { truthAddBackCuts } from "../src/server/truth-add-back-cuts";
 import { requireWorkerBindings } from "../src/server/types";
 import { createChecks, reportChecks } from "./e2e-checks";
@@ -886,39 +884,23 @@ try {
       hostD1DisplayReads({ ...settled, HOST_D1_MODE: "compare" }) === main,
   );
 
-  const usage = async (hosts: D1Database) =>
-    (
-      await Effect.runPromise(
-        recordServerUsage({ database: main, hosts }, NO_ACCOUNT_ANALYTICS, USER_ID, {
-          serverId: "host-read",
-          day: "2026-12-13",
-          aiTasks: 1,
-          activeMembers: 1,
-          clients: { web: { activeMembers: 1, messages: 1 } },
-        }),
-      )
-    ).recorded;
   await insertHost("host-read");
   const readWrites = (await changes()).length;
   const beforeCopy = await hostName(ready.handle, "host-read");
   const onMain = await hostName(main, "host-read");
   const onHostD1 = await hostName(hostD1(settled), "host-read");
-  const usageBeforeCopy = await usage(hostD1DisplayReads(settled));
   const copyTick = await Effect.runPromise(tickHostD1(read, Date.now()));
   const afterCopy = await hostName(ready.handle, "host-read");
-  const usageAfterCopy = await usage(hostD1DisplayReads(settled));
   check(
-    "in read, host writes stay on the main D1, hostD1 reads them at once, and the server usage display read finds them on HOST_DB only after the next cron copy",
+    "in read, host writes stay on the main D1, hostD1 reads them at once, and HOST_DB has them only after the next cron copy",
     readWrites > 0 &&
       onMain === "Host" &&
       onHostD1 === "Host" &&
       beforeCopy === null &&
-      usageBeforeCopy === false &&
       (copyTick?.drained ?? 0) >= readWrites &&
       afterCopy === "Host" &&
-      usageAfterCopy === true &&
       (await changes()).length === 0,
-    { queued: readWrites, onMain, onHostD1, beforeCopy, usageBeforeCopy, tick: copyTick, afterCopy, usageAfterCopy },
+    { queued: readWrites, onMain, onHostD1, beforeCopy, tick: copyTick, afterCopy },
   );
 
   const failing = readBindings(failingReadsD1(hosts));

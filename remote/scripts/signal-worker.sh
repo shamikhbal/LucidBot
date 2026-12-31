@@ -19,7 +19,7 @@ case "$1" in
     for argument in "$@"; do
       case "$argument" in
         remote-api-worker-blue | remote-api-worker-green) named=1 ;;
-        acme | coturn | capacity-report | remote-api | remote-api-blue | remote-api-green)
+        acme | coturn | remote-api | remote-api-blue | remote-api-green)
           refuse "signal-worker.sh starts only remote-api-worker-blue or remote-api-worker-green. Use docker compose -p openbot-remote for $argument."
           ;;
       esac

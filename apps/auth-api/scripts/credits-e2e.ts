@@ -16,17 +16,15 @@ import {
   personalCreditServer,
 } from "@openbot/contracts/credits";
 import { Effect } from "effect";
-import { createAccountAnalytics } from "../src/server/account-analytics";
+import { NO_ACCOUNT_ANALYTICS } from "../src/server/account-analytics";
 import { licenseHolders } from "../src/server/billing-entitlement";
 import { BillingError, type BillingOperationError } from "../src/server/billing-errors";
-import { BillingSales } from "../src/server/billing-sales";
 import { creditActivity as readCreditActivity } from "../src/server/credit-activity";
 import { CREDIT_AUDIT_RETENTION_MS, CreditAudit } from "../src/server/credit-audit";
 import { CreditBalanceSnapshots, ledgerTenthsSql } from "../src/server/credit-balance-snapshots";
 import {
   CREDIT_CODE_LIMIT_WINDOW_MS,
   CREDIT_CODE_LIMITS,
-  type CreditCodeLimit,
   creditCodeHash,
   generateCreditCode,
 } from "../src/server/credit-codes";
@@ -44,7 +42,6 @@ import { forgetHostD1Truth, type HostD1ModeBindings, withHostD1Truth } from "../
 import { createHostedBilling } from "../src/server/hosted-billing";
 import { assignSeat, preferredSeat, removeSeat, sweepLicenseSeats } from "../src/server/license-seats";
 import { RemoteControlPlane } from "../src/server/remote-control-plane";
-import { SalesAnalyticsDelivery } from "../src/server/sales-analytics-delivery";
 import { EARLY_START_METADATA } from "../src/server/stripe-client";
 import { createChecks, reportChecks } from "./e2e-checks";
 import { migrate, migrated } from "./migrated-databases";
@@ -133,71 +130,15 @@ function prices() {
   }));
 }
 
-interface TrackedEvent {
-  name: string;
-  profileId: string | null;
-  properties: Map<string, string | number | boolean>;
-}
-
-function trackedEvent(body: unknown): TrackedEvent | null {
-  if (typeof body !== "object" || body === null || !("type" in body) || body.type !== "track") return null;
-  if (!("payload" in body) || typeof body.payload !== "object" || body.payload === null) return null;
-  const payload = body.payload;
-  if (!("name" in payload) || typeof payload.name !== "string") return null;
-  if (!("properties" in payload) || typeof payload.properties !== "object" || payload.properties === null) return null;
-  const properties = new Map<string, string | number | boolean>();
-  for (const [key, item] of Object.entries(payload.properties)) {
-    if (typeof item === "string" || typeof item === "number" || typeof item === "boolean") properties.set(key, item);
-  }
-  return {
-    name: payload.name,
-    profileId: "profileId" in payload && typeof payload.profileId === "string" ? payload.profileId : null,
-    properties,
-  };
-}
-
-function eventsOf(
-  events: readonly TrackedEvent[],
-  profileId: string,
-  expected: Readonly<Record<string, string | number | boolean>>,
-) {
-  return events.filter(
-    (event) =>
-      event.profileId === profileId &&
-      Object.entries(expected).every(([key, value]) => event.properties.get(key) === value),
-  );
-}
-
-function readable(events: readonly TrackedEvent[]) {
-  return events.map((event) => ({ ...event, properties: Object.fromEntries(event.properties) }));
-}
-
-function countActions(events: readonly TrackedEvent[]) {
-  const counts: Record<string, number> = {};
-  for (const event of events) {
-    const action = String(event.properties.get("action"));
-    counts[action] = (counts[action] ?? 0) + 1;
-  }
-  return counts;
-}
-
-function keepsPrivate(events: readonly TrackedEvent[], hidden: readonly string[]) {
-  const sent = JSON.stringify(readable(events));
-  return hidden.every((value) => !sent.includes(value));
-}
-
 function fakeStripe() {
   const sessions: URLSearchParams[] = [];
   const unknown: string[] = [];
   const outside: string[] = [];
-  const tracked: TrackedEvent[] = [];
   const fetch = async (input: string, init: RequestInit) => {
     const url = new URL(input);
     const method = init.method ?? "GET";
     if (url.origin !== "https://api.stripe.com") {
       outside.push(`${method} ${url.origin}${url.pathname}`);
-      const event = typeof init.body === "string" ? trackedEvent(JSON.parse(init.body)) : null;
-      if (event) tracked.push(event);
       return Response.json({});
     }
     if (method === "GET" && url.pathname === "/v1/prices") {
@@ -221,7 +162,7 @@ function fakeStripe() {
     if (method === "GET") return Response.json({ data: [], has_more: false });
     return Response.json({ error: { type: "api_error" } }, { status: 500 });
   };
-  return { sessions, unknown, outside, tracked, fetch };
+  return { sessions, unknown, outside, fetch };
 }
 
 interface AuditRow {
@@ -302,8 +243,6 @@ async function harness(welcome: WelcomeStart = "used", now?: () => number, hostB
       ...hostBindings,
       STRIPE_SECRET_KEY: "sk_test_credits",
       STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
-      OPENPANEL_CLIENT_ID: "openpanel-test",
-      OPENPANEL_CLIENT_SECRET: "openpanel-test-secret",
     },
     {
       removeHost: () => Effect.void,
@@ -342,17 +281,6 @@ async function harness(welcome: WelcomeStart = "used", now?: () => number, hostB
   const state = (userId: string) => Effect.runPromise(credits.getState(userId));
   const purchaseStatus = (id: string) =>
     database.prepare("SELECT status FROM credit_purchases WHERE checkout_session_id = ?").get(id)?.status;
-  const analytics = createAccountAnalytics({
-    clientId: "openpanel-test",
-    clientSecret: "openpanel-test-secret",
-    fetch: stripe.fetch,
-    schedule: (effect) => work.push(Effect.runPromise(effect)),
-    database: sqliteD1(database),
-  });
-  const creditEvents = async () => {
-    await Promise.all(work.splice(0));
-    return stripe.tracked.filter((event) => event.name === "credit_action");
-  };
   return {
     database,
     billing,
@@ -362,8 +290,6 @@ async function harness(welcome: WelcomeStart = "used", now?: () => number, hostB
     session,
     state,
     purchaseStatus,
-    analytics,
-    creditEvents,
     sent: () => sent,
   };
 }
@@ -400,7 +326,7 @@ async function personalCreditAccess() {
 }
 
 async function walletsAndTransfers() {
-  const { database, stripe, credits, deliver, session, state, purchaseStatus, creditEvents, sent } = await harness();
+  const { database, stripe, credits, deliver, session, state, purchaseStatus, sent } = await harness();
 
   const empty = await state(OWNER.id);
   check(
@@ -687,41 +613,6 @@ async function walletsAndTransfers() {
   });
   await deliver("invoice.payment_failed", creditInvoice("in_credits_failed", "US", "none"));
   await deliver("invoice.paid", { ...creditInvoice("in_credits_free", "US", "none"), amount_paid: 0 });
-  const salesOptions = {
-    database: sqliteD1(database),
-    clientId: "openpanel-test",
-    clientSecret: "openpanel-test-secret",
-    fetch: stripe.fetch,
-  };
-  const sales = new BillingSales(salesOptions);
-  await Effect.runPromise(sales.processPending());
-  const pendingInvoices = database
-    .prepare("SELECT invoice_id FROM billing_sales_facts WHERE delivery_enqueued_at IS NULL")
-    .all();
-  check(
-    "an unavailable EUR rate leaves only the EUR credit invoice pending",
-    pendingInvoices.length === 1 && pendingInvoices[0]?.invoice_id === "in_credits_de",
-  );
-  const day = new Date().toISOString().slice(0, 10);
-  database
-    .prepare("INSERT INTO billing_fx_rates(day, currency, source_day, usd_rate) VALUES (?, 'eur', ?, 1.15)")
-    .run(day, day);
-  await Effect.runPromise(sales.processPending());
-  const delivery = new SalesAnalyticsDelivery(salesOptions);
-  await Effect.runPromise(delivery.drain());
-  const revenue = stripe.tracked.filter((event) => event.name === "revenue");
-  check(
-    "each paid credit invoice sends its amount without tax in USD once",
-    revenue.length === 2 &&
-      eventsOf(revenue, OWNER.id, {
-        product: "credits",
-        original_amount: 10_000,
-        original_currency: "eur",
-        __revenue: 11_500,
-        currency: "usd",
-      }).length === 1 &&
-      eventsOf(revenue, OWNER.id, { product: "credits", original_currency: "usd", __revenue: 2_500 }).length === 1,
-  );
   const afterInvoices = await state(OWNER.id);
   const ossRows = database.prepare("SELECT invoice_id, country, amount_eur FROM billing_vat_oss_sales").all();
   check(
@@ -729,50 +620,10 @@ async function walletsAndTransfers() {
     JSON.stringify(ossRows) === JSON.stringify([{ invoice_id: "in_credits_de", country: "DE", amount_eur: 10_000 }]),
     ossRows,
   );
-  const salesFacts = database
-    .prepare(
-      "SELECT COUNT(*) AS count FROM billing_sales_facts WHERE COALESCE(json_extract(attributes_json, '$.product'), 'server') <> 'credits'",
-    )
-    .get()?.count;
-  check(
-    "a credit invoice changes no wallet and writes no server or license sale",
-    salesFacts === 0 && JSON.stringify(afterInvoices) === JSON.stringify(beforeInvoices),
-    { salesFacts, beforeInvoices, afterInvoices },
-  );
-
-  const tracked = await creditEvents();
-  check(
-    "each checkout, purchase, expiry, move and reversal sends one credit event to the account that did it",
-    JSON.stringify(countActions(tracked)) ===
-      JSON.stringify({ checkout_started: 3, purchased: 2, checkout_expired: 1, moved: 5, reversed: 2 }) &&
-      eventsOf(tracked, OWNER.id, {
-        action: "checkout_started",
-        wallet: "personal",
-        credits: 2_000,
-        currency: "eur",
-        early_start: false,
-      }).length === 1 &&
-      eventsOf(tracked, MEMBER.id, { action: "checkout_started", wallet: "server", credits: 167, early_start: true })
-        .length === 1 &&
-      eventsOf(tracked, OWNER.id, { action: "purchased", wallet: "personal", credits: 2_000, amount: 10_000 })
-        .length === 1 &&
-      eventsOf(tracked, MEMBER.id, { action: "purchased", wallet: "server", credits: 167, currency: "eur" }).length ===
-        1 &&
-      eventsOf(tracked, OWNER.id, { action: "checkout_expired", wallet: "personal", credits: 940 }).length === 1 &&
-      eventsOf(tracked, OWNER.id, { action: "moved", wallet: "server", direction: "to_server", credits: 1_200 })
-        .length === 1 &&
-      eventsOf(tracked, OWNER.id, { action: "moved", wallet: "personal", direction: "to_personal", credits: 0.5 })
-        .length === 1 &&
-      eventsOf(tracked, OWNER.id, { action: "reversed", wallet: "personal", credits: 400, amount: 5_000 }).length ===
-        1 &&
-      eventsOf(tracked, MEMBER.id, { action: "reversed", wallet: "server", credits: 167, amount: 1_000 }).length === 1,
-    readable(tracked),
-  );
-  check(
-    "credit events name no server, email, checkout or payment",
-    keepsPrivate(tracked, [SERVER_ID, "@example.test", "cs_", "pi_", "re_", "dp_"]),
-    readable(tracked),
-  );
+  check("a credit invoice changes no wallet", JSON.stringify(afterInvoices) === JSON.stringify(beforeInvoices), {
+    beforeInvoices,
+    afterInvoices,
+  });
 
   const ledger = database
     .prepare("SELECT kind, COUNT(*) AS count FROM credit_ledger GROUP BY kind ORDER BY kind")
@@ -1013,14 +864,14 @@ async function walletsAndTransfers() {
 }
 
 async function holdsAndSpending() {
-  const { database, credits, deliver, session, state, analytics, creditEvents } = await harness();
+  const { database, credits, deliver, session, state } = await harness();
   const start = Date.now();
   let clock = start;
   const spending = new CreditSpending({
     database: sqliteD1(database),
     billing: sqliteD1(database),
     now: () => clock,
-    analytics,
+    analytics: NO_ACCOUNT_ANALYTICS,
   });
   const personal = { userId: OWNER.id };
   const server = { serverId: SERVER_ID };
@@ -1262,31 +1113,6 @@ async function holdsAndSpending() {
   check("no wallet has fewer credits than zero or than its holds", negative.length === 0, negative);
   check("each completed generation has one charge in the ledger", spendRows().length === 6, spendRows());
 
-  const media = (await creditEvents()).filter((event) => String(event.properties.get("action")).startsWith("media_"));
-  check(
-    "each generation sends one start, and one charge or release, with the model and the outcome",
-    JSON.stringify(countActions(media)) === JSON.stringify({ media_started: 6, media_charged: 6, media_released: 7 }) &&
-      media.every((event) => event.properties.get("model_id") === "seedance-2.5") &&
-      eventsOf(media, OWNER.id, {
-        action: "media_charged",
-        wallet: "personal",
-        credits: 300,
-        credits_held: 300,
-        outcome: "completed",
-      }).length === 1 &&
-      eventsOf(media, OWNER.id, { action: "media_charged", credits: 120, credits_held: 200 }).length === 1 &&
-      eventsOf(media, OWNER.id, { action: "media_released", credits: 100, outcome: "refused" }).length === 1 &&
-      eventsOf(media, MEMBER.id, { action: "media_released", wallet: "server", credits: 50, outcome: "abandoned" })
-        .length === 1 &&
-      eventsOf(media, MEMBER.id, { action: "media_released", outcome: "expired" }).length === 2 &&
-      eventsOf(media, MEMBER.id, { action: "media_started", wallet: "server", credits: 400 }).length === 1,
-    readable(media),
-  );
-  check(
-    "generation events name no server or job",
-    keepsPrivate(media, [SERVER_ID, "job-", "p-1", "p-a-late"]),
-    readable(media),
-  );
   const holdTrail = auditRows(database);
   check(
     "the credit audit has one row for each hold, start, charge and release",
@@ -1328,14 +1154,6 @@ async function holdsAndSpending() {
   );
   await run(spending.start("job-host", "p-host"));
   await run(spending.settle("job-host", { outcome: "completed", charged: 40 }));
-  const hostPaid = (await creditEvents()).filter((event) => event.properties.get("model_id") === "m");
-  check(
-    "a generation that the server pays with no member counts for the server owner",
-    hostPaid.length === 2 &&
-      hostPaid.every((event) => event.profileId === OWNER.id && event.properties.get("wallet") === "server") &&
-      eventsOf(hostPaid, OWNER.id, { action: "media_charged", credits: 40, credits_held: 60 }).length === 1,
-    readable(hostPaid),
-  );
 }
 
 async function creditActivity(database: DatabaseSync, credits: CreditService) {
@@ -1519,7 +1337,7 @@ async function freeMonthlyCredits() {
       licenseCreditSlot(march31, "month", march31) === null,
     { shortMonth, yearInFebruary },
   );
-  const { database, credits, deliver, session, state, analytics, creditEvents } = await harness();
+  const { database, credits, deliver, session, state } = await harness();
   database.exec("UPDATE billing_d1_capture SET enabled = 1 WHERE id = 1");
   const today = new Date();
   const dayInEachMonth = (months: number) =>
@@ -1533,7 +1351,7 @@ async function freeMonthlyCredits() {
   const start = dayInEachMonth(0);
   let clock = start;
   const d1 = sqliteD1(database);
-  const grants = new CreditGrants({ database: d1, billing: d1, now: () => clock, analytics });
+  const grants = new CreditGrants({ database: d1, billing: d1, now: () => clock, analytics: NO_ACCOUNT_ANALYTICS });
   const spending = new CreditSpending({ database: d1, billing: d1, now: () => clock });
   const teamEnd = start + 20 * DAY_MS;
   const yearEnd = dayInEachMonth(10);
@@ -1737,23 +1555,6 @@ async function freeMonthlyCredits() {
       renewal.expires_at === renewedEnd &&
       (await grantRows(MEMBER.id)).map((row) => row.credits).join() === "50",
     { renewed, renewal, member: await grantRows(MEMBER.id) },
-  );
-
-  const grantEvents = (await creditEvents()).filter((event) =>
-    String(event.properties.get("action")).startsWith("grant"),
-  );
-  check(
-    "each free credit grant and each expiry of unused free credits sends one event, and a server's expiry counts for its owner",
-    JSON.stringify(countActions(grantEvents)) === JSON.stringify({ granted: 5, grant_expired: 3 }) &&
-      eventsOf(grantEvents, OWNER.id, { action: "granted", wallet: "personal", credits: 200 }).length === 1 &&
-      eventsOf(grantEvents, OWNER.id, { action: "granted", wallet: "personal", credits: 50 }).length === 1 &&
-      eventsOf(grantEvents, MEMBER.id, { action: "granted", wallet: "personal", credits: 50 }).length === 1 &&
-      eventsOf(grantEvents, OUTSIDER.id, { action: "granted", wallet: "personal", credits: 50 }).length === 2 &&
-      eventsOf(grantEvents, OWNER.id, { action: "grant_expired", wallet: "server", credits: 30 }).length === 1 &&
-      eventsOf(grantEvents, OWNER.id, { action: "grant_expired", wallet: "personal", credits: 20 }).length === 1 &&
-      eventsOf(grantEvents, OUTSIDER.id, { action: "grant_expired", wallet: "personal", credits: 50 }).length === 1 &&
-      keepsPrivate(grantEvents, [SERVER_ID, "sub_"]),
-    readable(grantEvents),
   );
 
   seat(OWNER.id, 2, OUTSIDER.email);
@@ -2111,7 +1912,7 @@ async function balancesFoldInShortWindows() {
 }
 
 async function welcomeOncePerInbox() {
-  const { database, state, creditEvents } = await harness("unissued");
+  const { database, state } = await harness("unissued");
   const addUser = (id: string, email: string) =>
     database
       .prepare("INSERT INTO users(id, identity_key, email, created_at, updated_at) VALUES (?, ?, ?, 1, 1)")
@@ -2133,10 +1934,6 @@ async function welcomeOncePerInbox() {
   const other = await state("inbox-other");
   const plain = await state(OWNER.id);
   const firstAgain = await state("inbox-first");
-  const events = await creditEvents();
-  const granted = ["inbox-first", "inbox-dots", "inbox-tag", "inbox-other", OWNER.id].map(
-    (id) => eventsOf(events, id, { action: "granted", wallet: "personal", credits: 10 }).length,
-  );
   check(
     "free credits go once to a Gmail inbox: dot and +tag aliases get none, other inboxes and other domains get 10",
     first.welcome === 10 &&
@@ -2152,9 +1949,8 @@ async function welcomeOncePerInbox() {
         JSON.stringify([
           { inbox: "analopez2@gmail.com", user_id: "inbox-other" },
           { inbox: "analopez@gmail.com", user_id: "inbox-first" },
-        ]) &&
-      JSON.stringify(granted) === JSON.stringify([1, 0, 0, 1, 1]),
-    { first, dots, tag, other, plain, grants: grants(), inboxes: inboxRows(), granted },
+        ]),
+    { first, dots, tag, other, plain, grants: grants(), inboxes: inboxRows() },
   );
 
   database.prepare("DELETE FROM users WHERE id = 'inbox-first'").run();
@@ -2167,12 +1963,12 @@ async function welcomeOncePerInbox() {
 }
 
 async function welcomeCredits() {
-  const { database, credits, deliver, session, state, analytics, creditEvents } = await harness("unissued");
+  const { database, credits, deliver, session, state } = await harness("unissued");
   const spending = new CreditSpending({
     database: sqliteD1(database),
     billing: sqliteD1(database),
     now: () => Date.now(),
-    analytics,
+    analytics: NO_ACCOUNT_ANALYTICS,
   });
   const hold = (jobId: string, amount: number, welcome: boolean, wallet: CreditWallet = { userId: OWNER.id }) =>
     spending.hold({ jobId, wallet, actorUserId: OWNER.id, modelId: "image-model", credits: amount, welcome });
@@ -2189,17 +1985,15 @@ async function welcomeCredits() {
 
   const first = await state(OWNER.id);
   const second = await state(OWNER.id);
-  const granted = eventsOf(await creditEvents(), OWNER.id, { action: "granted", wallet: "personal", credits: 10 });
   check(
-    "a new account gets 10 free credits once, with one ledger entry and one event",
+    "a new account gets 10 free credits once, with one ledger entry",
     first.balance === 10 &&
       first.welcome === 10 &&
       first.expiring === undefined &&
       second.balance === 10 &&
       second.welcome === 10 &&
-      JSON.stringify(ledgerRows()) === JSON.stringify([{ kind: "grant", amount: 10 }]) &&
-      granted.length === 1,
-    { first, second, ledger: ledgerRows(), granted: granted.length },
+      JSON.stringify(ledgerRows()) === JSON.stringify([{ kind: "grant", amount: 10 }]),
+    { first, second, ledger: ledgerRows() },
   );
 
   const paidOnly = await failure(hold("w-paid", 2, false));
@@ -2279,7 +2073,7 @@ async function welcomeCredits() {
 
 async function creditCodes() {
   const now = Date.now();
-  const { database, stripe, credits, state, creditEvents } = await harness("used", () => now);
+  const { database, credits, state } = await harness("used", () => now);
   const made: string[] = [];
   const addresses: string[] = [];
   const addCode = async (
@@ -2329,16 +2123,6 @@ async function creditCodes() {
   const nextHour = () =>
     database.prepare("UPDATE credit_code_limits SET window_start = window_start - ?").run(CREDIT_CODE_LIMIT_WINDOW_MS);
   const clearLimits = () => database.prepare("DELETE FROM credit_code_limits").run();
-  const limitedBy = async (limit: CreditCodeLimit) => {
-    await creditEvents();
-    return stripe.tracked.filter(
-      (event) =>
-        event.name === "credit_code_redeem" &&
-        event.properties.get("outcome") === "rate_limited" &&
-        event.properties.get("limit") === limit,
-    ).length;
-  };
-
   const generated = Array.from({ length: 2_000 }, generateCreditCode);
   check(
     "generated codes have 16 characters from the 32-character alphabet and do not repeat",
@@ -2436,8 +2220,7 @@ async function creditCodes() {
   check(
     `after ${CREDIT_CODE_LIMITS.account_wrong} wrong codes in one hour, a correct code also waits, from any network`,
     (await failure(redeem(guesser, fresh, { from: guesserNetwork }))).code === "credit_code_attempts" &&
-      (await failure(redeem(guesser, fresh, { from: network(11) }))).code === "credit_code_attempts" &&
-      (await limitedBy("account_wrong")) === 2,
+      (await failure(redeem(guesser, fresh, { from: network(11) }))).code === "credit_code_attempts",
   );
   nextHour();
   const afterWait = await Effect.runPromise(redeem(guesser, fresh, { from: guesserNetwork }));
@@ -2467,8 +2250,7 @@ async function creditCodes() {
   const neighbour = await addCode("code-neighbour", 5);
   check(
     `after ${CREDIT_CODE_LIMITS.network_wrong} wrong codes from one network, other accounts on that network wait`,
-    (await failure(redeem(MEMBER.id, neighbour, { from: crowdNetwork }))).code === "credit_code_attempts" &&
-      (await limitedBy("network_wrong")) === 1,
+    (await failure(redeem(MEMBER.id, neighbour, { from: crowdNetwork }))).code === "credit_code_attempts",
   );
   const elsewhere = await Effect.runPromise(redeem(MEMBER.id, neighbour, { from: network(21) }));
   check("an account on another network is not stopped by that network", elsewhere.credits === 5, elsewhere);
@@ -2482,8 +2264,7 @@ async function creditCodes() {
   }
   check(
     `after ${CREDIT_CODE_LIMITS.account_tries} tries in one hour, an account waits even when no code was wrong`,
-    (await failure(redeem(busy, open, { from: network(31) }))).code === "credit_code_attempts" &&
-      (await limitedBy("account_tries")) === 1,
+    (await failure(redeem(busy, open, { from: network(31) }))).code === "credit_code_attempts",
   );
   for (let attempt = 0; attempt < CREDIT_CODE_LIMITS.network_tries; attempt += 1) {
     await failure(redeem(busy, open, { from: busyNetwork }));
@@ -2507,8 +2288,7 @@ async function creditCodes() {
   }
   check(
     `after ${CREDIT_CODE_LIMITS.network_tries} tries from one network, a new account on it waits`,
-    (await failure(redeem(floodLast, open, { from: floodNetwork }))).code === "credit_code_attempts" &&
-      (await limitedBy("network_tries")) === 1,
+    (await failure(redeem(floodLast, open, { from: floodNetwork }))).code === "credit_code_attempts",
   );
   const floodElsewhere = await Effect.runPromise(redeem(floodLast, open, { from: network(41) }));
   check("the same account can redeem from another network", floodElsewhere.credits === 1, floodElsewhere);
@@ -2530,8 +2310,7 @@ async function creditCodes() {
   check(
     `one network redeems one shared code for at most ${CREDIT_CODE_LIMITS.network_code} accounts in one hour`,
     farmed.filter(Boolean).length === CREDIT_CODE_LIMITS.network_code &&
-      promoRow?.redemptions === CREDIT_CODE_LIMITS.network_code &&
-      (await limitedBy("network_code")) === 1,
+      promoRow?.redemptions === CREDIT_CODE_LIMITS.network_code,
     { promoRow },
   );
   const farmLast = farm.at(-1) ?? "";
@@ -2587,47 +2366,6 @@ async function creditCodes() {
       "credits_server_member",
     ].every((code) => audited(trail, { event: "redeem", result: "failed", code }).length > 0),
     trail.filter((row) => row.event === "redeem"),
-  );
-  const events = await creditEvents();
-  check(
-    "analytics count each redemption with its wallet, credits, campaign and use count, and no code",
-    eventsOf(events, OWNER.id, {
-      action: "redeemed",
-      wallet: "personal",
-      credits: 500,
-      campaign: "launch-week",
-      code_uses: "single",
-    }).length === 1 &&
-      eventsOf(events, OWNER.id, { action: "redeemed", wallet: "personal", credits: 25, code_uses: "single" }).filter(
-        (event) => !event.properties.has("campaign"),
-      ).length === 1 &&
-      eventsOf(events, MEMBER.id, {
-        action: "redeemed",
-        wallet: "server",
-        credits: 50,
-        campaign: "partners",
-        code_uses: "multi",
-      }).length === 1 &&
-      keepsPrivate(events, [...plainCodes, ...addresses, SERVER_ID]),
-    readable(events.filter((event) => event.properties.get("action") === "redeemed")),
-  );
-  const tries = stripe.tracked.filter((event) => event.name === "credit_code_redeem");
-  const outcomes = new Set(tries.map((event) => event.properties.get("outcome")));
-  check(
-    "analytics send one try event for each redemption try, with its outcome and no code, address or server",
-    ["redeemed", "invalid", "disabled", "expired", "used_up", "redeemed_before", "not_member", "rate_limited"].every(
-      (outcome) => outcomes.has(outcome),
-    ) &&
-      eventsOf(tries, OUTSIDER.id, { outcome: "not_member", wallet: "server", campaign: "partners" }).length === 1 &&
-      eventsOf(tries, OWNER.id, { outcome: "redeemed_before", campaign: "launch-week", code_uses: "single" }).length ===
-        1 &&
-      tries.every(
-        (event) =>
-          (event.properties.get("outcome") === "rate_limited") === event.properties.has("limit") &&
-          (event.properties.get("outcome") === "redeemed") === event.properties.has("credits"),
-      ) &&
-      keepsPrivate(tries, [...plainCodes, ...addresses, SERVER_ID]),
-    readable(tries.slice(0, 12)),
   );
 }
 

@@ -51,8 +51,6 @@ export async function offlineWorkerVars(keyId: string, stripeLabel: string): Pro
     EMAIL_SMTP_USERNAME: "",
     EMAIL_SMTP_PASSWORD: "",
     EMAIL_FROM: "",
-    OPENPANEL_CLIENT_ID: "",
-    OPENPANEL_CLIENT_SECRET: "",
     STRIPE_SECRET_KEY: `sk_test_${stripeLabel}_offline`,
     STRIPE_WEBHOOK_SECRET: `whsec_${stripeLabel}_offline`,
     SKILLS_ADMIN_TOKEN: crypto.randomUUID(),

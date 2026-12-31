@@ -7,9 +7,6 @@ const projectRoot = resolve(import.meta.dirname, "..");
 const MEASURED_SECONDS: Readonly<Record<string, number>> = {
   "typecheck:api": 3,
   "test:api": 12,
-  "test:billing-snapshot": 3,
-  "test:account-activity": 1,
-  "test:server-usage": 1,
   "test:remote-auth-events": 1,
   "test:slack-workspace-release": 1,
   "test:remote-signal-homes": 65,

@@ -1,11 +1,17 @@
 import interLatinFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import type { JSX } from "@solidjs/web";
-import { createRootRoute, type ErrorComponentProps, HeadContent, Outlet, Scripts } from "@tanstack/solid-router";
-import { createSignal, onSettled, Show } from "solid-js";
+import {
+  createRootRoute,
+  type ErrorComponentProps,
+  HeadContent,
+  Outlet,
+  Scripts,
+  useLocation,
+} from "@tanstack/solid-router";
+import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import "@openbot/brand/logo.css";
 import { installPointerFocusGuard } from "@openbot/ui/pointer-focus";
 import "../styles.css";
-import { CookieConsent } from "../components/landing/CookieConsent";
 import { NotFoundPage } from "../components/landing/NotFoundPage";
 import { PageError } from "../components/landing/PageError";
 import { SiteTextProvider, useRouteSiteChrome } from "../components/landing/SiteText";
@@ -16,6 +22,7 @@ import { servingSiteUrl } from "../lib/serving-site-url";
 import { loadSiteChrome } from "../lib/site-locale";
 import { OPENBOT_SECURITY_HEADERS, openBotNotFoundSocialMeta, openBotRootHead } from "../lib/site-metadata";
 import type { SiteChrome } from "../lib/site-text";
+import { stripSensitiveQueryParams } from "../lib/visit-codes";
 
 const NOT_FOUND_TITLE = "Page not found · OpenBot";
 
@@ -40,13 +47,13 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const location = useLocation();
   onSettled(() => installPointerFocusGuard());
-  return (
-    <>
-      <Outlet />
-      <CookieConsent />
-    </>
+  createEffect(
+    () => `${location().pathname}${location().searchStr ?? ""}`,
+    () => stripSensitiveQueryParams(window),
   );
+  return <Outlet />;
 }
 
 function RootError(props: ErrorComponentProps) {

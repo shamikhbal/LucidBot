@@ -427,7 +427,6 @@ Reads that use `hostD1DisplayReads`:
 
 | File | Read | Why 3 minutes of lag is harmless |
 | --- | --- | --- |
-| `routes/v1/me/server-usage.ts` | `SERVER_USAGE_HOST_SQL` in `recordServerUsage` (the host exists, its owner, and hosted or not) | It only selects one analytics event (`server_usage_day`) for a closed day. No D1 write, no access decision and no repair follows. With an old row, the event of a host that is less than 3 minutes old is not sent, or the event of a server that changed its owner or its hosting in the last 3 minutes goes to the old owner or has the old kind. |
 
 Reads that stay on `hostD1` (the main D1), with the reason:
 
@@ -746,7 +745,6 @@ These statements read one database now. The host part reads `dependencies.hosts`
 | `credit-spending.ts` | `spendAccess` | `remote_memberships`, `remote_hosts` | `users` | The host check and the account check run in parallel. The host check also decides if a server can use the owner's paid credits. A server wallet makes only the host check. |
 | `credit-codes.ts`, `credit-service.ts` | `redeemCreditCode`, `#fulfil` | `remote_memberships` | `users` | The account read and the membership read run in parallel. No membership read without a server. |
 | `license-seats.ts` | `sweepLicenseSeats` | `remote_hosts`, `remote_memberships` | `licenses`, `license_seats`, `users` | Only for licenses from before the seats. The waiting licenses, then the people of the buyer's servers on the host database, then one batch on the main D1. The delete of the seats of ended licenses uses only the main D1. |
-| `server-usage.ts` | `recordServerUsage` | `remote_hosts` | `users` | The host read and the owner read run in parallel. No usage is recorded when one row is missing or analytics is off. |
 | `account-deletion.ts` | `blockers` | `hosted_servers`, `remote_hosts`, `custom_server_offers` | `billing_subscriptions`, `licenses` | The paid plans read (`ACCOUNT_DELETION_PAID_PLANS_SQL`) on the main D1 and the host batch (`ACCOUNT_DELETION_PAID_SERVERS_SQL` and the shared servers) run in parallel. The paid count is the sum of the two counts. |
 | `billing-service.ts` | `getState` (`serverPlanRows`) | `hosted_servers`, `remote_hosts`, `remote_owner_transfers`, plan moves | `billing_subscriptions` | The subscriptions of the account, then one host read of their servers with `json_each`. The code sorts the rows as the SQL did: names with no value last, then the ASCII name without case, then `updated_at` from new to old. No host read with no subscription. |
 | `billing-service.ts` | `buyStorage`, `#planChangeTarget` (`ownedHostedServer`) | `hosted_servers` | `billing_subscriptions` | The subscription read gives the server, then the host read checks the owner, the operator machine and the storage tier. |

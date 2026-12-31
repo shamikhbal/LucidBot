@@ -531,11 +531,9 @@ servers, their webhooks and the cron continue.
 4. **Stripe Dashboard.** In live mode, in the failed-payment settings for subscriptions (Revenue
    recovery → Retries), set "If all retries for a payment fail" to cancel the subscription or to
    mark it unpaid. Both stop the server.
-5. **OpenPanel.** In the production project, make a server client. Its ID and secret send the
-   billing and server events in [ANALYTICS.md](../ANALYTICS.md). Only production gets them.
-6. **Secrets.** The `Deploy Cloudflare production` job in `.github/workflows/ci.yml` sends these
+5. **Secrets.** The `Deploy Cloudflare production` job in `.github/workflows/ci.yml` sends these
    from the `cloudflare-production` GitHub Environment. It refuses a set with only some values and a
-   Stripe key that is not live. OpenPanel credentials are required before any remote change.
+   Stripe key that is not live.
    An optional value that is not set keeps the value that the Worker has; to turn
    a feature off, run `wrangler secret delete <name>`.
 
@@ -543,7 +541,6 @@ servers, their webhooks and the cron continue.
    | --- | --- | --- |
    | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | secrets, a pair | Step 3 writes them |
    | `BOAT_API_KEY`, `BOAT_WEBHOOK_SECRET` | secrets, a pair | Step 3 writes them |
-   | `OPENPANEL_CLIENT_ID`, `OPENPANEL_CLIENT_SECRET` | required secrets, a pair | The client from step 5 |
 
    The release job sets `HOSTED_SERVER_TEMPLATE` directly on the production Worker. Normal
    deployments preserve it. A GitHub variable with that name is no longer used.
@@ -551,7 +548,7 @@ servers, their webhooks and the cron continue.
    The CI deploy is the production path: `.env.production` does not have all the values that it
    needs, such as `SITE_REPORT_HASH_SECRET`. `bun run api:deploy` sends the same names from
    `.env.production` and checks them the same way.
-7. **Check.** After the deploy, sign in with an allowed account, add a Starter server, pay, and
+6. **Check.** After the deploy, sign in with an allowed account, add a Starter server, pay, and
    connect from the desktop and the web client. Delete the server at the end.
 
 The cron runs each 5 minutes in production. An idle server stops 15 to 30 minutes after its last
@@ -566,24 +563,6 @@ tick, because they use the plan data. The plan checks read their candidate rows 
 (`PICK_PAGE_SIZE`), after the last key of the previous page, and stop when they have the 20 rows of
 the tick. A tick reads each candidate row at most once, and no query parameter grows with the number
 of servers.
-
-### Sales reports
-
-The OpenPanel **Revenue and Customers** dashboard shows purchases and checkout outcomes.
-Revenue comes from verified `invoice.paid` events. It includes collected tax and discounts,
-before refunds and fees. Refunds and lost disputes are separate `billing_action` events with
-`amount_usd` (see [ANALYTICS.md](../ANALYTICS.md)); subtract them for net revenue. Amounts use USD cents. EUR and PLN amounts use the latest available
-ECB rate on or before the payment date in UTC; a refund or a dispute uses the rate of its own date, so a
-full refund can leave a small USD difference. The original currency and amount stay on the event.
-
-Daily `billing_snapshot` events show MRR and ARR. MRR includes active and overdue subscriptions,
-after discounts and before tax. Annual prices are divided by 12. Overdue MRR is separate.
-Do not sum snapshots across dates. Read each value with its `as_of` date.
-
-The account service stores source facts before it accepts a payment webhook. A separate D1
-ledger sends the events. A network failure or unknown delivery result becomes `uncertain`.
-Check OpenPanel before retrying such an event. A repeated invoice does not create new revenue.
-Checkout return, expiry, and payment failure are separate outcomes; none proves that payment occurred.
 
 ## Build the server template
 
@@ -3027,30 +3006,6 @@ bunx dotenvx run -f apps/auth-api/.env.production -fk <root>/.env.keys -- \
 operator. One key of the computer that runs `prepare` or `move` must be in the operator keys: the
 bootstrap turns off the password, and the script refuses a list without such a key.
 
-The OpenPanel dashboard "Server pool" (project `openbot`) shows the pool. Each 5 minutes, the
-production Worker sends one `hosted_pool_snapshot` event for each location and product and one with
-`location = all` (see `ANALYTICS.md`). The test Worker has no OpenPanel keys and sends none. Each
-report is a bar with the largest value of the snapshots in the last 30 minutes. Two local patches of
-the OpenPanel dashboard make this work: a bar with the `max` metric reads the value of each minute,
-and a tile with its own 30-minute range keeps it when the dashboard date picker has a longer range.
-A longer interval adds up more than one snapshot. The snapshot counts each machine in one state:
-
-| State | Machine |
-| --- | --- |
-| `free` | No server. Ready for a move. `ready` counts the free machines that a new server can get now. |
-| `to_reinstall` | Its server is deleted. Free after the next `sync`. |
-| `plan_ended` | Its plan ended. Free 14 days after `plan_ended_at`, unless the owner renews. |
-| `cancel_scheduled` | The owner cancelled the plan at the period end, or scheduled a delete. |
-| `in_use` | Each other server. |
-
-`free_in_7d` and `free_in_30d` count the machines that are free in that time when no owner renews.
-A machine whose plan ends at the period end is free 14 days after that end. A plan that ended with a
-subscription that Stripe still retries, or with no subscription, has no date: the cron does not delete
-that server. A server that names a machine that is not in the
-pool is in the group `unknown`: add the machine. When `ready` is 0 for a product, the next customer of
-that plan starts on boat. `bun run test:hosted-operator-pool` checks the
-delete, the snapshot and its event on the real service with a fake Stripe and a fake boat.
-
 #### Pool alerts
 
 With the Worker secret `HOSTED_POOL_ALERT_WEBHOOK_URL` (a Discord webhook, HTTPS only), the Worker
@@ -3083,8 +3038,7 @@ Each message is one line: an emoji and a bold word for the event, then the parts
 | A paid Checkout page has a billing address in another country than the saved billing country | `🧾 **VAT check** · Checkout page <session ID> took the VAT of <country> (<treatment>), but its billing address is in <country>. ...` | Check the VAT of its invoice. |
 | Paid sales to consumers in other EU countries reach EUR 9,000 (net) in a calendar year, once a year | `🧾 **VAT limit** · in <year>, sales to consumers in other EU countries reached <amount> (net). ...` | Register for the EU One Stop Shop and charge the VAT of the buyer's country before EUR 10,000. |
 
-A purchase message (the 7 rows with an email), the `Archived` message and a payment message (below)
-have the email of the account, on a developer decision, so keep the webhook in a private channel.
+A purchase message (the 7 rows with an email) and the `Archived` message have the email of the account, on a developer decision, so keep the webhook in a private channel.
 `Archived` comes from `leaseweb-pool.ts sync`, not from the Worker, and shows `unknown account` when
 the account is gone. The other pool messages have no account, email or name. A VAT message is the text of its log line with the emoji; the log line stays
 plain.
@@ -3093,28 +3047,6 @@ The reason comes from `cancellation_details` of the Stripe subscription, which i
 writes it with the cancel. The Customer Portal asks for it on its own page, with the options that
 `scripts/stripe-bootstrap.ts` sets, and Stripe sends it in a second event. A message has the comment with known key and
 token formats removed. "Delete at period end" also cancels the renewal, but does not ask for a reason.
-
-The same webhook also gets one payment message for each invoice line of a server plan or a license
-that is paid or that fails, and for each refund and dispute:
-
-| Event | Message |
-| --- | --- |
-| A paid renewal | ``💵 **Renewed** <server or license> · `<email>` · <product> · <amount>`` |
-| A paid adjustment | ``💵 **Paid** <server or license> · `<email>` · <product> · <amount> · adjustment`` |
-| A failed payment | ``⚠️ **Payment failed** <server or license> · `<email>` · <product> · <amount> · <Stripe reason>`` |
-| A refund | ``↩️ **Refunded** <server or license> · `<email>` · <product> · <amount>`` |
-| A refund that failed after it was counted | ``❗ **Refund failed** <server or license> · `<email>` · ...`` |
-| A dispute, and a lost dispute | ``🚨 **Disputed** ...``, ``🚨 **Dispute lost** ...`` |
-
-The product of a server plan is its plan, and of a license its number of users, such as `5 users`. The
-amount is the amount of the payment, the refund or the dispute. Only a renewal and a failed renewal have
-the period (`/mo` or `/yr`): the other amounts are not the amount of one period. An adjustment is a plan change or a
-manual invoice. The sales ledger sends the message (`BillingSales.processPending`, in the cron of each
-5 minutes), in the run that puts the fact in the OpenPanel ledger, so the message comes at most some
-minutes after the payment and one time. It needs `OPENPANEL_CLIENT_ID` and `OPENPANEL_CLIENT_SECRET`
-too. A first purchase sends no payment message: the start of its subscription already sent the `New`
-message. An imported payment, a $0 paid invoice (a trial start or a $0 proration) and a checkout step
-send no message either. An account that is gone shows as `unknown account`.
 
 The amount of a purchase message is the list amount of one period, before a discount. A license at the
 bundle price adds `bundle`. A claim in `billing_webhook_events` stops a second message for one change:

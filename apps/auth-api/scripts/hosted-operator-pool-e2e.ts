@@ -1,12 +1,6 @@
 import { join, resolve } from "node:path";
-import type { DatabaseSync } from "node:sqlite";
-import { Effect } from "effect";
-import { ACCOUNT_ANALYTICS_SCHEMA_VERSION, createAccountAnalytics } from "../src/server/account-analytics";
 import { BillingService } from "../src/server/billing-service";
-import { type HostedPoolGroup, readHostedPool } from "../src/server/hosted-pool-snapshot";
 import { OPERATOR_HOST_DATA_KEPT_MS } from "../src/server/hosted-server-service";
-import { SIGNAL_ENTRY_CRON } from "../src/server/signal-entry-failover";
-import { createWorkerHandler } from "../src/server/worker-handler";
 import { migratedDatabase } from "../test/sqlite-d1";
 import { createChecks, reportChecks } from "./e2e-checks";
 import { HOSTED_TEST_OWNER, insertHostedTestOwner } from "./hosted-test-owner";
@@ -16,7 +10,6 @@ import { sqliteD1 } from "./sqlite-d1";
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".openbot-build", "hosted-operator-pool-e2e");
 const MINUTE = 60_000;
-const FIVE_MINUTE_CRON = "*/5 * * * *";
 const DAY = 24 * 60 * MINUTE;
 const FAR = 400 * DAY;
 
@@ -193,77 +186,6 @@ async function run() {
         "SELECT desired_state, observed_state, observed_error, operator_host, plan_ended_at FROM hosted_servers WHERE server_id = ?",
       )
       .get(serverId);
-  const pool = async (at: number) => {
-    const groups = await Effect.runPromise(
-      readHostedPool({ database: sqliteD1(database), hosts: sqliteD1(database) }, at),
-    );
-    const find = (location: string, product: string) =>
-      groups.find((entry) => entry.location === location && entry.product === product);
-    return { groups, find };
-  };
-  const counts = (group: HostedPoolGroup | undefined) =>
-    group && {
-      machines: group.machines,
-      free: group.free,
-      ready: group.ready,
-      to_reinstall: group.to_reinstall,
-      plan_ended: group.plan_ended,
-      cancel_scheduled: group.cancel_scheduled,
-      in_use: group.in_use,
-      free_in_7d: group.free_in_7d,
-      free_in_30d: group.free_in_30d,
-    };
-  const same = (group: HostedPoolGroup | undefined, expected: ReturnType<typeof counts>) =>
-    JSON.stringify(counts(group)) === JSON.stringify(expected);
-
-  const empty = migratedDatabase();
-  const emptyGroups = await Effect.runPromise(
-    readHostedPool({ database: sqliteD1(empty), hosts: sqliteD1(empty) }, t0),
-  );
-  check("an empty pool has no group", emptyGroups.length === 0, emptyGroups);
-  empty.close();
-
-  const before = await pool(t0);
-  check(
-    "the snapshot counts each machine of a location and product by state",
-    same(before.find("AMS-01", "VPS02"), {
-      machines: 5,
-      free: 1,
-      ready: 1,
-      to_reinstall: 0,
-      plan_ended: 0,
-      cancel_scheduled: 1,
-      in_use: 3,
-      free_in_7d: 1,
-      free_in_30d: 1,
-    }) &&
-      same(before.find("WDC-02", "VPS02"), {
-        machines: 1,
-        free: 0,
-        ready: 0,
-        to_reinstall: 0,
-        plan_ended: 1,
-        cancel_scheduled: 0,
-        in_use: 0,
-        free_in_7d: 0,
-        free_in_30d: 1,
-      }) &&
-      same(before.find("unknown", "unknown"), {
-        machines: 1,
-        free: 0,
-        ready: 0,
-        to_reinstall: 1,
-        plan_ended: 0,
-        cancel_scheduled: 0,
-        in_use: 0,
-        free_in_7d: 1,
-        free_in_30d: 1,
-      }) &&
-      before.find("all", "all")?.machines === 8 &&
-      before.groups.length === 5,
-    before.groups,
-  );
-
   await tick(t0);
   check(
     "the first check ends the plans, dates each end, and dates an end from before the deploy",
@@ -281,33 +203,6 @@ async function run() {
       oldEnded: row("old-ended"),
       boatEnded: row("boat-ended"),
     },
-  );
-  const afterEnd = await pool(t0 + 25 * DAY);
-  check(
-    "25 days after the end, the ended plans are free in 7 days and the unpaid one has no date",
-    same(afterEnd.find("AMS-01", "VPS02"), {
-      machines: 5,
-      free: 1,
-      ready: 0,
-      to_reinstall: 0,
-      plan_ended: 2,
-      cancel_scheduled: 1,
-      in_use: 1,
-      free_in_7d: 3,
-      free_in_30d: 3,
-    }) &&
-      same(afterEnd.find("SYD-12", "VPS03"), {
-        machines: 1,
-        free: 0,
-        ready: 0,
-        to_reinstall: 0,
-        plan_ended: 1,
-        cancel_scheduled: 0,
-        in_use: 0,
-        free_in_7d: 0,
-        free_in_30d: 0,
-      }),
-    afterEnd.groups,
   );
   database
     .prepare("UPDATE billing_subscriptions SET status = 'active', updated_at = ? WHERE server_id = 'renewed'")
@@ -354,82 +249,11 @@ async function run() {
     { unpaid: row("unpaid"), renewed: row("renewed"), boatEnded: row("boat-ended"), removed },
   );
 
-  const afterDelete = await pool(t0 + OPERATOR_HOST_DATA_KEPT_MS);
-  check(
-    "a deleted server leaves its machine to reinstall",
-    afterDelete.find("AMS-01", "VPS02")?.to_reinstall === 1 && afterDelete.find("WDC-02", "VPS02")?.to_reinstall === 1,
-    afterDelete.groups,
-  );
   database
     .prepare(
       "UPDATE hosted_servers SET operator_host = NULL WHERE operator_host IS NOT NULL AND observed_state = 'deleted'",
     )
     .run();
-  const reinstalled = await pool(t0 + OPERATOR_HOST_DATA_KEPT_MS);
-  check(
-    "a reinstalled machine is free, and a machine that left the pool is no longer counted",
-    reinstalled.find("AMS-01", "VPS02")?.free === 2 &&
-      reinstalled.find("WDC-02", "VPS02")?.free === 1 &&
-      reinstalled.find("unknown", "unknown") === undefined &&
-      reinstalled.find("all", "all")?.machines === 7,
-    reinstalled.groups,
-  );
-  const later = await pool(t0 + 61 * DAY);
-  check(
-    "a plan cancelled at the end of its period is free 30 days after the period ends",
-    later.find("AMS-01", "VPS02")?.free_in_30d === 3 && later.find("AMS-01", "VPS02")?.free_in_7d === 2,
-    later.groups,
-  );
-
-  const bodies: unknown[] = [];
-  const sends: Effect.Effect<void>[] = [];
-  const analytics = createAccountAnalytics({
-    clientId: "client",
-    clientSecret: "secret",
-    fetch: async (_input, init) => {
-      bodies.push(JSON.parse(String(init.body)));
-      return new Response(null, { status: 202 });
-    },
-    schedule: (send) => sends.push(send),
-    database: sqliteD1(database),
-  });
-  for (const group of reinstalled.groups) analytics.track(null, { name: "hosted_pool_snapshot", group });
-  const total = reinstalled.find("all", "all");
-  if (total) {
-    analytics.track(null, { name: "hosted_pool_snapshot", group: { ...total, location: "owner@example.test" } });
-    analytics.track(null, { name: "hosted_pool_snapshot", group: { ...total, free: 1.5 } });
-  }
-  await Effect.runPromise(Effect.all(sends, { concurrency: "unbounded", discard: true }));
-  const sent = JSON.stringify(bodies);
-  const first = bodies[0];
-  check(
-    "each group is one event with no account, and a bad value drops the event",
-    bodies.length === reinstalled.groups.length &&
-      !sent.includes("example.test") &&
-      !sent.includes("profileId") &&
-      typeof first === "object" &&
-      first !== null &&
-      JSON.stringify(first).includes(`"event_schema_version":${ACCOUNT_ANALYTICS_SCHEMA_VERSION}`) &&
-      JSON.stringify(first).includes('"name":"hosted_pool_snapshot"'),
-    bodies,
-  );
-
-  const scheduledAt = t0 + OPERATOR_HOST_DATA_KEPT_MS + 5 * MINUTE;
-  const snapshots = await scheduledSnapshots(database, scheduledAt, FIVE_MINUTE_CRON);
-  const expected = await pool(scheduledAt);
-  check(
-    "the five-minute cron sends one snapshot for each group at a minute that is not on the hour",
-    snapshots.length === expected.groups.length &&
-      expected.groups.every((group) =>
-        snapshots.some((body) =>
-          Object.entries(group).every(([key, value]) => body.includes(`"${key}":${JSON.stringify(value)}`)),
-        ),
-      ),
-    { snapshots, expected: expected.groups },
-  );
-  const minuteRun = await scheduledSnapshots(database, scheduledAt + 3 * MINUTE, SIGNAL_ENTRY_CRON);
-  check("the each-minute cron sends no snapshot", minuteRun.length === 0, minuteRun);
-
   const late = t0 + 40 * DAY;
   const ended = { desired: "stopped", observed: "stopped", error: "plan_ended", planEndedAt: late - 31 * DAY };
   server("checkout-open", { ...ended, machine: "leaseweb:104", status: "canceled" });
@@ -451,28 +275,6 @@ async function run() {
     row("checkout-open")?.observed_state === "deleted" && removed.includes("checkout-open"),
     row("checkout-open"),
   );
-}
-
-async function scheduledSnapshots(database: DatabaseSync, at: number, cron: string): Promise<string[]> {
-  const snapshots: string[] = [];
-  const originalFetch = globalThis.fetch;
-  const routedFetch = async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = String(input instanceof Request ? input.url : input);
-    if (url !== "https://analytics.openbot.run/api/track") return new Response(null, { status: 404 });
-    const body = String(init?.body);
-    if (body.includes('"name":"hosted_pool_snapshot"')) snapshots.push(body);
-    return new Response(null, { status: 202 });
-  };
-  globalThis.fetch = Object.assign(routedFetch, { preconnect: originalFetch.preconnect });
-  try {
-    await createWorkerHandler(() => new Response(null, { status: 404 })).scheduled(
-      { scheduledTime: at, cron },
-      { DB: sqliteD1(database), OPENPANEL_CLIENT_ID: "client", OPENPANEL_CLIENT_SECRET: "secret" },
-    );
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-  return snapshots;
 }
 
 await run().catch((error: unknown) => {

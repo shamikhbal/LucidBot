@@ -205,8 +205,7 @@ does.
    `default_server`, so that an unknown name still goes to the main process. Check both with
    `nginx -T`. Check `worker_connections` for the new socket count (see
    [Limits of one home](#limits-of-one-home)).
-5. Start each worker with `signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue`,
-   and recreate `capacity-report`. Check `/health/ready` on each new name.
+5. Start each worker with `signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue`. Check `/health/ready` on each new name.
 6. Account service, in one deploy: add each worker to `REMOTE_SIGNAL_HOMES`
    (`us2=wss://signal-us2.openbot.run/v1/signal`), its webhook URL to `REMOTE_AUTH_WEBHOOK_URLS`
    (`https://signal-us2.openbot.run/internal/auth-events`), and the place of the machine to
@@ -237,8 +236,6 @@ does.
 - `bun run test:signal-ingress-any-home` checks that a worker on the entry machine is never the
   entry, refuses a ticket of the entry, takes webhooks that the entry forwards, and never calls
   Discord. It also checks that the entry refuses a ticket of the worker.
-- `bun scripts/signal-capacity-report-smoke.ts` checks the worker metrics of the capacity report
-  and the nginx blocks of `signal-workers-nginx.sh`.
 
 ## Other risks
 

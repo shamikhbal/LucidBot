@@ -226,10 +226,7 @@ interface WorkerHandlerModule {
     prune: unknown,
     log: () => undefined,
   ): {
-    scheduled(
-      controller: { scheduledTime: number; cron?: string },
-      bindings: typeof env & { OPENPANEL_CLIENT_ID?: string; OPENPANEL_CLIENT_SECRET?: string },
-    ): Promise<void>;
+    scheduled(controller: { scheduledTime: number; cron?: string }, bindings: typeof env): Promise<void>;
   };
 }
 
@@ -443,10 +440,7 @@ main
   )
   .run(HOST);
 const creditCronStart = log.length;
-await handler.scheduled(
-  { scheduledTime: hour + 10 * 60_000 },
-  { ...env, OPENPANEL_CLIENT_ID: "outer-wiring-analytics", OPENPANEL_CLIENT_SECRET: "outer-wiring-analytics-secret" },
-);
+await handler.scheduled({ scheduledTime: hour + 10 * 60_000 }, env);
 while (scheduled.length > 0) await Promise.all(scheduled.splice(0));
 flowLogs["credit and session cron"] = log.slice(creditCronStart);
 keepResult("expired tick session left", expiredSessions("expired-tick"));

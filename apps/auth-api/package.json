@@ -32,7 +32,6 @@
     "@openbot/contracts": "workspace:*",
     "@openbot/logging": "workspace:*",
     "@openbot/telemetry": "workspace:*",
-    "@openpanel/web": "catalog:",
     "@paper-design/shaders": "catalog:",
     "@solidjs/signals": "catalog:",
     "@solidjs/web": "catalog:",

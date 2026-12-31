@@ -1,11 +1,10 @@
 import { Effect } from "effect";
-import { createAccountAnalytics } from "./account-analytics";
+import { NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { withAccountLiveCredits } from "./account-live";
 import { billingWalletCopy } from "./billing-copy";
 import { billingD1, billingD1Reads } from "./billing-d1";
 import { BillingOss } from "./billing-oss";
 import { creditPurchaseAlertText, purchaseAlertText } from "./billing-purchase";
-import { BillingSales } from "./billing-sales";
 import { BillingService } from "./billing-service";
 import { vatAlertText } from "./billing-tax";
 import { parseCheckoutIntervalMode } from "./checkout-interval";
@@ -47,8 +46,6 @@ export type HostedBillingBindings = HostedServerBindings &
       | "LICENSE_TRIAL_END"
       | "CHECKOUT_DEFAULT_INTERVAL"
       | "BILLING_COUNTRY_REQUIRED"
-      | "OPENPANEL_CLIENT_ID"
-      | "OPENPANEL_CLIENT_SECRET"
       | "ACCOUNT_LIVE"
       | "HOST_LIST_COPY_MODE"
       | "TRUTH_ADD_BACK_CUTS"
@@ -87,30 +84,11 @@ export function createHostedBilling(
 ): { billing: BillingService | null; hosting: HostedServerService } {
   const send = options.fetch ?? ((input, init) => fetch(input, init));
   const operatorAlert = createHostedPoolAlert(bindings.HOSTED_POOL_ALERT_WEBHOOK_URL, send);
-  const analytics = withAccountLiveCredits(
-    createAccountAnalytics({
-      clientId: bindings.OPENPANEL_CLIENT_ID,
-      clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-      fetch: send,
-      schedule: options.schedule,
-      database: bindings.DB,
-    }),
-    bindings,
-    options.schedule,
-  );
+  const analytics = withAccountLiveCredits(NO_ACCOUNT_ANALYTICS, bindings, options.schedule);
   const hostTruth = hostD1WriteTruth(bindings);
   const hostMode = hostD1Mode(bindings);
   const hostListCopy = hostListCopyNamespace(bindings);
   const secretKey = bindings.STRIPE_SECRET_KEY?.trim();
-  const sales =
-    bindings.OPENPANEL_CLIENT_ID?.trim() && bindings.OPENPANEL_CLIENT_SECRET?.trim()
-      ? new BillingSales({
-          database: bindings.DB,
-          clientId: bindings.OPENPANEL_CLIENT_ID,
-          clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-          fetch: send,
-        })
-      : undefined;
   const billing = secretKey
     ? new BillingService({
         database: bindings.DB,
@@ -143,7 +121,6 @@ export function createHostedBilling(
         fetch: send,
         analytics,
         ...(options.now ? { now: options.now } : {}),
-        ...(sales ? { sales } : {}),
         onFirstPlanStarted: (start) =>
           options.schedule(
             sendBillingEmail("welcome email", () => createWelcomeEmailDelivery(bindings, analytics), start),

@@ -5,8 +5,7 @@ import type { LiveBindings } from "../../../site-router/src/live-route";
 import { passkeyWalletHostResponse } from "../lib/near-sign-csp";
 import { OPENBOT_SITE_URL } from "../lib/site-metadata";
 import { checkAccessToken, isAccessToken, withRequestAccessTokenCache } from "./access-tokens";
-import { sendAccountActivitySnapshots } from "./account-activity";
-import { createAccountAnalytics, createAccountEventDelivery } from "./account-analytics";
+import { NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { createAccountDeletion } from "./account-deletion-runtime";
 import { withAccountLiveCredits } from "./account-live";
 import { AgentTemplates } from "./agent-templates";
@@ -20,9 +19,7 @@ import {
 } from "./auth-data-retention";
 import { billingD1 } from "./billing-d1";
 import { tickBillingD1 } from "./billing-d1-copy";
-import { BillingSales } from "./billing-sales";
 import { BillingService } from "./billing-service";
-import { captureBillingSnapshot } from "./billing-snapshots";
 import { canonicalHostRedirect, permanentTrailingSlashRedirect } from "./canonical-redirect";
 import { ContaboClient } from "./contabo-client";
 import { refillContaboPool } from "./contabo-pool-refill";
@@ -47,7 +44,6 @@ import {
 import { hostTruthOwnerReader, retryPendingHostTruthSyncs, sweepPendingHostTruth } from "./host-truth";
 import { createHostedBilling } from "./hosted-billing";
 import { createHostedPoolAlert } from "./hosted-pool-alert";
-import { readHostedPool } from "./hosted-pool-snapshot";
 import type { HostedServerBindings } from "./hosted-server-service";
 import { HostedSiteService } from "./hosted-site-service";
 import { sweepLicenseSeats } from "./license-seats";
@@ -55,7 +51,6 @@ import { checkMailReputation } from "./mail-reputation-alert";
 import { enforceMarketplaceIngress, MarketplaceRateLimitError } from "./marketplace-request-policy";
 import { mediaGatewayFromBinding } from "./media-gateway";
 import { d1OverloadedRecently, observedD1 } from "./observed-d1";
-import { observedObjectBindings, takeObjectCallFailures } from "./observed-objects";
 import { deliverPaymentReminders, type PaymentReminderBindings } from "./payment-reminders";
 import {
   deliverDueRemoteAuthEvents,
@@ -69,7 +64,6 @@ import {
   withRequestAuthEventLeases,
 } from "./remote-control-plane";
 import { withRequestContinent } from "./request-continent";
-import { SalesAnalyticsDelivery } from "./sales-analytics-delivery";
 import {
   sessionTruth,
   sessionTruthPruneUsers,
@@ -102,8 +96,6 @@ type WorkerFetchBindings = Pick<WorkerBindings, "MARKETPLACE_INGRESS_RATE_LIMITE
       | "SITE_LOCAL_ORIGIN"
       | "DB"
       | "HOST_DB"
-      | "OPENPANEL_CLIENT_ID"
-      | "OPENPANEL_CLIENT_SECRET"
       | "SITE_REPORT_HASH_SECRET"
       | "CF_VERSION_METADATA"
       | "ACCOUNT_LIVE"
@@ -172,20 +164,6 @@ function withOverloadRetryAfter(response: Response): Response {
   return delayed;
 }
 
-function reportObjectCallFailures(
-  bindings: Pick<WorkerFetchBindings, "OPENPANEL_CLIENT_ID" | "OPENPANEL_CLIENT_SECRET">,
-  context: WorkerExecutionContext,
-) {
-  const events = takeObjectCallFailures();
-  if (events.length === 0) return;
-  const deliver = createAccountEventDelivery({
-    clientId: bindings.OPENPANEL_CLIENT_ID,
-    clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-    fetch: (input, init) => fetch(input, init),
-  });
-  context.waitUntil(runApiEffect(Effect.forEach(events, deliver, { concurrency: 4, discard: true })));
-}
-
 export function createWorkerHandler(
   fetchHandler: WorkerFetch,
   prune: AuthDataPruner = pruneExpiredAuthData,
@@ -197,11 +175,9 @@ export function createWorkerHandler(
     workerBindings: WorkerFetchBindings,
     context: WorkerExecutionContext | undefined,
   ): Promise<Response> {
-    const bindings = observedObjectBindings(
-      workerBindings.DB
-        ? { ...workerBindings, DB: hostD1Main({ ...workerBindings, DB: observedD1(workerBindings.DB) }) }
-        : workerBindings,
-    );
+    const bindings = workerBindings.DB
+      ? { ...workerBindings, DB: hostD1Main({ ...workerBindings, DB: observedD1(workerBindings.DB) }) }
+      : workerBindings;
     const hostRedirect = canonicalHostRedirect(request) ?? passkeyWalletHostResponse(request, OPENBOT_SITE_URL);
     if (hostRedirect) return hostRedirect;
     if (isAccountLiveRequest(request)) {
@@ -214,9 +190,6 @@ export function createWorkerHandler(
       return withOverloadRetryAfter(await hostLiveResponse(request, liveHostId, bindings));
     }
     if (isMissingAssetRequest(request)) return missingAssetResponse();
-    if (request.method === "GET" && new URL(request.url).pathname === "/billing/checkout-return") {
-      return runApiEffect(checkoutReturnResponse(request, bindings));
-    }
     const earlyResponse = await runApiEffect(
       Effect.gen(function* () {
         const localSiteResponse = yield* serveLocalHostedSite(request, bindings);
@@ -262,7 +235,6 @@ export function createWorkerHandler(
 
   return {
     async fetch(request: Request, workerBindings: WorkerFetchBindings, context?: WorkerExecutionContext) {
-      if (context) reportObjectCallFailures(workerBindings, context);
       const runAttempt = (attemptRequest: Request) =>
         withRequestAccessTokenCache(() =>
           withRequestContinent(attemptRequest, () =>
@@ -447,14 +419,11 @@ export function createWorkerHandler(
       const [
         retentionExit,
         sitesExit,
-        salesExit,
-        poolExit,
         contaboExit,
         referralExit,
         holdsExit,
         grantsExit,
         snapshotsExit,
-        activityExit,
         deletionExit,
         mailReputationExit,
       ] = await Promise.all([
@@ -473,14 +442,11 @@ export function createWorkerHandler(
               ).cleanup(now),
             )
           : Promise.resolve(Exit.succeed(null)),
-        runPlainTask(tickSalesAnalytics(bindings, now)),
-        runTruthTask(() => tickHostedPool(bindings, now)),
         runTruthTask(() => tickContaboPool(bindings, now)),
         runPlainTask(tickReferralCredit(bindings)),
         runTruthTask(() => tickCreditHolds(bindings, now)),
         runTruthTask(() => tickCreditGrants(bindings, now)),
         runPlainTask(tickCreditBalanceSnapshots(bindings, now)),
-        runPlainTask(tickAccountActivity(bindings, now)),
         runTruthTask(() => tickAccountDeletion(bindings, now)),
         runPlainTask(tickMailReputation(bindings, now)),
       ]);
@@ -488,14 +454,11 @@ export function createWorkerHandler(
         Effect.all([
           retentionExit,
           sitesExit,
-          salesExit,
-          poolExit,
           contaboExit,
           referralExit,
           holdsExit,
           grantsExit,
           snapshotsExit,
-          activityExit,
           deletionExit,
           mailReputationExit,
         ]),
@@ -527,32 +490,9 @@ async function runSignalEntryCheck(bindings: Partial<SignalEntryBindings>): Prom
   else if (check.status === "kept" || check.status === "unknown") console.warn("Signal entry not changed.", check);
 }
 
-type SalesBindings = Pick<WorkerBindings, "DB"> &
-  Partial<
-    Pick<
-      WorkerBindings,
-      "STRIPE_SECRET_KEY" | "OPENPANEL_CLIENT_ID" | "OPENPANEL_CLIENT_SECRET" | "HOSTED_POOL_ALERT_WEBHOOK_URL"
-    >
-  >;
-
-const tickSalesAnalytics = Effect.fn("SalesAnalytics.tick")(function* (bindings: SalesBindings, now: number) {
-  if (!bindings.OPENPANEL_CLIENT_ID?.trim() || !bindings.OPENPANEL_CLIENT_SECRET?.trim()) return;
-  const options = {
-    database: bindings.DB,
-    clientId: bindings.OPENPANEL_CLIENT_ID,
-    clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-    fetch: (input: string, init: RequestInit) => fetch(input, init),
-  };
-  const saleAlert = createHostedPoolAlert(bindings.HOSTED_POOL_ALERT_WEBHOOK_URL, options.fetch);
-  const payments = yield* Effect.exit(new BillingSales({ ...options, saleAlert }).processPending());
-  const snapshot = yield* Effect.exit(captureBillingSnapshot(bindings, now));
-  const result = yield* new SalesAnalyticsDelivery(options).drain();
-  console.info("Sales analytics delivery completed.", result);
-  yield* payments;
-  yield* snapshot;
-});
-
-const tickReferralCredit = Effect.fn("ReferralCredit.tick")(function* (bindings: SalesBindings) {
+const tickReferralCredit = Effect.fn("ReferralCredit.tick")(function* (
+  bindings: Pick<WorkerBindings, "DB"> & Partial<Pick<WorkerBindings, "STRIPE_SECRET_KEY">>,
+) {
   const secretKey = bindings.STRIPE_SECRET_KEY?.trim();
   if (!secretKey) return;
   const billing = new BillingService({
@@ -565,24 +505,14 @@ const tickReferralCredit = Effect.fn("ReferralCredit.tick")(function* (bindings:
   yield* billing.releaseReferralCredit();
 });
 
-type AnalyticsBindings = Pick<
-  WorkerBindings,
-  "DB" | "BILLING_DB" | "OPENPANEL_CLIENT_ID" | "OPENPANEL_CLIENT_SECRET" | "ACCOUNT_LIVE" | "TRUTH_ADD_BACK_CUTS"
->;
+type AnalyticsBindings = Pick<WorkerBindings, "DB" | "BILLING_DB" | "ACCOUNT_LIVE" | "TRUTH_ADD_BACK_CUTS">;
 
 function tickAnalytics(bindings: AnalyticsBindings) {
   const sends: Effect.Effect<void>[] = [];
   const schedule = (send: Effect.Effect<void>) => {
     sends.push(send);
   };
-  const tracked = createAccountAnalytics({
-    clientId: bindings.OPENPANEL_CLIENT_ID,
-    clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-    fetch: (input, init) => fetch(input, init),
-    schedule,
-    database: bindings.DB,
-  });
-  const analytics = withAccountLiveCredits(tracked, bindings, schedule);
+  const analytics = withAccountLiveCredits(NO_ACCOUNT_ANALYTICS, bindings, schedule);
   return { analytics, flush: Effect.suspend(() => Effect.all(sends, { concurrency: "unbounded", discard: true })) };
 }
 
@@ -701,27 +631,6 @@ const tickCreditBalanceSnapshots = Effect.fn("CreditBalanceSnapshots.tick")(func
   if (folded > 0) console.info("Credit balance snapshot completed.", { folded });
 });
 
-const tickAccountActivity = Effect.fn("AccountActivity.tick")(function* (bindings: AnalyticsBindings, now: number) {
-  const deliver = createAccountEventDelivery({
-    clientId: bindings.OPENPANEL_CLIENT_ID,
-    clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-    fetch: (input, init) => fetch(input, init),
-  });
-  yield* sendAccountActivitySnapshots(bindings.DB, deliver, now);
-});
-
-const tickHostedPool = Effect.fn("HostedPool.tick")(function* (
-  bindings: SalesBindings & HostD1ModeBindings,
-  now: number,
-) {
-  if (!bindings.OPENPANEL_CLIENT_ID?.trim() || !bindings.OPENPANEL_CLIENT_SECRET?.trim()) return;
-  const groups = yield* readHostedPool({ database: bindings.DB, hosts: hostD1Rows(bindings) }, now);
-  if (groups.length === 0) return;
-  const { analytics, flush } = tickAnalytics(bindings);
-  for (const group of groups) analytics.track(null, { name: "hosted_pool_snapshot", group });
-  yield* flush;
-});
-
 type ContaboPoolBindings = Pick<WorkerBindings, "DB"> &
   HostD1ModeBindings &
   Partial<
@@ -775,51 +684,13 @@ const tickContaboPool = Effect.fn("ContaboPool.tick")(function* (bindings: Conta
   }
 });
 
-const checkoutReturnResponse = Effect.fn("BillingSales.returnResponse")(function* (
-  request: Request,
-  bindings: Partial<SalesBindings>,
-) {
-  const url = new URL(request.url);
-  const token = url.searchParams.get("token");
-  let destination = "/billing/return?kind=plan";
-  if (token && bindings.DB && bindings.OPENPANEL_CLIENT_ID && bindings.OPENPANEL_CLIENT_SECRET) {
-    const sales = new BillingSales({
-      database: bindings.DB,
-      clientId: bindings.OPENPANEL_CLIENT_ID,
-      clientSecret: bindings.OPENPANEL_CLIENT_SECRET,
-      fetch: (input, init) => fetch(input, init),
-    });
-    destination =
-      (yield* sales.returned(token).pipe(
-        Effect.catch(() =>
-          Effect.sync(() => {
-            console.warn("Checkout return analytics failed.");
-            return null;
-          }),
-        ),
-      )) ?? destination;
-  }
-  const location = new URL(destination, url.origin);
-  location.searchParams.set("cancelled", "1");
-  return new Response(null, {
-    status: 303,
-    headers: {
-      Location: location.href,
-      "Cache-Control": "no-store",
-      "Referrer-Policy": "no-referrer",
-    },
-  });
-});
-
 type HostedServerTickBindingKey =
   | Exclude<keyof HostedServerBindings, "DB">
   | "REMOTE_TICKET_PRIVATE_JWK"
   | "REMOTE_TICKET_PUBLIC_JWKS"
   | "REMOTE_TICKET_KEY_ID"
   | "STRIPE_SECRET_KEY"
-  | "STRIPE_WEBHOOK_SECRET"
-  | "OPENPANEL_CLIENT_ID"
-  | "OPENPANEL_CLIENT_SECRET";
+  | "STRIPE_WEBHOOK_SECRET";
 
 function tickHostedServers(
   bindings: RemoteAuthEventBindings & Partial<Pick<WorkerBindings, HostedServerTickBindingKey>>,

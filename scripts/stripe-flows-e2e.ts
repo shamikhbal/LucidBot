@@ -237,7 +237,6 @@ const eventListSchema = z.object({
     }),
   ),
 });
-const factSchema = z.object({ source_key: z.string(), fact_type: z.string(), attributes_json: z.string() });
 const licenseStateSchema = z.object({
   available: z.boolean(),
   currency: z.string().nullable(),
@@ -421,7 +420,6 @@ const d1ResultSchema = z.array(z.object({ results: z.array(z.unknown()) }));
 
 const REMOTE_D1 = process.argv.includes("--remote-d1");
 const REAL_CHECKOUT = process.argv.includes("--checkout");
-const SALES_FACTS = process.argv.includes("--sales-facts");
 
 function d1<T>(sql: string, schema: z.ZodType<T>): T[] {
   const target = REMOTE_D1 ? ["openbot-auth-test", "--remote", "--env", "test"] : ["openbot-auth", "--local"];
@@ -1143,33 +1141,6 @@ async function applied(type: string, objectId: string, timeoutMs = 120_000, stat
     timeoutMs,
   );
   return event.id;
-}
-
-function facts(invoiceId: string) {
-  return d1(
-    `SELECT source_key, fact_type, attributes_json FROM billing_sales_facts
-     WHERE invoice_id = ${quote(invoiceId)} ORDER BY event_timestamp, source_key`,
-    factSchema,
-  );
-}
-
-const factAttributesSchema = z.object({ product: z.string().optional(), interval: z.string().optional() });
-
-function factAttributes(json: string) {
-  try {
-    return factAttributesSchema.safeParse(JSON.parse(json)).data ?? null;
-  } catch {
-    return null;
-  }
-}
-
-async function recordsSales(invoiceId: string) {
-  if (!SALES_FACTS) return false;
-  return waitFor(
-    "payment fact",
-    async () => facts(invoiceId).some((fact) => fact.fact_type === "payment_succeeded"),
-    20_000,
-  );
 }
 
 async function waitFor<T>(label: string, check: () => Promise<T | null | undefined | false>, timeoutMs = 60_000) {
@@ -2172,7 +2143,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
     const sub = await account.pay(server.serverId);
     await provisioned(account, server.serverId);
     const paid = await paymentIntent(sub);
-    const sales = await recordsSales(paid.invoice);
     const partial = await stripe("POST", "/v1/refunds", refundSchema, { payment_intent: paid.intent, amount: "100" });
     await applied("refund.created", partial.id);
     const plan = await account.plan(sub);
@@ -2230,17 +2200,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       laterRemoved.desired_state === "deleted",
       laterRemoved,
     );
-    if (sales) {
-      const recorded = facts(paid.invoice);
-      record(
-        "refund",
-        "a refund is a payment_refunded sales fact",
-        recorded.some((fact) => fact.source_key === `refund:${partial.id}:succeeded`),
-        recorded,
-      );
-    } else {
-      print("SKIP [refund] sales facts: pass --sales-facts when the Worker has an OpenPanel client");
-    }
     const second = await account.createServer("Refund fails");
     await account.useCard("pm_card_refundFail");
     const secondSub = await account.pay(second.server.serverId);
@@ -2258,15 +2217,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       (await account.plan(secondSub))?.status === "active" && failedRow?.desired_state === "running",
       { row: failedRow },
     );
-    if (sales) {
-      const recorded = facts(secondPaid.invoice);
-      record(
-        "refund",
-        "a failed refund is a refund_failed fact",
-        recorded.some((fact) => fact.source_key === `refund:${failing.id}:failed`),
-        recorded,
-      );
-    }
   },
 
   async dispute(account) {
@@ -2274,7 +2224,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
     await account.useCard("pm_card_createDispute");
     const sub = await account.pay(server.serverId);
     const paid = await paymentIntent(sub);
-    const sales = await recordsSales(paid.invoice);
     const disputed = await waitFor("dispute", async () => {
       const list = await stripe("GET", "/v1/disputes", disputeListSchema, { payment_intent: paid.intent });
       return list.data[0] ?? null;
@@ -2339,18 +2288,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       submit: "true",
     });
     await applied("charge.dispute.closed", disputed.id, 180_000);
-    if (sales) {
-      const recorded = facts(paid.invoice);
-      record(
-        "dispute",
-        "the dispute and its loss are payment_disputed and dispute_lost facts",
-        recorded.some((fact) => fact.source_key === `dispute:${disputed.id}:created`) &&
-          recorded.some((fact) => fact.source_key === `dispute:${disputed.id}:lost`),
-        recorded,
-      );
-    } else {
-      print("SKIP [dispute] sales facts: pass --sales-facts when the Worker has an OpenPanel client");
-    }
   },
 
   async welcome(account) {
@@ -3657,21 +3594,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       { plan, license: licensed.license },
     );
 
-    const invoice = (await subscription(planSub)).latest_invoice;
-    if (invoice && (await recordsSales(invoice))) {
-      const recorded = facts(invoice).map((fact) => ({ ...fact, attributes: factAttributes(fact.attributes_json) }));
-      const paidFacts = recorded.filter((fact) => fact.fact_type === "payment_succeeded");
-      record(
-        "order-bundle",
-        "the order payment gives 2 sales facts: the server and the license",
-        paidFacts.some((fact) => fact.attributes?.product === "server") &&
-          paidFacts.some((fact) => fact.attributes?.product === "license"),
-        recorded,
-      );
-    } else {
-      print("SKIP [order-bundle] sales facts: pass --sales-facts when the Worker has an OpenPanel client");
-    }
-
     const again = await account.orderServer("Second server", "standard", order);
     record(
       "order-bundle",
@@ -3725,25 +3647,6 @@ const scenarios: Record<Scenario, (account: Account) => Promise<void>> = {
       row?.tier === "team" && row.billing_interval === "year",
       row,
     );
-    const invoice = (await subscription(sub)).latest_invoice;
-    if (invoice && (await recordsSales(invoice))) {
-      const recorded = facts(invoice);
-      record(
-        "license-team-year",
-        "the payment sales fact is a license with the interval year",
-        recorded.some((fact) => {
-          const attributes = factAttributes(fact.attributes_json);
-          return (
-            fact.fact_type === "payment_succeeded" &&
-            attributes?.product === "license" &&
-            attributes.interval === "year"
-          );
-        }),
-        recorded,
-      );
-    } else {
-      print("SKIP [license-team-year] sales facts: pass --sales-facts when the Worker has an OpenPanel client");
-    }
   },
 
   async invite(account) {

@@ -3,11 +3,7 @@ import type { BillingPlanId } from "@openbot/contracts/billing";
 import { HOSTED_PLAN_SIZE } from "@openbot/contracts/hosted-servers";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { Effect, Result } from "effect";
-import {
-  ACCOUNT_ANALYTICS_SCHEMA_VERSION,
-  type AccountAnalyticsEvent,
-  createAccountAnalytics,
-} from "../src/server/account-analytics";
+import type { AccountAnalyticsEvent } from "../src/server/account-analytics";
 import { randomToken, sha256 } from "../src/server/crypto";
 import { HostedServerService } from "../src/server/hosted-server-service";
 import { migratedDatabase } from "../test/sqlite-d1";
@@ -603,50 +599,10 @@ async function purchaseStartsOnThePoolOrOnBoat() {
   );
 }
 
-async function openPanelBodyHasTheMachine() {
-  const bodies: unknown[] = [];
-  const work: Promise<void>[] = [];
-  const analytics = createAccountAnalytics({
-    clientId: "client",
-    clientSecret: "secret",
-    fetch: async (_input, init) => {
-      bodies.push(JSON.parse(String(init.body)));
-      return new Response(null, { status: 202 });
-    },
-    schedule: (send) => work.push(Effect.runPromise(send)),
-    database: sqliteD1(migratedDatabase()),
-  });
-  analytics.track("owner", {
-    name: "hosted_server_action",
-    action: "ready",
-    plan: "standard",
-    size: "default",
-    reason: "create",
-    durationMs: 35_000,
-    machine: "pool",
-  });
-  analytics.track("owner", { name: "hosted_server_action", action: "provisioned", plan: "pro", machine: "boat" });
-  await Promise.all(work);
-  const properties = bodies.map((body) =>
-    isDynamicRecord(body) && isDynamicRecord(body.payload) && isDynamicRecord(body.payload.properties)
-      ? body.payload.properties
-      : null,
-  );
-  check(
-    "the OpenPanel bodies have the machine and the generation",
-    properties[0]?.machine === "pool" &&
-      properties[0]?.duration_ms === 35_000 &&
-      properties[1]?.machine === "boat" &&
-      properties[0]?.event_schema_version === ACCOUNT_ANALYTICS_SCHEMA_VERSION,
-    properties,
-  );
-}
-
 let completed = false;
 let passed = false;
 try {
   await purchaseStartsOnThePoolOrOnBoat();
-  await openPanelBodyHasTheMachine();
   completed = true;
 } finally {
   passed = await reportChecks(OUT, checks, { completed });

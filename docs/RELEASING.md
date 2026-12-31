@@ -1032,8 +1032,7 @@ A release goes to 10%, 20%, 50% and then 100% of the installs (`scripts/rollout-
 A person can raise a release sooner with `release-rollout.yml`. The check then measures the new step.
 The check never raises a paused release, and it stops when the percentage changed after it read it
 (the `expected` input). Add `-f dry-run=true` to see the change in the run summary and upload
-nothing. [Release health after publishing](#release-health-after-publishing) says how the decision
-is made.
+nothing.
 
 Decide the rollout of a release before you push the next tag. electron-updater reads only the
 latest release, so a percentage change on an older release has no effect after a newer one is out.
@@ -1192,69 +1191,6 @@ service routes. Use it on a pull request that changes the extension.
    variable `CHROME_WEB_STORE_PUBLISHER_ID`.
 4. In the dashboard, set the distribution and the rollout percentage. The API publishes with the
    saved settings. After a change of visibility in the dashboard, publish once by hand.
-
-## Release health after publishing
-
-`scripts/release-health.ts` decides if a staged release can go to the next [rollout step](#release-to-all-installs).
-`.github/workflows/release-health.yml` runs it two times each hour in the first 48 hours of the newest
-release, posts each GO or HOLD once to the private release regression Discord channel, and starts
-`release-rollout.yml` for a raise to 20% or 50%. When a raise does not work, it posts one notice and
-tries again at each check. To run it by
-hand, use the read-only ClickHouse access of the `openpanel` skill
-(`.agents/skills/openpanel/SKILL.md`):
-
-```sh
-MAIN="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
-GH_TOKEN="$(gh auth token)" ./node_modules/.bin/dotenvx run -q -f apps/auth-api/.env.dev -fk "$MAIN/.env.keys" -- \
-  bun scripts/release-health.ts <version | latest>
-```
-
-| Decision | Exit code | Meaning |
-| --- | --- | --- |
-| GO | 0 | No signal is clearly worse. The release can go to the next step |
-| HOLD | 1 | A signal is clearly worse, or too few computers got the release. Do not raise |
-| WAIT | 3 | The time of the step is not over, or there are too few computers. It shows the time of the next decision |
-
-**What it compares.** The computers that updated to the release in the first 2 hours of the step, against
-the computers that updated to each of the last 5 releases in its first 2 hours, together. Each computer is
-followed for 4 hours at the first step and for 2 hours at a later step, the same in both groups. A step
-starts when the release is published or when `latest.yml` gets a new percentage. New installs do not
-count. A computer
-whose first start crashed before it could report counts from its crash report. The group of a step
-is fixed, so a later run gives the same answer. A
-release that a newer one replaced in less than 6 hours is not in the comparison.
-
-A replay of 9 raises from 0.93.0 to 0.96.8 with 2 hours of follow time gave GO each time, with 1,837 to
-7,416 desktop computers in the first 2 hours.
-
-| Signal | What it finds | Smallest rise that can hold |
-| --- | --- | --- |
-| Update installs with no new start | A broken installer or updater, or a start that fails before analytics | 10 points |
-| First starts that did not finish | The window opens but the workspace does not load | 2 points |
-| Computers with a failed turn | Agents do not work. Limits, sign-in, network and provider outages do not count. Routine turns do not count, because releases before host generation 34 did not send all of them | 0.3 points |
-| Computers with a crash | The main process stops | 0.3 points |
-| Computers with a window crash | An OpenBot window stops (`system_window_gone`) | 0.3 points |
-
-**When it holds.** The share for all desktop computers must be at least 1.5 times the earlier share and
-not be chance (z of 2.33 or more). One platform, or the servers, must be at least 2 times the earlier
-share with a z of 3.09 or more. At least 5 computers must have the problem. Until an earlier release has
-`system_window_gone`, a window crash on 1% of the computers holds. A "-" means that no release in the
-comparison sent the event, so the check says nothing about window crashes.
-
-**Too few computers.** A decision needs 1,000 desktop computers, and 300 of them with a turn. When there
-are fewer, the group grows to the first 4 and then the first 6 hours of the step, and the decision moves
-2 and then 4 hours later. If there are still too few, the decision is HOLD: a release that
-computers do not reach can be broken in a way that sends nothing. If more than half of at least 20
-update installs have no new start, the decision is HOLD from 2 hours after the start of the step.
-
-**What it cannot find.** A replay of the 14 releases from 0.83.0 to 0.95.0 gave GO for each one, also for
-0.93.0, which had a window crash loop: `system_window_gone` did not exist then. In a simulation, a release with no change got HOLD in about 1% of the runs, a desktop crash share 2 times
-higher in about 74%, and 3 times higher in more than 99%. A fault that sends no event, such as a wrong
-picture or a lost setting, does not change a signal. A stop that hangs on quit does not count:
-read `phase` of `system_unclean_exit` for it. That is why the message lists the in-app bug reports
-that name the version, with the `regression` label first. The
-[release regression report](../.agents/skills/openpanel/SKILL.md#release-regression-report) continues to
-compare speed and resource use each day after the rollout.
 
 Before working this checklist, audit the changes since the last released tag with the
 `.agents/skills/release-upgrade-safety/` skill: it covers the upgrade and data-loss hazards an

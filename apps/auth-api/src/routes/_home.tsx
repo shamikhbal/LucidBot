@@ -2,13 +2,13 @@ import { createFileRoute, Outlet, useLocation, useMatch } from "@tanstack/solid-
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { LandingPage } from "../components/landing/LandingPage";
 import { ReferralPage } from "../components/landing/ReferralPage";
-import { clearHistoryReferralCode, readHistoryReferralCode, referralCodeFromHistoryState } from "../lib/marketing-tags";
 import {
   loadReferralLanding,
   type ReferralLanding,
   referralSearch,
   rememberClientReferralLanding,
 } from "../lib/referral-landing";
+import { clearHistoryReferralCode, readHistoryReferralCode, referralCodeFromHistoryState } from "../lib/visit-codes";
 
 const PAGE_ROUTES = [
   "/_home/",

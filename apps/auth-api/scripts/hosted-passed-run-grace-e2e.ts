@@ -1,6 +1,5 @@
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
-import { createAccountAnalytics } from "../src/server/account-analytics";
 import { sha256 } from "../src/server/crypto";
 import { HostedServerService } from "../src/server/hosted-server-service";
 import { migratedDatabase } from "../test/sqlite-d1";
@@ -68,13 +67,6 @@ async function run(reportPath: ReportPath) {
     return Response.json({ ok: true });
   };
   const work: Promise<void>[] = [];
-  const analytics = createAccountAnalytics({
-    clientId: "client",
-    clientSecret: "secret",
-    fetch: async () => new Response(null, { status: 200 }),
-    schedule: (send) => work.push(Effect.runPromise(send)),
-    database: sqliteD1(database),
-  });
   const base = sqliteD1(database);
   let reportBeforeIdleUpdate: (() => void) | null = null;
   const prepare = (query: string) => {
@@ -97,7 +89,6 @@ async function run(reportPath: ReportPath) {
       fetch: boatFetch,
       hostTruth: reportPath === "host database" ? hosts : null,
       now: () => clock.now,
-      analytics,
       schedule: (effect) => work.push(Effect.runPromise(effect)),
     },
   );

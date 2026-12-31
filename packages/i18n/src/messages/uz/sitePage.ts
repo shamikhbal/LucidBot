@@ -612,29 +612,4 @@ export const messages = {
   "sitePage.site.footer.available": "macOS, Windows, Linux, iOS va Android uchun mavjud",
   "sitePage.site.footer.made": "Polshada {love} bilan yaratilgan",
   "sitePage.site.footer.love": "mehr",
-  "sitePage.site.footer.cookies": "Cookie sozlamalari",
-  "sitePage.site.cookies.region": "Cookie roziligi",
-  "sitePage.site.cookies.description":
-    "Tashriflar va reklamalarni oʻlchash uchun ixtiyoriy cookie fayllaridan foydalanamiz.",
-  "sitePage.site.cookies.privacyPolicy": "Maxfiylik siyosati",
-  "sitePage.site.cookies.customize": "Sozlamalar",
-  "sitePage.site.cookies.decline": "Rad etish",
-  "sitePage.site.cookies.accept": "Qabul qilish",
-  "sitePage.site.cookies.acceptAll": "Hammasini qabul qilish",
-  "sitePage.site.cookies.dialogTitle": "Cookie sozlamalari",
-  "sitePage.site.cookies.dialogDescription":
-    "openbot.run saytida OpenBot qaysi ixtiyoriy cookie fayllaridan foydalanishi mumkinligini tanlang. Tanlovingizni istalgan vaqtda oʻzgartirishingiz yoki qaytarib olishingiz mumkin.",
-  "sitePage.site.cookies.close": "Cookie sozlamalarini yopish",
-  "sitePage.site.cookies.necessaryTitle": "Zaruriy",
-  "sitePage.site.cookies.necessaryDescription":
-    "Kirish seanslarini, til tanlovingizni va cookie qaroringizni saqlaydi.",
-  "sitePage.site.cookies.alwaysOn": "Doim yoqilgan",
-  "sitePage.site.cookies.analyticsTitle": "Tahlil (Google)",
-  "sitePage.site.cookies.analyticsDescription":
-    "Veb-sayt tashriflari va unumdorligini oʻlchash uchun Google Tag yuklaydi.",
-  "sitePage.site.cookies.marketingTitle": "Marketing (Meta)",
-  "sitePage.site.cookies.marketingDescription":
-    "Reklamalar va ish stoli ilovasi yuklab olishlarini oʻlchash uchun Meta Pixel yuklaydi.",
-  "sitePage.site.cookies.declineAll": "Hammasini rad etish",
-  "sitePage.site.cookies.save": "Afzalliklarni saqlash",
 } as const satisfies PartialTranslation<typeof source>;

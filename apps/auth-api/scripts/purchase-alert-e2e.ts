@@ -13,7 +13,6 @@ import { sqliteD1 } from "./sqlite-d1";
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".openbot-build", "purchase-alert-e2e");
 const ALERT_URL = "https://alerts.example/webhook";
-const TRACK_URL = "https://analytics.openbot.run/api/track";
 const WEBHOOK_SECRET = "whsec_test";
 const SERVER_BUYER = { id: "server-buyer", email: "server.buyer@example.test" };
 const LICENSE_BUYER = { id: "license-buyer", email: "license.buyer@example.test" };
@@ -91,17 +90,11 @@ function subscriptions(periodEnd: number) {
   );
 }
 
-interface TrackedAction {
-  action?: string;
-  [key: string]: unknown;
-}
-
-async function run(alertUrl: string | undefined, analytics = false) {
+async function run(alertUrl: string | undefined) {
   const database = seededDatabase();
   const clock = { now: Date.UTC(2026, 10, 15, 12) };
   const stored = subscriptions(Math.floor(clock.now / 1000) + 30 * 24 * 3600);
   const alerts: string[] = [];
-  const tracked: TrackedAction[] = [];
   const forms: Record<string, string>[] = [];
   const paths: string[] = [];
   const outage = { release: 0, schedule: 0 };
@@ -122,7 +115,6 @@ async function run(alertUrl: string | undefined, analytics = false) {
       }),
       STRIPE_SECRET_KEY: "sk_test_none",
       STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
-      ...(analytics ? { OPENPANEL_CLIENT_ID: "client", OPENPANEL_CLIENT_SECRET: "secret" } : {}),
       ...(alertUrl ? { HOSTED_POOL_ALERT_WEBHOOK_URL: alertUrl } : {}),
     },
     {
@@ -138,11 +130,6 @@ async function run(alertUrl: string | undefined, analytics = false) {
           assert.deepEqual(message.allowed_mentions, { parse: [] });
           alerts.push(String(message.content));
           return new Response(null, { status: 204 });
-        }
-        if (input === TRACK_URL) {
-          const event = JSON.parse(String(init.body));
-          if (event.payload.name === "billing_action") tracked.push(event.payload.properties);
-          return new Response(null, { status: 202 });
         }
         const url = new URL(input);
         if (init.method === "POST") paths.push(url.pathname);
@@ -254,7 +241,6 @@ async function run(alertUrl: string | undefined, analytics = false) {
     clock,
     report,
     alerts,
-    tracked,
     forms,
     paths,
     outage,
@@ -434,11 +420,10 @@ async function noWebhookUrlSendsNothing() {
 const SECRET = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789";
 
 async function appCancelSendsTheReason() {
-  const { billing, alerts, tracked, forms, settle, deliver } = await run(ALERT_URL, true);
+  const { billing, alerts, forms, settle, deliver } = await run(ALERT_URL);
   await deliver("customer.subscription.created", { id: "sub_server" });
   await deliver("customer.subscription.created", { id: "sub_license" });
   alerts.splice(0);
-  tracked.splice(0);
 
   await settle(
     Effect.runPromise(
@@ -473,16 +458,6 @@ async function appCancelSendsTheReason() {
       Boolean(forms[0]["cancellation_details[comment]"]?.startsWith("I need *SSO*.")),
     forms,
   );
-  check(
-    "OpenPanel gets the reason and that a comment was written, and not its text",
-    tracked.length === 1 &&
-      tracked[0]?.action === "cancel_scheduled" &&
-      tracked[0].cancel_reason === "missing_features" &&
-      tracked[0].cancel_comment === true &&
-      !JSON.stringify(tracked).includes("SSO"),
-    tracked,
-  );
-
   await settle(Effect.runPromise(billing.setServerRenewal(SERVER_BUYER.id, SERVER_ID, false)));
   check(
     "a resumed renewal sends one message without the old reason, and sends no reason to Stripe",
@@ -494,33 +469,25 @@ async function appCancelSendsTheReason() {
 
   await settle(Effect.runPromise(billing.license.setRenewal(LICENSE_BUYER.id, true, { reason: "too_expensive" })));
   await deliver("customer.subscription.updated", { id: "sub_license" });
-  const last = tracked.at(-1);
   check(
     "a license cancel in the app sends one message with the reason",
     alerts.length === 3 &&
       Boolean(alerts[2]?.startsWith(`🚪 **Cancelled** license · \`${LICENSE_BUYER.email}\``)) &&
-      Boolean(alerts[2]?.endsWith("\n**Why:** It costs too much")) &&
-      last?.product === "license" &&
-      last.action === "cancel_scheduled" &&
-      last.cancel_reason === "too_expensive" &&
-      last.cancel_comment === false,
-    { alerts, last },
+      Boolean(alerts[2]?.endsWith("\n**Why:** It costs too much")),
+    { alerts },
   );
 }
 
 async function appCancelWithoutReason() {
-  const { billing, alerts, tracked, forms, settle, deliver } = await run(ALERT_URL, true);
+  const { billing, alerts, forms, settle, deliver } = await run(ALERT_URL);
   await deliver("customer.subscription.created", { id: "sub_server" });
   await settle(Effect.runPromise(billing.setServerRenewal(SERVER_BUYER.id, SERVER_ID, true)));
-  const last = tracked.at(-1);
   check(
-    "a cancel without a reason works, sends the short message, and counts as not given",
+    "a cancel without a reason works, and sends the short message",
     alerts.length === 2 &&
       alerts[1] === `🚪 **Cancelled** server · \`${SERVER_BUYER.email}\` · standard · $35/mo · ends 2026-12-15` &&
-      last?.cancel_reason === "not_given" &&
-      last.cancel_comment === false &&
       !JSON.stringify(forms).includes("cancellation_details"),
-    { alerts, last, forms },
+    { alerts, forms },
   );
 }
 
@@ -613,11 +580,10 @@ async function storagePurchaseWhileADowngradeWaits(failure: "none" | "release on
 }
 
 async function portalReasonArrivesLater(id: "sub_server" | "sub_license") {
-  const { alerts, tracked, clock, deliver, deliverTogether, change } = await run(ALERT_URL, true);
+  const { alerts, clock, deliver, deliverTogether, change } = await run(ALERT_URL);
   const product = id === "sub_server" ? "server" : "license";
   await deliver("customer.subscription.created", { id });
   alerts.splice(0);
-  tracked.splice(0);
   change(id, { cancel_at_period_end: true, canceled_at: Math.floor(clock.now / 1000) });
   await deliver("customer.subscription.updated", { id });
   clock.now += 1000;
@@ -636,20 +602,13 @@ async function portalReasonArrivesLater(id: "sub_server" | "sub_license") {
       Boolean(alerts[1]?.endsWith("\n**Why:** Another reason\n> Probe comment")),
     alerts,
   );
-  check(
-    `OpenPanel gets one cancel and one later reason for the ${product}`,
-    tracked.map((event) => `${event.action}:${event.cancel_reason}:${event.cancel_comment}`).join() ===
-      "cancel_scheduled:not_given:false,cancel_reason_given:other:true",
-    tracked,
-  );
 }
 
 async function webhookOvertakesTheAppCancel(id: "sub_server" | "sub_license") {
-  const { billing, report, alerts, tracked, settle, deliver } = await run(ALERT_URL, true);
+  const { billing, report, alerts, settle, deliver } = await run(ALERT_URL);
   const product = id === "sub_server" ? "server" : "license";
   await deliver("customer.subscription.created", { id });
   alerts.splice(0);
-  tracked.splice(0);
   report.hold = true;
   const feedback = { reason: "unused", comment: "Probe comment" } as const;
   const cancel = Effect.runPromise(
@@ -668,30 +627,6 @@ async function webhookOvertakesTheAppCancel(id: "sub_server" | "sub_license") {
       Boolean(alerts[0]?.startsWith(`🚪 **Cancelled** ${product}`)) &&
       Boolean(alerts[0]?.endsWith("\n**Why:** I do not use it enough\n> Probe comment")),
     alerts,
-  );
-  check(
-    `OpenPanel counts the reason of that ${product} cancel one time`,
-    tracked.map((event) => `${event.action}:${event.cancel_reason}`).join() === "cancel_scheduled:unused",
-    tracked,
-  );
-}
-
-async function lateReasonWithoutDiscord() {
-  const { alerts, tracked, clock, deliver, change } = await run(undefined, true);
-  await deliver("customer.subscription.created", { id: "sub_server" });
-  tracked.splice(0);
-  change("sub_server", { cancel_at_period_end: true, canceled_at: Math.floor(clock.now / 1000) });
-  await deliver("customer.subscription.updated", { id: "sub_server" });
-  clock.now += 1000;
-  change("sub_server", { cancellation_details: { feedback: "unused", comment: null } });
-  await deliver("customer.subscription.updated", { id: "sub_server" });
-  await deliver("customer.subscription.updated", { id: "sub_server" });
-  check(
-    "with no webhook URL OpenPanel still gets the later reason one time",
-    alerts.length === 0 &&
-      tracked.map((event) => `${event.action}:${event.cancel_reason}`).join() ===
-        "cancel_scheduled:not_given,cancel_reason_given:unused",
-    { alerts, tracked },
   );
 }
 
@@ -721,7 +656,6 @@ try {
   await portalReasonArrivesLater("sub_license");
   await webhookOvertakesTheAppCancel("sub_server");
   await webhookOvertakesTheAppCancel("sub_license");
-  await lateReasonWithoutDiscord();
   await oldReasonSendsNothing();
   completed = true;
 } finally {

@@ -178,7 +178,6 @@ import { Route as V1GithubInstallationTokensRouteImport } from './routes/v1/gith
 import { Route as V1GithubPublicRepositoriesRouteImport } from './routes/v1/github/public-repositories'
 import { Route as V1GoogleAppsCreditsRouteImport } from './routes/v1/google-apps/credits'
 import { Route as V1InternalLiveCreditsRouteImport } from './routes/v1/internal/live-credits'
-import { Route as V1MeActivityRouteImport } from './routes/v1/me/activity'
 import { Route as V1MeAnalyticsRouteImport } from './routes/v1/me/analytics'
 import { Route as V1MeAvatarRouteImport } from './routes/v1/me/avatar'
 import { Route as V1MeChatColorRouteImport } from './routes/v1/me/chat-color'
@@ -187,7 +186,6 @@ import { Route as V1MeDeletionRouteImport } from './routes/v1/me/deletion'
 import { Route as V1MeFollowUpsRouteImport } from './routes/v1/me/follow-ups'
 import { Route as V1MeProfileRouteImport } from './routes/v1/me/profile'
 import { Route as V1MeReferralsRouteImport } from './routes/v1/me/referrals'
-import { Route as V1MeServerUsageRouteImport } from './routes/v1/me/server-usage'
 import { Route as V1MediaBalanceRouteImport } from './routes/v1/media/balance'
 import { Route as V1MediaModelsRouteImport } from './routes/v1/media/models'
 import { Route as V1MobileAuthDevicesRouteImport } from './routes/v1/mobile-auth/devices'
@@ -1219,11 +1217,6 @@ const V1InternalLiveCreditsRoute = V1InternalLiveCreditsRouteImport.update({
   path: '/v1/internal/live-credits',
   getParentRoute: () => rootRouteImport,
 } as any)
-const V1MeActivityRoute = V1MeActivityRouteImport.update({
-  id: '/activity',
-  path: '/activity',
-  getParentRoute: () => V1MeRoute,
-} as any)
 const V1MeAnalyticsRoute = V1MeAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
@@ -1262,11 +1255,6 @@ const V1MeProfileRoute = V1MeProfileRouteImport.update({
 const V1MeReferralsRoute = V1MeReferralsRouteImport.update({
   id: '/referrals',
   path: '/referrals',
-  getParentRoute: () => V1MeRoute,
-} as any)
-const V1MeServerUsageRoute = V1MeServerUsageRouteImport.update({
-  id: '/server-usage',
-  path: '/server-usage',
   getParentRoute: () => V1MeRoute,
 } as any)
 const V1MediaBalanceRoute = V1MediaBalanceRouteImport.update({
@@ -2429,7 +2417,6 @@ export interface FileRoutesByFullPath {
   '/v1/github/public-repositories': typeof V1GithubPublicRepositoriesRoute
   '/v1/google-apps/credits': typeof V1GoogleAppsCreditsRoute
   '/v1/internal/live-credits': typeof V1InternalLiveCreditsRoute
-  '/v1/me/activity': typeof V1MeActivityRoute
   '/v1/me/analytics': typeof V1MeAnalyticsRoute
   '/v1/me/avatar': typeof V1MeAvatarRoute
   '/v1/me/chat-color': typeof V1MeChatColorRoute
@@ -2438,7 +2425,6 @@ export interface FileRoutesByFullPath {
   '/v1/me/follow-ups': typeof V1MeFollowUpsRoute
   '/v1/me/profile': typeof V1MeProfileRoute
   '/v1/me/referrals': typeof V1MeReferralsRoute
-  '/v1/me/server-usage': typeof V1MeServerUsageRoute
   '/v1/media/balance': typeof V1MediaBalanceRoute
   '/v1/media/models': typeof V1MediaModelsRoute
   '/v1/mobile-auth/devices': typeof V1MobileAuthDevicesRouteWithChildren
@@ -2787,7 +2773,6 @@ export interface FileRoutesByTo {
   '/v1/github/public-repositories': typeof V1GithubPublicRepositoriesRoute
   '/v1/google-apps/credits': typeof V1GoogleAppsCreditsRoute
   '/v1/internal/live-credits': typeof V1InternalLiveCreditsRoute
-  '/v1/me/activity': typeof V1MeActivityRoute
   '/v1/me/analytics': typeof V1MeAnalyticsRoute
   '/v1/me/avatar': typeof V1MeAvatarRoute
   '/v1/me/chat-color': typeof V1MeChatColorRoute
@@ -2796,7 +2781,6 @@ export interface FileRoutesByTo {
   '/v1/me/follow-ups': typeof V1MeFollowUpsRoute
   '/v1/me/profile': typeof V1MeProfileRoute
   '/v1/me/referrals': typeof V1MeReferralsRoute
-  '/v1/me/server-usage': typeof V1MeServerUsageRoute
   '/v1/media/balance': typeof V1MediaBalanceRoute
   '/v1/media/models': typeof V1MediaModelsRoute
   '/v1/mobile-auth/devices': typeof V1MobileAuthDevicesRouteWithChildren
@@ -3150,7 +3134,6 @@ export interface FileRoutesById {
   '/v1/github/public-repositories': typeof V1GithubPublicRepositoriesRoute
   '/v1/google-apps/credits': typeof V1GoogleAppsCreditsRoute
   '/v1/internal/live-credits': typeof V1InternalLiveCreditsRoute
-  '/v1/me/activity': typeof V1MeActivityRoute
   '/v1/me/analytics': typeof V1MeAnalyticsRoute
   '/v1/me/avatar': typeof V1MeAvatarRoute
   '/v1/me/chat-color': typeof V1MeChatColorRoute
@@ -3159,7 +3142,6 @@ export interface FileRoutesById {
   '/v1/me/follow-ups': typeof V1MeFollowUpsRoute
   '/v1/me/profile': typeof V1MeProfileRoute
   '/v1/me/referrals': typeof V1MeReferralsRoute
-  '/v1/me/server-usage': typeof V1MeServerUsageRoute
   '/v1/media/balance': typeof V1MediaBalanceRoute
   '/v1/media/models': typeof V1MediaModelsRoute
   '/v1/mobile-auth/devices': typeof V1MobileAuthDevicesRouteWithChildren
@@ -3510,7 +3492,6 @@ export interface FileRouteTypes {
     | '/v1/github/public-repositories'
     | '/v1/google-apps/credits'
     | '/v1/internal/live-credits'
-    | '/v1/me/activity'
     | '/v1/me/analytics'
     | '/v1/me/avatar'
     | '/v1/me/chat-color'
@@ -3519,7 +3500,6 @@ export interface FileRouteTypes {
     | '/v1/me/follow-ups'
     | '/v1/me/profile'
     | '/v1/me/referrals'
-    | '/v1/me/server-usage'
     | '/v1/media/balance'
     | '/v1/media/models'
     | '/v1/mobile-auth/devices'
@@ -3868,7 +3848,6 @@ export interface FileRouteTypes {
     | '/v1/github/public-repositories'
     | '/v1/google-apps/credits'
     | '/v1/internal/live-credits'
-    | '/v1/me/activity'
     | '/v1/me/analytics'
     | '/v1/me/avatar'
     | '/v1/me/chat-color'
@@ -3877,7 +3856,6 @@ export interface FileRouteTypes {
     | '/v1/me/follow-ups'
     | '/v1/me/profile'
     | '/v1/me/referrals'
-    | '/v1/me/server-usage'
     | '/v1/media/balance'
     | '/v1/media/models'
     | '/v1/mobile-auth/devices'
@@ -4230,7 +4208,6 @@ export interface FileRouteTypes {
     | '/v1/github/public-repositories'
     | '/v1/google-apps/credits'
     | '/v1/internal/live-credits'
-    | '/v1/me/activity'
     | '/v1/me/analytics'
     | '/v1/me/avatar'
     | '/v1/me/chat-color'
@@ -4239,7 +4216,6 @@ export interface FileRouteTypes {
     | '/v1/me/follow-ups'
     | '/v1/me/profile'
     | '/v1/me/referrals'
-    | '/v1/me/server-usage'
     | '/v1/media/balance'
     | '/v1/media/models'
     | '/v1/mobile-auth/devices'
@@ -5845,13 +5821,6 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof V1InternalLiveCreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/v1/me/activity': {
-      id: '/v1/me/activity'
-      path: '/activity'
-      fullPath: '/v1/me/activity'
-      preLoaderRoute: typeof V1MeActivityRouteImport
-      parentRoute: typeof V1MeRoute
-    }
     '/v1/me/analytics': {
       id: '/v1/me/analytics'
       path: '/analytics'
@@ -5906,13 +5875,6 @@ declare module '@tanstack/solid-router' {
       path: '/referrals'
       fullPath: '/v1/me/referrals'
       preLoaderRoute: typeof V1MeReferralsRouteImport
-      parentRoute: typeof V1MeRoute
-    }
-    '/v1/me/server-usage': {
-      id: '/v1/me/server-usage'
-      path: '/server-usage'
-      fullPath: '/v1/me/server-usage'
-      preLoaderRoute: typeof V1MeServerUsageRouteImport
       parentRoute: typeof V1MeRoute
     }
     '/v1/media/balance': {
@@ -7388,7 +7350,6 @@ const V1FeedbackRouteWithChildren = V1FeedbackRoute._addFileChildren(
 )
 
 interface V1MeRouteChildren {
-  V1MeActivityRoute: typeof V1MeActivityRoute
   V1MeAnalyticsRoute: typeof V1MeAnalyticsRoute
   V1MeAvatarRoute: typeof V1MeAvatarRoute
   V1MeChatColorRoute: typeof V1MeChatColorRoute
@@ -7397,7 +7358,6 @@ interface V1MeRouteChildren {
   V1MeFollowUpsRoute: typeof V1MeFollowUpsRoute
   V1MeProfileRoute: typeof V1MeProfileRoute
   V1MeReferralsRoute: typeof V1MeReferralsRoute
-  V1MeServerUsageRoute: typeof V1MeServerUsageRoute
   V1MeBillingDetailsRoute: typeof V1MeBillingDetailsRoute
   V1MeBillingPaymentDueRoute: typeof V1MeBillingPaymentDueRoute
   V1MeBillingPortalRoute: typeof V1MeBillingPortalRoute
@@ -7422,7 +7382,6 @@ interface V1MeRouteChildren {
 }
 
 const V1MeRouteChildren: V1MeRouteChildren = {
-  V1MeActivityRoute: V1MeActivityRoute,
   V1MeAnalyticsRoute: V1MeAnalyticsRoute,
   V1MeAvatarRoute: V1MeAvatarRoute,
   V1MeChatColorRoute: V1MeChatColorRoute,
@@ -7431,7 +7390,6 @@ const V1MeRouteChildren: V1MeRouteChildren = {
   V1MeFollowUpsRoute: V1MeFollowUpsRoute,
   V1MeProfileRoute: V1MeProfileRoute,
   V1MeReferralsRoute: V1MeReferralsRoute,
-  V1MeServerUsageRoute: V1MeServerUsageRoute,
   V1MeBillingDetailsRoute: V1MeBillingDetailsRoute,
   V1MeBillingPaymentDueRoute: V1MeBillingPaymentDueRoute,
   V1MeBillingPortalRoute: V1MeBillingPortalRoute,
