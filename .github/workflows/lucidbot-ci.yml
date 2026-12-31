@@ -45,7 +45,7 @@ jobs:
           - area: desktop
             command: bun run desktop:typecheck
           - area: services
-            command: bun run typecheck:api && bun run typecheck:sites && bun run typecheck:updates && bun run typecheck:remote && bun run typecheck:status
+            command: bun run typecheck:api && bun run typecheck:sites && bun run typecheck:updates && bun run typecheck:remote && bun run typecheck:self-host && bun run typecheck:status
           - area: clients
             command: bun run typecheck:mobile && bun run typecheck:team-client && bun run typecheck:extension && bun run typecheck:obsidian && bun run typecheck:i18n && bun run typecheck:logging && bun run typecheck:telemetry && bun run typecheck:user-errors
     steps:
@@ -69,3 +69,36 @@ jobs:
         with:
           install: ignore-scripts
       - run: bun run test:desktop
+
+  self-host:
+    name: Self-hosted stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LUCIDBOT_SETTINGS: ${{ github.workspace }}/lucidbot-settings
+      ACCOUNT_URL: http://127.0.0.1:3100
+      SIGNAL_URL: ws://127.0.0.1:8081/v1/signal
+      MAIL_CATCHER_URL: http://127.0.0.1:8025
+      CHECK_EMAIL: owner@example.com
+      CHECK_SESSION_FILE: ${{ github.workspace }}/check-session
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install: ignore-scripts
+      - run: bun run --cwd apps/self-host build
+      - run: node apps/self-host/src/create-env.ts "$LUCIDBOT_SETTINGS" account.example.com signal.example.com "$CHECK_EMAIL"
+      - run: docker compose -f apps/self-host/compose.yaml up --build --detach --wait
+      - run: node apps/self-host/src/check.ts
+      - name: Restore a backup and use the same session
+        run: |
+          compose() { docker compose -f apps/self-host/compose.yaml "$@"; }
+          saved=$(compose exec -T account node apps/self-host/src/backup.ts)
+          compose stop account
+          compose run --rm --no-deps -T --entrypoint sh account -c "rm -rf /data/* && cp -R $saved/. /data/"
+          compose up --detach --wait
+          node apps/self-host/src/check.ts
+      - if: failure()
+        run: docker compose -f apps/self-host/compose.yaml logs --tail 200

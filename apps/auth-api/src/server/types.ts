@@ -80,6 +80,7 @@ export interface WorkerBindings {
   SERVER_CLAIMS_ADMIN_TOKEN?: string;
   CF_ACCESS_TEAM_DOMAIN?: string;
   CF_ACCESS_ADMIN_AUD?: string;
+  SIGN_IN_ALLOWED_EMAILS?: string;
   STORE_REVIEW_EMAIL?: string;
   STORE_REVIEW_CODE?: string;
   SITE_REPORT_HASH_SECRET?: string;

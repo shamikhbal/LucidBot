@@ -13,6 +13,7 @@ coverage/
 *.local
 .env
 .env.*
+*.env
 .dev.vars
 .dev.vars.*
 !.env.example

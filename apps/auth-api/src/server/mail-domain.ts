@@ -174,3 +174,14 @@ function answersOf(response: DnsResponse, type: number) {
 function mailExchange(answer: { data: string }): string {
   return answer.data.trim().split(/\s+/u).at(-1) ?? "";
 }
+
+export function mailCheckFor(bindings: {
+  AUTH_EXPOSE_DEVELOPMENT_CODE?: string | undefined;
+  SIGN_IN_ALLOWED_EMAILS?: string | undefined;
+}): MailDomainCheck {
+  if (bindings.SIGN_IN_ALLOWED_EMAILS !== undefined) {
+    const allowed = new Set(bindings.SIGN_IN_ALLOWED_EMAILS.split(",").map((email) => email.trim().toLowerCase()));
+    return (email) => Effect.succeed(allowed.has(email));
+  }
+  return bindings.AUTH_EXPOSE_DEVELOPMENT_CODE === "true" ? acceptEveryMailDomain : createMailDomainCheck();
+}

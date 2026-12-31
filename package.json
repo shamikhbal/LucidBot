@@ -238,6 +238,7 @@
     "typecheck:mobile": "bun run --cwd apps/mobile typecheck",
     "typecheck:remote": "bun run --cwd remote/api typecheck",
     "typecheck:status": "bun run --cwd apps/status typecheck",
+    "typecheck:self-host": "bun run --cwd apps/self-host typecheck",
     "typecheck:extension": "bun run --cwd apps/browser-extension typecheck",
     "typecheck:obsidian": "bun run --cwd apps/obsidian-plugin typecheck",
     "typecheck": "bun run --parallel 'typecheck:*'",

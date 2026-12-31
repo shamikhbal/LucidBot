@@ -1,0 +1,22 @@
+{
+  "name": "@openbot/self-host",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "CLOUDFLARE_ENV=self-host bun run --cwd ../auth-api build",
+    "start": "node src/serve.ts",
+    "check": "node src/check.ts",
+    "create-env": "node src/create-env.ts",
+    "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "miniflare": "5.20261019.2-beta",
+    "wrangler": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -668,6 +668,113 @@
           "simple": { "limit": 20, "period": 60 }
         }
       ]
+    },
+    "self-host": {
+      "name": "lucidbot-account",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [],
+      "triggers": {
+        "crons": ["*/5 * * * *", "*/1 * * * *"]
+      },
+      "vars": {
+        "AUTH_EXPOSE_DEVELOPMENT_CODE": "false",
+        "SITE_PUBLISH_ENABLED": "false",
+        "SITE_COOKIE_ISOLATION_READY": "false",
+        "HOSTED_SERVERS_ENABLED": "false",
+        "ACCOUNT_LIVE_TICKETS": "on",
+        "ACCOUNT_LIVE_HOSTS": "on",
+        "SIGNIN_D1_MAIN_READS": "on"
+      },
+      "durable_objects": {
+        "bindings": [{ "name": "ACCOUNT_LIVE", "class_name": "AccountLive" }]
+      },
+      "migrations": [{ "tag": "account-live-v1", "new_sqlite_classes": ["AccountLive"] }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "lucidbot-account",
+          "database_id": "lucidbot-account",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "AVATARS", "bucket_name": "lucidbot-avatars" },
+        { "binding": "SKILLS", "bucket_name": "lucidbot-skills" },
+        { "binding": "SITES", "bucket_name": "lucidbot-sites" }
+      ],
+      "ratelimits": [
+        {
+          "name": "MARKETPLACE_INGRESS_RATE_LIMITER",
+          "namespace_id": "1",
+          "simple": { "limit": 300, "period": 60 }
+        },
+        {
+          "name": "MARKETPLACE_MUTATION_RATE_LIMITER",
+          "namespace_id": "2",
+          "simple": { "limit": 30, "period": 60 }
+        },
+        {
+          "name": "MARKETPLACE_UPLOAD_RATE_LIMITER",
+          "namespace_id": "3",
+          "simple": { "limit": 5, "period": 60 }
+        },
+        {
+          "name": "SITE_REPORT_RATE_LIMITER",
+          "namespace_id": "4",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
+          "name": "GITHUB_TOKEN_RATE_LIMITER",
+          "namespace_id": "5",
+          "simple": { "limit": 30, "period": 60 }
+        },
+        {
+          "name": "LIVE_ACTIVITY_RATE_LIMITER",
+          "namespace_id": "6",
+          "simple": { "limit": 300, "period": 60 }
+        },
+        {
+          "name": "FEEDBACK_RATE_LIMITER",
+          "namespace_id": "7",
+          "simple": { "limit": 3, "period": 60 }
+        },
+        {
+          "name": "WATCH_TICKET_RATE_LIMITER",
+          "namespace_id": "8",
+          "simple": { "limit": 30, "period": 60 }
+        },
+        {
+          "name": "EXTENSION_TICKET_RATE_LIMITER",
+          "namespace_id": "9",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
+          "name": "AUTH_IP_RATE_LIMITER",
+          "namespace_id": "10",
+          "simple": { "limit": 60, "period": 60 }
+        },
+        {
+          "name": "AUTH_TICKET_IP_RATE_LIMITER",
+          "namespace_id": "11",
+          "simple": { "limit": 600, "period": 60 }
+        },
+        {
+          "name": "CONTACT_IP_RATE_LIMITER",
+          "namespace_id": "12",
+          "simple": { "limit": 10, "period": 60 }
+        },
+        {
+          "name": "NEAR_RELAY_RATE_LIMITER",
+          "namespace_id": "13",
+          "simple": { "limit": 120, "period": 60 }
+        },
+        {
+          "name": "NEAR_CREATE_RATE_LIMITER",
+          "namespace_id": "14",
+          "simple": { "limit": 20, "period": 60 }
+        }
+      ]
     }
   }
 }
