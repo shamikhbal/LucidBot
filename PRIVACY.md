@@ -3409,7 +3409,7 @@ Review folders before deleting them and keep a backup of anything you need.
 
 ## Questions
 
-Use [GitHub Discussions](https://github.com/openbot-hub/openbot/discussions) for privacy questions.
+Use [GitHub issues](https://github.com/shamikhbal/LucidBot/issues) for privacy questions.
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), without attaching
 credentials, conversations, or unrelated private files.
 
