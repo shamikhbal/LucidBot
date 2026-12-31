@@ -4,7 +4,7 @@ import { dialog, shell } from "electron";
 
 const logger = createOpenBotLogger("missing-data");
 const GUIDE_URL =
-  "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md#openbot-shows-setup-again-or-your-agents-are-missing";
+  "https://github.com/shamikhbal/LucidBot/blob/main/docs/TROUBLESHOOTING.md#openbot-shows-setup-again-or-your-agents-are-missing";
 
 export class MissingDataQuit extends Error {}
 

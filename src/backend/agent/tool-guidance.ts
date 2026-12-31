@@ -166,7 +166,7 @@ function openbotGuidance(namespace: string, tool: string): string {
     case "remove_mcp_server":
       return "Change MCP servers only when asked (prefer suggest_marketplace_app). list_mcp_servers first; no pre-confirm (declined is final). save_mcp_server tests enabled servers: report tools/follow next/pass key in headers; exact URLs, never repeat keys.";
     case "send_feedback":
-      return "Help first; LucidBot bugs only (not user/external/quota/sign-in). No invented steps or secrets/paths/chat; note public/anonymous. Once/issue; follow next. Security: https://github.com/openbot-hub/openbot/security/advisories/new; Q&A: https://github.com/openbot-hub/openbot/discussions.";
+      return "Help first; LucidBot bugs only (not user/external/quota/sign-in). No invented steps or secrets/paths/chat; note public. Once/issue; follow next. Security: https://github.com/shamikhbal/LucidBot/security/advisories/new.";
     case "show_setting":
       return "Search LucidBot features/settings first; show card and follow next.";
     case "suggest_marketplace_app":

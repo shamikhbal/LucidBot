@@ -51,12 +51,8 @@ export const messages = {
   "mobile.settings.credits.move.to": "A",
   "mobile.settings.credits.move.swap": "Inverti direzione",
   "mobile.settings.support.help": "Ricevi aiuto",
-  "mobile.settings.support.discord": "Apri un ticket su Discord",
-  "mobile.settings.support.discordHint": "Il modo più rapido per ricevere aiuto",
-  "mobile.settings.support.message": "Scrivici su X",
   "mobile.settings.support.issues": "Segnala un problema tramite GitHub",
-  "mobile.settings.support.helpFooter":
-    "Allega il file del log di assistenza al tuo ticket su Discord o alla tua issue su GitHub.",
+  "mobile.settings.support.helpFooter": "Allega il file del log di assistenza alla tua issue su GitHub.",
   "mobile.settings.support.log": "Log per il supporto",
   "mobile.settings.support.save": "Salva il file del log",
   "mobile.settings.support.events": {

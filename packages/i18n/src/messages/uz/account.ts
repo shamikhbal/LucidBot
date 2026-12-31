@@ -3,7 +3,6 @@ import type { messages as source } from "../en/account";
 
 export const messages = {
   "account.menu.billing": "Toʻlov",
-  "account.menu.sendFeedback": "Fikr-mulohaza yuborish",
   "account.menu.signOut": "Chiqish",
   "account.menu.signingOut": "Chiqilmoqda…",
   "account.menu.updateFailed": "OpenBotʼni yangilab boʻlmadi.",

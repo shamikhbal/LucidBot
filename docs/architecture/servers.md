@@ -3532,16 +3532,13 @@ the server as a joined server with `thisComputer: true`. `kind` stays `"remote"`
   failed). After the desktop app changes or removes a member, it writes `members` without a request,
   and the child syncs it and closes the sessions that the directory no longer allows. The sync keeps
   the child's owner row (`passwordOwner`), because the desktop app logs in with its username.
-- **Account requests.** Marketplace installs, Slack and Discord connections, and feedback
-  (`send_feedback`, its follow-up question, and Withdraw) use the desktop
+- **Account requests.** Marketplace installs and Slack and Discord connections use the desktop
   app's session through `LocalServerMarketplace`: the child writes
   `OPENBOT_LOCAL_SERVER_REQUEST marketplace` and one JSON request to stdout. `LocalServers` sends
-  only the paths in its allow list, and decodes and encodes each POST body again (`parseFeedback`
-  for a report, with its `commentOnly` choice), so the child cannot add fields. A refused or
-  failed request answers with the error text and, for an account service error, its status, code and
-  wait, so a limit or a "not yours" withdrawal keeps its meaning. The desktop app writes
-  `{ "type": "account", "signedIn": … }` when the child is ready and at each account change, so the
-  feedback tool shows its approval card only while the desktop app is signed in (#19151).
+  only the paths in its allow list, and decodes and encodes each POST body again, so the child cannot
+  add fields. A refused or failed request answers with the error text and, for an account service
+  error, its status, code and wait. The desktop app writes
+  `{ "type": "account", "signedIn": … }` when the child is ready and at each account change (#19151).
 - **Sites.** The site requests of an extra server take the same way (#38101). `allowedSiteRequest`
   (`src/main/local-servers/local-server-sites.ts`) permits only the list, publish, replace and delete
   requests of `/v1/sites`. The desktop app adds the host ID and the machine token of that server itself and

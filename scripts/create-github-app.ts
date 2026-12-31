@@ -157,7 +157,7 @@ async function main(): Promise<void> {
   });
 
   logger.info(`GitHub created the app ${conversion.slug}: ${conversion.html_url}`);
-  logger.info("Put the Client ID in GITHUB_APP_CLIENT_ID in src/main/github-connector-config.ts:");
+  logger.info("Set OPENBOT_GITHUB_CLIENT_ID to this Client ID:");
   process.stdout.write(`${conversion.client_id}\n`);
   let secretsPath: string;
   try {
@@ -174,9 +174,7 @@ async function main(): Promise<void> {
   logger.info("Do these steps in the app settings. A manifest cannot do them:");
   logger.info("  1. General > Identifying and authorizing users: select Enable Device Flow.");
   logger.info("  2. Optional features: opt out of User-to-server token expiration.");
-  if (conversion.slug !== "openbotgit") {
-    logger.info(`GitHub gave the slug ${conversion.slug}. Put it in GITHUB_APP_SLUG too.`);
-  }
+  logger.info(`Set OPENBOT_GITHUB_APP_SLUG to ${conversion.slug}.`);
 }
 
 if (import.meta.main) {

@@ -51,12 +51,8 @@ export const messages = {
   "mobile.settings.credits.move.to": "移動先",
   "mobile.settings.credits.move.swap": "方向を切り替える",
   "mobile.settings.support.help": "ヘルプ",
-  "mobile.settings.support.discord": "Discord でチケットを作成",
-  "mobile.settings.support.discordHint": "いちばん早くサポートを受けられます",
-  "mobile.settings.support.message": "X でメッセージを送る",
   "mobile.settings.support.issues": "GitHub で問題を報告",
-  "mobile.settings.support.helpFooter":
-    "Discord のチケットまたは GitHub の Issue にサポートログのファイルを添付してください。",
+  "mobile.settings.support.helpFooter": "GitHub の Issue にサポートログのファイルを添付してください。",
   "mobile.settings.support.log": "サポートログ",
   "mobile.settings.support.save": "ログファイルを保存",
   "mobile.settings.support.events": { other: "{count} 件のイベント" },

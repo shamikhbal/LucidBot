@@ -1,5 +1,10 @@
 # Automatic bug reports
 
+In LucidBot, `send_feedback` gives a link to a filled GitHub issue form of the fork. The user checks
+and submits the form. LucidBot does not post, comment on or withdraw a report through an account
+service. The rest of this page describes the service code, which stays in the repository for old chats
+and for merges from OpenBot.
+
 An agent can offer a report in a user chat. Each public issue or comment needs approval.
 A tool failure, delayed delivery or sign-in request alone does not establish a bug.
 The agent checks for a fault in OpenBot or its recovery. It must not repeat a payment,

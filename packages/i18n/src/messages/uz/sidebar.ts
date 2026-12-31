@@ -217,9 +217,4 @@ export const messages = {
   "sidebar.machine.alertTo": "Ogohlantirish {name} ga yuboriladi",
   "sidebar.machine.details": "Tafsilotlarni koʻrish",
   "sidebar.machine.dismiss": "Keyingi ogohlantirishgacha yashirish",
-  "sidebar.community.title": "Safimizga qoʻshiling.",
-  "sidebar.community.body": "AI kelajagida siz uchun ham oʻrin bor. Discord va X dagi hamjamiyatga qoʻshiling.",
-  "sidebar.community.joinDiscord": "Discord ga qoʻshilish",
-  "sidebar.community.followX": "X da OpenBot ni kuzatish",
-  "sidebar.community.dismiss": "Hamjamiyat taklifini yopish",
 } as const satisfies PartialTranslation<typeof source>;

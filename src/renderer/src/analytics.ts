@@ -123,15 +123,7 @@ const LICENSE_ACTIONS = [
   "over_limit_shown",
 ] as const;
 
-const HELP_DESTINATIONS = [
-  "discord",
-  "feedback",
-  "report-problem",
-  "guides",
-  "changelog",
-  "credits-explainer",
-  "credit-prices",
-] as const;
+const HELP_DESTINATIONS = ["report-problem", "guides", "changelog", "credits-explainer", "credit-prices"] as const;
 
 const GLIDE_SETTINGS_KEYS = [
   "model",

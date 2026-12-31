@@ -299,7 +299,9 @@ idle hours, the next vault call unlocks again from the stored record. Disconnect
 the CLI data. The phone shows the connector with no action.
 
 The GitHub connector is built in and has no SQLite row. `src/main/github-connector-service.ts` signs
-in to the `openbotgit` GitHub App with the device flow, which needs only the public Client ID, and keeps
+in to a GitHub App with the device flow, which needs only the public Client ID. LucidBot has no app of
+its own yet: set `OPENBOT_GITHUB_CLIENT_ID` and `OPENBOT_GITHUB_APP_SLUG`, or the connector shows as not
+available. The service keeps
 the tokens in `openbot-github-connector-v1.json`, encrypted with `safeStorage`. GitHub accepts each
 refresh token one time. For a token that was already used, it answers `incorrect_client_credentials`,
 not `bad_refresh_token`, so both answers to a renewal end the connection and show Reconnect. At quit, a
