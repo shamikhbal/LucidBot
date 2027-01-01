@@ -21,7 +21,7 @@ function SignIn(props: { login: CentralAuthState; connectionBlock?: ConnectionBl
       <SignInScreen
         login={props.login}
         connectionBlock={props.connectionBlock ?? null}
-        apiHost="api.openbot.run"
+        apiHost="lucidbot.example.com"
         onRetry={async () => undefined}
         onRequestEmailCode={async () => undefined}
         onVerifyEmailCode={async () => undefined}
@@ -80,7 +80,7 @@ function ConnectionBlocked(props: { block: ConnectionBlock }) {
         status: "error",
         issue: {
           code: "auth_api_unavailable",
-          message: "LucidBot cannot connect to api.openbot.run from this browser.",
+          message: "LucidBot cannot connect to lucidbot.example.com from this browser.",
         },
       }}
       connectionBlock={props.block}

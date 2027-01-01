@@ -1,8 +1,7 @@
 # Self-hosted remote access
 
 This guide tells you how to run your own account service (the Account API Worker), Signal and TURN
-for remote access. Use it when you do not want `api.openbot.run` and `signal.openbot.run` to carry
-your account and connection set-up.
+for remote access. LucidBot has no hosted account service, so remote access needs one of your own.
 
 Our Worker does not issue a ticket for another Signal. A ticket gives access to a host, and our key
 signs it, so a ticket for your Signal would also open our Signal. Thus a self-hosted Signal needs a
@@ -16,9 +15,12 @@ self-hosted account service with its own keys. See
 - In the [Obsidian plugin](../apps/obsidian-plugin/README.md), open **Account service URL**
   before sign-in. Enter the HTTPS origin of your account service, for example
   `https://api.example.com`. The service supplies the Signal address.
-- Invitations are `lucidbot://join` links. Copy a link from the app and send it yourself. The app
-  does not send an invitation by email.
-- The browser client at `openbot.run/app` does not work with your service.
+- If you give the addresses at start, invitations are `lucidbot://join` links. Copy a link from the app
+  and send it yourself. If the addresses are built in, invitations are `/join` links on your account
+  origin, and the app can send them by email.
+- The browser client (`/app`) and the `/join` page need the build in
+  [apps/self-host](../apps/self-host/README.md). The Cloudflare steps below deploy only the account
+  service, so give the addresses at start with that setup.
 - Hosted servers, the OpenBot GitHub App, Slack, the OpenBot Telegram bot and the iPhone Live
   Activity relay stay off. Each needs secrets that only we have.
 - The other network connections in [PRIVACY.md](../PRIVACY.md) do not change.
@@ -130,7 +132,22 @@ Keep the private JWK secret. With it, a person can open each host that uses your
 
 ## 4. Start the app
 
-Do these steps on each computer that hosts or connects.
+You can build your addresses into the apps, or give them to the desktop app each time it starts.
+
+To build them in, set these variables for the build. Each value is an origin, without a port or a
+path. Use the account service from [apps/self-host](../apps/self-host/README.md), built with the same
+account origin. It has the pages that the invitations open.
+
+| Variable | Example | Used by |
+| --- | --- | --- |
+| `LUCIDBOT_ACCOUNT_ORIGIN` | `https://api.example.com` | Desktop, Worker, web client, browser extension and Obsidian plugin |
+| `LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | Desktop, always with the account origin |
+| `EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN` | `https://api.example.com` | Phone app |
+
+A build without an account origin uses `https://lucidbot.invalid`, which does not exist. Such a
+desktop app needs the variables below. Email sign-in on the phone needs the built-in origin.
+
+To give the addresses at start, do these steps on each computer that hosts or connects.
 
 1. If you signed in to `openbot.run` before, sign out in the app. Otherwise the app sends the old
    session token to your service.
@@ -165,11 +182,10 @@ Do these steps on each computer that hosts or connects.
 
 3. Sign in with an email address. The code comes from your SMTP account.
 4. To connect an iPhone, scan the connection QR code from the desktop app. The phone then uses the
-   service of that desktop. Email sign-in on the phone always uses `openbot.run`, so it cannot
-   connect to a self-hosted service.
+   service of that desktop.
 
-Set the variables each time that you start the app. Without them, the app uses `openbot.run` and
-sends your session token there. To go back to `openbot.run`, sign out first.
+Set the variables each time that you start the app. Without them, the app uses the built-in origin
+and sends your session token there. To change the service, sign out first.
 
 The app does not start, and shows an error, if `OPENBOT_REMOTE_SIGNAL_URL` is not a `wss:` URL, has
 a user name or password, or is set without `OPENBOT_AUTH_API_URL`.

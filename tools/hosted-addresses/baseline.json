@@ -189,10 +189,6 @@
     "signal2.openbot.run": 2,
     "www.openbot.run": 1
   },
-  "apps/browser-extension/vite.config.ts": {
-    "api.openbot.run": 1,
-    "openbot.run": 1
-  },
   "apps/landing/wrangler.jsonc": {
     "openbot.run": 15
   },
@@ -203,7 +199,6 @@
     "openbot-hub": 2
   },
   "apps/mobile/app.json": {
-    "openbot.run": 1,
     "updates.openbot.run": 1
   },
   "apps/mobile/modules/app-icon/ios/OpenBotAppIcon.podspec": {
@@ -266,13 +261,7 @@
   "apps/mobile/src/features/app-update/model/app-update.ts": {
     "openbot.run": 2
   },
-  "apps/mobile/src/features/links/model/incoming-links.ts": {
-    "openbot.run": 1
-  },
   "apps/mobile/src/features/quick-actions/model/share-app.ts": {
-    "openbot.run": 1
-  },
-  "apps/mobile/src/features/servers/screens/add-server-screen.tsx": {
     "openbot.run": 1
   },
   "apps/mobile/src/features/settings/screens/about-settings-screen.tsx": {
@@ -367,10 +356,6 @@
     "openbot-hub": 1,
     "openbot.run": 1
   },
-  "packages/contracts/src/invite-links.ts": {
-    "api.openbot.run": 1,
-    "openbot.run": 1
-  },
   "packages/contracts/src/ipc-agent-import.ts": {
     "openbot-hub": 1
   },
@@ -400,9 +385,6 @@
   },
   "packages/contracts/src/team-protocol/near-wallet-v1.ts": {
     "nearintents.openbot.run": 1
-  },
-  "packages/contracts/src/validation.ts": {
-    "-host.openbot.run": 1
   },
   "packages/i18n/src/messages/ar/billing.ts": {
     "openbot.run": 1
@@ -984,19 +966,6 @@
   "packages/i18n/src/messages/zh/sitePage.ts": {
     "openbot.site": 1
   },
-  "packages/logging/src/identifiers.ts": {
-    "openbot.run": 2
-  },
-  "packages/team-client/src/ice-diagnostics.ts": {
-    "openbot.run": 2
-  },
-  "packages/team-client/src/remote-directory.ts": {
-    "api.openbot.run": 1,
-    "openbot.run": 1
-  },
-  "packages/ui/src/features/servers/JoinServerDialog.tsx": {
-    "openbot.run": 1
-  },
   "packages/ui/src/features/social-follow/social-networks.ts": {
     "openbot.run": 3
   },
@@ -1173,11 +1142,7 @@
   "src/backend/mcp-oauth-provider.ts": {
     "openbot.run": 1
   },
-  "src/main/account-service-access.ts": {
-    "api.openbot.run": 1
-  },
   "src/main/content-security-policy.ts": {
-    "openbot.run": 2,
     "openbot.site": 1
   },
   "src/main/download-url.ts": {
@@ -1303,8 +1268,7 @@
     "openbot.site": 1
   },
   "src/renderer/src/preview/mock-team.ts": {
-    "openbot.run": 1,
-    "story-host.openbot.run": 1
+    "openbot.run": 1
   },
   "src/renderer/src/preview/mock-workflows.ts": {
     "hooks.openbot.run": 1

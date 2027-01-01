@@ -1,8 +1,9 @@
-import { isOpenBotTeamApiHostname } from "./validation";
+declare const __LUCIDBOT_ACCOUNT_ORIGIN__: string | null | undefined;
 
-export const OPENBOT_INVITE_ORIGIN = "https://openbot.run";
+export const OPENBOT_CONTROL_PLANE_ORIGIN =
+  (typeof __LUCIDBOT_ACCOUNT_ORIGIN__ === "string" && __LUCIDBOT_ACCOUNT_ORIGIN__) || "https://lucidbot.invalid";
+export const OPENBOT_INVITE_ORIGIN = OPENBOT_CONTROL_PLANE_ORIGIN;
 export const OPENBOT_INVITE_PATH = "/join";
-export const OPENBOT_CONTROL_PLANE_ORIGIN = "https://api.openbot.run";
 
 export const PERMANENT_INVITE_EXPIRES_AT_MS = 8_640_000_000_000_000;
 
@@ -111,7 +112,9 @@ export function parseInviteUrl(value: string, options: InviteLinkOptions = {}): 
   }
 
   const canonical =
-    url.protocol === "https:" && url.origin === OPENBOT_INVITE_ORIGIN && url.pathname === OPENBOT_INVITE_PATH;
+    url.protocol === "https:" &&
+    (url.origin === OPENBOT_INVITE_ORIGIN || url.origin === options.selfHostedApiOrigin) &&
+    url.pathname === OPENBOT_INVITE_PATH;
   const customScheme =
     url.protocol === "lucidbot:" && url.hostname === "join" && (url.pathname === "" || url.pathname === "/");
   if (
@@ -153,9 +156,7 @@ export function isValidRemoteApiUrl(value: string, options: InviteLinkOptions = 
         isSelfHostedApiUrl(url, options) ||
         (url.protocol === "https:" &&
           url.port === "" &&
-          (url.origin === OPENBOT_CONTROL_PLANE_ORIGIN ||
-            TRY_CLOUDFLARE_HOST_PATTERN.test(url.hostname) ||
-            isOpenBotTeamApiHostname(url.hostname))))
+          (url.origin === OPENBOT_CONTROL_PLANE_ORIGIN || TRY_CLOUDFLARE_HOST_PATTERN.test(url.hostname))))
     );
   } catch {
     return false;

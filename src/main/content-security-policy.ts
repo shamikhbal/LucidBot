@@ -1,4 +1,9 @@
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
 import { isMobileConnectDevelopmentHost } from "@openbot/contracts/mobile-connect";
+
+declare const __LUCIDBOT_SIGNAL_ORIGIN__: string | null | undefined;
+
+const BUILT_IN_SIGNAL_ORIGIN = typeof __LUCIDBOT_SIGNAL_ORIGIN__ === "string" ? __LUCIDBOT_SIGNAL_ORIGIN__ : null;
 
 const GEMINI_LIVE_ORIGIN = "wss://generativelanguage.googleapis.com";
 
@@ -7,7 +12,8 @@ export function buildContentSecurityPolicy(
   developmentSignalUrl?: string,
   selfHostedSignalOrigin?: string | null,
 ): string {
-  const selfHostedSignalSource = selfHostedSignalOrigin ? ` ${selfHostedSignalOrigin}` : "";
+  const signalOrigin = selfHostedSignalOrigin ?? BUILT_IN_SIGNAL_ORIGIN;
+  const signalSource = signalOrigin ? ` ${signalOrigin}` : "";
   const developmentSources = packaged
     ? ""
     : ` http://localhost:* ws://localhost:*${developmentSignalSource(developmentSignalUrl)}`;
@@ -21,9 +27,9 @@ export function buildContentSecurityPolicy(
     `img-src 'self' data: openbot-attachment: openbot-remote-attachment: openbot-avatar: openbot-remote-avatar: openbot-server-logo: openbot-remote-server-logo: https:${developmentImageSources}`,
     "font-src 'self' data:",
     "media-src 'self' blob: openbot-attachment: openbot-remote-attachment:",
-    `connect-src 'self' openbot-attachment: openbot-remote-attachment: ws://127.0.0.1:* wss://*.openbot.run ${GEMINI_LIVE_ORIGIN}${selfHostedSignalSource}${developmentSources}`,
+    `connect-src 'self' openbot-attachment: openbot-remote-attachment: ws://127.0.0.1:* ${GEMINI_LIVE_ORIGIN}${signalSource}${developmentSources}`,
     "object-src 'none'",
-    `frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: https://*.openbot.run https://*.openbot.site http://127.0.0.1:* http://localhost:*${developmentFrameSources}`,
+    `frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: ${OPENBOT_CONTROL_PLANE_ORIGIN} https://*.openbot.site http://127.0.0.1:* http://localhost:*${developmentFrameSources}`,
     "base-uri 'none'",
   ].join("; ");
 }

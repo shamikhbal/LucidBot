@@ -5,8 +5,6 @@ import {
   type InviteLinkOptions,
   inviteUseCount,
   isPermanentInvite,
-  OPENBOT_CONTROL_PLANE_ORIGIN,
-  OPENBOT_INVITE_ORIGIN,
   parseInviteUrl,
   selfHostedApiOrigin,
 } from "@openbot/contracts/invite-links";
@@ -596,10 +594,7 @@ export class RemoteTeamDirectoryClient {
   }
 
   #inviteApiUrl(): string {
-    const url = new URL(this.#apiUrl);
-    return this.#authentication.kind === "browser" && url.origin === OPENBOT_INVITE_ORIGIN
-      ? new URL(OPENBOT_CONTROL_PLANE_ORIGIN).toString()
-      : url.toString();
+    return new URL(this.#apiUrl).toString();
   }
 
   endSession(sessionId: string): Effect.Effect<void, DirectoryFailure> {
@@ -611,13 +606,7 @@ export class RemoteTeamDirectoryClient {
   previewInvite(inviteUrl: string): Effect.Effect<RemoteInvitePreview, DirectoryFailure> {
     return Effect.gen({ self: this }, function* (): Effect.fn.Return<RemoteInvitePreview, DirectoryFailure> {
       const invite = yield* directoryDecode(() => parseInviteUrl(inviteUrl, this.#inviteLinks));
-      const inviteOrigin = new URL(invite.apiUrl).origin;
-      const origin = new URL(this.#apiUrl).origin;
-      const publicWebsiteInvite =
-        this.#authentication.kind === "browser" &&
-        origin === "https://openbot.run" &&
-        inviteOrigin === "https://api.openbot.run";
-      if (inviteOrigin !== origin && !publicWebsiteInvite) {
+      if (new URL(invite.apiUrl).origin !== new URL(this.#apiUrl).origin) {
         return yield* directoryFailure(sourceText("error.remote.inviteOtherService"));
       }
       const value = yield* this.#request("/v2/remote/invites/preview", {

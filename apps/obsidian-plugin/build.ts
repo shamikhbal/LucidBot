@@ -4,6 +4,7 @@ import { TRANSLATED_LOCALES } from "@openbot/i18n";
 import { appTranslation } from "@openbot/i18n/app-catalogs";
 import { build } from "esbuild";
 import { zipSync } from "fflate";
+import { serviceOriginsDefine } from "../../scripts/service-origins";
 import manifest from "./manifest.json" with { type: "json" };
 
 const root = join(import.meta.dirname, "../..");
@@ -56,6 +57,7 @@ ${licenses.join("\n\n")}
   },
   alias: { "@openbot/i18n/source": "@openbot/i18n/source-english" },
   define: {
+    ...serviceOriginsDefine(),
     OPENBOT_CATALOGS: JSON.stringify(catalogs),
     OPENBOT_REACTION_PATTERN: JSON.stringify(reactionPattern),
   },

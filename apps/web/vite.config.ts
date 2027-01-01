@@ -6,6 +6,7 @@ import { defineConfig, type Plugin } from "vite";
 import { appTranslation } from "../../packages/i18n/src/app-catalogs";
 import { localeDirection, TRANSLATED_LOCALES } from "../../packages/i18n/src/locale";
 import { lazyLanguageCatalogs } from "../../packages/i18n/src/vite-plugin";
+import { serviceOriginsDefine } from "../../scripts/service-origins";
 import { WEB_APPEARANCE_BOOT_SCRIPT } from "../../src/renderer/src/features/web-client/web-appearance-boot";
 import { oldBrowserScript } from "../../src/renderer/src/features/web-client/web-old-browser-notice";
 import { rendererWebAlias } from "../auth-api/renderer-preview-alias";
@@ -46,6 +47,7 @@ function webShell(): Plugin {
 }
 
 export default defineConfig({
+  define: serviceOriginsDefine(),
   resolve: {
     dedupe: ["solid-js", "@solidjs/web", "@solidjs/signals"],
     alias: { "@openbot/renderer-web": rendererWebAlias },

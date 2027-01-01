@@ -1,4 +1,10 @@
-import { type InviteLinkOptions, parseInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
+import {
+  type InviteLinkOptions,
+  OPENBOT_INVITE_ORIGIN,
+  OPENBOT_INVITE_PATH,
+  parseInviteUrl,
+  selfHostedApiOrigin,
+} from "@openbot/contracts/invite-links";
 import type { AppFormat, MobileTranslate } from "@openbot/i18n/mobile";
 import { runTeamEffect } from "@openbot/team-client";
 import type { RemoteInvitePreview } from "@openbot/team-client/remote-directory";
@@ -25,7 +31,7 @@ import type { SaveFailure } from "@/shared/lib/save-failure";
 import { currentText, useText } from "@/shared/lib/text";
 import { CircleCheck, ClipboardPaste, ScanLine, Server } from "@/shared/ui/icons";
 
-const INVITE_PLACEHOLDER = "https://openbot.run/join?…";
+const INVITE_PLACEHOLDER = `${OPENBOT_INVITE_ORIGIN}${OPENBOT_INVITE_PATH}?…`;
 
 function normalizeInviteUrl(value: string, options: InviteLinkOptions): string | null {
   const invite = value.trim();

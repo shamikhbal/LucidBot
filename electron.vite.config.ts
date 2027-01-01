@@ -10,6 +10,7 @@ import { markDevActivityOnEdit } from "./scripts/dev-activity-vite-plugin";
 import { holdElectronUntilServicesReady } from "./scripts/dev-services-ready-vite-plugin";
 import { devWorktree } from "./scripts/dev-worktree-vite-plugin";
 import { latin1Source } from "./scripts/latin1-source-vite-plugin";
+import { serviceOriginsDefine } from "./scripts/service-origins";
 import { studioStarterPages } from "./scripts/studio-starters-vite-plugin";
 import { thirdPartyLicenses } from "./scripts/third-party-licenses-vite-plugin";
 import { threeGameLibraryAsset } from "./scripts/three-game-library-vite-plugin";
@@ -26,7 +27,10 @@ const bundledLicenses = thirdPartyLicenses(resolve("."));
 const devWatch = { exclude: ["**/node_modules/**"] };
 
 const benchBuild = process.env.OPENBOT_BENCH_BUILD === "1";
-const perfProbesDefine = { __OPENBOT_PERF_PROBES__: JSON.stringify(benchBuild) };
+if (process.env.LUCIDBOT_ACCOUNT_ORIGIN && !process.env.LUCIDBOT_SIGNAL_ORIGIN) {
+  throw new Error("Set LUCIDBOT_SIGNAL_ORIGIN together with LUCIDBOT_ACCOUNT_ORIGIN for the desktop app.");
+}
+const buildDefine = { __OPENBOT_PERF_PROBES__: JSON.stringify(benchBuild), ...serviceOriginsDefine() };
 
 const SIGNALS_CHUNK = "signals";
 
@@ -38,7 +42,7 @@ const benchRendererOutput = {
 
 export default defineConfig({
   main: {
-    define: perfProbesDefine,
+    define: buildDefine,
     plugins: [
       benchBuildMarker(),
       threeGameLibraryAsset(resolve(".")),
@@ -77,6 +81,7 @@ export default defineConfig({
     },
   },
   preload: {
+    define: buildDefine,
     plugins: [externalizeDepsPlugin({ exclude: ["@openbot/contracts"] }), bundledLicenses()],
     build: {
       watch: devWatch,
@@ -95,7 +100,7 @@ export default defineConfig({
     },
   },
   renderer: {
-    define: perfProbesDefine,
+    define: buildDefine,
     plugins: [
       solidPlugin({
         performanceTracks: false,

@@ -7,11 +7,15 @@ const locales = require("./plugins/native-names.json");
 // gets no notifications on Android. The file has public identifiers only; the account service has the
 // key that sends.
 const GOOGLE_SERVICES_FILE = "./google-services.json";
+const accountOrigin = process.env.EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN;
 
 /** @param {{ config: import('expo/config').ExpoConfig }} context */
 module.exports = ({ config }) => ({
   ...config,
   locales,
+  ...(accountOrigin
+    ? { ios: { ...config.ios, associatedDomains: [`applinks:${new URL(accountOrigin).hostname}`] } }
+    : {}),
   ...(existsSync(join(__dirname, GOOGLE_SERVICES_FILE))
     ? { android: { ...config.android, googleServicesFile: GOOGLE_SERVICES_FILE } }
     : {}),

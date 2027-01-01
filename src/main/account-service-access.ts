@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
 import { sourceText } from "@openbot/i18n/source";
 import { app } from "electron";
 import { CentralAuthManager, readCentralAuthApiUrl, readMobileConnectApiUrl } from "./central-auth-manager";
@@ -33,7 +34,7 @@ export function safeStorageCipher(
 export function centralAuthApiUrl(): string {
   return readCentralAuthApiUrl(
     process.env.OPENBOT_AUTH_API_URL,
-    app.isPackaged ? "https://api.openbot.run" : "http://127.0.0.1:3100",
+    app.isPackaged ? OPENBOT_CONTROL_PLANE_ORIGIN : "http://127.0.0.1:3100",
   );
 }
 

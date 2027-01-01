@@ -5,7 +5,7 @@ import {
 } from "@openbot/contracts/agent-template-links";
 import { type ChatLink, parseOpenBotChatUrl } from "@openbot/contracts/chat-links";
 import { createWebAppEmailUrl, type EmailLink, parseOpenBotEmailUrl } from "@openbot/contracts/email-links";
-import { parseInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
+import { OPENBOT_INVITE_ORIGIN, parseInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
 import {
   type McpInstallRequest,
   OPENBOT_MCP_INSTALL_PATH,
@@ -104,7 +104,7 @@ export function redirectIncomingLink(path: string, initial: boolean): string | n
   if (path === "lucidbot://" || path === "lucidbot:///" || path === "lucidbot:") return initial ? "/" : null;
   if (/^exps?:\/\//u.test(path)) return path;
   if (path.startsWith("/") && !path.startsWith("//")) {
-    const url = new URL(path, "https://openbot.run");
+    const url = new URL(path, OPENBOT_INVITE_ORIGIN);
     if (
       url.pathname !== "/join" &&
       url.pathname !== OPENBOT_MCP_INSTALL_PATH &&

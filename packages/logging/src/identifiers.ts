@@ -1,8 +1,3 @@
-function serviceHost(host: string): boolean {
-  const name = host.toLowerCase();
-  return name === "localhost" || name === "openbot.run" || name.endsWith(".openbot.run");
-}
-
 const URL_HOST = /\b([a-z][a-z0-9+.-]{0,31}:\/\/)([^\s/:?#[\]"'<>]{1,255})/giu;
 const BARE_HOST =
   /(^|[^A-Za-z0-9@._-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.){1,8}(?:com|net|org|io|dev|app|ai|co|me|xyz|run|cloud|site|online|tech|info|biz|pro|eu|uk|de|pl|fr|es|it|nl|be|at|ch|se|no|dk|fi|cz|ru|ua|jp|cn|kr|in|br|mx|au|nz|ca|us|tv|gg|sh|cc|local|lan|internal|home|arpa))(?![A-Za-z0-9_-]|\.[A-Za-z0-9]|\()/giu;
@@ -26,9 +21,9 @@ function addressKind(first: number, second: number) {
 export function maskIdentifiers(value: string): string {
   return value
     .replace(URL_HOST, (match, scheme: string, host: string) =>
-      serviceHost(host) || /^[\d.]+$/u.test(host) ? match : `${scheme}[host]`,
+      host.toLowerCase() === "localhost" || /^[\d.]+$/u.test(host) ? match : `${scheme}[host]`,
     )
-    .replace(BARE_HOST, (match, prefix: string, host: string) => (serviceHost(host) ? match : `${prefix}[host]`))
+    .replace(BARE_HOST, "$1[host]")
     .replace(IPV6, "[ipv6]")
     .replace(IPV4, (match, prefix: string, first: string, second: string, third: string, fourth: string) =>
       [first, second, third, fourth].some((part) => Number(part) > 255)

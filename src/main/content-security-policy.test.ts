@@ -6,7 +6,7 @@ describe("buildContentSecurityPolicy", () => {
     const policy = buildContentSecurityPolicy(true);
 
     expect(policy).toContain(
-      "connect-src 'self' openbot-attachment: openbot-remote-attachment: ws://127.0.0.1:* wss://*.openbot.run wss://generativelanguage.googleapis.com",
+      "connect-src 'self' openbot-attachment: openbot-remote-attachment: ws://127.0.0.1:* wss://generativelanguage.googleapis.com",
     );
     expect(policy.split("; ").find((directive) => directive.startsWith("connect-src "))).not.toContain("localhost");
   });
@@ -15,7 +15,7 @@ describe("buildContentSecurityPolicy", () => {
     const directives = buildContentSecurityPolicy(packaged).split("; ");
     const frameSrc = directives.find((directive) => directive.startsWith("frame-src "));
     expect(frameSrc).toBe(
-      `frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: https://*.openbot.run https://*.openbot.site http://127.0.0.1:* http://localhost:*${packaged ? "" : " http://*.openbot.localhost:*"}`,
+      `frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: https://lucidbot.invalid https://*.openbot.site http://127.0.0.1:* http://localhost:*${packaged ? "" : " http://*.openbot.localhost:*"}`,
     );
     expect(directives.find((directive) => directive.startsWith("script-src "))).toBe("script-src 'self'");
   });
