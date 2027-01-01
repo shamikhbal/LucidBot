@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
@@ -16,15 +16,22 @@ import { GameEngine } from "../src/main/game-engine";
 import { gameEngineScript } from "../src/main/game-engine-protocol";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUTPUT = join(ROOT, ".openbot-build", "hosted-game-engine");
 const BUCKETS = ["openbot-sites", "openbot-sites-test"];
 const LICENSE_NOTE = `/*! Godot Engine, MIT license: ${HOSTED_GAME_ENGINE_LICENSE} */\n`;
 
 const { values } = parseArgs({
-  options: { bucket: { type: "string" }, remote: { type: "boolean", default: false }, persist: { type: "string" } },
+  options: {
+    bucket: { type: "string" },
+    remote: { type: "boolean", default: false },
+    persist: { type: "string" },
+    "self-host": { type: "string" },
+  },
 });
 if (values.bucket !== undefined && !BUCKETS.includes(values.bucket))
   throw new Error(`Use --bucket=${BUCKETS.join(" or --bucket=")}.`);
+
+const output = values["self-host"] ? resolve(values["self-host"]) : join(ROOT, ".openbot-build", "hosted-game-engine");
+const encodings = values["self-host"] ? (["gzip"] as const) : (["br", "gzip"] as const);
 
 const engine = new GameEngine({ directory: join(ROOT, ".openbot-build", "game-engine"), target: "linux-x64" });
 const files = new Map([[HOSTED_GAME_ENGINE_LICENSE, readFileSync(join(ROOT, "build", "licenses", "Godot-LICENSE"))]]);
@@ -42,7 +49,7 @@ function packed(bytes: Uint8Array, encoding: HostedGameEngineEncoding) {
 }
 
 const uploads = [...files].flatMap(([file, bytes]) =>
-  (["br", "gzip"] as const).map((encoding) => ({
+  encodings.map((encoding) => ({
     file,
     key: hostedGameEngineKey(file, encoding),
     size: bytes.byteLength,
@@ -51,7 +58,7 @@ const uploads = [...files].flatMap(([file, bytes]) =>
 );
 
 for (const { file, key, size, stored } of uploads) {
-  const path = join(OUTPUT, key);
+  const path = join(output, key);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, stored);
   process.stdout.write(`${key}: ${size} bytes, ${stored.byteLength} bytes stored\n`);

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "CLOUDFLARE_ENV=self-host bun run --cwd ../auth-api build",
+    "build": "CLOUDFLARE_ENV=self-host bun run --cwd ../auth-api build && bun ../../scripts/publish-game-engine.ts --self-host=../auth-api/dist",
     "start": "node src/serve.ts",
     "check": "node src/check.ts",
     "create-env": "node src/create-env.ts",

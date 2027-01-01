@@ -337,8 +337,7 @@
     "openbot.run": 1
   },
   "packages/contracts/src/game-studio.ts": {
-    "openbot.site": 1,
-    "play.openbot.site": 1
+    "openbot.site": 1
   },
   "packages/contracts/src/hosted-servers.ts": {
     "openbot-hub": 1,

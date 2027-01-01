@@ -19,9 +19,13 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 4. Set `LUCIDBOT_SETTINGS` to the full path of the settings directory. Set `LUCIDBOT_BIND` to the IPv4 address that the proxy uses.
 5. Start: `docker compose -f apps/self-host/compose.yaml up --build --detach --wait`.
 
+## Game engine
+
+The build also downloads the web files of the Godot engine from its GitHub release, checks them, and puts them in `apps/auth-api/dist/engine`. The service gives them at `/_openbot/game-engine/<version>/` to each person who can connect, without sign-in. The web client and exported web games load the engine from there. A game that was exported with an older engine version stops when the new build does not have that version. The service does not start without this directory, so do not copy `dist` from a build that failed.
+
 ## Check
 
-`src/check.ts` signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
+`src/check.ts` loads the game engine, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
 
 ## Backups
 
