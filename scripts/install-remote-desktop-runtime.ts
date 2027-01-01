@@ -74,6 +74,7 @@ async function installRemoteDesktopRuntime(target: RemoteDesktopTarget): Promise
     listArchiveEntries(archive);
     await mkdir(extracted, { recursive: true });
     execFileSync("tar", ["-xzf", archive, "-C", extracted, "--no-same-owner"], { stdio: "inherit" });
+    if (process.platform !== "win32") execFileSync("chmod", ["-R", "u+w,a+rX", extracted]);
     const extractedRuntime = join(extracted, "remote-desktop-runtime");
     await rejectNonRegularFiles(extractedRuntime);
     await verifyRuntimeTree(extractedRuntime, target, lock);

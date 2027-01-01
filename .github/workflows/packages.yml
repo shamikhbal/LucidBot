@@ -1,0 +1,79 @@
+name: Packages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/packages.yml
+      - electron-builder.yml
+      - native-runtime.lock.json
+      - pokka-runtime.lock.json
+      - tinyasr-runtime.lock.json
+      - scripts/dist-own.ts
+      - scripts/install-cua-driver.ts
+      - scripts/install-remote-desktop-runtime.ts
+      - scripts/own-build.ts
+      - scripts/package-launch-check.ts
+      - scripts/packaged-archive.ts
+      - scripts/prepare-voice.ts
+      - scripts/service-origins.ts
+      - scripts/verify-linux-package.ts
+      - scripts/verify-remote-desktop-runtime.ts
+      - scripts/verify-windows-package.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LUCIDBOT_ACCOUNT_ORIGIN: https://account.example.com
+  LUCIDBOT_SIGNAL_ORIGIN: wss://signal.example.com
+  LUCIDBOT_BUILD_NUMBER: 1
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install: ignore-scripts
+      - run: bun run dist:linux:own
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Allow the Electron sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Check the package and start it
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb
+          LUCIDBOT_PACKAGE_VERSION=$(sed -n 's/^version: //p' dist/latest-linux.yml) \
+            xvfb-run -a bun run verify:package:linux --require-update-metadata
+
+  windows:
+    name: Windows
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install: ignore-scripts
+      - run: bun run dist:win:own
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Check the package and start it
+        shell: bash
+        run: |
+          LUCIDBOT_PACKAGE_VERSION=$(sed -n 's/^version: //p' dist/latest.yml) \
+            bun run verify:package:win --require-update-metadata

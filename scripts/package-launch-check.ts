@@ -58,6 +58,12 @@ export function expectEqual(actual: unknown, expected: unknown, label: string): 
   }
 }
 
+export function expectOwnUpdateAddress(metadata: string): void {
+  if (/^provider: generic$/mu.test(metadata) && /^url: https:\/\/[^/?#\s]+\/_openbot\/updates$/mu.test(metadata))
+    return;
+  throw new Error("The packaged update address is not the one of an account service.");
+}
+
 export async function assertAbsent(path: string, reason = "Provider runtime must not be packaged"): Promise<void> {
   try {
     await access(path);

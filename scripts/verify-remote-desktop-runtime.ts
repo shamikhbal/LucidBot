@@ -20,7 +20,7 @@ const DELAY_IMPORT_DESCRIPTOR = { size: 32, nameField: 4 };
 const REDISTRIBUTABLE_DLL = /^(vcruntime\d+|msvcp\d+|concrt\d+|vccorlib\d+|libgcc_s|libstdc\+\+|libwinpthread)/i;
 
 const platform = process.argv.includes("--windows") ? "win32" : process.argv.includes("--linux") ? "linux" : "darwin";
-const architecture = platform === "win32" ? "x64" : process.arch;
+const architecture = platform === "win32" || process.argv.includes("--x64") ? "x64" : process.arch;
 const distributionRoot = resolve("build/remote-desktop-runtime");
 const root = resolve("build/remote-desktop-runtime", platform, architecture);
 const lock = await loadNativeRuntimeLock();

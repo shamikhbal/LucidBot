@@ -12,5 +12,23 @@
     "linux-x64": "libpokka.so",
     "linux-arm64": "libpokka.so"
   },
-  "releaseArtifacts": {}
+  "artifactRelease": {
+    "repository": "shamikhbal/LucidBot",
+    "tag": "voice-libraries-2",
+    "inputDigest": "677633a4756157343a542a69e75e667d7802a7f0c52db1ec11ac55061cae9c90"
+  },
+  "releaseArtifacts": {
+    "win32-x64": {
+      "asset": "pokka-win32-x64.tar.gz",
+      "sha256": "16c211241550925cd263c5ba71d67ffd8c5dcfa3157b73ca4579720aacd214e9"
+    },
+    "linux-x64": {
+      "asset": "pokka-linux-x64.tar.gz",
+      "sha256": "acb0c9d8bd5428ba9d8579ccfce517e39cab155a52207c5201ea486b1b80a065"
+    },
+    "linux-arm64": {
+      "asset": "pokka-linux-arm64.tar.gz",
+      "sha256": "56a56f6afa1ebf30d308fc930577f4ee0ffe223b7879361e5394faa93d7c7707"
+    }
+  }
 }

@@ -9,6 +9,7 @@ import {
   assertNoVoiceModels,
   exitsWithin,
   expectEqual,
+  expectOwnUpdateAddress,
   verifyFuses,
   verifyLaunch,
 } from "./package-launch-check";
@@ -124,7 +125,8 @@ await verifyNoVisualCRuntime(appPath);
 
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
 if (!isDynamicRecord(packageJson)) throw new Error("package.json is not a JSON object.");
-if (!isString(packageJson.version)) throw new Error("package.json version is missing.");
+const expectedVersion = process.env.LUCIDBOT_PACKAGE_VERSION ?? packageJson.version;
+if (!isString(expectedVersion)) throw new Error("package.json version is missing.");
 
 const databaseHost = await readFile(databaseHostPath, "utf8");
 if (/from "(?!node:|effect["/])/.test(databaseHost)) {
@@ -151,10 +153,8 @@ const versionInfo = JSON.parse(
 if (!isDynamicRecord(versionInfo)) throw new Error("Windows version metadata is invalid.");
 expectEqual(versionInfo.ProductName, "LucidBot", "product name");
 expectEqual(versionInfo.FileDescription, "LucidBot", "file description");
-if (!String(versionInfo.ProductVersion).startsWith(packageJson.version)) {
-  throw new Error(
-    `Unexpected product version: ${String(versionInfo.ProductVersion)} (expected ${packageJson.version})`,
-  );
+if (!String(versionInfo.ProductVersion).startsWith(expectedVersion)) {
+  throw new Error(`Unexpected product version: ${String(versionInfo.ProductVersion)} (expected ${expectedVersion})`);
 }
 
 const updateMetadataPath = resolve(resourcesPath, "app-update.yml");
@@ -164,12 +164,7 @@ try {
 } catch (error) {
   if (requireUpdateMetadata) throw error;
 }
-if (
-  updateMetadata !== null &&
-  (!updateMetadata.includes("provider: github") || !updateMetadata.includes("owner: shamikhbal"))
-) {
-  throw new Error("The packaged update provider is not the LucidBot GitHub repository.");
-}
+if (updateMetadata !== null) expectOwnUpdateAddress(updateMetadata);
 
 const ownExecutables = [
   executablePath,
@@ -219,7 +214,7 @@ await verifyLaunch({
 
 logger.info(`Verified ${appPath}`);
 logger.info(
-  `OpenBot ${packageJson.version} · Windows x64 · metadata · GPL remote runtime · ASAR integrity · hardened fuses · launch`,
+  `LucidBot ${expectedVersion} · Windows x64 · metadata · GPL remote runtime · ASAR integrity · hardened fuses · launch`,
 );
 
 async function verifyNoVisualCRuntime(root: string): Promise<void> {

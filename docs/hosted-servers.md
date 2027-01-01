@@ -651,8 +651,9 @@ On a server, root runs `openbot-hosted-update`:
 1. `openbot-update.timer` runs `check` 5 to 10 minutes after each start of the timer and then
    about each hour. `check` runs `stage` when no `stage` of `check` succeeded in the last 6 hours
    (`/run/openbot-update.staged`, so the first `check` after a boot stages), and then the step that
-   [Start loop](#start-loop) describes. `stage` reads the `latest-linux.yml` (`latest-linux-arm64.yml` on arm64) from
-   the address in `resources/app-update.yml` of the installed build, the manifest that the Linux desktop updater reads. When that version is newer than the installed one, it downloads the
+   [Start loop](#start-loop) describes. `stage` reads the manifest of the Linux
+   desktop updater, `latest-linux.yml` (`latest-linux-arm64.yml` on arm64), from the address in
+   `resources/app-update.yml` of the installed build. When that version is newer than the installed one, it downloads the
    AppImage, checks its SHA-512 against the manifest, unpacks it in `/var/tmp`, checks that it has
    all hosting files, installs the packages in the `packages.txt` and `optional-packages.txt` of
    that release, and copies it to `/opt/OpenBot/staged`. The packages install with `--no-remove`.
