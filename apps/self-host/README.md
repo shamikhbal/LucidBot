@@ -32,7 +32,7 @@ The service gives the files of the `/updates` volume at `/_openbot/updates/<file
 - Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version. Keep the block maps of older versions, so that an app can download only the changed parts.
 - The service does not support more than one range in a request. Set `useMultipleRangeRequest: false` in the feed settings of the app, or each update downloads the full file.
 
-The page `/download` lists the installers that are in the directory, the newest first. The download links of the apps open it. Keep the previous installer there too: a person who needs to go back can get it from that page. Name an Android APK `LucidBot-<version>.<build number>-arm64.apk`. The phone installs a newer APK only if it has the same signing key and a higher build number.
+The page `/download` lists the installers that are in the directory, the newest first. The download links of the apps open it. Keep the previous installer there too: a person who needs to go back can get it from that page. Name an Android APK `LucidBot-<version>.<build number>-arm64.apk`. The phone installs a newer APK only if it has the same signing key and a higher build number. To go back to an older APK, a person must first uninstall the app, and this deletes the data of the app on the phone.
 
 ### macOS
 

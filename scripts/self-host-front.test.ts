@@ -185,6 +185,8 @@ describe("self-hosted front", () => {
     expect(late.status).toBe(416);
     const phone = await openUpdate("LucidBot-1.2.3.4-arm64.apk");
     expect([phone.status, phone.headers.get("Content-Type")]).toEqual([200, "application/vnd.android.package-archive"]);
+    expect(whole.headers.get("Content-Type")).toBe("text/yaml; charset=utf-8");
+    expect(part.headers.get("Content-Type")).toBe("application/octet-stream");
   });
 
   it.each(["", "notes.txt", "private/latest-mac.yml", "..%2Flatest-mac.yml", ".env", "LucidBot-9.9.9-arm64.zip"])(
