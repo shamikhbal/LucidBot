@@ -1477,12 +1477,16 @@ export MOBILE_OTA_PRIVATE_KEY="$(cat ~/lucidbot-phone-signing/keys/private-key.p
 ### Copy an update to the server
 
 The account service reads the directory `phone` in its
-[updates directory](../self-host/README.md#phone-updates). Make the directory `phone` on the server one time. First copy the state of the server to your
-computer. A publish makes its patches from the earlier updates, and a rollback needs them. After the
-command, copy the pointers last, so that a phone never gets an update whose files are not there. The
-first copy deletes local files that the server does not have, so that an update that you decided not
-to send cannot go out later. Do not run it when the directory on the server is new and empty, for
-example after a new installation: it would delete your copy. Copy your files to the server first:
+[updates directory](../self-host/README.md#phone-updates). Make the directory `phone` on the server
+one time.
+
+After a new installation of the server, `phone` is empty. Then copy your local files to it before
+you use the first command below, because that command deletes local files that the server does not
+have. It does so on purpose: an update that you decided not to send cannot go out later.
+
+First copy the state of the server to your computer. A publish makes its patches from the earlier
+updates, and a rollback needs them. After the publish, copy the pointers last, so that a phone never
+gets an update whose files are not there:
 
 ```bash
 rsync -a --delete <server>:<updates directory>/phone/ "${MOBILE_OTA_DIRECTORY:?}/"
