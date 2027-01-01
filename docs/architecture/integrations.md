@@ -46,9 +46,9 @@ stays:
 | `invalid_client`, `unauthorized_client` | Dropped | Dropped | Kept | Sign-in needed (`lostAt`) |
 | No connection to the sign-in server | Kept | Kept | Kept | No change |
 | A server error, a rate limit, an answer that never comes | Kept | Kept | Kept | Sign-in needed (`renewalFailedAt`) until a renewal works |
-| OpenBot Google app: the host ticket or Signal is not available, a rate limit, a server error, an answer that never comes | Kept | Kept | Kept | No change |
+| Built-in Google app (`OPENBOT_GOOGLE_CLIENT_ID`): the host ticket or Signal is not available, a rate limit, a server error, an answer that never comes | Kept | Kept | Kept | No change |
 
-The OpenBot Google app renews through a host ticket of the account service and Signal. A temporary
+The built-in Google app renews through a host ticket of the account service and Signal. A temporary
 failure there is a `GoogleRenewalUnavailable` error, and it does not ask for a sign-in, because a new
 sign-in uses the same two services. A removed host, another account, no account, and the daily and
 monthly limits stay refusals. A rate limit or an error answer of Signal is not repeated in the
@@ -574,7 +574,8 @@ When the user connects a Google app in Marketplace, the sign-in answers that it 
 OpenBot then saves the connection and shows its **Sign-in app** section on the plugin page
 (`usesOwnMcpSignInApp`). Save the client ID and the client secret there and click **Sign in**. OpenBot asks for
 the scopes of `GOOGLE_MCP_SCOPES` when the user gives none. The code exchange and the refresh go to
-Google directly. The Outlook apps have the same section.
+Google directly. The Outlook apps have the same section. The phone app cannot save a sign-in app, so connect
+a Google app on the computer first.
 
 **The built-in Google sign-in app.** The rest of this part is only for a host with
 `OPENBOT_GOOGLE_CLIENT_ID`. There is no default. A Google server with no sign-in app that the user saved

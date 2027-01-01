@@ -27,6 +27,7 @@ import {
   assignedSkillCount,
   DEFAULT_MCP_SERVER_ACCESS,
   githubSkillDetail,
+  hasMcpCredentialHeader,
   isGithubSkillId,
   isOtherGithubCommit,
   isRemovableSkill,
@@ -950,7 +951,7 @@ export function createMarketplaceController(
       name: accountName(app, row),
       signInNeeded:
         signIns()[row.id]?.needsSignIn === true ||
-        (usesOwnMcpSignInApp(row.url) && signIns()[row.id]?.signedIn === false),
+        (usesOwnMcpSignInApp(row.url) && !hasMcpCredentialHeader(row) && signIns()[row.id]?.signedIn === false),
       signedIn: signIns()[row.id]?.signedIn ?? true,
       renamable: accountRenamable(app, row),
     }));
@@ -1526,7 +1527,10 @@ export function createMarketplaceController(
       if (!props.pluginServerId || (props.pluginHostName && !signInRelay())) return undefined;
       return mcpSignIn;
     },
-    signInRequest: mcpSignInRequest,
+    signInRequest: () => {
+      const id = mcpSignInRequest();
+      return id && mcpServerApp(id)?.startsWith("custom:") ? id : null;
+    },
     endSignInRequest: () => props.onMcpSignInRequestHandled?.(),
   };
 
