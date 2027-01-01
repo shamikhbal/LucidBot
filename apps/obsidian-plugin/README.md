@@ -11,7 +11,7 @@ API plugin, or a copy of the vault on the server.
   providers can charge for use.
 - A network connection to the account service and the server.
 
-## Install from Community plugins
+## Install
 
 The plugin of this fork is not in the Obsidian directory. The OpenBot plugin there is not for your own
 account service.

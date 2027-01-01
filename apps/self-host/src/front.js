@@ -8,7 +8,7 @@ const ENGINE_TYPES = {
 const UPDATE_FILE =
   /^\/_openbot\/updates\/(latest[a-z0-9-]*\.yml|LucidBot-[\w.+-]+\.(?:zip|dmg|exe|AppImage)(?:\.blockmap)?)$/;
 
-const INSTALLER = /^LucidBot-([\w.+-]+?)-(arm64|x64|x86_64)\.(dmg|exe|AppImage)$/;
+const INSTALLER = /^LucidBot-(\d+\.\d+\.\d+)-(arm64|x64|x86_64)\.(dmg|exe|AppImage)$/;
 const SYSTEMS = { dmg: "macOS", exe: "Windows", AppImage: "Linux" };
 const GUIDES = "https://github.com/shamikhbal/LucidBot/blob/main";
 

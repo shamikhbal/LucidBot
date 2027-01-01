@@ -172,7 +172,7 @@ async function runRecoveryDialog(options: StartRecoveryOptions): Promise<Recover
       title: t("startup.recoveryWindowTitle"),
       message: t("startup.recoveryTitle"),
       detail: shownNotice ? `${body}\n\n${hint}\n\n${shownNotice}` : `${body}\n\n${hint}`,
-      buttons: actions.map((action) => t(ACTION_LABELS[action])),
+      buttons: actions.map((action) => actionLabel(options, action)),
       defaultId: 0,
       cancelId: actions.length - 1,
       noLink: true,
@@ -204,6 +204,11 @@ function shownActions({ summary, previousRelease }: StartRecoveryOptions): Recov
     ? []
     : [previousRelease ? "previous-version" : "latest-version"];
   return ["retry", ...version, "export-diagnostics", "open-data-folder", "quit"];
+}
+
+function actionLabel({ previousRelease, translate }: StartRecoveryOptions, action: RecoveryAction): string {
+  const label = translate(ACTION_LABELS[action]);
+  return action === "previous-version" ? `${label} (${previousRelease})` : label;
 }
 
 function noticeText(t: AppTranslate, notice: Notice | null): string | null {
@@ -250,7 +255,7 @@ function recoveryPage(options: StartRecoveryOptions, plush: string | null, notic
   const t = options.translate;
   const text = (value: string) => escapeHtml(value).replaceAll("\n", "<br>");
   const link = (action: RecoveryAction, primary = false) =>
-    `<a class="button${primary ? " primary" : ""}" href="${escapeHtml(actionUrl(action))}">${text(t(ACTION_LABELS[action]))}</a>`;
+    `<a class="button${primary ? " primary" : ""}" href="${escapeHtml(actionUrl(action))}">${text(actionLabel(options, action))}</a>`;
   const { body, hint } = recoveryText(options);
   const shownNotice = noticeText(t, notice);
   return `<!doctype html>
