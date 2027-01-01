@@ -8,7 +8,7 @@ const LOCALES = [
 ];
 const OPENBOT_PAGES = [
   ...["", "app-preview", "brand", "branding", "changelog", "chrome-extension", "compare", "contact", "credits"],
-  ...["for", "guides", "llms.txt", "news", "pricing", "providers", "sitemap.xml", "teams"],
+  ...["for", "guides", "llms.txt", "llms-full.txt", "news", "pricing", "providers", "sitemap.xml", "teams"],
 ];
 const OPENBOT_AGREEMENTS = [
   ...["cla", "commercial-license", "commerciallicense", "dpa"],

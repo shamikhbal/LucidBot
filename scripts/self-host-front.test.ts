@@ -36,14 +36,21 @@ describe("self-hosted front", () => {
     expect(KEPT.filter((route) => Object.hasOwn(MOVED_PAGES, route) || !routes.has(route))).toEqual([]);
   });
 
-  it.each(["/", "/de", "/de/pricing", "/Pricing/", "/?ref=abcdefgh", "//news", "/guides/ai-agent-tutorial"])(
-    "sends OpenBot's page %s to the app",
-    async (page) => {
-      const response = await open(`https://account.test${page}`);
-      expect(response.status).toBe(302);
-      expect(response.headers.get("Location")).toBe("/app");
-    },
-  );
+  it.each([
+    "/",
+    "/de",
+    "/de/pricing",
+    "/Pricing/",
+    "/?ref=abcdefgh",
+    "//news",
+    "/%70ricing",
+    "/llms-full.txt",
+    "/guides/a.md",
+  ])("sends OpenBot's page %s to the app", async (page) => {
+    const response = await open(`https://account.test${page}`);
+    expect(response.status).toBe(302);
+    expect(response.headers.get("Location")).toBe("/app");
+  });
 
   it("sends OpenBot's agreements and downloads to the repository", async () => {
     for (const page of ["/terms", "/privacy-policy", "/download/macos/latest"]) {
@@ -53,7 +60,16 @@ describe("self-hosted front", () => {
   });
 
   it("gives each other page to the account Worker", async () => {
-    for (const page of ["/app", "/join", "/v1/me", "/assets/index.js", "/constructor", "/apple-touch-icon.png"]) {
+    for (const page of [
+      "/app",
+      "/join",
+      "/v1/me",
+      "//v1/me",
+      "/%E0%A4%A",
+      "/assets/index.js",
+      "/constructor",
+      "/apple-touch-icon.png",
+    ]) {
       expect(await (await open(`https://account.test${page}`)).text()).toBe(`account ${page}`);
     }
   });
