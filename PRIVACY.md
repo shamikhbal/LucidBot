@@ -2304,8 +2304,11 @@ Network traffic can also occur when:
   `User-Agent: OpenBot/<version>` and, when a session starts, the client name `openbot`, the
   OpenBot version and the title `<agent name> (OpenBot)`, so the server can show which agent made a
   change. Nothing else about the user's agents, conversations or files is sent in those requests. The
-  registration names OpenBot's logo at `openbot.run`; an authorization service that shows it on its
-  sign-in page can make the browser load it from `openbot.run`. Meta and Found take no loopback address,
+  registration names no logo. Some servers take no registration. For them, the app gives the address of
+  a public document at GitHub Pages (`shamikhbal.github.io`) that holds the name, the logo address and
+  the local return address of LucidBot, and nothing about the user. The authorization service reads that
+  document, and its sign-in page can make the browser load the logo from GitHub Pages. In some sign-ins
+  from the phone app or the web client, the computer also reads the document. Meta and Found take no loopback address,
   the firewall of TradingView blocks a sign-in page that names one, and the firewall of NoCFO blocks each
   sign-in request that names one, so each of these pages sends
   the browser to `/oauth/mcp-callback` of your account service with the grant and the sign-in's random state. The account service keeps nothing and sends the browser on at once

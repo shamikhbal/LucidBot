@@ -117,16 +117,13 @@ const LOOPBACK_ONLY_MCP_SERVERS: readonly McpSignInServer[] = [
   { resource: "https://mcp.swiggy.com/im", issuer: "https://mcp.swiggy.com/auth" },
   { resource: "https://mcp.swiggy.com/food", issuer: "https://mcp.swiggy.com/auth" },
   { resource: "https://mcp.swiggy.com/dineout", issuer: "https://mcp.swiggy.com/auth" },
+  { resource: "https://mcp.heygen.com/mcp/v1", issuer: "https://api2.heygen.com" },
 ];
 
 const LOCALHOST_FIRST_MCP_SERVERS: readonly McpSignInServer[] = [
   { resource: "https://api.typeform.com/mcp", issuer: "https://api.typeform.com" },
   { resource: "https://mcp.public-api.etoro.com/mcp", issuer: "https://www.etoro.com" },
   { resource: "https://mcp.gojiberry.ai", issuer: "https://mcp.gojiberry.ai" },
-];
-
-const HOSTED_RETURN_DOCUMENT_MCP_SERVERS: readonly McpSignInServer[] = [
-  { resource: "https://mcp.heygen.com/mcp/v1", issuer: "https://api2.heygen.com" },
 ];
 
 const HIDDEN_FRAME_RETURN_MCP_SERVERS: readonly McpSignInServer[] = [
@@ -1190,7 +1187,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
   readonly #offeredRedirectUrl: string | null;
   readonly #deepLinkAfterLoopback: string | null;
   #documentRedirectUrl: string | null = null;
-  #documentReplacesRegistration = false;
   #openedRedirectUrl: string | null = null;
   #openedUrl: string | null = null;
   #authorizedClient: OAuthClientInformationFull | undefined;
@@ -1364,7 +1360,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
     const discovery = this.#discoveryState;
     if (client.client_id === MCP_CLIENT_METADATA_URL && discovery?.authorizationServerMetadata?.registration_endpoint)
       return this.#register();
-    if (this.#documentReplacesRegistration && client.client_id !== MCP_CLIENT_METADATA_URL) return this.#register();
     const retry = this.#retryRedirectUrl;
     if (retry && client.client_id !== MCP_CLIENT_METADATA_URL && !registersAddress(client.redirect_uris, retry))
       return this.#register();
@@ -1859,17 +1854,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
         if (metadata && !metadata.registration_endpoint) {
           this.clientMetadataUrl = MCP_CLIENT_METADATA_URL;
           if (metadata.client_id_metadata_document_supported === true) yield* this.#findDocumentRedirect();
-        }
-        if (
-          metadata?.registration_endpoint &&
-          this.#acceptsPublicClientDocument() &&
-          listsSignInServer(HOSTED_RETURN_DOCUMENT_MCP_SERVERS, this.#options.resource, this.#activeIssuer)
-        ) {
-          yield* this.#findDocumentRedirect();
-          if (this.#documentRedirectUrl) {
-            this.clientMetadataUrl = MCP_CLIENT_METADATA_URL;
-            this.#documentReplacesRegistration = true;
-          }
         }
         if (
           this.#options.hasUnboundCredentials &&
