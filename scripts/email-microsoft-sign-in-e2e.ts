@@ -537,9 +537,7 @@ try {
     assert.ok(Result.isFailure(page));
     assert.equal(page.failure.message, sourceText("error.email.microsoftAppNeeded"));
     assert.equal((await onlyAccount(service)).errorCode, "oauth-only");
-    await service.dispose();
     savedClientId = OWN_CLIENT_ID;
-    service = start();
     assert.ok(Result.isSuccess(await inbox(service, accountId)));
   });
 

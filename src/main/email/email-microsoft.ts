@@ -60,11 +60,11 @@ function errorCodes(body: DynamicRecord): string {
 
 export class MicrosoftMail {
   readonly #fetch: MailFetch;
-  readonly #clientId: Effect.Effect<string, EmailError>;
+  readonly clientId: Effect.Effect<string, EmailError>;
 
   constructor(fetch: MailFetch, clientId: () => string | null) {
     this.#fetch = fetch;
-    this.#clientId = Effect.suspend(() => {
+    this.clientId = Effect.suspend(() => {
       const id = clientId();
       return id === null ? Effect.fail(signInAppNeededError()) : Effect.succeed(id);
     });
@@ -75,7 +75,7 @@ export class MicrosoftMail {
     address: string,
     redirectUrl: string,
   ) {
-    const clientId = yield* this.#clientId;
+    const clientId = yield* this.clientId;
     const state = randomBytes(24).toString("base64url");
     const verifier = randomBytes(48).toString("base64url");
     const url = new URL(`${AUTHORITY}/authorize`);
@@ -137,7 +137,7 @@ export class MicrosoftMail {
   });
 
   readonly #token = Effect.fn("MicrosoftMail.token")(function* (this: MicrosoftMail, form: Record<string, string>) {
-    const clientId = yield* this.#clientId;
+    const clientId = yield* this.clientId;
     const response = yield* Effect.tryPromise({
       try: (signal) =>
         this.#fetch(`${AUTHORITY}/token`, {
@@ -236,12 +236,14 @@ export class MicrosoftTokens {
     const cached = this.#cached.get(accountId)?.[use];
     if (!renew && cached && cached.expiresAt - Date.now() > EXPIRY_MARGIN_MS) return cached.accessToken;
     const used = this.#store.refreshToken(accountId);
+    if (used === null) return yield* signInAgainError();
     const endedKey = `${accountId}\n${use}`;
-    if (used === null || this.#ended.get(endedKey) === used) return yield* signInAgainError();
+    const sent = `${yield* this.#microsoft.clientId}\n${used}`;
+    if (this.#ended.get(endedKey) === sent) return yield* signInAgainError();
     const refresh = use === "mail" ? this.#microsoft.refreshMail(used) : this.#microsoft.refreshSend(used);
     const grant = yield* Effect.tapError(refresh, (error) =>
       Effect.sync(() => {
-        if (error.code === "oauth-only") this.#ended.set(endedKey, used);
+        if (error.code === "oauth-only") this.#ended.set(endedKey, sent);
       }),
     );
     if (this.#store.refreshToken(accountId) !== used) return grant.accessToken;

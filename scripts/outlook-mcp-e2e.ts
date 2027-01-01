@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { InvalidRequestError } from "@modelcontextprotocol/sdk/server/auth/errors.js";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
+import { mcpAccountUrl } from "@openbot/contracts/mcp-accounts";
 import {
   OUTLOOK_CALENDAR_MCP_URL,
   OUTLOOK_CALENDAR_SLUG,
@@ -24,6 +25,7 @@ import {
   microsoftIssuersMatch,
   microsoftProtectedResourceMetadataUrl,
   microsoftSignIn,
+  savedMicrosoftClientId,
   withMicrosoftProtectedResourceMetadata,
 } from "../src/backend/microsoft-mcp-sign-in";
 import { MARKETPLACE_APP_IDS } from "../src/backend/openbot-tools";
@@ -681,6 +683,17 @@ async function runSignInChecks() {
     assert.deepEqual(microsoftSignIn({ OPENBOT_MICROSOFT_CLIENT_ID: "11111111-2222-3333-4444-555555555555" }), {
       clientId: "11111111-2222-3333-4444-555555555555",
     });
+
+    const secondMail = mcpAccountUrl(OUTLOOK_MAIL_MCP_URL, "2");
+    const apps = new Map([
+      [OUTLOOK_CALENDAR_MCP_URL, { clientId: "calendar-app" }],
+      [secondMail, { clientId: "mail-app" }],
+      ["https://mcp.example.com/mcp", { clientId: "other-app" }],
+    ]);
+    const saved = (urls: string[]) => savedMicrosoftClientId(urls, (url) => apps.get(url) ?? null);
+    assert.equal(saved([...apps.keys()]), "mail-app");
+    assert.equal(saved([OUTLOOK_MAIL_MCP_URL, OUTLOOK_CALENDAR_MCP_URL]), "calendar-app");
+    assert.equal(saved(["", OUTLOOK_MAIL_MCP_URL, "https://mcp.example.com/mcp"]), undefined);
 
     assert.equal(isMicrosoftEntraIssuer("https://login.microsoftonline.com/common/v2.0"), true);
     assert.equal(isMicrosoftEntraIssuer("https://login.microsoftonline.com/organizations/v2.0"), true);

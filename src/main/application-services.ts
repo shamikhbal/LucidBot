@@ -65,7 +65,6 @@ import {
 import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
 import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
 import { decodeMcpLinkResult } from "@openbot/contracts/openbot-mcp";
-import { OUTLOOK_MCP_SCOPES } from "@openbot/contracts/outlook-mcp";
 import { POKKA_MINI_MODEL_DIRECTORY, POKKA_MODEL_DIRECTORY } from "@openbot/contracts/pokka-models";
 import { isValidSemver } from "@openbot/contracts/release-version";
 import {
@@ -165,7 +164,7 @@ import { SlackConnectFailed, toSlackConnectFailed } from "../backend/messaging/s
 import { slackDriver } from "../backend/messaging/slack/slack-driver";
 import { telegramDriver } from "../backend/messaging/telegram/telegram-driver";
 import { WhatsAppAgentRuntime, whatsAppAgentDriver } from "../backend/messaging/whatsapp-agent/whatsapp-agent-driver";
-import { microsoftSignIn } from "../backend/microsoft-mcp-sign-in";
+import { microsoftSignIn, savedMicrosoftClientId } from "../backend/microsoft-mcp-sign-in";
 import { systemAddressLookup } from "../backend/network-address";
 import { OpenBotDatabase } from "../backend/openbot-database";
 import { openRouterToolOnlyModels } from "../backend/openrouter-tool-only-models";
@@ -4450,9 +4449,10 @@ export async function createApplicationServices({
     microsoft: {
       fetch: sessionFetch,
       clientId: () =>
-        Object.keys(OUTLOOK_MCP_SCOPES)
-          .map((url) => mcpOAuth.signInApp(url)?.clientId)
-          .find((id) => id !== undefined) ??
+        savedMicrosoftClientId(
+          service.listMcpServers().map((server) => server.url),
+          (url) => mcpOAuth.signInApp(url),
+        ) ??
         mcpMicrosoftSignIn?.clientId ??
         null,
     },
