@@ -1717,7 +1717,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "On a computer (desktop and web client): open App Studio in the left navigation bar (or More > App Studio). If it is not shown, a server owner or admin turns it on under Server settings > Experimental > Features > App Studio.",
     about:
-      "Build interactive web apps, tools, and 2D/3D/Godot games with agents without writing code. Includes instant live preview, version History, and Export for web in the menu, which gives a file to pass on. LucidBot does not host apps, so there are no Share links, and no multiplayer, polls or leaderboards between devices (only in development builds).",
+      "Build interactive web apps, tools, and 2D/3D/Godot games with agents without writing code. Includes instant live preview, version History, and Export for web in the menu, which gives a file to pass on. Share links, and multiplayer, polls or leaderboards between devices, exist only in development builds, because LucidBot does not host apps.",
     words:
       "app studio game studio build web app interactive game games mini app share friends multiplayer room poll survey leaderboard remix history",
     matchesQuery: (query) =>

@@ -381,8 +381,8 @@ function publishPage(
   if ("error" in own) return Effect.succeed(openBotToolFailure(own.error));
   if (typeof args.password === "string" && !isDashboardPagePassword(args.password))
     return Effect.succeed(openBotToolFailure(BAD_PASSWORD));
-  if (!mayPublish()) return Effect.succeed(openBotToolFailure(PUBLISH_NOT_PERMITTED));
   if (!pages.canPublish()) return Effect.succeed(openBotToolFailure(PUBLISH_UNAVAILABLE));
+  if (!mayPublish()) return Effect.succeed(openBotToolFailure(PUBLISH_NOT_PERMITTED));
   const pageId = own.page.id;
   return pages
     .publish(pageId, args.password, own.page.updatedAt, activeDashboardPublication(own.page)?.publishedAt ?? null)
