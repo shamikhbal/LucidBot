@@ -1458,7 +1458,7 @@ other files stay for the next store version. See
 
 2. Copy `certificate.pem` to `apps/mobile/certs/certificate.pem` before each build and each publish.
    It is public and is part of the runtime version. To keep it out of your commits, add
-   `/apps/mobile/certs/` to `.git/info/exclude`. Do not add it to a `.gitignore` file: an EAS build
+   `/apps/mobile/certs/` to the file that `git rev-parse --git-path info/exclude` prints. Do not add it to a `.gitignore` file: an EAS build
    leaves out the files that `.gitignore` names, and the app then has no updates.
 3. Keep `private-key.pem` secret and make a backup. If you lose it, no update can go to the binaries
    that have this certificate: make a new pair and a new build.
@@ -1477,17 +1477,18 @@ export MOBILE_OTA_PRIVATE_KEY="$(cat ~/lucidbot-phone-signing/keys/private-key.p
 ### Copy an update to the server
 
 The account service reads the directory `phone` in its
-[updates directory](../self-host/README.md#phone-updates). Make this directory one time. First copy the state of the server to your
+[updates directory](../self-host/README.md#phone-updates). Make the directory `phone` on the server one time. First copy the state of the server to your
 computer. A publish makes its patches from the earlier updates, and a rollback needs them. After the
 command, copy the pointers last, so that a phone never gets an update whose files are not there. The
 first copy deletes local files that the server does not have, so that an update that you decided not
-to send cannot go out later:
+to send cannot go out later. Do not run it when the directory on the server is new and empty, for
+example after a new installation: it would delete your copy. Copy your files to the server first:
 
 ```bash
 rsync -a --delete <server>:<updates directory>/phone/ "${MOBILE_OTA_DIRECTORY:?}/"
 # bun run mobile:ota:publish, mobile:ota:rollout or mobile:ota:rollback
-rsync -a --exclude pointers "$MOBILE_OTA_DIRECTORY/" <server>:<updates directory>/phone/
-rsync -a "$MOBILE_OTA_DIRECTORY/pointers" <server>:<updates directory>/phone/
+rsync -a --exclude pointers "${MOBILE_OTA_DIRECTORY:?}/" <server>:<updates directory>/phone/
+rsync -a "${MOBILE_OTA_DIRECTORY:?}/pointers" <server>:<updates directory>/phone/
 bun run mobile:ota:status
 ```
 
