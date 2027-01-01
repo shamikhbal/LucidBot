@@ -1287,7 +1287,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: SITES_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Sites. On the phone app: Server settings > Sites.`,
     about:
-      "Any member can view and open static sites and shared App Studio apps published to openbot.site from this server. Only the owner or an admin can delete sites, manage live app credit caps and explore/remix visibility, or buy extra site slots with credits (computer only).",
+      "Only in development builds: LucidBot does not host sites, so Server settings has no Sites page. In a development build, any member can view and open the published sites and shared App Studio apps of this server. Only the owner or an admin can delete sites, manage live app credit caps and explore/remix visibility, or buy extra site slots with credits (computer only).",
     words: "sites site hosted publish static web app slots remix live",
     foundWithoutServerWord: ["sites"],
   },
@@ -1717,7 +1717,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "On a computer (desktop and web client): open App Studio in the left navigation bar (or More > App Studio). If it is not shown, a server owner or admin turns it on under Server settings > Experimental > Features > App Studio.",
     about:
-      "Build interactive web apps, tools, and 2D/3D/Godot games with agents without writing code. Includes instant live preview, version History, live multiplayer rooms/polls/leaderboards, and one-click Share links for friends to play or remix.",
+      "Build interactive web apps, tools, and 2D/3D/Godot games with agents without writing code. Includes instant live preview, version History, and Save to my computer in the menu, which gives a file to pass on. LucidBot does not host apps, so there are no Share links, and no multiplayer, polls or leaderboards between devices.",
     words:
       "app studio game studio build web app interactive game games mini app share friends multiplayer room poll survey leaderboard remix history",
     matchesQuery: (query) =>

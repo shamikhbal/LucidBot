@@ -398,12 +398,13 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   ...MCP_SERVER_TOOL_DEFINITIONS,
   {
     name: "list_sites",
-    description: "List static sites on this LucidBot server with limit and used slots.",
+    description: "List static sites on this LucidBot server with limit and used slots. Development builds only.",
     shape: {},
   },
   {
     name: "publish_site",
-    description: "Publish a new static site on explicit user request (source inside workspace or LucidBot Shared).",
+    description:
+      "Publish a new static site on explicit user request (source inside workspace or LucidBot Shared). Development builds only.",
     shape: {
       sourcePath: z.string().min(1).max(INPUT_LIMITS.path),
       title: z.string().min(1).max(120),
@@ -413,7 +414,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   },
   {
     name: "replace_site",
-    description: "Replace an owned static site on explicit request (keeps URL).",
+    description: "Replace an owned static site on explicit request (keeps URL). Development builds only.",
     shape: {
       siteId: z.string().min(1).max(INPUT_LIMITS.identifier),
       sourcePath: z.string().min(1).max(INPUT_LIMITS.path),
@@ -424,7 +425,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   },
   {
     name: "delete_site",
-    description: "Delete an owned static site on explicit user request.",
+    description: "Delete an owned static site on explicit user request. Development builds only.",
     shape: { siteId: z.string().min(1).max(INPUT_LIMITS.identifier) },
   },
   {
