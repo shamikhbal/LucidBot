@@ -712,8 +712,8 @@ or paid calls left, a `credits` card becomes the small marker instead. The mobil
 message; the agent's reply carries the refusal there.
 
 While `CREDITS_ON` is `false` (`packages/contracts/src/paid-features.ts`), no client shows the Google
-apps page, its links or this card, and `show_setting` does not find the page. A refused call gets only
-the tool error, which says that new free calls start next month.
+apps page, its links or this card, and `show_setting` does not find the page. A call that the host
+refuses gets only the tool error, which says that new free calls start next month.
 
 Two OpenBot tools use the Gmail REST API (`gmail.googleapis.com`) with the token of the Gmail MCP
 sign-in, on the host, so they also work on a joined server: `send_gmail_draft`
