@@ -16,6 +16,7 @@ import {
   parseFeedback,
 } from "@openbot/contracts/feedback";
 import { AGENT_PROVIDERS, settingLinkEvent } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { TRANSLATED_LOCALES, translateFor } from "@openbot/i18n";
 import { readFeedbackCardText } from "@openbot/i18n/feedback-card";
 import { mobileTranslateFor } from "@openbot/i18n/mobile";
@@ -937,7 +938,11 @@ try {
   }
   pass(
     "A question about Google app calls or their credits finds Google apps, and other questions keep their result",
-    googleAppsQueries.every((setting) => googlePlaces.get(setting)?.places[0] === googleAppsPlace) &&
+    googleAppsQueries.every((setting) =>
+      CREDITS_ON
+        ? googlePlaces.get(setting)?.places[0] === googleAppsPlace
+        : !googlePlaces.get(setting)?.places.includes(googleAppsPlace),
+    ) &&
       otherGoogleQueries.every((setting) => !googlePlaces.get(setting)?.places.includes(googleAppsPlace)) &&
       googlePlaces.get(calendarQuery)?.settings[0] === "proactivity.enabled" &&
       googlePlaces.get(mailboxQuery)?.places[0] === "Email" &&

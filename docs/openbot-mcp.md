@@ -154,7 +154,7 @@ When one account owns two or more servers, the owner or an admin of those server
 
 The helper uses the `mcp` directory in the OpenBot profile. This is
 `~/Library/Application Support/LucidBot/mcp` on macOS, `%APPDATA%\LucidBot\mcp` on Windows
-and `$XDG_CONFIG_HOME/OpenBot/mcp` (usually `~/.config/LucidBot/mcp`) on Linux. For a custom
+and `$XDG_CONFIG_HOME/LucidBot/mcp` (usually `~/.config/LucidBot/mcp`) on Linux. For a custom
 profile, set `OPENBOT_MCP_DIR` to its absolute `mcp` directory when you run the helper.
 
 ## Other connections

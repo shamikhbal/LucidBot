@@ -541,7 +541,7 @@ export function ServerSettingsModal(props: ServerSettingsModalProps) {
   }
   const experimentalAvailable = () => Boolean(appStudioOptions() || crmHost() || backgroundCompactionOptions());
   function googleAppsOptions(): ServerGoogleAppsOptions | undefined {
-    return hostOptions(props.googleApps, GOOGLE_APPS_USAGE_CAPABILITY);
+    return CREDITS_ON ? hostOptions(props.googleApps, GOOGLE_APPS_USAGE_CAPABILITY) : undefined;
   }
   const mcpAvailable = () =>
     Boolean(props.openbotMcp) &&

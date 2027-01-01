@@ -4051,7 +4051,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
         canChooseNewAgentSkills: (serverId) => administers(serverId, NEW_AGENT_SKILLS_CAPABILITY),
         canManageMediaApprovalCredits: (serverId) =>
           CREDITS_ON && administers(serverId, MEDIA_APPROVAL_CREDITS_CAPABILITY),
-        canManageGoogleAppsUsage: (serverId) => administers(serverId, GOOGLE_APPS_USAGE_CAPABILITY),
+        canManageGoogleAppsUsage: (serverId) => CREDITS_ON && administers(serverId, GOOGLE_APPS_USAGE_CAPABILITY),
         canChooseCreditAsks: (serverId) => CREDITS_ON && serves(serverId, MEDIA_APPROVAL_CHOICE_CAPABILITY),
         canControlMeet: (serverId) => administers(serverId, AGENT_MEET_CAPABILITY),
         canRetryMeet: (serverId) => administers(serverId, AGENT_MEET_RECOVERY_CAPABILITY),

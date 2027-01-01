@@ -1378,9 +1378,10 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     title: "Google apps",
     section: GOOGLE_APPS_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Google apps. On the phone app: the server's Server settings > Google apps.`,
-    about: `Only the owner or an admin, and only on a server with LucidBot 0.88.0 or newer; a member asks the owner. The calls that agents make to Gmail, Google Calendar and Google Drive this month. Each server gets free calls each month; after them, ${CREDITS_ON ? "calls use the server's LucidBot credits. When the server has no credits or reaches its monthly credit limit, these calls stop. Here the owner or admin changes the monthly credit limit, moves personal credits (phone) or buys credits (computer)." : "these calls stop until the next month."}`,
+    about:
+      "Only the owner or an admin, and only on a server with LucidBot 0.88.0 or newer; a member asks the owner. The calls that agents make to Gmail, Google Calendar and Google Drive this month. Each server gets free calls each month; after them, calls use the server's LucidBot credits. When the server has no credits or reaches its monthly credit limit, these calls stop. Here the owner or admin changes the monthly credit limit, moves personal credits (phone) or buys credits (computer).",
     words: ["buy balance", ...GOOGLE_APP_WORDS, ...GOOGLE_APP_USE_WORDS].join(" "),
-    matchesQuery: asksAboutGoogleAppUse,
+    matchesQuery: (query) => CREDITS_ON && asksAboutGoogleAppUse(query),
     shownBesideOthers: true,
   },
   {

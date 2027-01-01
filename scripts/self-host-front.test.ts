@@ -1,10 +1,11 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MOVED_PAGES } from "../apps/self-host/src/moved-pages";
+import { MOVED_PAGES, OPENBOT_PICTURES } from "../apps/self-host/src/moved-pages";
 
 const root = path.join(import.meta.dirname, "..");
 const ROUTES = path.join(root, "apps/auth-api/src/routes");
+const PUBLIC_FILES = path.join(root, "apps/auth-api/public");
 const KEPT = [
   ...[".well-known", "api", "health", "oauth", "scim", "v1", "v2"],
   ...[
@@ -34,7 +35,7 @@ function firstPathPart(file: string): string {
 async function open(address: string): Promise<Response> {
   const { default: front } = await import(path.join(root, "apps/self-host/src/front.js"));
   const ACCOUNT = { fetch: async (request: Request) => new Response(`account ${new URL(request.url).pathname}`) };
-  return front.fetch(new Request(address), { ACCOUNT, ACCOUNT_HOST: "account.test", MOVED_PAGES });
+  return front.fetch(new Request(address), { ACCOUNT, ACCOUNT_HOST: "account.test", MOVED_PAGES, OPENBOT_PICTURES });
 }
 
 async function openUpdate(file: string, init?: RequestInit): Promise<Response> {
@@ -61,7 +62,8 @@ async function openDownloads(names: string[], method = "GET"): Promise<string> {
   const { default: front } = await import(path.join(root, "apps/self-host/src/front.js"));
   const UPDATES = { fetch: async () => Response.json(names.map((name) => ({ name, type: "file" }))) };
   const request = new Request("https://account.test/download/macos/latest", { method });
-  return (await front.fetch(request, { ACCOUNT_HOST: "account.test", MOVED_PAGES, UPDATES })).text();
+  const env = { ACCOUNT_HOST: "account.test", MOVED_PAGES, OPENBOT_PICTURES, UPDATES };
+  return (await front.fetch(request, env)).text();
 }
 
 describe("self-hosted front", () => {
@@ -96,6 +98,37 @@ describe("self-hosted front", () => {
       const response = await open(`https://account.test${page}`);
       expect(response.headers.get("Location")).toMatch(/^https:\/\/github\.com\/shamikhbal\/LucidBot/u);
     }
+  });
+
+  it("gives only LucidBot's icons and the plugin pictures of the public files", async () => {
+    const files = readdirSync(PUBLIC_FILES, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => path.relative(PUBLIC_FILES, path.join(entry.parentPath, entry.name)));
+    const plugins = files.filter((file) => file.startsWith("social/plugins/"));
+    const given: string[] = [];
+    for (const file of files) if ((await open(`https://account.test/${file}`)).ok) given.push(file);
+    expect(plugins.length).toBeGreaterThan(0);
+    expect(given.sort(), "Add each new picture of OpenBot to OPENBOT_PICTURES, or to this list.").toEqual(
+      [
+        ...["_headers", "apple-touch-icon.png", "favicon-32x32.png", "favicon.ico", "icon-192x192.png"],
+        ...["icon-512x512.png", "robots.txt", "site.webmanifest"],
+        ...plugins,
+      ].sort(),
+    );
+  });
+
+  it.each([
+    "/openbot-social.png",
+    "/openbot-demo.png?v=2",
+    "//social/join.jpg",
+    "/%73ocial/home.png",
+    "/social/plugins/%2e%2e/brand.png",
+    "/social/plugins/..%2Fbrand.png",
+    "/social/marketplace/agents/dr-eggbot.png",
+    "/audience/founders.webp",
+    "/email/art-servers.png",
+  ])("does not give OpenBot's picture %s", async (picture) => {
+    expect((await open(`https://account.test${picture}`)).status).toBe(404);
   });
 
   it("lists the installers, the newest first", async () => {
