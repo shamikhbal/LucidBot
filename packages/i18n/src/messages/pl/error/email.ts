@@ -14,6 +14,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Ten dostawca akceptuje tylko własne logowanie, a nie hasło. OpenBot nie może się z nim jeszcze połączyć.",
   "error.email.signInAgain": "Microsoft zakończył logowanie do tej skrzynki. Zaloguj się ponownie na stronie E-mail.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot potrzebuje twojej własnej aplikacji logowania Microsoft, aby otworzyć tę skrzynkę. Otwórz Outlook Mail w Marketplace, dodaj tam aplikację logowania, a potem zaloguj się tu ponownie.",
   "error.email.microsoftRefused":
     "Microsoft nie otworzył tej skrzynki. Wybierz konto Microsoft tego adresu i sprawdź, czy IMAP jest włączony w ustawieniach Outlooka. W przypadku konta służbowego lub szkolnego poproś administratora o włączenie IMAP.",
   "error.email.microsoftDeclined":

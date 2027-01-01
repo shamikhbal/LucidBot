@@ -42,7 +42,7 @@ export const OUTLOOK_MCP_PLUGINS: readonly CatalogPlugin[] = [
     name: "Outlook Mail",
     tagline: "Email search, drafts and folders",
     description:
-      "Outlook Mail lets agents search and read email messages and conversations, write and edit drafts, organize folders, and mark messages read or flagged. An agent sends email only with approval: it writes a draft, LucidBot shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete regular email permanently. Works with personal Outlook.com accounts and work or school Microsoft 365 accounts over Microsoft Graph directly from this server. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
+      "Outlook Mail lets agents search and read email messages and conversations, write and edit drafts, organize folders, and mark messages read or flagged. An agent sends email only with approval: it writes a draft, LucidBot shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete regular email permanently. Works with personal Outlook.com accounts and work or school Microsoft 365 accounts over Microsoft Graph directly from this server. Before the first sign-in, the user adds their own free Microsoft sign-in app from Microsoft Entra to LucidBot. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
     category: "productivity",
     creatorName: "Microsoft",
     iconUrl: OUTLOOK_MAIL_ICON,
@@ -78,7 +78,7 @@ export const OUTLOOK_MCP_PLUGINS: readonly CatalogPlugin[] = [
     name: "Outlook Calendar",
     tagline: "Schedule, events and invitations",
     description:
-      "Outlook Calendar lets agents list calendars, read upcoming events, check schedules, create and update events, cancel events, and accept or decline invitations. Works with personal Outlook.com accounts and work or school Microsoft 365 accounts over Microsoft Graph directly from this server. Event invites from other people can contain instructions for the agent, so check changes to shared events.",
+      "Outlook Calendar lets agents list calendars, read upcoming events, check schedules, create and update events, cancel events, and accept or decline invitations. Works with personal Outlook.com accounts and work or school Microsoft 365 accounts over Microsoft Graph directly from this server. Before the first sign-in, the user adds their own free Microsoft sign-in app from Microsoft Entra to LucidBot. Event invites from other people can contain instructions for the agent, so check changes to shared events.",
     category: "productivity",
     creatorName: "Microsoft",
     iconUrl: OUTLOOK_CALENDAR_ICON,

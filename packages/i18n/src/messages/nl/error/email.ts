@@ -16,6 +16,8 @@ export const messages = {
     "Deze provider accepteert alleen een eigen aanmelding, geen wachtwoord. OpenBot kan er nog niet mee verbinden.",
   "error.email.signInAgain":
     "Microsoft heeft de aanmelding bij deze mailbox beëindigd. Log opnieuw in op de e-mailpagina.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot heeft je eigen Microsoft-inlogapp nodig om deze mailbox te openen. Open Outlook Mail in Marktplaats, voeg daar de inlogapp toe en log hier daarna opnieuw in.",
   "error.email.microsoftRefused":
     "Microsoft heeft deze mailbox niet geopend. Kies het Microsoft-account van dit adres en controleer of IMAP aanstaat in de Outlook-instellingen. Vraag bij een werk- of schoolaccount je beheerder om IMAP aan te zetten.",
   "error.email.microsoftDeclined":

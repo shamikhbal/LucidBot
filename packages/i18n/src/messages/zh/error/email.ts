@@ -13,6 +13,8 @@ export const messages = {
     "服务商不接受此用户名或应用专用密码。请检查这两项：普通密码无法使用，而且“服务器设置”中的用户名可能与你的邮箱地址不同。",
   "error.email.oauthOnly": "此服务商只接受自己的登录方式，不接受密码。OpenBot 暂时无法连接它。",
   "error.email.signInAgain": "Microsoft 已结束此邮箱的登录。请在邮件页面重新登录。",
+  "error.email.microsoftAppNeeded":
+    "OpenBot 需要你自己的 Microsoft 登录应用才能打开此邮箱。请在 市场 中打开 Outlook Mail，在那里添加登录应用，然后在此处重新登录。",
   "error.email.microsoftRefused":
     "Microsoft 未打开此邮箱。请选择此地址对应的 Microsoft 账户，并检查 Outlook 设置中是否已开启 IMAP。如果是工作或学校账户，请让管理员开启 IMAP。",
   "error.email.microsoftDeclined": "Microsoft 登录未完成。如果是工作或学校账户，可能需要管理员先批准 OpenBot。",

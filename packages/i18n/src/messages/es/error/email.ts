@@ -14,6 +14,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Este proveedor solo acepta su propio inicio de sesión, no una contraseña. OpenBot todavía no puede conectarse a él.",
   "error.email.signInAgain": "Microsoft cerró la sesión de este buzón. Vuelve a iniciar sesión en la página de correo.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot necesita tu propia app de inicio de sesión de Microsoft para abrir este buzón. Abre Outlook Mail en Marketplace, añade allí la app de inicio de sesión y vuelve a iniciar sesión aquí.",
   "error.email.microsoftRefused":
     "Microsoft no abrió este buzón. Elige la cuenta de Microsoft de esta dirección y comprueba que IMAP esté activado en los ajustes de Outlook. Si es una cuenta de trabajo o escolar, pide a tu administrador que active IMAP.",
   "error.email.microsoftDeclined":

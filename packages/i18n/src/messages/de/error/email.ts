@@ -16,6 +16,8 @@ export const messages = {
     "Dieser Anbieter akzeptiert nur seine eigene Anmeldung, kein Passwort. OpenBot kann sich noch nicht damit verbinden.",
   "error.email.signInAgain":
     "Microsoft hat die Anmeldung bei diesem Postfach beendet. Melde dich auf der E-Mail-Seite neu an.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot braucht deine eigene Microsoft-Anmelde-App, um dieses Postfach zu öffnen. Öffne Outlook Mail im Marketplace, füge dort die Anmelde-App hinzu und melde dich dann hier erneut an.",
   "error.email.microsoftRefused":
     "Microsoft hat dieses Postfach nicht geöffnet. Wähle das Microsoft-Konto dieser Adresse und prüfe, ob IMAP in den Outlook-Einstellungen aktiviert ist. Bitte bei einem Geschäfts- oder Schulkonto deinen Admin, IMAP zu aktivieren.",
   "error.email.microsoftDeclined":

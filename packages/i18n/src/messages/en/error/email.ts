@@ -13,6 +13,8 @@ export const messages = defineMessages("error.email", {
   "error.email.oauthOnly":
     "This provider accepts only its own sign-in, not a password. OpenBot cannot connect to it yet.",
   "error.email.signInAgain": "Microsoft ended the sign-in to this mailbox. Sign in again on the Email page.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot needs your own Microsoft sign-in app to open this mailbox. Open Outlook Mail in Marketplace, add the sign-in app there, then sign in here again.",
   "error.email.microsoftRefused":
     "Microsoft did not open this mailbox. Choose the Microsoft account of this address, and check that IMAP is on in the Outlook settings. For a work or school account, ask your admin to turn on IMAP.",
   "error.email.microsoftDeclined":

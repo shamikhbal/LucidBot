@@ -15,6 +15,8 @@ export const messages = {
   "error.email.oauthOnly":
     "이 제공자는 비밀번호가 아닌 자체 로그인만 받아들여요. OpenBot은 아직 이 제공자에 연결할 수 없어요.",
   "error.email.signInAgain": "Microsoft가 이 메일함의 로그인을 종료했어요. 이메일 페이지에서 다시 로그인하세요.",
+  "error.email.microsoftAppNeeded":
+    "이 메일함을 열려면 직접 만든 Microsoft 로그인 앱이 필요해요. 마켓플레이스에서 Outlook Mail을 열고 로그인 앱을 추가한 다음 여기에서 다시 로그인하세요.",
   "error.email.microsoftRefused":
     "Microsoft가 이 메일함을 열지 않았어요. 이 주소의 Microsoft 계정을 선택하고 Outlook 설정에서 IMAP이 켜져 있는지 확인하세요. 회사 또는 학교 계정이라면 관리자에게 IMAP을 켜 달라고 요청하세요.",
   "error.email.microsoftDeclined":

@@ -65,6 +65,7 @@ import {
 import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
 import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
 import { decodeMcpLinkResult } from "@openbot/contracts/openbot-mcp";
+import { OUTLOOK_MCP_SCOPES } from "@openbot/contracts/outlook-mcp";
 import { POKKA_MINI_MODEL_DIRECTORY, POKKA_MODEL_DIRECTORY } from "@openbot/contracts/pokka-models";
 import { isValidSemver } from "@openbot/contracts/release-version";
 import {
@@ -4446,7 +4447,15 @@ export async function createApplicationServices({
       discard: (ids) => Effect.forEach(ids, (id) => Effect.ignore(mailbox.discardDraft(id)), { discard: true }),
     },
     agentIds: () => service.listAgents().map((agent) => agent.id),
-    microsoft: { fetch: sessionFetch },
+    microsoft: {
+      fetch: sessionFetch,
+      clientId: () =>
+        Object.keys(OUTLOOK_MCP_SCOPES)
+          .map((url) => mcpOAuth.signInApp(url)?.clientId)
+          .find((id) => id !== undefined) ??
+        mcpMicrosoftSignIn?.clientId ??
+        null,
+    },
   });
   const emailArrivalDelivery: EmailArrivalDelivery = {
     wanted: (arrival) => workflowsOpen && workflowRuntime.matchesEmail(arrival),

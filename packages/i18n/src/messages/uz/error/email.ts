@@ -15,6 +15,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Bu provayder parolni emas, faqat oʻzining kirish usulini qabul qiladi. OpenBot hali unga ulana olmaydi.",
   "error.email.signInAgain": "Microsoft ushbu pochta qutisidagi seansni tugatdi. Pochta sahifasida qayta kiring.",
+  "error.email.microsoftAppNeeded":
+    "Ushbu pochta qutisini ochish uchun OpenBotʼga oʻzingizning Microsoft kirish ilovangiz kerak. Marketplaceʼda Outlook Mailʼni oching, u yerda kirish ilovasini qoʻshing, soʻng bu yerda qayta kiring.",
   "error.email.microsoftRefused":
     "Microsoft ushbu pochta qutisini ochmadi. Shu manzilga tegishli Microsoft hisobini tanlang va Outlook sozlamalarida IMAP yoqilganini tekshiring. Ish yoki oʻqish hisobi boʻlsa, adminingizdan IMAP funksiyasini yoqishni soʻrang.",
   "error.email.microsoftDeclined":

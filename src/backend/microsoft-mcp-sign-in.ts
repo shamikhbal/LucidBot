@@ -10,15 +10,13 @@ const MICROSOFT_ENTRA_META_SEGMENTS = new Set(["common", "organizations", "consu
 const MICROSOFT_ENTRA_PATH = /^\/([^/]+)\/v2\.0\/?$/iu;
 const WELL_KNOWN_PROTECTED_RESOURCE_PREFIX = "/.well-known/oauth-protected-resource";
 
-export const MICROSOFT_CLIENT_ID = "178534fd-cf75-4eec-9579-fdfe51ae459a";
-
 export interface MicrosoftSignIn {
   clientId: string;
 }
 
 export function microsoftSignIn(env: NodeJS.ProcessEnv = process.env): MicrosoftSignIn | null {
-  const clientId = env.OPENBOT_MICROSOFT_CLIENT_ID?.trim() || MICROSOFT_CLIENT_ID;
-  if (!UUID_PATTERN.test(clientId)) return null;
+  const clientId = env.OPENBOT_MICROSOFT_CLIENT_ID?.trim();
+  if (!clientId || !UUID_PATTERN.test(clientId)) return null;
   return { clientId };
 }
 

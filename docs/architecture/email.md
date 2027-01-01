@@ -172,10 +172,14 @@ Outlook.com, Hotmail, Live and Microsoft 365 mailboxes use the same IMAP and SMT
 mailbox, but with an OAuth token (XOAUTH2) in place of a password. There is no Microsoft Graph mail
 adapter: Graph only sends, and only when SMTP is off.
 
-- `email-microsoft.ts` has the authorize page, the token requests and the token cache. It uses the
-  public Entra client of the Outlook apps (`MICROSOFT_CLIENT_ID`) with PKCE, and the loopback address
-  `http://127.0.0.1:28617/mcp-auth`. It asks for `IMAP.AccessAsUser.All`, `SMTP.Send` and the Graph scope
-  `Mail.Send`. Microsoft gives a token for one resource at a time, so each resource has its own refresh.
+- `email-microsoft.ts` has the authorize page, the token requests and the token cache. It uses the client
+  ID that the user saved for Outlook Mail, or else for Outlook Calendar, in Marketplace, or else
+  `OPENBOT_MICROSOFT_CLIENT_ID`. It uses PKCE, no client secret, and the loopback address
+  `http://127.0.0.1:28617/mcp-auth`. With no client ID, a mailbox shows "Sign in again", and the sign-in
+  ends with `error.email.microsoftAppNeeded` before a page opens. Microsoft ties a refresh token to its
+  client, so after a change of the client ID the user signs in to the mailbox again. It asks for
+  `IMAP.AccessAsUser.All`, `SMTP.Send` and the Graph scope `Mail.Send`. Microsoft gives a token for one
+  resource at a time, so each resource has its own refresh.
 - The host makes the page (`EmailService.startSignIn`), keeps the PKCE verifier and redeems the code. A
   client only opens the page and returns the callback, so it never sees a token.
 - The local app and a joined server use one path. `SignInRelayHost.startEmail` holds the flow, and

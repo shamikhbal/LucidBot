@@ -4,7 +4,6 @@ import { sourceText } from "@openbot/i18n/source";
 import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
 import { Effect, Semaphore } from "effect";
 import { MCP_OAUTH_REDIRECT_PORT } from "../../backend/mcp-oauth-provider";
-import { MICROSOFT_CLIENT_ID, microsoftSignIn } from "../../backend/microsoft-mcp-sign-in";
 import { MCP_OAUTH_REDIRECT_PATHS } from "../mcp-oauth-redirect-server";
 import { emailError, mailFailure } from "./email-errors";
 import { EmailError } from "./email-operations";
@@ -48,6 +47,10 @@ export function signInAgainError(): EmailError {
   return new EmailError({ code: "oauth-only", message: sourceText("error.email.signInAgain") });
 }
 
+function signInAppNeededError(): EmailError {
+  return new EmailError({ code: "oauth-only", message: sourceText("error.email.microsoftAppNeeded") });
+}
+
 const CONTEXT = { auth: "oauth-only", microsoft: true } as const;
 
 function errorCodes(body: DynamicRecord): string {
@@ -57,18 +60,27 @@ function errorCodes(body: DynamicRecord): string {
 
 export class MicrosoftMail {
   readonly #fetch: MailFetch;
-  readonly #clientId = microsoftSignIn()?.clientId ?? MICROSOFT_CLIENT_ID;
+  readonly #clientId: Effect.Effect<string, EmailError>;
 
-  constructor(fetch: MailFetch) {
+  constructor(fetch: MailFetch, clientId: () => string | null) {
     this.#fetch = fetch;
+    this.#clientId = Effect.suspend(() => {
+      const id = clientId();
+      return id === null ? Effect.fail(signInAppNeededError()) : Effect.succeed(id);
+    });
   }
 
-  signInPage(address: string, redirectUrl: string): { url: string; state: string; verifier: string } {
+  readonly signInPage = Effect.fn("MicrosoftMail.signInPage")(function* (
+    this: MicrosoftMail,
+    address: string,
+    redirectUrl: string,
+  ) {
+    const clientId = yield* this.#clientId;
     const state = randomBytes(24).toString("base64url");
     const verifier = randomBytes(48).toString("base64url");
     const url = new URL(`${AUTHORITY}/authorize`);
     url.search = new URLSearchParams({
-      client_id: this.#clientId,
+      client_id: clientId,
       response_type: "code",
       response_mode: "query",
       redirect_uri: redirectUrl,
@@ -80,7 +92,7 @@ export class MicrosoftMail {
       prompt: "select_account",
     }).toString();
     return { url: url.href, state, verifier };
-  }
+  });
 
   redeem(code: string, verifier: string, redirectUrl: string) {
     return this.#token({
@@ -125,12 +137,13 @@ export class MicrosoftMail {
   });
 
   readonly #token = Effect.fn("MicrosoftMail.token")(function* (this: MicrosoftMail, form: Record<string, string>) {
+    const clientId = yield* this.#clientId;
     const response = yield* Effect.tryPromise({
       try: (signal) =>
         this.#fetch(`${AUTHORITY}/token`, {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({ client_id: this.#clientId, ...form }).toString(),
+          body: new URLSearchParams({ client_id: clientId, ...form }).toString(),
           signal,
         }),
       catch: (cause) => unreachable(cause),

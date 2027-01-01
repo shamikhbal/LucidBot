@@ -14,6 +14,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Tento poskytovatel přijímá pouze vlastní přihlášení, nikoli heslo. OpenBot se k němu zatím neumí připojit.",
   "error.email.signInAgain": "Microsoft ukončil přihlášení k této schránce. Přihlaste se znovu na stránce E-mail.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot potřebuje k otevření této schránky vaši vlastní přihlašovací aplikaci Microsoft. Otevřete Outlook Mail v Marketplace, přidejte tam přihlašovací aplikaci a potom se zde znovu přihlaste.",
   "error.email.microsoftRefused":
     "Microsoft tuto schránku neotevřel. Vyberte účet Microsoft této adresy a zkontrolujte, zda je v nastavení Outlooku zapnutý IMAP. U pracovního nebo školního účtu požádejte správce o zapnutí IMAP.",
   "error.email.microsoftDeclined":

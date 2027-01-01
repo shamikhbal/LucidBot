@@ -15,6 +15,8 @@ export const messages = {
     "لا يقبل هذا المزوّد إلا تسجيل الدخول الخاص به، لا كلمة مرور. لا يمكن لـ OpenBot الاتصال به بعد.",
   "error.email.signInAgain":
     "أنهت Microsoft تسجيل الدخول إلى صندوق البريد هذا. سجّل الدخول مجددًا في صفحة البريد الإلكتروني.",
+  "error.email.microsoftAppNeeded":
+    "يحتاج OpenBot إلى تطبيق تسجيل دخول Microsoft خاص بك لفتح صندوق البريد هذا. افتح Outlook Mail في المتجر، وأضف تطبيق تسجيل الدخول هناك، ثم سجّل الدخول هنا مجددًا.",
   "error.email.microsoftRefused":
     "لم تفتح Microsoft صندوق البريد هذا. اختر حساب Microsoft الخاص بهذا العنوان، وتأكد من تفعيل IMAP في إعدادات Outlook. لحساب العمل أو المدرسة، اطلب من المسؤول تفعيل IMAP.",
   "error.email.microsoftDeclined":

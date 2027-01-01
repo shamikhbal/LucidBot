@@ -16,6 +16,8 @@ export const messages = {
     "Bu sağlayıcı şifre değil, yalnızca kendi oturum açma yöntemini kabul ediyor. OpenBot henüz ona bağlanamıyor.",
   "error.email.signInAgain":
     "Microsoft bu posta kutusunun oturumunu sonlandırdı. E-posta sayfasında yeniden oturum açın.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot'un bu posta kutusunu açmak için kendi Microsoft oturum açma uygulamanıza ihtiyacı var. Pazaryeri'nde Outlook Mail'i açın, oturum açma uygulamasını orada ekleyin, ardından burada yeniden oturum açın.",
   "error.email.microsoftRefused":
     "Microsoft bu posta kutusunu açmadı. Bu adresin Microsoft hesabını seçin ve Outlook ayarlarında IMAP'nin açık olduğunu kontrol edin. İş veya okul hesabı için yöneticinizden IMAP'yi açmasını isteyin.",
   "error.email.microsoftDeclined":

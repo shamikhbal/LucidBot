@@ -10,6 +10,7 @@ import {
   OUTLOOK_MAIL_SCOPES,
   OUTLOOK_MAIL_SLUG,
   OUTLOOK_MCP_PLUGINS,
+  OUTLOOK_MCP_SCOPES,
 } from "@openbot/contracts/outlook-mcp";
 import type { DynamicRecord } from "@openbot/contracts/runtime-values";
 import { Effect } from "effect";
@@ -20,7 +21,6 @@ import { handleMicrosoftGraphMcpRequest } from "../src/backend/microsoft-graph-m
 import {
   isMicrosoftEntraIssuer,
   MICROSOFT_AUTHORIZATION_SERVER,
-  MICROSOFT_CLIENT_ID,
   microsoftIssuersMatch,
   microsoftProtectedResourceMetadataUrl,
   microsoftSignIn,
@@ -85,6 +85,8 @@ const post = (url: string, token: string, fetch: FetchLike, method: string, para
       { fetch },
     ),
   );
+
+const BUILT_IN_CLIENT_ID = "11111111-2222-3333-4444-555555555555";
 
 function memoryStorage() {
   const map = new Map<string, McpOAuthRecord>();
@@ -674,7 +676,7 @@ async function runBlankOptionalFieldChecks() {
 
 async function runSignInChecks() {
   await check("microsoft-sign-in-client-id-and-issuers", async () => {
-    assert.deepEqual(microsoftSignIn({}), { clientId: MICROSOFT_CLIENT_ID });
+    assert.equal(microsoftSignIn({}), null);
     assert.equal(microsoftSignIn({ OPENBOT_MICROSOFT_CLIENT_ID: "not-a-uuid" }), null);
     assert.deepEqual(microsoftSignIn({ OPENBOT_MICROSOFT_CLIENT_ID: "11111111-2222-3333-4444-555555555555" }), {
       clientId: "11111111-2222-3333-4444-555555555555",
@@ -825,7 +827,7 @@ async function runSignInChecks() {
     const oauth = new McpOAuth({
       storage,
       redirectUrl: "http://127.0.0.1:28617/mcp-auth",
-      microsoftSignIn: { clientId: MICROSOFT_CLIENT_ID },
+      microsoftSignIn: { clientId: BUILT_IN_CLIENT_ID },
       lookup: () => Effect.succeed(["20.190.159.0"]),
       openExternal: async (url) => {
         const state = new URL(url).searchParams.get("state");
@@ -919,7 +921,7 @@ async function runSignInChecks() {
     const oauth = new McpOAuth({
       storage,
       redirectUrl: "http://127.0.0.1:28617/mcp-auth",
-      microsoftSignIn: { clientId: MICROSOFT_CLIENT_ID },
+      microsoftSignIn: { clientId: BUILT_IN_CLIENT_ID },
       lookup: () => Effect.succeed(["20.190.159.0"]),
       openExternal: async (url) => {
         openedAuthUrl = new URL(url);
@@ -958,7 +960,7 @@ async function runSignInChecks() {
       const authUrl: URL = openedAuthUrl;
       assert.equal(authUrl.origin, "https://login.microsoftonline.com");
       assert.equal(authUrl.pathname, "/common/oauth2/v2.0/authorize");
-      assert.equal(authUrl.searchParams.get("client_id"), MICROSOFT_CLIENT_ID);
+      assert.equal(authUrl.searchParams.get("client_id"), BUILT_IN_CLIENT_ID);
       assert.equal(authUrl.searchParams.get("code_challenge_method"), "S256");
       assert.equal(authUrl.searchParams.get("scope"), OUTLOOK_MAIL_SCOPES);
       assert.equal(authUrl.searchParams.has("resource"), false);
@@ -989,8 +991,8 @@ async function runSignInChecks() {
       assert.ok(text.includes("openbot.send_outlook_draft"));
       assert.deepEqual(graphTokens, ["Bearer ms-access-1", "Bearer ms-access-2"]);
       assert.deepEqual(tokenRequests, [
-        { grantType: "authorization_code", clientId: MICROSOFT_CLIENT_ID, hasResource: false },
-        { grantType: "refresh_token", clientId: MICROSOFT_CLIENT_ID, hasResource: false },
+        { grantType: "authorization_code", clientId: BUILT_IN_CLIENT_ID, hasResource: false },
+        { grantType: "refresh_token", clientId: BUILT_IN_CLIENT_ID, hasResource: false },
       ]);
     } finally {
       globalThis.fetch = realFetch;
@@ -1007,6 +1009,7 @@ interface SignInPageCase {
   scopes?: string[];
   authorizationServerScopes?: string[];
   app?: { clientId: string; scope: string };
+  builtIn?: boolean;
 }
 
 const ENTRA_AUTHORIZE = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize";
@@ -1045,7 +1048,7 @@ async function openedSignInPage(input: SignInPageCase): Promise<URL> {
   const oauth = new McpOAuth({
     storage: memoryStorage().storage,
     redirectUrl: "http://127.0.0.1:28617/mcp-auth",
-    microsoftSignIn: { clientId: MICROSOFT_CLIENT_ID },
+    ...(input.builtIn === false ? {} : { microsoftSignIn: { clientId: BUILT_IN_CLIENT_ID } }),
     lookup: () => Effect.succeed(["20.190.159.0"]),
     openExternal: async (url) => {
       pages.push(new URL(url));
@@ -1055,7 +1058,10 @@ async function openedSignInPage(input: SignInPageCase): Promise<URL> {
     if (input.app) await Effect.runPromise(oauth.saveSignInApp(input.resource, { ...input.app, clientSecret: null }));
     const attempt = oauth.signIn(input.resource);
     assert.ok(attempt);
-    await Effect.runPromise(attempt.begin());
+    await Effect.runPromise(attempt.begin()).catch((error: unknown) => {
+      assert.equal(pages.length, 0);
+      throw attempt.registrationUnsupported() ? new Error("sign-in app needed") : error;
+    });
     attempt.abandon();
     const [page] = pages;
     assert.ok(page);
@@ -1064,6 +1070,24 @@ async function openedSignInPage(input: SignInPageCase): Promise<URL> {
     globalThis.fetch = realFetch;
     await Effect.runPromise(oauth.close());
   }
+}
+
+async function runOwnSignInAppChecks() {
+  const outlook = { authorizationEndpoint: ENTRA_AUTHORIZE, builtIn: false };
+  await check("outlook-without-a-built-in-client-uses-the-saved-app", async () => {
+    for (const [resource, scope] of Object.entries(OUTLOOK_MCP_SCOPES)) {
+      const page = await openedSignInPage({ ...outlook, resource, app: { clientId: OWN_CLIENT_ID, scope: "" } });
+      assert.equal(page.searchParams.get("client_id"), OWN_CLIENT_ID);
+      assert.equal(page.searchParams.get("scope"), scope);
+      assert.equal(page.searchParams.get("redirect_uri"), "http://127.0.0.1:28617/mcp-auth");
+    }
+  });
+  await check("outlook-without-any-client-asks-for-a-sign-in-app", async () => {
+    for (const resource of Object.keys(OUTLOOK_MCP_SCOPES))
+      await assert.rejects(openedSignInPage({ ...outlook, resource }), {
+        message: "sign-in app needed",
+      });
+  });
 }
 
 async function runMicrosoftPromptChecks() {
@@ -1294,6 +1318,7 @@ await runMailFolderChecks();
 await runCalendarMcpChecks();
 await runBlankOptionalFieldChecks();
 await runSignInChecks();
+await runOwnSignInAppChecks();
 await runMicrosoftPromptChecks();
 await runDraftSendChecks();
 
