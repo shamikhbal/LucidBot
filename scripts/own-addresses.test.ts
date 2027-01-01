@@ -30,6 +30,22 @@ describe("own addresses", () => {
       expect(built.withOwnAddresses("Forward hooks.openbot.run, then open openbot.run/app")).toBe(
         "Forward signal.example.com, then open api.example.com/app",
       );
+      const { installServerCommand } = await import("@openbot/contracts/hosted-servers");
+      expect(installServerCommand("claim", "Office server")).toBe(
+        "{ echo OPENBOT_CLAIM=claim; echo LUCIDBOT_UPDATES_URL=https://api.example.com/_openbot/updates; " +
+          "curl -fsSL https://raw.githubusercontent.com/shamikhbal/LucidBot/main/scripts/install-server.sh; } | " +
+          "sudo bash -s -- --name 'Office server'",
+      );
+      const { fetchLatestLinuxRelease } = await import("../src/main/host-release-service");
+      const requested: string[] = [];
+      const request = async (url: string) => {
+        requested.push(url);
+        return new Response("version: 1.2.0\nfiles:\n  - url: LucidBot-1.2.0-x86_64.AppImage\n");
+      };
+      await expect(fetchLatestLinuxRelease("x64", request, new AbortController().signal)).resolves.toEqual({
+        version: "1.2.0",
+      });
+      expect(requested).toEqual(["https://api.example.com/_openbot/updates/latest-linux.yml"]);
     } finally {
       vi.unstubAllGlobals();
       vi.resetModules();

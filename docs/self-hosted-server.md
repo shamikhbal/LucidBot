@@ -2,7 +2,7 @@
 
 A self-hosted server is the Linux OpenBot build on your own computer with no screen: a VPS, a home
 server or a cloud VM. It is a normal Remote host of your account. You use it from the desktop app,
-the iPhone app or `openbot.run/app`, as you use a [hosted server](hosted-servers.md). You install
+the iPhone app or `<account host>/app`, as you use a [hosted server](hosted-servers.md). You install
 and control it from a terminal.
 
 To run it in a container, see [Docker](docker.md).
@@ -12,12 +12,18 @@ To run it in a container, see [Docker](docker.md).
 On Ubuntu 24.04 or 26.04 (x86_64 or arm64) with systemd:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shamikhbal/LucidBot/main/scripts/install-server.sh |
+  sudo LUCIDBOT_UPDATES_URL=https://<account host>/_openbot/updates bash
 sudo openbot login
 ```
 
+`LUCIDBOT_UPDATES_URL` is the address of the update files of your own account service. The install
+gets `latest-linux.yml` (`latest-linux-arm64.yml` on arm64) and the AppImage from there. Put both in
+the `updates` folder of the account service first, from a Linux build with your own addresses. There
+is no public build, because a build holds the addresses of its own services.
+
 `openbot login` asks for your email and the code that OpenBot sends to it. After the sign-in, the
-server shows in the server list of that account. Its name is "OpenBot"; give another one with
+server shows in the server list of that account. Its name is "LucidBot"; give another one with
 `sudo openbot login --name <name>` or `sudo openbot name <name>`. A name has 6 to 32 characters.
 Then connect a provider from the app, as on a hosted server (see
 [Providers](hosted-servers.md#providers)).
@@ -28,12 +34,12 @@ In the desktop app, select Add server, then Other options, then New server on an
 The app shows one command with a one-time claim of your account:
 
 ```sh
-{ echo OPENBOT_CLAIM=<claim>; curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh; } | sudo bash -s
+{ echo OPENBOT_CLAIM=<claim>; echo LUCIDBOT_UPDATES_URL=https://<account host>/_openbot/updates; curl -fsSL https://raw.githubusercontent.com/shamikhbal/LucidBot/main/scripts/install-server.sh; } | sudo bash -s
 ```
 
 Run it on the server, or give it to an AI agent there with Copy for an AI agent. It asks no
 questions. It installs OpenBot, signs the server in with the claim (`openbot login --claim`), waits
-until the server is online, and ends with "OpenBot is connected to your account." and exit code 0.
+until the server is online, and ends with "LucidBot is connected to your account." and exit code 0.
 The app sees the new server in the server list and shows Open server.
 
 - The account service makes the claim for the signed-in user with `POST /v2/server-claims` (at most
@@ -354,7 +360,7 @@ The server stays in the server list of the account, offline. Remove it there.
 ## How it works
 
 `install-server.sh` only downloads the release. It reads `latest-linux.yml`
-(`latest-linux-arm64.yml` on arm64) of the latest GitHub release, checks the SHA-512 of the
+(`latest-linux-arm64.yml` on arm64) from `LUCIDBOT_UPDATES_URL`, checks the SHA-512 of the
 AppImage, unpacks it and runs `resources/hosting/openbot-server-setup` from that release. So the
 install steps always match the build that they install. A release before this feature has no setup
 file, and the install stops with a message.

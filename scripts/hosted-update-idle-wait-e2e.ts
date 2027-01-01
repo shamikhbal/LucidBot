@@ -360,7 +360,7 @@ function startServer(currentVersion: string, release: string) {
       paths: serverPaths,
       pollIntervalMs: POLL_MS,
       fetch: async () =>
-        new Response(`version: ${release}\nfiles:\n  - url: OpenBot-${release}-x86_64.AppImage\n    sha512: x\n`),
+        new Response(`version: ${release}\nfiles:\n  - url: LucidBot-${release}-x86_64.AppImage\n    sha512: x\n`),
     }),
     {
       currentVersion,

@@ -1,4 +1,5 @@
 import { MANAGED_RUNTIME_PROVIDERS, type ManagedProviderId } from "@openbot/contracts/ipc";
+import { PROJECT_FILES_URL } from "@openbot/contracts/own-addresses";
 import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
@@ -23,10 +24,8 @@ export interface LatestReleaseContext {
   fetch: Fetch;
 }
 
-const BLOCKED_VERSIONS_URL =
-  "https://raw.githubusercontent.com/openbot-hub/openbot/main/provider-runtime-blocklist.json";
-export const REMOTE_RUNTIME_LOCK_URL =
-  "https://raw.githubusercontent.com/openbot-hub/openbot/main/native-runtime.lock.json";
+const BLOCKED_VERSIONS_URL = `${PROJECT_FILES_URL}/provider-runtime-blocklist.json`;
+export const REMOTE_RUNTIME_LOCK_URL = `${PROJECT_FILES_URL}/native-runtime.lock.json`;
 
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_METADATA_BYTES = 4 * 1024 * 1024;

@@ -141,7 +141,7 @@ async function check() {
     pollIntervalMs: 20,
     paths: { requests, stagedReady, state: join(requests, "state") },
     fetch: Object.assign(
-      async () => Response.json({ version: "1.1.0", files: [{ url: "OpenBot-1.1.0-x86_64.AppImage" }] }),
+      async () => Response.json({ version: "1.1.0", files: [{ url: "LucidBot-1.1.0-x86_64.AppImage" }] }),
       { preconnect: fetch.preconnect },
     ),
   });

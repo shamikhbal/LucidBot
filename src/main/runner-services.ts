@@ -1,4 +1,4 @@
-import { INSTALL_SERVER_SCRIPT_URL } from "@openbot/contracts/hosted-servers";
+import { INSTALL_SERVER_SCRIPT_URL, INSTALL_SERVER_UPDATES_LINE } from "@openbot/contracts/hosted-servers";
 import type {
   ChatRunner,
   ChooseRunnerInput,
@@ -142,7 +142,7 @@ export const runnerInstallScript = Effect.tryPromise({
       signal: AbortSignal.any([signal, AbortSignal.timeout(INSTALL_SCRIPT_MS)]),
     });
     if (!response.ok) throw new Error(`The download failed with status ${response.status}.`);
-    return await response.text();
+    return `${INSTALL_SERVER_UPDATES_LINE}\n${await response.text()}`;
   },
   catch: (cause) => new RunnerFailure({ cause: new Error(sourceText("error.runner.installScript"), { cause }) }),
 });

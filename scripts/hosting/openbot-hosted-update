@@ -4,7 +4,6 @@ export LC_ALL=C DEBIAN_FRONTEND=noninteractive
 umask 022
 
 INSTALL=/opt/OpenBot
-RELEASES=https://github.com/openbot-hub/openbot/releases
 LOCK=/run/openbot-update.lock
 SCRATCH=/var/tmp
 RESTORE=/var/lib/ascii-lazy
@@ -593,8 +592,15 @@ remove_lazy_harnesses() {
   done
 }
 
+updates_url() {
+  local url
+  url=$(sed -n "s/^url: *//p" "$INSTALL/app/resources/app-update.yml" 2>/dev/null | tr -d "'\"" | head -n 1)
+  [[ $url =~ ^https://[^/?#[:space:]]+/_openbot/updates$ ]] || return 1
+  printf '%s\n' "$url"
+}
+
 stage() {
-  local requested=0 architecture manifest version path sha512 size staging current id
+  local requested=0 updates architecture manifest version path sha512 size staging current id
   if [ "${1:-}" = --requested ]; then requested=1; fi
   case $(uname -m) in
     x86_64) architecture=x86_64 manifest=latest-linux.yml ;;
@@ -606,14 +612,15 @@ stage() {
     return 0
   fi
   [ -x "$INSTALL/app/openbot" ] || fail "OpenBot is not installed."
-  manifest=$(fetch "$RELEASES/latest/download/$manifest")
+  updates=$(updates_url) || fail "This build of LucidBot has no update address."
+  manifest=$(fetch "$updates/$manifest")
   version=$(sed -n 's/^version: *//p' <<<"$manifest" | head -n 1)
   path=$(sed -n 's/^path: *//p' <<<"$manifest" | head -n 1)
   sha512=$(sed -n 's/^sha512: *//p' <<<"$manifest" | head -n 1)
   size=$(sed -n 's/^ *size: *//p' <<<"$manifest" | head -n 1)
   staging=$(sed -n 's/^stagingPercentage: *//p' <<<"$manifest" | head -n 1)
   [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "The release manifest has no valid version."
-  [ "$path" = "OpenBot-$version-$architecture.AppImage" ] || fail "The release manifest names another file."
+  [ "$path" = "LucidBot-$version-$architecture.AppImage" ] || fail "The release manifest names another file."
   [[ $sha512 =~ ^[A-Za-z0-9+/]{86}==$ ]] || fail "The release manifest has no valid SHA-512."
   if [ -z "$staging" ]; then
     staging=100
@@ -640,7 +647,7 @@ stage() {
   echo "Staging OpenBot $version (installed: $current)."
   work=$(mktemp -d "$SCRATCH/openbot-update.XXXXXX")
   trap 'rm -rf "$work"; rm -f "$STATE"' EXIT
-  download "$RELEASES/download/v$version/$path" "$work/OpenBot.AppImage" "$size"
+  download "$updates/$path" "$work/OpenBot.AppImage" "$size"
   set_state preparing
   [ "$(openssl dgst -sha512 -binary "$work/OpenBot.AppImage" | openssl base64 -A)" = "$sha512" ] ||
     fail "The AppImage does not match the release manifest."

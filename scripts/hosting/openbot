@@ -16,7 +16,7 @@ Usage: openbot <command>
   login [<email>] [--name <name>]
                                  Sign in with a code that OpenBot sends to your email.
                                  The server then shows in the server list of that account.
-                                 Its name is "OpenBot" when you give no name.
+                                 Its name is "LucidBot" when you give no name.
   login --claim [--name <name>]  Sign in with a one-time claim that the operator made for
                                  the owner's email. No code is needed. The claim comes from
                                  standard input, or a hidden prompt in a terminal.
@@ -42,7 +42,7 @@ in_container() {
 
 require_host() {
   in_container || return 0
-  fail "In a container, $1. See https://github.com/openbot-hub/openbot/blob/main/docs/docker.md"
+  fail "In a container, $1. See https://github.com/shamikhbal/LucidBot/blob/main/docs/docker.md"
 }
 
 require_root() {
@@ -384,7 +384,7 @@ login_command() {
   done
   show_status
   if [ "$(value server)" = online ]; then
-    echo "Sign in to OpenBot with $email on your computer or https://openbot.run/app to use this server."
+    echo "Sign in to LucidBot with $email on your computer to use this server."
     echo "To use it from your phone, run: openbot mobile-connect"
   fi
 }

@@ -1197,7 +1197,7 @@ Cognition did for Devin CLI 3000.11.234 (#13549), so the pin alone can be a dead
 Gemini (`antigravity`) does not update automatically from upstream GitHub releases, and OpenBot
 does not show unsolicited update toasts for it. A newer upstream release stays available for manual
 update in Settings > Providers. On each update check, OpenBot also reads `native-runtime.lock.json`
-from `openbot-hub/openbot` `main`; when the pinned `antigravity` version in the lock advances (on
+from `shamikhbal/LucidBot` `main`; when the pinned `antigravity` version in the lock advances (on
 `main` or in the bundled lock), OpenBot automatically updates managed Gemini installs to that
 pinned version, and first-time Gemini downloads install that pinned version.
 

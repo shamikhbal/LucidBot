@@ -202,7 +202,8 @@ To run OpenBot as an always-on server of your account on a VPS or home server (U
 26.04 with systemd), install it from a terminal and sign in with an email code:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/shamikhbal/LucidBot/main/scripts/install-server.sh |
+  sudo LUCIDBOT_UPDATES_URL=https://<account host>/_openbot/updates bash
 sudo openbot login
 ```
 

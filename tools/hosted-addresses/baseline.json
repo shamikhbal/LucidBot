@@ -322,7 +322,6 @@
     "openbot.site": 1
   },
   "packages/contracts/src/hosted-servers.ts": {
-    "openbot-hub": 1,
     "openbot.run": 1
   },
   "packages/contracts/src/ipc-agent-import.ts": {
@@ -1012,14 +1011,7 @@
     "api.openbot.run": 1,
     "internal9671.workers.dev": 1
   },
-  "scripts/hosting/openbot": {
-    "openbot-hub": 1,
-    "openbot.run": 1
-  },
   "scripts/hosting/openbot-container": {
-    "openbot-hub": 1
-  },
-  "scripts/hosting/openbot-hosted-update": {
     "openbot-hub": 1
   },
   "scripts/hosting/release-boat-template.sh": {
@@ -1028,10 +1020,6 @@
   "scripts/hosting/setup-account-server.ts": {
     "api.openbot.run": 1,
     "internal9671.workers.dev": 1
-  },
-  "scripts/install-server.sh": {
-    "openbot-hub": 2,
-    "openbot.run": 1
   },
   "scripts/near-wallet-live-smoke.ts": {
     "api.openbot.run": 1
@@ -1078,12 +1066,6 @@
   },
   "src/backend/agent/hosted-site-events.ts": {
     "openbot.site": 1
-  },
-  "src/main/host-release-service.ts": {
-    "openbot-hub": 1
-  },
-  "src/main/provider-runtime-releases.ts": {
-    "openbot-hub": 2
   },
   "src/renderer/src/features/servers/AddServerOverlay.tsx": {
     "openbot.run": 2
