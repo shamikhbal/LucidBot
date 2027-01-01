@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "OpenBot",
-  "short_name": "OpenBot",
-  "description": "Run Codex and Claude side by side as persistent AI teammates, each with its own workspace, queue, and context.",
+  "name": "LucidBot",
+  "short_name": "LucidBot",
+  "description": "Run a team of AI agents on your own computer and your own server.",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",

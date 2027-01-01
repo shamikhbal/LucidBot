@@ -17,12 +17,7 @@ import { articleHead, collectionIndexHead, pluginHead } from "../src/lib/content
 import { downloadPageHead } from "../src/lib/download-pages";
 import type { MarketplaceAgentView } from "../src/lib/marketplace";
 import { SITE_PLUGINS } from "../src/lib/plugins";
-import {
-  OPENBOT_HOME_SOCIAL_IMAGE,
-  openBotNotFoundSocialMeta,
-  type PageSocialImage,
-  pageSocialImageMeta,
-} from "../src/lib/site-metadata";
+import { OPENBOT_HOME_SOCIAL_IMAGE, type PageSocialImage, pageSocialImageMeta } from "../src/lib/site-metadata";
 import {
   ARTICLE_SOCIAL_CARDS,
   CLA_SOCIAL_IMAGE,
@@ -134,7 +129,6 @@ const widePages: Record<string, readonly Meta[]> = {
   changelog: changelogHead(SITE_URL).meta,
   contact: staticImageMeta({ path: CONTACT_PAGE.imagePath, alt: "Contact" }),
   download: downloadPageHead("hub", SITE_URL).meta,
-  404: openBotNotFoundSocialMeta(SITE_URL),
 };
 for (const [name, meta] of Object.entries(widePages)) {
   const pathname = checkedImage(meta, `/social/${name}.png`);
@@ -220,7 +214,7 @@ for (const cardUrl of [null, "/v1/agent-templates/k3VfX9qLm2Rw8TzA1bN5cQ/card"])
     assert(!text.includes(secret), `The public head of a shared agent leaks "${secret}".`);
   }
   assert(metaValue(meta, "og:description"), "The shared agent has no description.");
-  if (cardUrl === null) checkedImage(meta, MARKETPLACE_AGENT_SOCIAL_IMAGE.path);
+  if (cardUrl === null) assert.equal(metaValue(meta, "og:image"), undefined);
 }
 const agentView: MarketplaceAgentView = {
   id: detail.id,

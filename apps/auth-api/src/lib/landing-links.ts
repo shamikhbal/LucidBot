@@ -24,6 +24,12 @@ export const OPENBOT_DOWNLOAD_PAGE_LINKS = {
   android: "/download/android",
 } as const;
 
+export const LUCIDBOT_LINKS = {
+  repository: "https://github.com/shamikhbal/LucidBot",
+  license: "https://github.com/shamikhbal/LucidBot/blob/main/LICENSE",
+  notice: "https://github.com/shamikhbal/LucidBot/blob/main/NOTICE",
+} as const;
+
 export const OPENBOT_LINKS = {
   contact: "/contact",
   x: "https://x.com/OpenBot_",

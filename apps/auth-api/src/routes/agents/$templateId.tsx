@@ -4,7 +4,6 @@ import { AgentTemplateNotSharedPage } from "../../components/agents/AgentTemplat
 import { AgentTemplatePage } from "../../components/agents/AgentTemplatePage";
 import { agentTemplateHead } from "../../lib/agent-template-head";
 import { readAgentTemplate } from "../../lib/agent-templates";
-import { openBotNotFoundSocialMeta } from "../../lib/site-metadata";
 
 async function loadAgentTemplate(templateId: string): Promise<AgentTemplateDetail> {
   const template = await readAgentTemplate({ data: templateId });
@@ -12,13 +11,9 @@ async function loadAgentTemplate(templateId: string): Promise<AgentTemplateDetai
   return template;
 }
 
-function notSharedHead(siteUrl: string) {
+function notSharedHead() {
   return {
-    meta: [
-      { title: "Agent no longer shared — OpenBot" },
-      { name: "robots", content: "noindex, nofollow" },
-      ...openBotNotFoundSocialMeta(siteUrl),
-    ],
+    meta: [{ title: "Agent no longer shared — LucidBot" }, { name: "robots", content: "noindex, nofollow" }],
   };
 }
 
@@ -26,7 +21,7 @@ export const Route = createFileRoute("/agents/$templateId")({
   loader: ({ params }) => loadAgentTemplate(params.templateId),
   head: ({ loaderData, match }) => {
     if (loaderData) return agentTemplateHead(loaderData, match.context.siteUrl);
-    return match.status === "notFound" ? notSharedHead(match.context.siteUrl) : {};
+    return match.status === "notFound" ? notSharedHead() : {};
   },
   headers: () => ({ "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store" }),
   component: AgentTemplateRoute,
