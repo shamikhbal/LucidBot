@@ -320,7 +320,7 @@ setTimeout(()=>{if(!over)connect();},wait(8000,400,tries++));
 });
 };
 const room={opened:false,get players(){return [...members.values()].map(view);}};
-const link=()=>{if(practice)return "https://openbot.site/?"+roomParameter+"="+code;const address=new URL(page);address.searchParams.set(roomParameter,code);return address.href;};
+const link=()=>{if(practice)return "https://example.com/?"+roomParameter+"="+code;const address=new URL(page);address.searchParams.set(roomParameter,code);return address.href;};
 room.api=Object.freeze({
 get code(){return code;},
 get link(){return link();},
