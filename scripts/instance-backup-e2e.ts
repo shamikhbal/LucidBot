@@ -57,13 +57,13 @@ function summary(result: Run): string {
 }
 
 async function writeFixture(root: string): Promise<void> {
-  const config = join(root, ".config/LucidBot");
-  const shared = join(root, "LucidBot/Shared/Data");
+  const config = join(root, ".config/OpenBot");
+  const shared = join(root, "OpenBot/Shared/Data");
   await mkdir(config, { recursive: true });
   await mkdir(shared, { recursive: true });
   await mkdir(join(root, ".local/share/keyrings"), { recursive: true });
   await mkdir(join(root, ".config/openbot-container"), { recursive: true });
-  await mkdir(join(root, "LucidBot/Agents/E2E"), { recursive: true });
+  await mkdir(join(root, "OpenBot/Agents/E2E"), { recursive: true });
 
   const now = new Date().toISOString();
   const prepare = (filename: string, seed: (connection: DatabaseSync) => void) => {
@@ -113,8 +113,8 @@ async function writeFixture(root: string): Promise<void> {
   await writeFile(join(root, ".config/openbot-container/keyring-password"), randomBytes(32).toString("hex"), {
     mode: 0o600,
   });
-  await writeFile(join(root, "LucidBot/Agents/E2E/notes.md"), "Saved before the backup.\n");
-  await writeFile(join(root, "LucidBot/Agents/E2E/attachment.bin"), randomBytes(256 * 1024));
+  await writeFile(join(root, "OpenBot/Agents/E2E/notes.md"), "Saved before the backup.\n");
+  await writeFile(join(root, "OpenBot/Agents/E2E/attachment.bin"), randomBytes(256 * 1024));
 }
 
 const standIn = `FROM alpine:3.22
@@ -126,10 +126,10 @@ ENTRYPOINT ["/app"]
 
 function liveFiles() {
   const paths = [
-    ".config/LucidBot/openbot.db",
-    "LucidBot/Shared/Data/agent-data.db",
-    "LucidBot/Agents/E2E/notes.md",
-    "LucidBot/Agents/E2E/attachment.bin",
+    ".config/OpenBot/openbot.db",
+    "OpenBot/Shared/Data/agent-data.db",
+    "OpenBot/Agents/E2E/notes.md",
+    "OpenBot/Agents/E2E/attachment.bin",
     ".local/share/keyrings/login.keyring",
     ".config/openbot-container/keyring-password",
     ".e2e-starts",
@@ -257,7 +257,7 @@ async function main(): Promise<void> {
       cp -a /fixture/. ${data}/ && chown -R 1000:1000 ${data} && chmod 0700 ${data}
       printf 'OPENBOT_NAME=main\\nOPENBOT_CPUS=1\\nOPENBOT_MEM=1g\\nOPENBOT_DISK=256M\\nOPENBOT_BACKUP_DIR=/backups\\nOPENBOT_BACKUP_KEEP=2\\nOPENBOT_BACKUP_MAX_AGE=24\\n' >/opt/openbot-docker/instances/main.env
       docker run --detach --name openbot-main --stop-timeout 20 -v ${data}:/data ghcr.io/openbot-hub/openbot:latest >/dev/null`);
-    const dataHash = must(`sha256sum ${data}/.config/LucidBot/openbot.db | cut -d ' ' -f 1`);
+    const dataHash = must(`sha256sum ${data}/.config/OpenBot/openbot.db | cut -d ' ' -f 1`);
 
     let result = instance("backups", "main");
     check(
@@ -315,8 +315,8 @@ async function main(): Promise<void> {
       summary(result),
     );
 
-    checkDamagedDatabase(".config/LucidBot/openbot.db", /OpenBot cannot open openbot\.db|openbot\.db is damaged/);
-    checkDamagedDatabase("LucidBot/Shared/Data/agent-data.db", /shared tables cannot open|shared tables are damaged/);
+    checkDamagedDatabase(".config/OpenBot/openbot.db", /OpenBot cannot open openbot\.db|openbot\.db is damaged/);
+    checkDamagedDatabase("OpenBot/Shared/Data/agent-data.db", /shared tables cannot open|shared tables are damaged/);
 
     must(`mv ${data}/.config/openbot-container/keyring-password /root/keyring-password`);
     result = instance("backup", "main");
@@ -445,7 +445,7 @@ async function main(): Promise<void> {
     );
     check("down waits for the lock of the instance", waited === "124" && running(), `timeout exit ${waited}`);
 
-    must(`echo changed > ${data}/LucidBot/Agents/E2E/after-backup.md && rm ${data}/LucidBot/Agents/E2E/notes.md`);
+    must(`echo changed > ${data}/OpenBot/Agents/E2E/after-backup.md && rm ${data}/OpenBot/Agents/E2E/notes.md`);
     must(
       `mkdir -p /trap && ln -s /trap ${data}/.openbot-replaced && ln -s /trap ${data}/.openbot-restore && ln -s /trap ${data}/.openbot-replaced.x && chown -h 1000:1000 ${data}/.openbot-*`,
     );
@@ -478,7 +478,7 @@ async function main(): Promise<void> {
     check("restore with --replace", result.status === 0, summary(result));
     check("instance stays stopped after a restore", !running(), `running=${running()}`);
     const restored = must(
-      `cd ${data} && test -f LucidBot/Agents/E2E/notes.md && test ! -e LucidBot/Agents/E2E/after-backup.md && test -z "$(find . -maxdepth 1 -name '.openbot-*')" && sha256sum .config/LucidBot/openbot.db | cut -d ' ' -f 1`,
+      `cd ${data} && test -f OpenBot/Agents/E2E/notes.md && test ! -e OpenBot/Agents/E2E/after-backup.md && test -z "$(find . -maxdepth 1 -name '.openbot-*')" && sha256sum .config/OpenBot/openbot.db | cut -d ' ' -f 1`,
     );
     check("restored data is the backup", restored === dataHash, `openbot.db ${restored.slice(0, 12)}`);
     check(

@@ -15,8 +15,8 @@ LOCKS=/run
 LXCFS=/var/lib/lxcfs
 LXCFS_FILES=(proc/cpuinfo proc/stat proc/meminfo proc/swaps)
 LXCFS_DROP_IN=/etc/systemd/system/lxcfs.service.d/openbot.conf
-REQUIRED_FILES=(.config/LucidBot/openbot.db .local/share/keyrings/login.keyring .config/openbot-container/keyring-password)
-SHARED_DATABASE=LucidBot/Shared/Data/agent-data.db
+REQUIRED_FILES=(.config/OpenBot/openbot.db .local/share/keyrings/login.keyring .config/openbot-container/keyring-password)
+SHARED_DATABASE=OpenBot/Shared/Data/agent-data.db
 IMAGE_LABEL=org.opencontainers.image.source=https://github.com/nightly-labs/openbot
 
 fail() {

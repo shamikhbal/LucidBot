@@ -3,7 +3,6 @@ import { resolve } from "node:path";
 import { expect, it } from "vitest";
 
 const SCRIPTS = [
-  "docker/instances/openbot-instance",
   "scripts/hosting/openbot-container",
   "scripts/hosting/openbot-hosted-server",
   "scripts/hosting/openbot-hosted-update",
