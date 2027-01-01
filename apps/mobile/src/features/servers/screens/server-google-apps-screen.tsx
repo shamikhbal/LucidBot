@@ -9,6 +9,7 @@ import {
   googleAppsMonthStart,
   googleAppsTierChanged,
 } from "@openbot/contracts/google-apps-usage";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import type { MobileTextKey } from "@openbot/i18n/mobile";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
@@ -86,7 +87,7 @@ function GoogleAppsSettings({ serverId }: { serverId: string }) {
     <SettingsContent>
       <UsageSection usage={usage} month={month} />
       <CreditsSection serverId={serverId} />
-      <LimitSection serverId={serverId} usage={usage} setting={setting} />
+      {CREDITS_ON ? <LimitSection serverId={serverId} usage={usage} setting={setting} /> : null}
       <AppsSection usage={usage} />
     </SettingsContent>
   );
@@ -116,11 +117,15 @@ function UsageSection({ usage, month }: { usage: GoogleAppsUsage; month: GoogleA
   return (
     <SettingsSection
       title={t("mobile.server.googleApps.usageSection")}
-      footer={t("mobile.server.googleApps.pricing", {
-        free: format.number(usage.freeCalls),
-        perCredit: format.number(usage.callsPerCredit),
-        search: format.number(GOOGLE_APPS_SEARCH_CALLS),
-      })}
+      footer={
+        CREDITS_ON
+          ? t("mobile.server.googleApps.pricing", {
+              free: format.number(usage.freeCalls),
+              perCredit: format.number(usage.callsPerCredit),
+              search: format.number(GOOGLE_APPS_SEARCH_CALLS),
+            })
+          : undefined
+      }
     >
       <View className="gap-3 px-4 py-3" accessible accessibilityLabel={pace ? `${summary} ${pace}` : summary}>
         <Typography.Paragraph className="font-semibold">{summary}</Typography.Paragraph>
@@ -148,9 +153,11 @@ function UsageSection({ usage, month }: { usage: GoogleAppsUsage; month: GoogleA
       >
         <Typography.Paragraph>{t("mobile.server.googleApps.freeCalls")}</Typography.Paragraph>
       </SettingsRow>
-      <SettingsRow disclosure={false} value={creditsText(text, usage.paidCredits)}>
-        <Typography.Paragraph>{t("mobile.server.googleApps.paidCredits")}</Typography.Paragraph>
-      </SettingsRow>
+      {CREDITS_ON ? (
+        <SettingsRow disclosure={false} value={creditsText(text, usage.paidCredits)}>
+          <Typography.Paragraph>{t("mobile.server.googleApps.paidCredits")}</Typography.Paragraph>
+        </SettingsRow>
+      ) : null}
     </SettingsSection>
   );
 }

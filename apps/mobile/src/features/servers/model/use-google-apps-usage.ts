@@ -4,6 +4,7 @@ import {
   googleAppsCallTotal,
   googleAppsPace,
 } from "@openbot/contracts/google-apps-usage";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { useHostSetting } from "@/features/servers/model/use-host-setting";
 import { useMobileWorkspaceActions } from "@/features/workspace/context/mobile-workspace-context";
@@ -29,7 +30,8 @@ export function googleAppsMonthView(usage: GoogleAppsUsage, now: number): Google
     allowance: googleAppsAllowance(usage),
     freeUsed: Math.min(total, usage.freeCalls),
     paidUsed: Math.max(0, total - usage.freeCalls),
-    limitCalls: usage.limitCredits === null ? null : usage.freeCalls + usage.limitCredits * usage.callsPerCredit,
+    limitCalls:
+      !CREDITS_ON || usage.limitCredits === null ? null : usage.freeCalls + usage.limitCredits * usage.callsPerCredit,
     pacedCalls: total > 0 ? googleAppsPace(usage, now).pacedCalls : null,
     lastDay: usage.resetsAt - DAY_MS,
   };

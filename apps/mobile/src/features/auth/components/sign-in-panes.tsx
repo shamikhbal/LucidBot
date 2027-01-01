@@ -1,3 +1,4 @@
+import { SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { ONE_TIME_CODE_LENGTH } from "@openbot/contracts/validation";
 import { Button, Spinner, Typography } from "heroui-native";
 import { type ReactNode, type Ref, useEffect } from "react";
@@ -415,20 +416,22 @@ export function EmailPane({
           editable={!sending}
           reduced={reduced}
         />
-        <View className="mt-2">
-          <EmailField
-            kind="invite"
-            value={signIn.invite}
-            onChangeText={signIn.setInvite}
-            onSubmit={signIn.sendCode}
-            placeholder={t("mobile.auth.email.inviteCode")}
-            label={t("mobile.auth.email.inviteCode")}
-            invalid={inviteRejected}
-            rejection={inviteRejected ? signIn.rejection : 0}
-            editable={!sending}
-            reduced={reduced}
-          />
-        </View>
+        {SUBSCRIPTIONS_ON ? (
+          <View className="mt-2">
+            <EmailField
+              kind="invite"
+              value={signIn.invite}
+              onChangeText={signIn.setInvite}
+              onSubmit={signIn.sendCode}
+              placeholder={t("mobile.auth.email.inviteCode")}
+              label={t("mobile.auth.email.inviteCode")}
+              invalid={inviteRejected}
+              rejection={inviteRejected ? signIn.rejection : 0}
+              editable={!sending}
+              reduced={reduced}
+            />
+          </View>
+        ) : null}
         <PaneMessage message={message} spinner={false} reduced={reduced} />
         {suggestion ? (
           <View className="flex-row">

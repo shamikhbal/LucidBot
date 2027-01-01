@@ -1,3 +1,4 @@
+import { SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { View } from "react-native";
@@ -82,7 +83,7 @@ export function ServerMembersScreen() {
               ? []
               : member.guest
                 ? [t("mobile.server.organization.guest")]
-                : canManage && !member.licensed
+                : SUBSCRIPTIONS_ON && canManage && !member.licensed
                   ? [t("mobile.server.organization.noLicense")]
                   : [];
           const role = [...roleNames, ...licenseNote].join(" · ");
