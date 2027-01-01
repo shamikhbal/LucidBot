@@ -58,6 +58,15 @@ macOS installs an update only if the signature of the new app satisfies the sign
 
 Apple does not know the certificate, so macOS stops the first start of a downloaded copy. Open **System Settings > Privacy & Security** and select **Open Anyway**. Later updates do not ask again. Because the certificate has no Apple team, this build turns off the macOS check that the app loads only libraries of its own team.
 
+### Linux and Windows
+
+These builds are not signed and are for x64 processors. A Mac can make both: `bun run dist:linux:own` or `bun run dist:win:own`, with the same `LUCIDBOT_ACCOUNT_ORIGIN`, `LUCIDBOT_SIGNAL_ORIGIN` and `LUCIDBOT_BUILD_NUMBER` as above. Rust is not necessary: the two voice libraries come from the release that `tinyasr-runtime.lock.json` and `pokka-runtime.lock.json` name. The workflow `voice-libraries.yml` makes that release when you push a tag `voice-libraries-<number>`.
+
+Each build replaces `dist`. Copy the `LucidBot-*` files to the updates directory, then `latest-linux.yml` or `latest.yml`.
+
+- The AppImage needs glibc 2.34 or newer, for example Debian 12 or Ubuntu 22.04. Make the file executable before you start it.
+- Windows SmartScreen warns about the installer, because it has no signature. Select **More info > Run anyway**. Because the build names no publisher, later updates are checked only with the hash in `latest.yml`, which the app gets from your account service.
+
 ## Phone updates
 
 The service gives over-the-air updates to the phone app at `/_openbot/phone-updates/`, without sign-in. It reads the files from the directory `phone` in the `/updates` volume. Without them, each phone gets the answer that it has no update. The app accepts only an update that your key signed. [The mobile README](../mobile/README.md#over-the-air-updates) tells how to make the key, publish an update and copy the files.

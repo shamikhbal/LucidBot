@@ -21,6 +21,7 @@ import {
 } from "./build-pokka-runtime";
 import {
   buildTinyAsrSharedLibrary,
+  createTinyAsrInputDigest,
   isTinyAsrTarget,
   loadTinyAsrRuntimeLock,
   type TinyAsrTarget,
@@ -80,7 +81,9 @@ const runtimeMarker = join(buildRoot, "runtime-package.txt");
 const tinyAsrMarker = join(buildRoot, "tinyasr-runtime.txt");
 const pokkaMarker = join(buildRoot, "pokka-runtime.txt");
 const runtimeOnly = process.argv.includes("--runtime-only");
-const target = `${process.platform}-${process.arch}`;
+const hostTarget = `${process.platform}-${process.arch}`;
+const target =
+  process.argv.find((argument) => argument.startsWith("--target="))?.slice("--target=".length) ?? hostTarget;
 const runtimePackage = RUNTIME_PACKAGES[target];
 
 if (!runtimePackage) {
@@ -127,7 +130,7 @@ async function prepareRuntime(runtime: RuntimePackage): Promise<void> {
     await mkdir(runtimeRoot, { recursive: true });
     for (const file of runtime.files) {
       copyFileSync(join(extractRoot, "package", file), join(runtimeRoot, file));
-      if (process.platform === "linux") pinSearchPathToOrigin(join(runtimeRoot, file));
+      if (target.startsWith("linux-")) pinSearchPathToOrigin(join(runtimeRoot, file));
     }
     await writeFile(runtimeMarker, `${marker}\n`);
   } finally {
@@ -145,7 +148,7 @@ async function prepareTinyAsrRuntime(targetKey: TinyAsrTarget): Promise<void> {
     return;
   const release = lock.artifactRelease;
   const artifact = lock.releaseArtifacts[targetKey];
-  if (release && artifact) {
+  if (release && artifact && release.inputDigest === createTinyAsrInputDigest(lock)) {
     const workRoot = await mkdtemp(join(buildRoot, "tinyasr-download-"));
     try {
       const url = `https://github.com/${release.repository}/releases/download/${release.tag}/${artifact.asset}`;
@@ -166,6 +169,7 @@ async function prepareTinyAsrRuntime(targetKey: TinyAsrTarget): Promise<void> {
       await rm(workRoot, { recursive: true, force: true });
     }
   }
+  requireHostTarget(libraryName);
   if (!hasCommand("cargo", ["--version"])) {
     throw new Error(
       `Cannot prepare ${libraryName}: no pinned release artifact in tinyasr-runtime.lock.json and cargo is not installed.`,
@@ -192,7 +196,7 @@ async function preparePokkaRuntime(targetKey: PokkaTarget): Promise<void> {
     return;
   const release = lock.artifactRelease;
   const artifact = lock.releaseArtifacts[targetKey];
-  if (release && artifact) {
+  if (release && artifact && release.inputDigest === digest) {
     const workRoot = await mkdtemp(join(buildRoot, "pokka-download-"));
     try {
       const url = `https://github.com/${release.repository}/releases/download/${release.tag}/${artifact.asset}`;
@@ -214,6 +218,7 @@ async function preparePokkaRuntime(targetKey: PokkaTarget): Promise<void> {
       await rm(workRoot, { recursive: true, force: true });
     }
   }
+  requireHostTarget(libraryName);
   if (!hasCommand("cargo", ["--version"])) {
     throw new Error(
       `Cannot prepare ${libraryName}: no pinned release artifact in pokka-runtime.lock.json and cargo is not installed.`,
@@ -227,6 +232,11 @@ async function preparePokkaRuntime(targetKey: PokkaTarget): Promise<void> {
   }
   await buildPokkaSharedLibrary(destination);
   await writeFile(pokkaMarker, `${marker}\n`);
+}
+
+function requireHostTarget(libraryName: string): void {
+  if (target === hostTarget) return;
+  throw new Error(`Cannot build ${libraryName} for ${target} on ${hostTarget}, and no release artifact is pinned.`);
 }
 
 function hasCommand(command: string, arguments_: string[]): boolean {

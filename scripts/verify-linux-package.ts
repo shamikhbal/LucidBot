@@ -9,6 +9,7 @@ import {
   assertNoVoiceModels,
   exitsWithin,
   expectEqual,
+  expectOwnUpdateAddress,
   verifyFuses,
   verifyLaunch,
 } from "./package-launch-check";
@@ -164,20 +165,21 @@ await verifyMainCodeFolder(asarPath);
 
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
 if (!isDynamicRecord(packageJson)) throw new Error("package.json is not a JSON object.");
-if (!isString(packageJson.version)) throw new Error("package.json version is missing.");
+const expectedVersion = process.env.LUCIDBOT_PACKAGE_VERSION ?? packageJson.version;
+if (!isString(expectedVersion)) throw new Error("package.json version is missing.");
 
 const packagedManifest = JSON.parse(await readArchivedFile(asarPath, "package.json"));
 if (!isDynamicRecord(packagedManifest)) throw new Error("The packaged package.json is not a JSON object.");
 expectEqual(packagedManifest.name, "lucidbot", "packaged name");
 expectEqual(packagedManifest.productName, "LucidBot", "packaged product name");
-expectEqual(packagedManifest.version, packageJson.version, "packaged version");
+expectEqual(packagedManifest.version, expectedVersion, "packaged version");
 
 await assertElfMachine(executablePath);
 
 const appImages = existsSync("dist") ? await findAppImages() : [];
 for (const appImage of appImages) {
-  if (!appImage.startsWith(`LucidBot-${packageJson.version}-`)) {
-    throw new Error(`Unexpected AppImage name: ${appImage} (expected LucidBot-${packageJson.version}-<arch>.AppImage)`);
+  if (!appImage.startsWith(`LucidBot-${expectedVersion}-`)) {
+    throw new Error(`Unexpected AppImage name: ${appImage} (expected LucidBot-${expectedVersion}-<arch>.AppImage)`);
   }
 }
 
@@ -188,12 +190,7 @@ try {
 } catch (error) {
   if (requireUpdateMetadata) throw error;
 }
-if (
-  updateMetadata !== null &&
-  !(updateMetadata.includes("provider: generic") && /^url: https:\/\/[^/\s]+\/_openbot\/updates$/m.test(updateMetadata))
-) {
-  throw new Error("The packaged update address is not the one of an account service.");
-}
+if (updateMetadata !== null) expectOwnUpdateAddress(updateMetadata);
 
 await verifyFuses(executablePath);
 
@@ -224,7 +221,7 @@ await verifyLaunch({
 
 logger.info(`Verified ${appPath}`);
 logger.info(
-  `OpenBot ${packageJson.version} · Linux ${architecture} · manifest · voice runtime · ASAR integrity · hardened fuses · launch`,
+  `LucidBot ${expectedVersion} · Linux ${architecture} · manifest · voice runtime · ASAR integrity · hardened fuses · launch`,
 );
 
 async function assertElfMachine(path: string): Promise<void> {

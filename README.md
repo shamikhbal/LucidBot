@@ -599,6 +599,7 @@ When a dev command or the dev app does not behave as expected, read
 | `bun run release:preflight` | Verify version, Git state, and GitHub release secrets before tagging. |
 | `bun run dist:mac` | Build unsigned local DMG and ZIP update artifacts for this Mac. |
 | `bun run dist:mac:own` | Build DMG and ZIP update artifacts that are signed with your own certificate and get updates from your own account service. See [Desktop updates](apps/self-host/README.md#desktop-updates). |
+| `bun run dist:linux:own`, `bun run dist:win:own` | Build the unsigned AppImage or Windows installer that gets updates from your own account service, on a Mac, Linux or Windows computer. See [Desktop updates](apps/self-host/README.md#linux-and-windows). |
 | `bun run dist:win` | Build an unsigned Windows x64 NSIS installer on Windows. |
 | `bun run dist:linux` | Build an unsigned Linux x64 AppImage on Linux. |
 | `bun run dist:linux:arm64` | Build an unsigned Linux arm64 AppImage on arm64 Linux. |

@@ -12,5 +12,23 @@
     "linux-x64": "libtinyasr.so",
     "linux-arm64": "libtinyasr.so"
   },
-  "releaseArtifacts": {}
+  "artifactRelease": {
+    "repository": "shamikhbal/LucidBot",
+    "tag": "voice-libraries-1",
+    "inputDigest": "a88e6855163625608c9c5330b49f513ddc38bf33b43fb875cf20419ac94615c2"
+  },
+  "releaseArtifacts": {
+    "win32-x64": {
+      "asset": "tinyasr-win32-x64.tar.gz",
+      "sha256": "8cb509c9c08300be01add90aa891c9130f68a220ec9f876aead2c20b7290a468"
+    },
+    "linux-x64": {
+      "asset": "tinyasr-linux-x64.tar.gz",
+      "sha256": "dbfd5ce9658ebd5b1b8f28442f478adb3542856cf035d928c96c89019cdff9c4"
+    },
+    "linux-arm64": {
+      "asset": "tinyasr-linux-arm64.tar.gz",
+      "sha256": "de1d1bae3b0718a060cc391d40320eb9e6c68b946540b5e89e980b7e337de48d"
+    }
+  }
 }
