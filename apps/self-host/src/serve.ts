@@ -24,6 +24,7 @@ const settings = z
     SELF_HOST_HOST: setting.default("127.0.0.1"),
     SELF_HOST_PORT: z.coerce.number().int().default(3100),
     SELF_HOST_BACKUPS: setting.optional(),
+    SELF_HOST_UPDATES: setting,
     ACCOUNT_HOST: z.hostname().toLowerCase(),
     MAIL_CATCHER_URL: z.url(),
     EMAIL_FROM: setting,
@@ -64,7 +65,11 @@ const miniflare = new Miniflare(
         modules: [{ type: "ESModule", path: FRONT }],
         modulesRoot: dirname(FRONT),
         bindings: { ACCOUNT_HOST: settings.ACCOUNT_HOST, MOVED_PAGES },
-        serviceBindings: { ACCOUNT, ENGINE: { disk: { path: ENGINE, writable: false } } },
+        serviceBindings: {
+          ACCOUNT,
+          ENGINE: { disk: { path: ENGINE, writable: false } },
+          UPDATES: { disk: { path: settings.SELF_HOST_UPDATES, writable: false } },
+        },
         unsafeDirectSockets: [{ host: settings.SELF_HOST_HOST, port: settings.SELF_HOST_PORT }],
       },
       {
