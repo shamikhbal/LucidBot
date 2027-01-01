@@ -48,10 +48,17 @@ export function serverHasFollowUps(server: ServerSummary | undefined): boolean {
   return !!server && serverSupportsCapability(server, FOLLOW_UPS_CAPABILITY);
 }
 
+const SITE_CAPABILITIES: ReadonlySet<TeamCurrentCapability> = new Set([
+  "hosted-sites-v1",
+  "studio-share-v1",
+  "studio-explore-v1",
+]);
+
 export function serverSupportsCapability(
   server: ServerSummary | undefined,
   capability: TeamCurrentCapability,
 ): boolean {
+  if (!import.meta.env.DEV && server?.kind !== "remote" && SITE_CAPABILITIES.has(capability)) return false;
   if (
     (capability === "follow-ups-v1" ||
       capability === "agent-meet-v1" ||

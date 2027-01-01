@@ -235,6 +235,7 @@ export class HostedSiteCoordinator {
     params: DynamicToolCallParams,
     tool: HostedSiteMutationTool,
   ): Effect.fn.Return<HostedSiteApprovalDetails, HostedSiteOperationFailed> {
+    yield* siteStep(() => this.#requireHostedSites());
     const args = yield* siteStep(() => {
       const value = params.arguments;
       if (!isRecord(value)) throw new Error("Hosted site arguments are required.");

@@ -29,7 +29,7 @@ export function buildContentSecurityPolicy(
     "media-src 'self' blob: openbot-attachment: openbot-remote-attachment:",
     `connect-src 'self' openbot-attachment: openbot-remote-attachment: ws://127.0.0.1:* ${GEMINI_LIVE_ORIGIN}${signalSource}${developmentSources}`,
     "object-src 'none'",
-    `frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: ${OPENBOT_CONTROL_PLANE_ORIGIN} https://*.openbot.site http://127.0.0.1:* http://localhost:*${developmentFrameSources}`,
+    `frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: ${OPENBOT_CONTROL_PLANE_ORIGIN} http://127.0.0.1:* http://localhost:*${developmentFrameSources}`,
     "base-uri 'none'",
   ].join("; ");
 }

@@ -459,13 +459,13 @@ export function billingErrorResponse(error: unknown): Response {
 export function requireSitePublishingEnabled(): void {
   const bindings = requireWorkerBindings(env);
   if (bindings.SITE_PUBLISH_ENABLED !== "true") {
-    throw new HostedSiteInputError(409, "publishing_disabled", "Site publishing is temporarily disabled.");
+    throw new HostedSiteInputError(409, "publishing_disabled", "This LucidBot service does not host sites.");
   }
   if (bindings.SITE_COOKIE_ISOLATION_READY !== "true") {
     throw new HostedSiteInputError(
       409,
       "cookie_isolation_unavailable",
-      "Site publishing is disabled until openbot.site has public-suffix cookie isolation.",
+      "This LucidBot service does not host sites until its site domain has public-suffix cookie isolation.",
     );
   }
 }
