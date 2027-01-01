@@ -609,15 +609,16 @@ function renderRendererSlugsModule(plugins: PluginDetail[]): string {
 function renderRendererModule(plugins: PluginDetail[]): string {
   const blocks = plugins.map((plugin) => {
     const { featured: _featured, updatedAt: _updatedAt, ...detail } = plugin;
-    return `const ${constName(plugin.slug)}: MarketplacePluginDetail = ${JSON.stringify({
+    const literal = JSON.stringify({
       id: `plugin-${plugin.slug}`,
       ...detail,
       skills: [],
       installs: 0,
       featured: plugin.featured,
       updatedAt: plugin.updatedAt,
-      shareUrl: `https://openbot.run/plugins/${plugin.slug}`,
-    })};`;
+    });
+    const shareUrl = `createPluginShareUrl(${JSON.stringify(plugin.slug)})`;
+    return `const ${constName(plugin.slug)}: MarketplacePluginDetail = ${literal.slice(0, -1)},"shareUrl":${shareUrl}};`;
   });
   const list = plugins.map((plugin) => constName(plugin.slug)).join(",\n  ");
   return `/**
@@ -629,6 +630,7 @@ function renderRendererModule(plugins: PluginDetail[]): string {
  */
 
 import type { McpServerConfig } from "@openbot/contracts/ipc";
+import { createPluginShareUrl } from "@openbot/contracts/plugin-links";
 import type { MarketplacePluginApp, MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
 
 export function createPluginAppConfig(app: MarketplacePluginApp): McpServerConfig {

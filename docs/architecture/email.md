@@ -537,7 +537,7 @@ A link names one message: the global server ID (the host's `TeamIdentity.serverI
 `hostId` of the account service), the mailbox ID and the RFC `Message-ID` without its angle
 brackets. `packages/contracts/src/email-links.ts` makes and reads both forms:
 
-- `https://openbot.run/app?email=<serverId>&emailAccount=<accountId>&emailMessage=<Message-ID>`
+- `https://<account host>/app?email=<serverId>&emailAccount=<accountId>&emailMessage=<Message-ID>`
   opens the web client. A local development stack uses its own Auth API origin.
 - `lucidbot://email/<serverId>/<accountId>?message=<Message-ID>` opens the desktop app.
 
@@ -559,13 +559,13 @@ their client sees.
 - The client goes to the folder of the thread, loads the list and opens the thread. When the thread
   is older than the first page, the client adds it to the list.
 - The desktop gets an `lucidbot://email/...` link from the OS (`deep-link-router.ts`, the
-  `emailLinks` IPC group). Inside the app, a click on an `https://openbot.run/app?email=...` link in
+  `emailLinks` IPC group). Inside the app, a click on an `https://<account host>/app?email=...` link in
   a chat opens the email in the app, on the desktop and in the web client. On the host computer, the
   global server ID maps to the `local` server.
 - The web client reads the link from the address at start, removes it from the address, and opens
   it after sign-in.
 - The phone opens the thread, or the draft in the compose sheet. A tap on an
-  `https://openbot.run/app?email=...` link in a chat, on a dashboard or in an HTML preview opens the email in the
+  `https://<account host>/app?email=...` link in a chat, on a dashboard or in an HTML preview opens the email in the
   app (`open-email-link.ts`), and Back returns to the page of the link. When it cannot open the email, it
   shows a button that opens the web link.
 

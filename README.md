@@ -206,7 +206,7 @@ curl -fsSL https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/in
 sudo openbot login
 ```
 
-Then use it from the desktop app, the iPhone app or `openbot.run/app`. See
+Then use it from the desktop app, the iPhone app or `<account host>/app`. See
 [self-hosted servers](docs/self-hosted-server.md) for the options and the `openbot` commands.
 
 #### Docker

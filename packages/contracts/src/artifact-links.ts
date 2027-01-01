@@ -1,6 +1,8 @@
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
+
 export const DASHBOARD_ARTIFACT_DESCRIPTION = "OpenBot Dashboard [dashboard-pages-v1]";
 export const SHARED_GAME_DESCRIPTION = "Made with OpenBot App Studio [shared-game-v1]";
-export const OPENBOT_ARTIFACT_ORIGIN = "https://openbot.run";
+export const OPENBOT_ARTIFACT_ORIGIN = OPENBOT_CONTROL_PLANE_ORIGIN;
 export const OPENBOT_ARTIFACT_PATH_PREFIX = "/artifacts/";
 
 const ARTIFACT_LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u;

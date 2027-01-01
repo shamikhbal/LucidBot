@@ -7,6 +7,7 @@
  */
 
 import type { McpServerConfig } from "@openbot/contracts/ipc";
+import { createPluginShareUrl } from "@openbot/contracts/plugin-links";
 import type { MarketplacePluginApp, MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
 
 export function createPluginAppConfig(app: MarketplacePluginApp): McpServerConfig {
@@ -64,7 +65,7 @@ const AAVE: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/aave",
+  shareUrl: createPluginShareUrl("aave"),
 };
 
 const CANVA: MarketplacePluginDetail = {
@@ -105,7 +106,7 @@ const CANVA: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/canva",
+  shareUrl: createPluginShareUrl("canva"),
 };
 
 const LINEAR: MarketplacePluginDetail = {
@@ -146,7 +147,7 @@ const LINEAR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/linear",
+  shareUrl: createPluginShareUrl("linear"),
 };
 
 const NOTION: MarketplacePluginDetail = {
@@ -187,7 +188,7 @@ const NOTION: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/notion",
+  shareUrl: createPluginShareUrl("notion"),
 };
 
 const OBSIDIAN: MarketplacePluginDetail = {
@@ -245,7 +246,7 @@ const OBSIDIAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/obsidian",
+  shareUrl: createPluginShareUrl("obsidian"),
 };
 
 const ATLASSIAN: MarketplacePluginDetail = {
@@ -285,7 +286,7 @@ const ATLASSIAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/atlassian",
+  shareUrl: createPluginShareUrl("atlassian"),
 };
 
 const TODOIST: MarketplacePluginDetail = {
@@ -325,7 +326,7 @@ const TODOIST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/todoist",
+  shareUrl: createPluginShareUrl("todoist"),
 };
 
 const TICKTICK: MarketplacePluginDetail = {
@@ -365,7 +366,7 @@ const TICKTICK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ticktick",
+  shareUrl: createPluginShareUrl("ticktick"),
 };
 
 const TRELLO: MarketplacePluginDetail = {
@@ -405,7 +406,7 @@ const TRELLO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/trello",
+  shareUrl: createPluginShareUrl("trello"),
 };
 
 const GMAIL: MarketplacePluginDetail = {
@@ -448,7 +449,7 @@ const GMAIL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/gmail",
+  shareUrl: createPluginShareUrl("gmail"),
 };
 
 const GOOGLE_CALENDAR: MarketplacePluginDetail = {
@@ -488,7 +489,7 @@ const GOOGLE_CALENDAR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/google-calendar",
+  shareUrl: createPluginShareUrl("google-calendar"),
 };
 
 const GOOGLE_DRIVE: MarketplacePluginDetail = {
@@ -528,7 +529,7 @@ const GOOGLE_DRIVE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/google-drive",
+  shareUrl: createPluginShareUrl("google-drive"),
 };
 
 const GOOGLE_DOCS: MarketplacePluginDetail = {
@@ -568,7 +569,7 @@ const GOOGLE_DOCS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/google-docs",
+  shareUrl: createPluginShareUrl("google-docs"),
 };
 
 const GOOGLE_SHEETS: MarketplacePluginDetail = {
@@ -608,7 +609,7 @@ const GOOGLE_SHEETS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/google-sheets",
+  shareUrl: createPluginShareUrl("google-sheets"),
 };
 
 const GOOGLE_SLIDES: MarketplacePluginDetail = {
@@ -648,7 +649,7 @@ const GOOGLE_SLIDES: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/google-slides",
+  shareUrl: createPluginShareUrl("google-slides"),
 };
 
 const COBRAIN: MarketplacePluginDetail = {
@@ -688,7 +689,7 @@ const COBRAIN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/cobrain",
+  shareUrl: createPluginShareUrl("cobrain"),
 };
 
 const HONCHO: MarketplacePluginDetail = {
@@ -747,7 +748,7 @@ const HONCHO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/honcho",
+  shareUrl: createPluginShareUrl("honcho"),
 };
 
 const HINDSIGHT: MarketplacePluginDetail = {
@@ -809,7 +810,7 @@ const HINDSIGHT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/hindsight",
+  shareUrl: createPluginShareUrl("hindsight"),
 };
 
 const MEM0: MarketplacePluginDetail = {
@@ -853,7 +854,7 @@ const MEM0: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mem0",
+  shareUrl: createPluginShareUrl("mem0"),
 };
 
 const FIGMA: MarketplacePluginDetail = {
@@ -908,7 +909,7 @@ const FIGMA: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/figma",
+  shareUrl: createPluginShareUrl("figma"),
 };
 
 const PAPER: MarketplacePluginDetail = {
@@ -944,7 +945,7 @@ const PAPER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/paper",
+  shareUrl: createPluginShareUrl("paper"),
 };
 
 const PAPER_CLOUD: MarketplacePluginDetail = {
@@ -984,7 +985,7 @@ const PAPER_CLOUD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/paper-cloud",
+  shareUrl: createPluginShareUrl("paper-cloud"),
 };
 
 const HIGGSFIELD: MarketplacePluginDetail = {
@@ -1025,7 +1026,7 @@ const HIGGSFIELD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/higgsfield",
+  shareUrl: createPluginShareUrl("higgsfield"),
 };
 
 const SUNRA: MarketplacePluginDetail = {
@@ -1066,7 +1067,7 @@ const SUNRA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/sunra",
+  shareUrl: createPluginShareUrl("sunra"),
 };
 
 const ELEVENLABS: MarketplacePluginDetail = {
@@ -1107,7 +1108,7 @@ const ELEVENLABS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/elevenlabs",
+  shareUrl: createPluginShareUrl("elevenlabs"),
 };
 
 const APPLE_APPS: MarketplacePluginDetail = {
@@ -1147,7 +1148,7 @@ const APPLE_APPS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/apple-apps",
+  shareUrl: createPluginShareUrl("apple-apps"),
 };
 
 const SENTRY: MarketplacePluginDetail = {
@@ -1187,7 +1188,7 @@ const SENTRY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/sentry",
+  shareUrl: createPluginShareUrl("sentry"),
 };
 
 const APPSIGNAL: MarketplacePluginDetail = {
@@ -1228,7 +1229,7 @@ const APPSIGNAL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/appsignal",
+  shareUrl: createPluginShareUrl("appsignal"),
 };
 
 const GITLAB: MarketplacePluginDetail = {
@@ -1269,7 +1270,7 @@ const GITLAB: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/gitlab",
+  shareUrl: createPluginShareUrl("gitlab"),
 };
 
 const VERCEL: MarketplacePluginDetail = {
@@ -1310,7 +1311,7 @@ const VERCEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/vercel",
+  shareUrl: createPluginShareUrl("vercel"),
 };
 
 const CLOUDFLARE: MarketplacePluginDetail = {
@@ -1350,7 +1351,7 @@ const CLOUDFLARE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/cloudflare",
+  shareUrl: createPluginShareUrl("cloudflare"),
 };
 
 const SUPABASE: MarketplacePluginDetail = {
@@ -1390,7 +1391,7 @@ const SUPABASE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/supabase",
+  shareUrl: createPluginShareUrl("supabase"),
 };
 
 const OUTER: MarketplacePluginDetail = {
@@ -1431,7 +1432,7 @@ const OUTER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/outer",
+  shareUrl: createPluginShareUrl("outer"),
 };
 
 const NEON: MarketplacePluginDetail = {
@@ -1474,7 +1475,7 @@ const NEON: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/neon",
+  shareUrl: createPluginShareUrl("neon"),
 };
 
 const PRISMA: MarketplacePluginDetail = {
@@ -1514,7 +1515,7 @@ const PRISMA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/prisma",
+  shareUrl: createPluginShareUrl("prisma"),
 };
 
 const NETLIFY: MarketplacePluginDetail = {
@@ -1555,7 +1556,7 @@ const NETLIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/netlify",
+  shareUrl: createPluginShareUrl("netlify"),
 };
 
 const RAILWAY: MarketplacePluginDetail = {
@@ -1595,7 +1596,7 @@ const RAILWAY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/railway",
+  shareUrl: createPluginShareUrl("railway"),
 };
 
 const RENDER: MarketplacePluginDetail = {
@@ -1653,7 +1654,7 @@ const RENDER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/render",
+  shareUrl: createPluginShareUrl("render"),
 };
 
 const CLOUD66: MarketplacePluginDetail = {
@@ -1694,7 +1695,7 @@ const CLOUD66: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/cloud66",
+  shareUrl: createPluginShareUrl("cloud66"),
 };
 
 const CONTEXT7: MarketplacePluginDetail = {
@@ -1729,7 +1730,7 @@ const CONTEXT7: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/context7",
+  shareUrl: createPluginShareUrl("context7"),
 };
 
 const HUGGINGFACE: MarketplacePluginDetail = {
@@ -1764,7 +1765,7 @@ const HUGGINGFACE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/huggingface",
+  shareUrl: createPluginShareUrl("huggingface"),
 };
 
 const STRIPE: MarketplacePluginDetail = {
@@ -1804,7 +1805,7 @@ const STRIPE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/stripe",
+  shareUrl: createPluginShareUrl("stripe"),
 };
 
 const REVENUECAT: MarketplacePluginDetail = {
@@ -1863,7 +1864,7 @@ const REVENUECAT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/revenuecat",
+  shareUrl: createPluginShareUrl("revenuecat"),
 };
 
 const POSTHOG: MarketplacePluginDetail = {
@@ -1921,7 +1922,7 @@ const POSTHOG: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/posthog",
+  shareUrl: createPluginShareUrl("posthog"),
 };
 
 const OPENPANEL: MarketplacePluginDetail = {
@@ -1982,7 +1983,7 @@ const OPENPANEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/openpanel",
+  shareUrl: createPluginShareUrl("openpanel"),
 };
 
 const AIRTABLE: MarketplacePluginDetail = {
@@ -2032,7 +2033,7 @@ const AIRTABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/airtable",
+  shareUrl: createPluginShareUrl("airtable"),
 };
 
 const FIRECRAWL: MarketplacePluginDetail = {
@@ -2090,7 +2091,7 @@ const FIRECRAWL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/firecrawl",
+  shareUrl: createPluginShareUrl("firecrawl"),
 };
 
 const BRAVE_SEARCH: MarketplacePluginDetail = {
@@ -2144,7 +2145,7 @@ const BRAVE_SEARCH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/brave-search",
+  shareUrl: createPluginShareUrl("brave-search"),
 };
 
 const RESEND: MarketplacePluginDetail = {
@@ -2196,7 +2197,7 @@ const RESEND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/resend",
+  shareUrl: createPluginShareUrl("resend"),
 };
 
 const OMNISEND: MarketplacePluginDetail = {
@@ -2253,7 +2254,7 @@ const OMNISEND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/omnisend",
+  shareUrl: createPluginShareUrl("omnisend"),
 };
 
 const POSTIZ: MarketplacePluginDetail = {
@@ -2312,7 +2313,7 @@ const POSTIZ: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/postiz",
+  shareUrl: createPluginShareUrl("postiz"),
 };
 
 const TRYPOST: MarketplacePluginDetail = {
@@ -2352,7 +2353,7 @@ const TRYPOST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/trypost",
+  shareUrl: createPluginShareUrl("trypost"),
 };
 
 const BULKPUBLISH: MarketplacePluginDetail = {
@@ -2393,7 +2394,7 @@ const BULKPUBLISH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/bulkpublish",
+  shareUrl: createPluginShareUrl("bulkpublish"),
 };
 
 const COMPOSIO: MarketplacePluginDetail = {
@@ -2451,7 +2452,7 @@ const COMPOSIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/composio",
+  shareUrl: createPluginShareUrl("composio"),
 };
 
 const PLUGENT: MarketplacePluginDetail = {
@@ -2491,7 +2492,7 @@ const PLUGENT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/plugent",
+  shareUrl: createPluginShareUrl("plugent"),
 };
 
 const CLICKUP: MarketplacePluginDetail = {
@@ -2531,7 +2532,7 @@ const CLICKUP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/clickup",
+  shareUrl: createPluginShareUrl("clickup"),
 };
 
 const COINBASE: MarketplacePluginDetail = {
@@ -2574,7 +2575,7 @@ const COINBASE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/coinbase",
+  shareUrl: createPluginShareUrl("coinbase"),
 };
 
 const ROBINHOOD: MarketplacePluginDetail = {
@@ -2614,7 +2615,7 @@ const ROBINHOOD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/robinhood",
+  shareUrl: createPluginShareUrl("robinhood"),
 };
 
 const PLUGIN_1INCH: MarketplacePluginDetail = {
@@ -2649,7 +2650,7 @@ const PLUGIN_1INCH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/1inch",
+  shareUrl: createPluginShareUrl("1inch"),
 };
 
 const PLUGIN_21ST: MarketplacePluginDetail = {
@@ -2689,7 +2690,7 @@ const PLUGIN_21ST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/21st",
+  shareUrl: createPluginShareUrl("21st"),
 };
 
 const PLUGIN_2CHAT: MarketplacePluginDetail = {
@@ -2729,7 +2730,7 @@ const PLUGIN_2CHAT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/2chat",
+  shareUrl: createPluginShareUrl("2chat"),
 };
 
 const ADOBE_ANALYTICS: MarketplacePluginDetail = {
@@ -2770,7 +2771,7 @@ const ADOBE_ANALYTICS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/adobe-analytics",
+  shareUrl: createPluginShareUrl("adobe-analytics"),
 };
 
 const ADSPIRER: MarketplacePluginDetail = {
@@ -2810,7 +2811,7 @@ const ADSPIRER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/adspirer",
+  shareUrl: createPluginShareUrl("adspirer"),
 };
 
 const AFFINITY: MarketplacePluginDetail = {
@@ -2850,7 +2851,7 @@ const AFFINITY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/affinity",
+  shareUrl: createPluginShareUrl("affinity"),
 };
 
 const AGENTMAIL: MarketplacePluginDetail = {
@@ -2890,7 +2891,7 @@ const AGENTMAIL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/agentmail",
+  shareUrl: createPluginShareUrl("agentmail"),
 };
 
 const AHREFS: MarketplacePluginDetail = {
@@ -2932,7 +2933,7 @@ const AHREFS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ahrefs",
+  shareUrl: createPluginShareUrl("ahrefs"),
 };
 
 const AIRWALLEX: MarketplacePluginDetail = {
@@ -2975,7 +2976,7 @@ const AIRWALLEX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/airwallex",
+  shareUrl: createPluginShareUrl("airwallex"),
 };
 
 const AKIFLOW: MarketplacePluginDetail = {
@@ -3015,7 +3016,7 @@ const AKIFLOW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/akiflow",
+  shareUrl: createPluginShareUrl("akiflow"),
 };
 
 const ALEPH: MarketplacePluginDetail = {
@@ -3056,7 +3057,7 @@ const ALEPH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/aleph",
+  shareUrl: createPluginShareUrl("aleph"),
 };
 
 const ALGOLIA: MarketplacePluginDetail = {
@@ -3096,7 +3097,7 @@ const ALGOLIA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/algolia",
+  shareUrl: createPluginShareUrl("algolia"),
 };
 
 const ALLO: MarketplacePluginDetail = {
@@ -3136,7 +3137,7 @@ const ALLO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/allo",
+  shareUrl: createPluginShareUrl("allo"),
 };
 
 const ALPHAVANTAGE: MarketplacePluginDetail = {
@@ -3176,7 +3177,7 @@ const ALPHAVANTAGE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/alphavantage",
+  shareUrl: createPluginShareUrl("alphavantage"),
 };
 
 const AMPLEMARKET: MarketplacePluginDetail = {
@@ -3220,7 +3221,7 @@ const AMPLEMARKET: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/amplemarket",
+  shareUrl: createPluginShareUrl("amplemarket"),
 };
 
 const AMPLITUDE: MarketplacePluginDetail = {
@@ -3260,7 +3261,7 @@ const AMPLITUDE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/amplitude",
+  shareUrl: createPluginShareUrl("amplitude"),
 };
 
 const ANDO: MarketplacePluginDetail = {
@@ -3300,7 +3301,7 @@ const ANDO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ando",
+  shareUrl: createPluginShareUrl("ando"),
 };
 
 const APIFY: MarketplacePluginDetail = {
@@ -3340,7 +3341,7 @@ const APIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/apify",
+  shareUrl: createPluginShareUrl("apify"),
 };
 
 const APOLLO: MarketplacePluginDetail = {
@@ -3380,7 +3381,7 @@ const APOLLO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/apollo",
+  shareUrl: createPluginShareUrl("apollo"),
 };
 
 const ARTIE: MarketplacePluginDetail = {
@@ -3420,7 +3421,7 @@ const ARTIE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/artie",
+  shareUrl: createPluginShareUrl("artie"),
 };
 
 const ATLAN: MarketplacePluginDetail = {
@@ -3460,7 +3461,7 @@ const ATLAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/atlan",
+  shareUrl: createPluginShareUrl("atlan"),
 };
 
 const ATTIO: MarketplacePluginDetail = {
@@ -3502,7 +3503,7 @@ const ATTIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/attio",
+  shareUrl: createPluginShareUrl("attio"),
 };
 
 const AWS_KNOWLEDGE: MarketplacePluginDetail = {
@@ -3538,7 +3539,7 @@ const AWS_KNOWLEDGE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/aws-knowledge",
+  shareUrl: createPluginShareUrl("aws-knowledge"),
 };
 
 const BASE44: MarketplacePluginDetail = {
@@ -3580,7 +3581,7 @@ const BASE44: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/base44",
+  shareUrl: createPluginShareUrl("base44"),
 };
 
 const BASECAMP: MarketplacePluginDetail = {
@@ -3620,7 +3621,7 @@ const BASECAMP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/basecamp",
+  shareUrl: createPluginShareUrl("basecamp"),
 };
 
 const BEEHIIV: MarketplacePluginDetail = {
@@ -3660,7 +3661,7 @@ const BEEHIIV: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/beehiiv",
+  shareUrl: createPluginShareUrl("beehiiv"),
 };
 
 const BETTERSTACK: MarketplacePluginDetail = {
@@ -3700,7 +3701,7 @@ const BETTERSTACK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/betterstack",
+  shareUrl: createPluginShareUrl("betterstack"),
 };
 
 const BIRD: MarketplacePluginDetail = {
@@ -3740,7 +3741,7 @@ const BIRD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/bird",
+  shareUrl: createPluginShareUrl("bird"),
 };
 
 const BLOTATO: MarketplacePluginDetail = {
@@ -3780,7 +3781,7 @@ const BLOTATO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/blotato",
+  shareUrl: createPluginShareUrl("blotato"),
 };
 
 const BREX: MarketplacePluginDetail = {
@@ -3820,7 +3821,7 @@ const BREX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/brex",
+  shareUrl: createPluginShareUrl("brex"),
 };
 
 const BRIGHTDATA: MarketplacePluginDetail = {
@@ -3864,7 +3865,7 @@ const BRIGHTDATA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/brightdata",
+  shareUrl: createPluginShareUrl("brightdata"),
 };
 
 const BROWSERLESS: MarketplacePluginDetail = {
@@ -3905,7 +3906,7 @@ const BROWSERLESS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/browserless",
+  shareUrl: createPluginShareUrl("browserless"),
 };
 
 const BUFFER: MarketplacePluginDetail = {
@@ -3945,7 +3946,7 @@ const BUFFER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/buffer",
+  shareUrl: createPluginShareUrl("buffer"),
 };
 
 const BUILDKITE: MarketplacePluginDetail = {
@@ -3985,7 +3986,7 @@ const BUILDKITE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/buildkite",
+  shareUrl: createPluginShareUrl("buildkite"),
 };
 
 const CALENDLY: MarketplacePluginDetail = {
@@ -4026,7 +4027,7 @@ const CALENDLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/calendly",
+  shareUrl: createPluginShareUrl("calendly"),
 };
 
 const CARTESIA: MarketplacePluginDetail = {
@@ -4067,7 +4068,7 @@ const CARTESIA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/cartesia",
+  shareUrl: createPluginShareUrl("cartesia"),
 };
 
 const CIRCLEBACK: MarketplacePluginDetail = {
@@ -4107,7 +4108,7 @@ const CIRCLEBACK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/circleback",
+  shareUrl: createPluginShareUrl("circleback"),
 };
 
 const CLARIFY: MarketplacePluginDetail = {
@@ -4147,7 +4148,7 @@ const CLARIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/clarify",
+  shareUrl: createPluginShareUrl("clarify"),
 };
 
 const CLERK: MarketplacePluginDetail = {
@@ -4187,7 +4188,7 @@ const CLERK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/clerk",
+  shareUrl: createPluginShareUrl("clerk"),
 };
 
 const CLICKHOUSE: MarketplacePluginDetail = {
@@ -4228,7 +4229,7 @@ const CLICKHOUSE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/clickhouse",
+  shareUrl: createPluginShareUrl("clickhouse"),
 };
 
 const CLOSE: MarketplacePluginDetail = {
@@ -4270,7 +4271,7 @@ const CLOSE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/close",
+  shareUrl: createPluginShareUrl("close"),
 };
 
 const CLOUDINARY: MarketplacePluginDetail = {
@@ -4310,7 +4311,7 @@ const CLOUDINARY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/cloudinary",
+  shareUrl: createPluginShareUrl("cloudinary"),
 };
 
 const CODA: MarketplacePluginDetail = {
@@ -4350,7 +4351,7 @@ const CODA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/coda",
+  shareUrl: createPluginShareUrl("coda"),
 };
 
 const COINGECKO: MarketplacePluginDetail = {
@@ -4387,7 +4388,7 @@ const COINGECKO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/coingecko",
+  shareUrl: createPluginShareUrl("coingecko"),
 };
 
 const COINMARKETCAP: MarketplacePluginDetail = {
@@ -4453,7 +4454,7 @@ const COINMARKETCAP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/coinmarketcap",
+  shareUrl: createPluginShareUrl("coinmarketcap"),
 };
 
 const CONVEX: MarketplacePluginDetail = {
@@ -4488,7 +4489,7 @@ const CONVEX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/convex",
+  shareUrl: createPluginShareUrl("convex"),
 };
 
 const CRAFT: MarketplacePluginDetail = {
@@ -4528,7 +4529,7 @@ const CRAFT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/craft",
+  shareUrl: createPluginShareUrl("craft"),
 };
 
 const CRUSTDATA: MarketplacePluginDetail = {
@@ -4569,7 +4570,7 @@ const CRUSTDATA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/crustdata",
+  shareUrl: createPluginShareUrl("crustdata"),
 };
 
 const CUSTOMERIO: MarketplacePluginDetail = {
@@ -4610,7 +4611,7 @@ const CUSTOMERIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/customerio",
+  shareUrl: createPluginShareUrl("customerio"),
 };
 
 const CUSTOMERIO_EU: MarketplacePluginDetail = {
@@ -4651,7 +4652,7 @@ const CUSTOMERIO_EU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/customerio-eu",
+  shareUrl: createPluginShareUrl("customerio-eu"),
 };
 
 const DART: MarketplacePluginDetail = {
@@ -4691,7 +4692,7 @@ const DART: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/dart",
+  shareUrl: createPluginShareUrl("dart"),
 };
 
 const DATADOG: MarketplacePluginDetail = {
@@ -4731,7 +4732,7 @@ const DATADOG: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/datadog",
+  shareUrl: createPluginShareUrl("datadog"),
 };
 
 const DATADOG_EU: MarketplacePluginDetail = {
@@ -4771,7 +4772,7 @@ const DATADOG_EU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/datadog-eu",
+  shareUrl: createPluginShareUrl("datadog-eu"),
 };
 
 const DATAFORSEO: MarketplacePluginDetail = {
@@ -4812,7 +4813,7 @@ const DATAFORSEO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/dataforseo",
+  shareUrl: createPluginShareUrl("dataforseo"),
 };
 
 const DEALROOM: MarketplacePluginDetail = {
@@ -4853,7 +4854,7 @@ const DEALROOM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/dealroom",
+  shareUrl: createPluginShareUrl("dealroom"),
 };
 
 const DEEPLEDGER: MarketplacePluginDetail = {
@@ -4893,7 +4894,7 @@ const DEEPLEDGER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/deepledger",
+  shareUrl: createPluginShareUrl("deepledger"),
 };
 
 const DEEPWIKI: MarketplacePluginDetail = {
@@ -4928,7 +4929,7 @@ const DEEPWIKI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/deepwiki",
+  shareUrl: createPluginShareUrl("deepwiki"),
 };
 
 const DIDA365: MarketplacePluginDetail = {
@@ -4968,7 +4969,7 @@ const DIDA365: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/dida365",
+  shareUrl: createPluginShareUrl("dida365"),
 };
 
 const DIGITALOCEAN: MarketplacePluginDetail = {
@@ -5009,7 +5010,7 @@ const DIGITALOCEAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/digitalocean",
+  shareUrl: createPluginShareUrl("digitalocean"),
 };
 
 const DROPBOX: MarketplacePluginDetail = {
@@ -5049,7 +5050,7 @@ const DROPBOX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/dropbox",
+  shareUrl: createPluginShareUrl("dropbox"),
 };
 
 const EDEN: MarketplacePluginDetail = {
@@ -5089,7 +5090,7 @@ const EDEN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/eden",
+  shareUrl: createPluginShareUrl("eden"),
 };
 
 const ERA: MarketplacePluginDetail = {
@@ -5129,7 +5130,7 @@ const ERA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/era",
+  shareUrl: createPluginShareUrl("era"),
 };
 
 const ETORO: MarketplacePluginDetail = {
@@ -5169,7 +5170,7 @@ const ETORO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/etoro",
+  shareUrl: createPluginShareUrl("etoro"),
 };
 
 const EVERNOTE: MarketplacePluginDetail = {
@@ -5209,7 +5210,7 @@ const EVERNOTE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/evernote",
+  shareUrl: createPluginShareUrl("evernote"),
 };
 
 const EXA: MarketplacePluginDetail = {
@@ -5243,7 +5244,7 @@ const EXA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/exa",
+  shareUrl: createPluginShareUrl("exa"),
 };
 
 const EXTEND: MarketplacePluginDetail = {
@@ -5285,7 +5286,7 @@ const EXTEND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/extend",
+  shareUrl: createPluginShareUrl("extend"),
 };
 
 const FAL: MarketplacePluginDetail = {
@@ -5329,7 +5330,7 @@ const FAL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/fal",
+  shareUrl: createPluginShareUrl("fal"),
 };
 
 const FANVUE: MarketplacePluginDetail = {
@@ -5369,7 +5370,7 @@ const FANVUE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/fanvue",
+  shareUrl: createPluginShareUrl("fanvue"),
 };
 
 const FASTMAIL: MarketplacePluginDetail = {
@@ -5409,7 +5410,7 @@ const FASTMAIL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/fastmail",
+  shareUrl: createPluginShareUrl("fastmail"),
 };
 
 const FATHOM: MarketplacePluginDetail = {
@@ -5451,7 +5452,7 @@ const FATHOM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/fathom",
+  shareUrl: createPluginShareUrl("fathom"),
 };
 
 const FEISHU: MarketplacePluginDetail = {
@@ -5491,7 +5492,7 @@ const FEISHU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/feishu",
+  shareUrl: createPluginShareUrl("feishu"),
 };
 
 const FELLOW: MarketplacePluginDetail = {
@@ -5531,7 +5532,7 @@ const FELLOW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/fellow",
+  shareUrl: createPluginShareUrl("fellow"),
 };
 
 const FIREFLIES: MarketplacePluginDetail = {
@@ -5574,7 +5575,7 @@ const FIREFLIES: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/fireflies",
+  shareUrl: createPluginShareUrl("fireflies"),
 };
 
 const FLOOT: MarketplacePluginDetail = {
@@ -5614,7 +5615,7 @@ const FLOOT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/floot",
+  shareUrl: createPluginShareUrl("floot"),
 };
 
 const FOLK: MarketplacePluginDetail = {
@@ -5656,7 +5657,7 @@ const FOLK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/folk",
+  shareUrl: createPluginShareUrl("folk"),
 };
 
 const FREEE: MarketplacePluginDetail = {
@@ -5696,7 +5697,7 @@ const FREEE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/freee",
+  shareUrl: createPluginShareUrl("freee"),
 };
 
 const FUTU: MarketplacePluginDetail = {
@@ -5738,7 +5739,7 @@ const FUTU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/futu",
+  shareUrl: createPluginShareUrl("futu"),
 };
 
 const GITBOOK: MarketplacePluginDetail = {
@@ -5778,7 +5779,7 @@ const GITBOOK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/gitbook",
+  shareUrl: createPluginShareUrl("gitbook"),
 };
 
 const GODADDY: MarketplacePluginDetail = {
@@ -5819,7 +5820,7 @@ const GODADDY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/godaddy",
+  shareUrl: createPluginShareUrl("godaddy"),
 };
 
 const GOJIBERRY: MarketplacePluginDetail = {
@@ -5859,7 +5860,7 @@ const GOJIBERRY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/gojiberry",
+  shareUrl: createPluginShareUrl("gojiberry"),
 };
 
 const GRAFANA: MarketplacePluginDetail = {
@@ -5901,7 +5902,7 @@ const GRAFANA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/grafana",
+  shareUrl: createPluginShareUrl("grafana"),
 };
 
 const GRANOLA: MarketplacePluginDetail = {
@@ -5941,7 +5942,7 @@ const GRANOLA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/granola",
+  shareUrl: createPluginShareUrl("granola"),
 };
 
 const GREENHOUSE: MarketplacePluginDetail = {
@@ -5985,7 +5986,7 @@ const GREENHOUSE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/greenhouse",
+  shareUrl: createPluginShareUrl("greenhouse"),
 };
 
 const GURU: MarketplacePluginDetail = {
@@ -6027,7 +6028,7 @@ const GURU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/guru",
+  shareUrl: createPluginShareUrl("guru"),
 };
 
 const HARMONIC: MarketplacePluginDetail = {
@@ -6072,7 +6073,7 @@ const HARMONIC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/harmonic",
+  shareUrl: createPluginShareUrl("harmonic"),
 };
 
 const HELIUM10: MarketplacePluginDetail = {
@@ -6114,7 +6115,7 @@ const HELIUM10: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/helium10",
+  shareUrl: createPluginShareUrl("helium10"),
 };
 
 const HELPSCOUT: MarketplacePluginDetail = {
@@ -6157,7 +6158,7 @@ const HELPSCOUT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/helpscout",
+  shareUrl: createPluginShareUrl("helpscout"),
 };
 
 const HEVY: MarketplacePluginDetail = {
@@ -6218,7 +6219,7 @@ const HEVY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/hevy",
+  shareUrl: createPluginShareUrl("hevy"),
 };
 
 const HEX: MarketplacePluginDetail = {
@@ -6258,7 +6259,7 @@ const HEX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/hex",
+  shareUrl: createPluginShareUrl("hex"),
 };
 
 const HIGHLEVEL: MarketplacePluginDetail = {
@@ -6323,7 +6324,7 @@ const HIGHLEVEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/highlevel",
+  shareUrl: createPluginShareUrl("highlevel"),
 };
 
 const HOSPITABLE: MarketplacePluginDetail = {
@@ -6364,7 +6365,7 @@ const HOSPITABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/hospitable",
+  shareUrl: createPluginShareUrl("hospitable"),
 };
 
 const HOSTINGER: MarketplacePluginDetail = {
@@ -6404,7 +6405,7 @@ const HOSTINGER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/hostinger",
+  shareUrl: createPluginShareUrl("hostinger"),
 };
 
 const HUBSPOT: MarketplacePluginDetail = {
@@ -6463,7 +6464,7 @@ const HUBSPOT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/hubspot",
+  shareUrl: createPluginShareUrl("hubspot"),
 };
 
 const IBKR: MarketplacePluginDetail = {
@@ -6504,7 +6505,7 @@ const IBKR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ibkr",
+  shareUrl: createPluginShareUrl("ibkr"),
 };
 
 const IFTTT: MarketplacePluginDetail = {
@@ -6544,7 +6545,7 @@ const IFTTT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ifttt",
+  shareUrl: createPluginShareUrl("ifttt"),
 };
 
 const INCIDENTIO: MarketplacePluginDetail = {
@@ -6585,7 +6586,7 @@ const INCIDENTIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/incidentio",
+  shareUrl: createPluginShareUrl("incidentio"),
 };
 
 const INSTANTLY: MarketplacePluginDetail = {
@@ -6628,7 +6629,7 @@ const INSTANTLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/instantly",
+  shareUrl: createPluginShareUrl("instantly"),
 };
 
 const INTERCOM: MarketplacePluginDetail = {
@@ -6668,7 +6669,7 @@ const INTERCOM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/intercom",
+  shareUrl: createPluginShareUrl("intercom"),
 };
 
 const INVIDEO: MarketplacePluginDetail = {
@@ -6708,7 +6709,7 @@ const INVIDEO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/invideo",
+  shareUrl: createPluginShareUrl("invideo"),
 };
 
 const JOBTREAD: MarketplacePluginDetail = {
@@ -6748,7 +6749,7 @@ const JOBTREAD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/jobtread",
+  shareUrl: createPluginShareUrl("jobtread"),
 };
 
 const KAJABI: MarketplacePluginDetail = {
@@ -6788,7 +6789,7 @@ const KAJABI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/kajabi",
+  shareUrl: createPluginShareUrl("kajabi"),
 };
 
 const KENSHO: MarketplacePluginDetail = {
@@ -6828,7 +6829,7 @@ const KENSHO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/kensho",
+  shareUrl: createPluginShareUrl("kensho"),
 };
 
 const KIT: MarketplacePluginDetail = {
@@ -6868,7 +6869,7 @@ const KIT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/kit",
+  shareUrl: createPluginShareUrl("kit"),
 };
 
 const KLAVIYO: MarketplacePluginDetail = {
@@ -6911,7 +6912,7 @@ const KLAVIYO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/klaviyo",
+  shareUrl: createPluginShareUrl("klaviyo"),
 };
 
 const KNOWIFY: MarketplacePluginDetail = {
@@ -6953,7 +6954,7 @@ const KNOWIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/knowify",
+  shareUrl: createPluginShareUrl("knowify"),
 };
 
 const KRISP: MarketplacePluginDetail = {
@@ -6996,7 +6997,7 @@ const KRISP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/krisp",
+  shareUrl: createPluginShareUrl("krisp"),
 };
 
 const LARK: MarketplacePluginDetail = {
@@ -7036,7 +7037,7 @@ const LARK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/lark",
+  shareUrl: createPluginShareUrl("lark"),
 };
 
 const LAUNCHDARKLY: MarketplacePluginDetail = {
@@ -7079,7 +7080,7 @@ const LAUNCHDARKLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/launchdarkly",
+  shareUrl: createPluginShareUrl("launchdarkly"),
 };
 
 const LEMLIST: MarketplacePluginDetail = {
@@ -7119,7 +7120,7 @@ const LEMLIST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/lemlist",
+  shareUrl: createPluginShareUrl("lemlist"),
 };
 
 const LITTLEBIRD: MarketplacePluginDetail = {
@@ -7161,7 +7162,7 @@ const LITTLEBIRD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/littlebird",
+  shareUrl: createPluginShareUrl("littlebird"),
 };
 
 const LOCALMCP: MarketplacePluginDetail = {
@@ -7201,7 +7202,7 @@ const LOCALMCP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/localmcp",
+  shareUrl: createPluginShareUrl("localmcp"),
 };
 
 const LONGBRIDGE: MarketplacePluginDetail = {
@@ -7241,7 +7242,7 @@ const LONGBRIDGE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/longbridge",
+  shareUrl: createPluginShareUrl("longbridge"),
 };
 
 const LOVABLE: MarketplacePluginDetail = {
@@ -7283,7 +7284,7 @@ const LOVABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/lovable",
+  shareUrl: createPluginShareUrl("lovable"),
 };
 
 const LUSHA: MarketplacePluginDetail = {
@@ -7326,7 +7327,7 @@ const LUSHA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/lusha",
+  shareUrl: createPluginShareUrl("lusha"),
 };
 
 const MAGICPATTERNS: MarketplacePluginDetail = {
@@ -7366,7 +7367,7 @@ const MAGICPATTERNS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/magicpatterns",
+  shareUrl: createPluginShareUrl("magicpatterns"),
 };
 
 const MAGNIFIC: MarketplacePluginDetail = {
@@ -7406,7 +7407,7 @@ const MAGNIFIC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/magnific",
+  shareUrl: createPluginShareUrl("magnific"),
 };
 
 const MAILERLITE: MarketplacePluginDetail = {
@@ -7447,7 +7448,7 @@ const MAILERLITE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mailerlite",
+  shareUrl: createPluginShareUrl("mailerlite"),
 };
 
 const MAKE: MarketplacePluginDetail = {
@@ -7489,7 +7490,7 @@ const MAKE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/make",
+  shareUrl: createPluginShareUrl("make"),
 };
 
 const MASSIVE: MarketplacePluginDetail = {
@@ -7529,7 +7530,7 @@ const MASSIVE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/massive",
+  shareUrl: createPluginShareUrl("massive"),
 };
 
 const MEM: MarketplacePluginDetail = {
@@ -7571,7 +7572,7 @@ const MEM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mem",
+  shareUrl: createPluginShareUrl("mem"),
 };
 
 const MERCURY: MarketplacePluginDetail = {
@@ -7612,7 +7613,7 @@ const MERCURY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mercury",
+  shareUrl: createPluginShareUrl("mercury"),
 };
 
 const META_ADS: MarketplacePluginDetail = {
@@ -7657,7 +7658,7 @@ const META_ADS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/meta-ads",
+  shareUrl: createPluginShareUrl("meta-ads"),
 };
 
 const METRICOOL: MarketplacePluginDetail = {
@@ -7700,7 +7701,7 @@ const METRICOOL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/metricool",
+  shareUrl: createPluginShareUrl("metricool"),
 };
 
 const MIRO: MarketplacePluginDetail = {
@@ -7740,7 +7741,7 @@ const MIRO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/miro",
+  shareUrl: createPluginShareUrl("miro"),
 };
 
 const MIXPANEL: MarketplacePluginDetail = {
@@ -7780,7 +7781,7 @@ const MIXPANEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mixpanel",
+  shareUrl: createPluginShareUrl("mixpanel"),
 };
 
 const MOBBIN: MarketplacePluginDetail = {
@@ -7820,7 +7821,7 @@ const MOBBIN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mobbin",
+  shareUrl: createPluginShareUrl("mobbin"),
 };
 
 const MONARCH: MarketplacePluginDetail = {
@@ -7860,7 +7861,7 @@ const MONARCH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/monarch",
+  shareUrl: createPluginShareUrl("monarch"),
 };
 
 const MONDAY: MarketplacePluginDetail = {
@@ -7906,7 +7907,7 @@ const MONDAY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/monday",
+  shareUrl: createPluginShareUrl("monday"),
 };
 
 const MONID: MarketplacePluginDetail = {
@@ -7949,7 +7950,7 @@ const MONID: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/monid",
+  shareUrl: createPluginShareUrl("monid"),
 };
 
 const MOOMOO: MarketplacePluginDetail = {
@@ -7991,7 +7992,7 @@ const MOOMOO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/moomoo",
+  shareUrl: createPluginShareUrl("moomoo"),
 };
 
 const MURAL: MarketplacePluginDetail = {
@@ -8031,7 +8032,7 @@ const MURAL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/mural",
+  shareUrl: createPluginShareUrl("mural"),
 };
 
 const NAVAN: MarketplacePluginDetail = {
@@ -8071,7 +8072,7 @@ const NAVAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/navan",
+  shareUrl: createPluginShareUrl("navan"),
 };
 
 const NORTHBEAM: MarketplacePluginDetail = {
@@ -8113,7 +8114,7 @@ const NORTHBEAM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/northbeam",
+  shareUrl: createPluginShareUrl("northbeam"),
 };
 
 const OMNEKY: MarketplacePluginDetail = {
@@ -8153,7 +8154,7 @@ const OMNEKY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/omneky",
+  shareUrl: createPluginShareUrl("omneky"),
 };
 
 const OPENART: MarketplacePluginDetail = {
@@ -8193,7 +8194,7 @@ const OPENART: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/openart",
+  shareUrl: createPluginShareUrl("openart"),
 };
 
 const OPUSCLIP: MarketplacePluginDetail = {
@@ -8233,7 +8234,7 @@ const OPUSCLIP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/opusclip",
+  shareUrl: createPluginShareUrl("opusclip"),
 };
 
 const OTTER: MarketplacePluginDetail = {
@@ -8273,7 +8274,7 @@ const OTTER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/otter",
+  shareUrl: createPluginShareUrl("otter"),
 };
 
 const PANDADOC: MarketplacePluginDetail = {
@@ -8314,7 +8315,7 @@ const PANDADOC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/pandadoc",
+  shareUrl: createPluginShareUrl("pandadoc"),
 };
 
 const PARALLEL: MarketplacePluginDetail = {
@@ -8353,7 +8354,7 @@ const PARALLEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/parallel",
+  shareUrl: createPluginShareUrl("parallel"),
 };
 
 const PENNYLANE: MarketplacePluginDetail = {
@@ -8393,7 +8394,7 @@ const PENNYLANE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/pennylane",
+  shareUrl: createPluginShareUrl("pennylane"),
 };
 
 const PICSART: MarketplacePluginDetail = {
@@ -8433,7 +8434,7 @@ const PICSART: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/picsart",
+  shareUrl: createPluginShareUrl("picsart"),
 };
 
 const PIPEDRIVE: MarketplacePluginDetail = {
@@ -8475,7 +8476,7 @@ const PIPEDRIVE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/pipedrive",
+  shareUrl: createPluginShareUrl("pipedrive"),
 };
 
 const PLANETSCALE: MarketplacePluginDetail = {
@@ -8516,7 +8517,7 @@ const PLANETSCALE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/planetscale",
+  shareUrl: createPluginShareUrl("planetscale"),
 };
 
 const PLANNINGCENTER: MarketplacePluginDetail = {
@@ -8556,7 +8557,7 @@ const PLANNINGCENTER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/planningcenter",
+  shareUrl: createPluginShareUrl("planningcenter"),
 };
 
 const PLAUD: MarketplacePluginDetail = {
@@ -8596,7 +8597,7 @@ const PLAUD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/plaud",
+  shareUrl: createPluginShareUrl("plaud"),
 };
 
 const POSTMAN: MarketplacePluginDetail = {
@@ -8637,7 +8638,7 @@ const POSTMAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/postman",
+  shareUrl: createPluginShareUrl("postman"),
 };
 
 const PROFOUND: MarketplacePluginDetail = {
@@ -8677,7 +8678,7 @@ const PROFOUND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/profound",
+  shareUrl: createPluginShareUrl("profound"),
 };
 
 const PUBLIC: MarketplacePluginDetail = {
@@ -8719,7 +8720,7 @@ const PUBLIC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/public",
+  shareUrl: createPluginShareUrl("public"),
 };
 
 const PYLON: MarketplacePluginDetail = {
@@ -8759,7 +8760,7 @@ const PYLON: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/pylon",
+  shareUrl: createPluginShareUrl("pylon"),
 };
 
 const QONTO: MarketplacePluginDetail = {
@@ -8801,7 +8802,7 @@ const QONTO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/qonto",
+  shareUrl: createPluginShareUrl("qonto"),
 };
 
 const QUO: MarketplacePluginDetail = {
@@ -8841,7 +8842,7 @@ const QUO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/quo",
+  shareUrl: createPluginShareUrl("quo"),
 };
 
 const RAINDROP: MarketplacePluginDetail = {
@@ -8883,7 +8884,7 @@ const RAINDROP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/raindrop",
+  shareUrl: createPluginShareUrl("raindrop"),
 };
 
 const RAMP: MarketplacePluginDetail = {
@@ -8923,7 +8924,7 @@ const RAMP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ramp",
+  shareUrl: createPluginShareUrl("ramp"),
 };
 
 const READAI: MarketplacePluginDetail = {
@@ -8965,7 +8966,7 @@ const READAI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/readai",
+  shareUrl: createPluginShareUrl("readai"),
 };
 
 const READWISE: MarketplacePluginDetail = {
@@ -9005,7 +9006,7 @@ const READWISE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/readwise",
+  shareUrl: createPluginShareUrl("readwise"),
 };
 
 const REFERO: MarketplacePluginDetail = {
@@ -9045,7 +9046,7 @@ const REFERO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/refero",
+  shareUrl: createPluginShareUrl("refero"),
 };
 
 const RESTREAM: MarketplacePluginDetail = {
@@ -9085,7 +9086,7 @@ const RESTREAM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/restream",
+  shareUrl: createPluginShareUrl("restream"),
 };
 
 const RIVERSIDE: MarketplacePluginDetail = {
@@ -9125,7 +9126,7 @@ const RIVERSIDE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/riverside",
+  shareUrl: createPluginShareUrl("riverside"),
 };
 
 const ROAM: MarketplacePluginDetail = {
@@ -9165,7 +9166,7 @@ const ROAM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/roam",
+  shareUrl: createPluginShareUrl("roam"),
 };
 
 const RUNPOD: MarketplacePluginDetail = {
@@ -9207,7 +9208,7 @@ const RUNPOD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/runpod",
+  shareUrl: createPluginShareUrl("runpod"),
 };
 
 const RUNWAY: MarketplacePluginDetail = {
@@ -9247,7 +9248,7 @@ const RUNWAY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/runway",
+  shareUrl: createPluginShareUrl("runway"),
 };
 
 const RYZE: MarketplacePluginDetail = {
@@ -9290,7 +9291,7 @@ const RYZE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ryze",
+  shareUrl: createPluginShareUrl("ryze"),
 };
 
 const SALESLOFT: MarketplacePluginDetail = {
@@ -9330,7 +9331,7 @@ const SALESLOFT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/salesloft",
+  shareUrl: createPluginShareUrl("salesloft"),
 };
 
 const SANITY: MarketplacePluginDetail = {
@@ -9370,7 +9371,7 @@ const SANITY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/sanity",
+  shareUrl: createPluginShareUrl("sanity"),
 };
 
 const SCRAPECREATORS: MarketplacePluginDetail = {
@@ -9410,7 +9411,7 @@ const SCRAPECREATORS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/scrapecreators",
+  shareUrl: createPluginShareUrl("scrapecreators"),
 };
 
 const SEARCHATLAS: MarketplacePluginDetail = {
@@ -9450,7 +9451,7 @@ const SEARCHATLAS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/searchatlas",
+  shareUrl: createPluginShareUrl("searchatlas"),
 };
 
 const SEMRUSH: MarketplacePluginDetail = {
@@ -9490,7 +9491,7 @@ const SEMRUSH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/semrush",
+  shareUrl: createPluginShareUrl("semrush"),
 };
 
 const SERANKING: MarketplacePluginDetail = {
@@ -9530,7 +9531,7 @@ const SERANKING: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/seranking",
+  shareUrl: createPluginShareUrl("seranking"),
 };
 
 const SERVICEM8: MarketplacePluginDetail = {
@@ -9570,7 +9571,7 @@ const SERVICEM8: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/servicem8",
+  shareUrl: createPluginShareUrl("servicem8"),
 };
 
 const SMARTLEAD: MarketplacePluginDetail = {
@@ -9613,7 +9614,7 @@ const SMARTLEAD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/smartlead",
+  shareUrl: createPluginShareUrl("smartlead"),
 };
 
 const SNAPTRADE: MarketplacePluginDetail = {
@@ -9653,7 +9654,7 @@ const SNAPTRADE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/snaptrade",
+  shareUrl: createPluginShareUrl("snaptrade"),
 };
 
 const SONARQUBE: MarketplacePluginDetail = {
@@ -9694,7 +9695,7 @@ const SONARQUBE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/sonarqube",
+  shareUrl: createPluginShareUrl("sonarqube"),
 };
 
 const SPACEFAST: MarketplacePluginDetail = {
@@ -9734,7 +9735,7 @@ const SPACEFAST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/spacefast",
+  shareUrl: createPluginShareUrl("spacefast"),
 };
 
 const SPEKO: MarketplacePluginDetail = {
@@ -9774,7 +9775,7 @@ const SPEKO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/speko",
+  shareUrl: createPluginShareUrl("speko"),
 };
 
 const SQUARE: MarketplacePluginDetail = {
@@ -9814,7 +9815,7 @@ const SQUARE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/square",
+  shareUrl: createPluginShareUrl("square"),
 };
 
 const STATSIG: MarketplacePluginDetail = {
@@ -9861,7 +9862,7 @@ const STATSIG: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/statsig",
+  shareUrl: createPluginShareUrl("statsig"),
 };
 
 const SUNSAMA: MarketplacePluginDetail = {
@@ -9904,7 +9905,7 @@ const SUNSAMA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/sunsama",
+  shareUrl: createPluginShareUrl("sunsama"),
 };
 
 const SUPERHUMAN: MarketplacePluginDetail = {
@@ -9946,7 +9947,7 @@ const SUPERHUMAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/superhuman",
+  shareUrl: createPluginShareUrl("superhuman"),
 };
 
 const SUPERME: MarketplacePluginDetail = {
@@ -9992,7 +9993,7 @@ const SUPERME: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/superme",
+  shareUrl: createPluginShareUrl("superme"),
 };
 
 const SUPERMEMORY: MarketplacePluginDetail = {
@@ -10032,7 +10033,7 @@ const SUPERMEMORY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/supermemory",
+  shareUrl: createPluginShareUrl("supermemory"),
 };
 
 const SVELTE: MarketplacePluginDetail = {
@@ -10068,7 +10069,7 @@ const SVELTE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/svelte",
+  shareUrl: createPluginShareUrl("svelte"),
 };
 
 const SYNCRO: MarketplacePluginDetail = {
@@ -10108,7 +10109,7 @@ const SYNCRO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/syncro",
+  shareUrl: createPluginShareUrl("syncro"),
 };
 
 const TABLEAU: MarketplacePluginDetail = {
@@ -10152,7 +10153,7 @@ const TABLEAU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/tableau",
+  shareUrl: createPluginShareUrl("tableau"),
 };
 
 const TAVILY: MarketplacePluginDetail = {
@@ -10192,7 +10193,7 @@ const TAVILY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/tavily",
+  shareUrl: createPluginShareUrl("tavily"),
 };
 
 const TESSIE: MarketplacePluginDetail = {
@@ -10251,7 +10252,7 @@ const TESSIE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/tessie",
+  shareUrl: createPluginShareUrl("tessie"),
 };
 
 const TINYFISH: MarketplacePluginDetail = {
@@ -10291,7 +10292,7 @@ const TINYFISH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/tinyfish",
+  shareUrl: createPluginShareUrl("tinyfish"),
 };
 
 const TRADINGVIEW: MarketplacePluginDetail = {
@@ -10331,7 +10332,7 @@ const TRADINGVIEW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/tradingview",
+  shareUrl: createPluginShareUrl("tradingview"),
 };
 
 const TRANSCRIPTAPI: MarketplacePluginDetail = {
@@ -10371,7 +10372,7 @@ const TRANSCRIPTAPI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/transcriptapi",
+  shareUrl: createPluginShareUrl("transcriptapi"),
 };
 
 const TRUTHIFI: MarketplacePluginDetail = {
@@ -10411,7 +10412,7 @@ const TRUTHIFI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/truthifi",
+  shareUrl: createPluginShareUrl("truthifi"),
 };
 
 const TURSO: MarketplacePluginDetail = {
@@ -10451,7 +10452,7 @@ const TURSO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/turso",
+  shareUrl: createPluginShareUrl("turso"),
 };
 
 const TWILIO_DOCS: MarketplacePluginDetail = {
@@ -10486,7 +10487,7 @@ const TWILIO_DOCS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/twilio-docs",
+  shareUrl: createPluginShareUrl("twilio-docs"),
 };
 
 const TYPEFORM: MarketplacePluginDetail = {
@@ -10530,7 +10531,7 @@ const TYPEFORM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/typeform",
+  shareUrl: createPluginShareUrl("typeform"),
 };
 
 const TYPEFULLY: MarketplacePluginDetail = {
@@ -10570,7 +10571,7 @@ const TYPEFULLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/typefully",
+  shareUrl: createPluginShareUrl("typefully"),
 };
 
 const UBERSUGGEST: MarketplacePluginDetail = {
@@ -10611,7 +10612,7 @@ const UBERSUGGEST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ubersuggest",
+  shareUrl: createPluginShareUrl("ubersuggest"),
 };
 
 const UPWORK: MarketplacePluginDetail = {
@@ -10655,7 +10656,7 @@ const UPWORK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/upwork",
+  shareUrl: createPluginShareUrl("upwork"),
 };
 
 const VIDEOGEN: MarketplacePluginDetail = {
@@ -10695,7 +10696,7 @@ const VIDEOGEN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/videogen",
+  shareUrl: createPluginShareUrl("videogen"),
 };
 
 const VIDIQ: MarketplacePluginDetail = {
@@ -10737,7 +10738,7 @@ const VIDIQ: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/vidiq",
+  shareUrl: createPluginShareUrl("vidiq"),
 };
 
 const WEBFLOW: MarketplacePluginDetail = {
@@ -10777,7 +10778,7 @@ const WEBFLOW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/webflow",
+  shareUrl: createPluginShareUrl("webflow"),
 };
 
 const WELLNESSPROJECT: MarketplacePluginDetail = {
@@ -10818,7 +10819,7 @@ const WELLNESSPROJECT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/wellnessproject",
+  shareUrl: createPluginShareUrl("wellnessproject"),
 };
 
 const WHOP: MarketplacePluginDetail = {
@@ -10858,7 +10859,7 @@ const WHOP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/whop",
+  shareUrl: createPluginShareUrl("whop"),
 };
 
 const WINDSOR: MarketplacePluginDetail = {
@@ -10898,7 +10899,7 @@ const WINDSOR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/windsor",
+  shareUrl: createPluginShareUrl("windsor"),
 };
 
 const WITHINGS: MarketplacePluginDetail = {
@@ -10940,7 +10941,7 @@ const WITHINGS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/withings",
+  shareUrl: createPluginShareUrl("withings"),
 };
 
 const WIX: MarketplacePluginDetail = {
@@ -10981,7 +10982,7 @@ const WIX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/wix",
+  shareUrl: createPluginShareUrl("wix"),
 };
 
 const WORDPRESS: MarketplacePluginDetail = {
@@ -11021,7 +11022,7 @@ const WORDPRESS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/wordpress",
+  shareUrl: createPluginShareUrl("wordpress"),
 };
 
 const WORKABLE: MarketplacePluginDetail = {
@@ -11064,7 +11065,7 @@ const WORKABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/workable",
+  shareUrl: createPluginShareUrl("workable"),
 };
 
 const WORKOS: MarketplacePluginDetail = {
@@ -11104,7 +11105,7 @@ const WORKOS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/workos",
+  shareUrl: createPluginShareUrl("workos"),
 };
 
 const WPVIBE: MarketplacePluginDetail = {
@@ -11144,7 +11145,7 @@ const WPVIBE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/wpvibe",
+  shareUrl: createPluginShareUrl("wpvibe"),
 };
 
 const YNAB: MarketplacePluginDetail = {
@@ -11185,7 +11186,7 @@ const YNAB: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/ynab",
+  shareUrl: createPluginShareUrl("ynab"),
 };
 
 const YOU: MarketplacePluginDetail = {
@@ -11225,7 +11226,7 @@ const YOU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/you",
+  shareUrl: createPluginShareUrl("you"),
 };
 
 const ZAPIER: MarketplacePluginDetail = {
@@ -11268,7 +11269,7 @@ const ZAPIER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/zapier",
+  shareUrl: createPluginShareUrl("zapier"),
 };
 
 const ZOOMINFO: MarketplacePluginDetail = {
@@ -11311,7 +11312,7 @@ const ZOOMINFO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/zoominfo",
+  shareUrl: createPluginShareUrl("zoominfo"),
 };
 
 export const MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
