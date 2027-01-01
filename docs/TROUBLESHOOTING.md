@@ -68,9 +68,9 @@ under `xvfb-run` on a server.
 
 ## Voice prompts fail on an older Linux
 
-The voice runtime of the x64 AppImage needs glibc 2.32 or later, such as Ubuntu 22.04 or Debian 12.
+The voice runtime of the AppImage needs glibc 2.34 or later, such as Ubuntu 22.04 or Debian 12.
 On Ubuntu 20.04 or Debian 11, the dictation model downloads, but the runtime does not load, and
-voice prompts show an error. Use a newer distribution. The arm64 AppImage needs glibc 2.17 or later.
+voice prompts show an error. Use a newer distribution.
 
 ## OpenBot is slow or stops because of the GPU on Linux
 

@@ -1,6 +1,6 @@
 import { rm } from "node:fs/promises";
 import { createOpenBotLogger } from "@openbot/logging";
-import { otherSystems, readOwnBuild, removeOtherRuntimes, run } from "./own-build";
+import { readOwnBuild, removeOtherRuntimes, run } from "./own-build";
 
 const logger = createOpenBotLogger("dist-own");
 
@@ -23,10 +23,7 @@ async function main(): Promise<void> {
   run("bun", ["scripts/install-electron.ts"]);
   run("bun", ["run", "build"]);
 
-  const others = `{${otherSystems(target.os).join(",")}}`;
-  const configPath = await writeBuilderConfig(`${name}-own`, {
-    files: ["koromix/koffi", "lydell/node-pty"].map((library) => `!node_modules/@${library}-${others}-*/**/*`),
-  });
+  const configPath = await writeBuilderConfig(target.os);
   await rm("dist", { recursive: true, force: true });
   const install = ["install", "--frozen-lockfile", "--ignore-scripts"];
   try {

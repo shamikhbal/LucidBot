@@ -64,7 +64,7 @@ These builds are not signed and are for x64 processors. A Mac can make both: `bu
 
 Each build replaces `dist`. Copy the `LucidBot-*` files to the updates directory, then `latest-linux.yml` or `latest.yml`.
 
-- The AppImage needs glibc 2.34 or newer, for example Debian 12 or Ubuntu 22.04. Make the file executable before you start it.
+- Make the AppImage executable before you start it. Voice needs glibc 2.34 or newer, for example Debian 12 or Ubuntu 22.04. Remote desktop needs glibc 2.38 or newer, for example Debian 13 or Ubuntu 24.04.
 - Windows SmartScreen warns about the installer, because it has no signature. Select **More info > Run anyway**. Because the build names no publisher, later updates are checked only with the hash in `latest.yml`, which the app gets from your account service.
 
 ## Phone updates

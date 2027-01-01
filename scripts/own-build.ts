@@ -11,7 +11,7 @@ type System = (typeof SYSTEMS)[number];
 
 interface OwnBuild {
   readonly version: string;
-  readonly writeBuilderConfig: (name: string, settings: Configuration) => Promise<string>;
+  readonly writeBuilderConfig: (system: System, settings?: Configuration) => Promise<string>;
 }
 
 function ownBuildVersion(upstreamVersion: string, buildNumber: string | undefined): string {
@@ -31,8 +31,9 @@ export async function readOwnBuild(): Promise<OwnBuild> {
   const version = ownBuildVersion(packageJson.version, process.env.LUCIDBOT_BUILD_NUMBER);
   return {
     version,
-    writeBuilderConfig: async (name, settings) => {
-      const path = resolve(".openbot-build", name, "electron-builder.json");
+    writeBuilderConfig: async (system, settings) => {
+      const path = resolve(".openbot-build", `${system}-own`, "electron-builder.json");
+      const others = `{${otherSystems(system).join(",")}}`;
       await mkdir(dirname(path), { recursive: true });
       await writeFile(
         path,
@@ -40,6 +41,7 @@ export async function readOwnBuild(): Promise<OwnBuild> {
           extends: resolve("electron-builder.yml"),
           extraMetadata: { version },
           publish: { provider: "generic", url: `${accountOrigin}/_openbot/updates`, useMultipleRangeRequest: false },
+          files: ["koromix/koffi", "lydell/node-pty"].map((library) => `!node_modules/@${library}-${others}-*/**/*`),
           ...settings,
         }),
       );
@@ -48,7 +50,7 @@ export async function readOwnBuild(): Promise<OwnBuild> {
   };
 }
 
-export function otherSystems(system: System): readonly System[] {
+function otherSystems(system: System): readonly System[] {
   return SYSTEMS.filter((candidate) => candidate !== system);
 }
 

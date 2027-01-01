@@ -30,7 +30,7 @@ async function main(): Promise<void> {
     run("bun", ["run", script]);
   }
 
-  const configPath = await writeBuilderConfig("mac-own", {
+  const configPath = await writeBuilderConfig("darwin", {
     mac: { identity: "-", sign: "./scripts/mac-own-signature.ts", notarize: false },
   });
   await rm("dist", { recursive: true, force: true });

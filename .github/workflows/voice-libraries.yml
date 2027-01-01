@@ -47,6 +47,14 @@ jobs:
         shell: bash
         run: |
           mkdir voice-packages
+          for crate in ~/.cargo/registry/src/*/*/; do
+            printf '\n===== %s =====\n' "$(basename "$crate")"
+            grep -m 1 '^license = ' "$crate/Cargo.toml" || true
+            find "$crate" -maxdepth 1 -type f \( -iname 'licen[cs]e*' -o -iname 'copying*' -o -iname 'notice*' \) -exec cat {} +
+          done > crate-licenses.txt
+          test -s crate-licenses.txt
+          cp crate-licenses.txt "build/tinyasr-runtime/$TARGET/RUST-CRATE-LICENSES.txt"
+          cp crate-licenses.txt "build/pokka-runtime/$TARGET/RUST-CRATE-LICENSES.txt"
           cp build/licenses/Telegram-TinyASR-LICENSE "build/tinyasr-runtime/$TARGET/LICENSE"
           cp build/licenses/Pokka-LICENSE "build/pokka-runtime/$TARGET/LICENSE"
           cp build/licenses/Pokka-THIRD-PARTY-NOTICES "build/pokka-runtime/$TARGET/THIRD-PARTY-NOTICES"
