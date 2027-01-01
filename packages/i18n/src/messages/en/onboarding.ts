@@ -187,8 +187,6 @@ export const messages = defineMessages("onboarding", {
   "onboarding.chat.phone.install": "Get OpenBot for {platform}",
   "onboarding.chat.phone.scan": "Scan with your phone’s camera to install the app.",
   "onboarding.chat.phone.signIn": "In the OpenBot app, tap “Scan QR code”.",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "OK. The phone app is in Settings when you want it.",
   "onboarding.chat.nextNamed": "What should we try first, {name}?",
   "onboarding.chat.tour": "What can I do with OpenBot?",

@@ -185,8 +185,6 @@ export const messages = {
   "onboarding.chat.phone.install": "{platform}용 OpenBot 받기",
   "onboarding.chat.phone.scan": "휴대폰 카메라로 코드를 스캔해 앱을 설치하세요.",
   "onboarding.chat.phone.signIn": "OpenBot 앱에서 ‘QR 코드 스캔’을 탭하세요.",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "알겠어요. 휴대폰 앱은 필요할 때 설정에 있어요.",
   "onboarding.chat.nextNamed": "{name}님, 무엇부터 해 볼까요?",
   "onboarding.chat.tour": "OpenBot으로 무엇을 할 수 있어?",

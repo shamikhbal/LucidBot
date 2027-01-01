@@ -182,8 +182,6 @@ export const messages = {
   "onboarding.chat.phone.install": "ดาวน์โหลด OpenBot สำหรับ {platform}",
   "onboarding.chat.phone.scan": "ใช้กล้องโทรศัพท์สแกนโค้ดเพื่อติดตั้งแอป",
   "onboarding.chat.phone.signIn": "ในแอป OpenBot ให้แตะ “สแกนคิวอาร์โค้ด”",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "โอเค แอปโทรศัพท์อยู่ในการตั้งค่า เมื่อคุณต้องการ",
   "onboarding.chat.nextNamed": "{name} อยากลองทำอะไรก่อนดี",
   "onboarding.chat.tour": "ฉันใช้ OpenBot ทำอะไรได้บ้าง",

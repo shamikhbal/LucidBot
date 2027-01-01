@@ -1,1 +1,3 @@
-export const CHROME_EXTENSION_URL = "https://chromewebstore.google.com/detail/openbot/eggdpikcggoicfcfdpdihfkinajchpfj";
+import { RELEASES_URL } from "./own-addresses";
+
+export const CHROME_EXTENSION_URL = RELEASES_URL;

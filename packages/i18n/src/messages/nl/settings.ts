@@ -623,8 +623,6 @@ export const messages = {
   "settings.mobileConnect.add.install.note":
     "Richt de camera van de telefoon op de code, installeer OpenBot en ga dan verder.",
   "settings.mobileConnect.add.continue": "Ga verder met inloggen",
-  "settings.mobileConnect.qr.appStore": "Opent de App Store",
-  "settings.mobileConnect.qr.playStore": "Opent Google Play",
   "settings.mobileConnect.qr.signIn": "Scan in de OpenBot-app",
   "settings.mobileConnect.qr.permanent": "Permanente code",
   "settings.mobileConnect.qr.connected": "{name} verbonden",
@@ -637,8 +635,6 @@ export const messages = {
   "settings.mobileConnect.install.platformLabel": "Telefoon",
   "settings.mobileConnect.app.copyLink": "Kopieer link",
   "settings.mobileConnect.app.linkCopied": "Link gekopieerd",
-  "settings.mobileConnect.iosApp.qrLabel": "QR-code voor de App Store",
-  "settings.mobileConnect.androidApp.qrLabel": "QR-code voor Google Play",
   "settings.mobileConnect.signIn.title": "Log in op je telefoon",
   "settings.mobileConnect.generating": "Genereren…",
   "settings.mobileConnect.code.cancel": "Code annuleren",
