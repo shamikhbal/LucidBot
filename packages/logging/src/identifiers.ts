@@ -23,9 +23,7 @@ export function maskIdentifiers(value: string): string {
     .replace(URL_HOST, (match, scheme: string, host: string) =>
       host.toLowerCase() === "localhost" || /^[\d.]+$/u.test(host) ? match : `${scheme}[host]`,
     )
-    .replace(BARE_HOST, (match, prefix: string, host: string) =>
-      host.toLowerCase() === "localhost" ? match : `${prefix}[host]`,
-    )
+    .replace(BARE_HOST, "$1[host]")
     .replace(IPV6, "[ipv6]")
     .replace(IPV4, (match, prefix: string, first: string, second: string, third: string, fourth: string) =>
       [first, second, third, fourth].some((part) => Number(part) > 255)

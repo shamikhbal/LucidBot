@@ -27,6 +27,9 @@ const bundledLicenses = thirdPartyLicenses(resolve("."));
 const devWatch = { exclude: ["**/node_modules/**"] };
 
 const benchBuild = process.env.OPENBOT_BENCH_BUILD === "1";
+if (process.env.LUCIDBOT_ACCOUNT_ORIGIN && !process.env.LUCIDBOT_SIGNAL_ORIGIN) {
+  throw new Error("Set LUCIDBOT_SIGNAL_ORIGIN together with LUCIDBOT_ACCOUNT_ORIGIN for the desktop app.");
+}
 const buildDefine = { __OPENBOT_PERF_PROBES__: JSON.stringify(benchBuild), ...serviceOriginsDefine() };
 
 const SIGNALS_CHUNK = "signals";

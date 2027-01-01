@@ -15,9 +15,12 @@ self-hosted account service with its own keys. See
 - In the [Obsidian plugin](../apps/obsidian-plugin/README.md), open **Account service URL**
   before sign-in. Enter the HTTPS origin of your account service, for example
   `https://api.example.com`. The service supplies the Signal address.
-- Invitations are `lucidbot://join` links. Copy a link from the app and send it yourself. The app
-  does not send an invitation by email.
-- The browser client is at `/app` on your account origin.
+- If you give the addresses at start, invitations are `lucidbot://join` links. Copy a link from the app
+  and send it yourself. If the addresses are built in, invitations are `/join` links on your account
+  origin, and the app can send them by email.
+- The browser client (`/app`) and the `/join` page need the build in
+  [apps/self-host](../apps/self-host/README.md). The Cloudflare steps below deploy only the account
+  service, so give the addresses at start with that setup.
 - Hosted servers, the OpenBot GitHub App, Slack, the OpenBot Telegram bot and the iPhone Live
   Activity relay stay off. Each needs secrets that only we have.
 - The other network connections in [PRIVACY.md](../PRIVACY.md) do not change.
@@ -132,12 +135,13 @@ Keep the private JWK secret. With it, a person can open each host that uses your
 You can build your addresses into the apps, or give them to the desktop app each time it starts.
 
 To build them in, set these variables for the build. Each value is an origin, without a port or a
-path. Use the same account origin for the Worker, so that the web client and the invitations use it.
+path. Use the account service from [apps/self-host](../apps/self-host/README.md), built with the same
+account origin. It has the pages that the invitations open.
 
 | Variable | Example | Used by |
 | --- | --- | --- |
 | `LUCIDBOT_ACCOUNT_ORIGIN` | `https://api.example.com` | Desktop, Worker, web client, browser extension and Obsidian plugin |
-| `LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | Desktop |
+| `LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | Desktop, always with the account origin |
 | `EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN` | `https://api.example.com` | Phone app |
 
 A build without an account origin uses `https://lucidbot.invalid`, which does not exist. Such a

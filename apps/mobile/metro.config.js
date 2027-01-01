@@ -7,8 +7,9 @@ const { createTransformCacheStore } = require("./metro-cache");
 const config = getDefaultConfig(__dirname);
 const accountOrigin = process.env.EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN;
 if (accountOrigin) {
-  if (!accountOrigin.startsWith("https://") || new URL(accountOrigin).origin !== accountOrigin) {
-    throw new Error("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN must be an HTTPS origin without a path.");
+  const url = new URL(accountOrigin);
+  if (url.protocol !== "https:" || url.port !== "" || url.origin !== accountOrigin) {
+    throw new Error("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN must be an HTTPS origin without a port or a path.");
   }
   config.cacheVersion = [config.cacheVersion, accountOrigin].filter(Boolean).join(":");
 }

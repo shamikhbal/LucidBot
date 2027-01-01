@@ -112,7 +112,9 @@ export function parseInviteUrl(value: string, options: InviteLinkOptions = {}): 
   }
 
   const canonical =
-    url.protocol === "https:" && url.origin === OPENBOT_INVITE_ORIGIN && url.pathname === OPENBOT_INVITE_PATH;
+    url.protocol === "https:" &&
+    (url.origin === OPENBOT_INVITE_ORIGIN || url.origin === options.selfHostedApiOrigin) &&
+    url.pathname === OPENBOT_INVITE_PATH;
   const customScheme =
     url.protocol === "lucidbot:" && url.hostname === "join" && (url.pathname === "" || url.pathname === "/");
   if (
