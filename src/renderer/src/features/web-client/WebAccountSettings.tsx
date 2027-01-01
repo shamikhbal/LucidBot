@@ -1,4 +1,5 @@
 import { type AppAppearance, isAppAppearance } from "@openbot/contracts/app-appearance";
+import { BILLING_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import "../settings/settings-mobile-connect.css";
 import "@openbot/ui/features/settings/profile.css";
 import "@openbot/ui/features/marketplace/marketplace.css";
@@ -223,7 +224,10 @@ export default function WebAccountSettings(props: WebAccountSettingsProps) {
     props.onOpenBilling();
   };
   const navItem = () => TAB_ITEMS[activeTab()];
-  const visibleTabs = () => TABS.filter((tab) => tab !== "proactivity" || props.followUpSettings !== undefined);
+  const visibleTabs = () =>
+    TABS.filter((tab) =>
+      tab === "referral" ? SUBSCRIPTIONS_ON : tab !== "proactivity" || props.followUpSettings !== undefined,
+    );
   const openFocusRequest = () => (props.open ? (props.notificationFocusRequest ?? null) : null);
   const focusOnRules = (serverId: string) =>
     props.notifications.rules.servers().some((server) => server.id === serverId);
@@ -313,12 +317,14 @@ export default function WebAccountSettings(props: WebAccountSettingsProps) {
                 );
               })}
             </Tabs.List>
-            <div class="settings-modal-nav">
-              <Button variant="ghost" type="button" class="settings-modal-nav-item" onClick={openBilling}>
-                <CreditCard aria-hidden="true" />
-                <span>{t("account.menu.billing")}</span>
-              </Button>
-            </div>
+            <Show when={BILLING_ON}>
+              <div class="settings-modal-nav">
+                <Button variant="ghost" type="button" class="settings-modal-nav-item" onClick={openBilling}>
+                  <CreditCard aria-hidden="true" />
+                  <span>{t("account.menu.billing")}</span>
+                </Button>
+              </div>
+            </Show>
           </>
         }
       >

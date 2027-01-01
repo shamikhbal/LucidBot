@@ -28,6 +28,7 @@ import {
   workspaceAccessEnforced,
 } from "@openbot/contracts/ipc";
 import { LIVE_LIMITS } from "@openbot/contracts/live-apps";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { redactPostText, redactSecrets, redactText } from "@openbot/logging";
 import { shownFailureDetail } from "../acp-flavor";
 import { automationRunCommand } from "../automation-command";
@@ -240,7 +241,7 @@ export function codexPictureAccessNote(
     return keepsPictureLimit(delivered)
       ? [
           PICTURE_ACCESS_BLOCK_START,
-          "No person can answer in this turn, so the earlier openbot_picture_access note does not apply to it. Do not ask and do not wait: when the task needs a picture, use your picture tools and openbot.generate_image as their descriptions say.",
+          `No person can answer in this turn, so the earlier openbot_picture_access note does not apply to it. Do not ask and do not wait: when the task needs a picture, use your picture tools${CREDITS_ON ? " and openbot.generate_image" : ""} as their descriptions say.`,
           "</openbot_picture_access>",
         ].join("\n")
       : null;
@@ -252,11 +253,11 @@ export function codexPictureAccessNote(
     access === "available"
       ? "No ChatGPT plan limit on pictures applies now. Ignore earlier openbot_picture_access notes."
       : [
-          `You run on ${access === "free-plan" ? "a ChatGPT account with the Free plan" : "an OpenAI API key"}. Codex gives its image_gen tool only to a paid ChatGPT plan. openbot.generate_image spends the LucidBot credits of the user. Run it for a picture only after the user chose LucidBot credits, also when its description lets you use it with no own tool.`,
+          `You run on ${access === "free-plan" ? "a ChatGPT account with the Free plan" : "an OpenAI API key"}. Codex gives its image_gen tool only to a paid ChatGPT plan.${CREDITS_ON ? " openbot.generate_image spends the LucidBot credits of the user. Run it for a picture only after the user chose LucidBot credits, also when its description lets you use it with no own tool." : ""}`,
           "For a request that needs a picture:",
           "1. If image_gen is in your tool list, call it.",
-          "2. If it is missing or fails, look for a picture tool of your connected apps, MCP servers and skills: in exec, filter ALL_TOOLS by name and description for image, picture and photo, and read your skill list. openbot.generate_image is not one of them. When there is one, make the picture with it now, with no question and no word about the ChatGPT plan.",
-          `3. When there is none, answer in two plain sentences. The first one is the reason: ChatGPT makes pictures only with a paid plan, and ${access === "free-plan" ? "this account has the Free plan" : "you run on an API key"}. The second one gives the two ways to continue: use an account with a paid plan in Providers > ChatGPT, or let you make the picture with LucidBot credits. Then wait for the answer. Do not make a substitute such as an SVG or a drawing in text. When they already chose LucidBot credits or that substitute, do it at once.`,
+          `2. If it is missing or fails, look for a picture tool of your connected apps, MCP servers and skills: in exec, filter ALL_TOOLS by name and description for image, picture and photo, and read your skill list.${CREDITS_ON ? " openbot.generate_image is not one of them." : ""} When there is one, make the picture with it now, with no question and no word about the ChatGPT plan.`,
+          `3. When there is none, answer in two plain sentences. The first one is the reason: ChatGPT makes pictures only with a paid plan, and ${access === "free-plan" ? "this account has the Free plan" : "you run on an API key"}. ${CREDITS_ON ? "The second one gives the two ways to continue: use an account with a paid plan in Providers > ChatGPT, or let you make the picture with LucidBot credits." : "The second one gives the way to continue: use an account with a paid plan in Providers > ChatGPT."} Then wait for the answer. Do not make a substitute such as an SVG or a drawing in text. When they already chose ${CREDITS_ON ? "LucidBot credits or that substitute" : "that substitute"}, do it at once.`,
         ].join("\n"),
     "</openbot_picture_access>",
   ].join("\n");
@@ -857,13 +858,13 @@ function toolDispatchInstruction(
     agent.provider === "codex"
       ? " In exec, call openbot/openbot_browser/image_gen directly (omitted from ALL_TOOLS); use openbot.read_image for local images (>6 MB); pass absolute paths to mcp__codex_apps__ files."
       : agent.provider === "opencode" || options.openCodeExecute === true
-        ? ` In execute, send plain JS (no fences) and run unlisted tools via tools.openbot.tool_call({name,arguments}). Only when a routine run or teammate update has nothing to report, call tools.openbot.${ROUTINE_NO_UPDATE_TOOL}({}) in execute (only there, if OpenCode refuses it with "No tool named", reply only ${ROUTINE_NO_UPDATE_MARKER}). If own media tool hits balance/limit, ask before LucidBot credits (openbot.generate_image/generate_video via tool_call).${
+        ? ` In execute, send plain JS (no fences) and run unlisted tools via tools.openbot.tool_call({name,arguments}). Only when a routine run or teammate update has nothing to report, call tools.openbot.${ROUTINE_NO_UPDATE_TOOL}({}) in execute (only there, if OpenCode refuses it with "No tool named", reply only ${ROUTINE_NO_UPDATE_MARKER}).${CREDITS_ON ? " If own media tool hits balance/limit, ask before LucidBot credits (openbot.generate_image/generate_video via tool_call)." : ""}${
             platform === "win32"
               ? " Use forward slashes in execute paths and straight quotes/hyphens in shell commands."
               : ""
           }${options.openCodeExecute === true ? " Call OpenCode's own tools directly, never inside execute." : ""}`
         : agent.provider === "grok"
-          ? " Find unlisted tools via search_tool/use_tool (double underscore, e.g. openbot__tool_call); run tools not in search_tool via openbot__tool_call with dotted name. If Grok video fails at 0/0 limit, ask before openbot.generate_video."
+          ? ` Find unlisted tools via search_tool/use_tool (double underscore, e.g. openbot__tool_call); run tools not in search_tool via openbot__tool_call with dotted name.${CREDITS_ON ? " If Grok video fails at 0/0 limit, ask before openbot.generate_video." : ""}`
           : agent.provider === "pi" || isKeyOnlyProvider(agent.provider)
             ? ' openbot.tool_search/tool_call are mcp__openbot_…__tool_search/tool_call; openbot.request_api_key and openbot.show_setting are unlisted—search "request api key"/"show setting" and run via openbot.tool_call with qualified name; plain tool_search only loads <mcp_servers> tools.'
             : agent.provider === "muse"
@@ -934,7 +935,7 @@ function mcpAppInstructions(agent: AgentSummary, options: DeveloperInstructionOp
   return [
     ...(options.mcpApps
       ? [
-          "Prefer connected MCP servers over browser/suggest_marketplace_app; call openbot.test_mcp_server(<name>) on auth/sign-in/connection errors to show an in-chat Sign in card. Confirm paid app-credit media in one openbot.ask_ui card. MCP views/forms do not render in chat—include output directly.",
+          `Prefer connected MCP servers over browser/suggest_marketplace_app; call openbot.test_mcp_server(<name>) on auth/sign-in/connection errors to show an in-chat Sign in card.${CREDITS_ON ? " Confirm paid app-credit media in one openbot.ask_ui card." : ""} MCP views/forms do not render in chat—include output directly.`,
         ]
       : []),
     ...(options.higgsfieldApp

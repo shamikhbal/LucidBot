@@ -6,6 +6,7 @@ import {
   googleAppsMonth,
   googleAppsMonthEnd,
 } from "@openbot/contracts/google-apps-usage";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { GOOGLE_APPS_USAGE_CAPABILITY } from "@openbot/contracts/team-protocol/google-apps-usage-v1";
 import type { ChatActionMarkerModel } from "@openbot/ui/data";
 import { ChatActionMarker } from "@openbot/ui/features/conversation/ChatActionMarker";
@@ -88,7 +89,7 @@ export function GoogleAppsStopChatCard(props: GoogleAppsStopChatCardProps) {
   });
   const buy = () => {
     const hold = view.mediaApproval?.hold;
-    return admin() && hold ? () => hold.buy() : undefined;
+    return CREDITS_ON && admin() && hold ? () => hold.buy() : undefined;
   };
   const raiseLimit = () => {
     const open = view.onOpenGoogleAppsSettings;

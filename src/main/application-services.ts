@@ -66,6 +66,7 @@ import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
 import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
 import { decodeMcpLinkResult } from "@openbot/contracts/openbot-mcp";
 import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { POKKA_MINI_MODEL_DIRECTORY, POKKA_MODEL_DIRECTORY } from "@openbot/contracts/pokka-models";
 import { isValidSemver } from "@openbot/contracts/release-version";
 import {
@@ -2242,7 +2243,7 @@ export async function createApplicationServices({
       .finally(restoreOnePasswordFetch),
   );
   centralAuth.on("changed", (state) => {
-    if (state.status === "signed_in") void Effect.runPromise(nearWallet.refresh());
+    if (CREDITS_ON && state.status === "signed_in") void Effect.runPromise(nearWallet.refresh());
   });
   const protonPassCliTarget = runtimeTarget(process.platform, process.arch);
   const passwordManagers = new PasswordManagersService([
@@ -3723,11 +3724,13 @@ export async function createApplicationServices({
     feedbackFacts: feedbackFacts(
       hostedServer ? "Hosted server" : serverModeEnvironment || localServerChild ? "Server" : "Desktop app",
     ),
-    creditMedia: createCreditMediaGateway({
-      auth: centralAuth,
-      hostId: () => teamStore.getIdentity()?.serverId ?? null,
-      serverWallet: Boolean(hostedServer || serverModeEnvironment || localServerChild),
-    }),
+    creditMedia: CREDITS_ON
+      ? createCreditMediaGateway({
+          auth: centralAuth,
+          hostId: () => teamStore.getIdentity()?.serverId ?? null,
+          serverWallet: Boolean(hostedServer || serverModeEnvironment || localServerChild),
+        })
+      : null,
     serverClaims: {
       signedIn: () =>
         localServerChild ? localServerMarketplace.signedIn() : centralAuth.getState().status === "signed_in",
@@ -3862,7 +3865,7 @@ export async function createApplicationServices({
     ]),
     vaultItems: vault.items,
     linkWallet: linkAccount,
-    nearWallet,
+    nearWallet: CREDITS_ON ? nearWallet : null,
     agentApiKeys,
     localSkillTools: () => localSkillTools(skills),
     browserProfiles: () => agentBrowserProfiles,
@@ -5381,7 +5384,7 @@ export async function createApplicationServices({
     bitwardenConnector,
     passwordManagers,
     vault,
-    nearWallet,
+    ...(CREDITS_ON ? { nearWallet } : {}),
     providerHostSignIns,
     providerAccounts: providerAccountsHost,
     providerUsageResets: service,
@@ -5643,7 +5646,7 @@ export async function createApplicationServices({
       centralAuth.handOverRemoteHostKey(hostId, handover).pipe(toRemoteWorkflowError),
     onKeyRotated: () => remoteServers?.requestDirectoryRefresh(),
     requireReplaceableServer: () => {
-      if (nearWallet.connectedToServer()) throw new Error(sourceText("error.team.newServerHasWallet"));
+      if (CREDITS_ON && nearWallet.connectedToServer()) throw new Error(sourceText("error.team.newServerHasWallet"));
     },
     onServerReplaced: () => {
       signalIngress.reconnect();

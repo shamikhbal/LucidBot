@@ -1,5 +1,6 @@
 import type { HostedSiteSummary, HostedSitesDesktopApi } from "@openbot/contracts/ipc";
 import { LIVE_CREDIT_CAP_MAX } from "@openbot/contracts/live-apps";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import type { StudioSharedSiteStatus } from "@openbot/contracts/studio-explore";
 import { createEffect, createStore } from "solid-js";
 import { currentText } from "../../../text";
@@ -242,8 +243,8 @@ export function createSettingsHostedSitesStore(props: HostedSitesStoreProps, isA
     return status && props.apps ? { status, apps: props.apps } : undefined;
   }
 
-  const canManageLimits = () => Boolean(props.hostedSitesApi?.setLiveCreditCap);
-  const canBuySlots = () => Boolean(props.hostedSitesApi?.buySiteSlots);
+  const canManageLimits = () => CREDITS_ON && Boolean(props.hostedSitesApi?.setLiveCreditCap);
+  const canBuySlots = () => CREDITS_ON && Boolean(props.hostedSitesApi?.buySiteSlots);
 
   return {
     requestDelete,

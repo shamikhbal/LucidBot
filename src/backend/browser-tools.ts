@@ -10,6 +10,7 @@ import {
   VAULT_TEXT_LIMIT,
   type VaultContactFields,
 } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { TWO_STEP_KEY_LIMIT } from "@openbot/contracts/two-step-code";
 import { UI_BLOCK_LIMITS, UI_VAULT_REQUEST_KINDS } from "@openbot/contracts/ui-blocks";
@@ -498,28 +499,34 @@ export const BROWSER_TOOL_DEFINITIONS = [
       context: z.string().trim().min(100).max(2000).describe("Item, quantity, and reason for user."),
     },
   }),
-  browserTool({
-    name: "request_near_payment",
-    description:
-      "Pay via user's NEAR Intents wallet (owner approves unless allowed by rule). Call once per payment; never retry status uncertain.",
-    shape: {
-      domain: z
-        .string()
-        .refine(isNearRuleDomain, { message: "Use the lowercase host name of the site, such as api.example.com." })
-        .describe("Site host name."),
-      recipient: z
-        .string()
-        .refine(isNearRecipient, { message: "Use a NEAR account id, or chain:address." })
-        .describe("NEAR account or chain:address."),
-      asset: requiredString(NEAR_WALLET_LIMITS.asset).describe("Token symbol or asset id."),
-      amount: z
-        .string()
-        .max(NEAR_WALLET_LIMITS.amount)
-        .regex(/^(0|[1-9]\d*)(\.\d+)?$/u)
-        .describe("Decimal token amount."),
-      reason: z.string().trim().min(10).max(NEAR_WALLET_LIMITS.reason).describe("What payment buys."),
-    },
-  }),
+  ...(CREDITS_ON
+    ? [
+        browserTool({
+          name: "request_near_payment",
+          description:
+            "Pay via user's NEAR Intents wallet (owner approves unless allowed by rule). Call once per payment; never retry status uncertain.",
+          shape: {
+            domain: z
+              .string()
+              .refine(isNearRuleDomain, {
+                message: "Use the lowercase host name of the site, such as api.example.com.",
+              })
+              .describe("Site host name."),
+            recipient: z
+              .string()
+              .refine(isNearRecipient, { message: "Use a NEAR account id, or chain:address." })
+              .describe("NEAR account or chain:address."),
+            asset: requiredString(NEAR_WALLET_LIMITS.asset).describe("Token symbol or asset id."),
+            amount: z
+              .string()
+              .max(NEAR_WALLET_LIMITS.amount)
+              .regex(/^(0|[1-9]\d*)(\.\d+)?$/u)
+              .describe("Decimal token amount."),
+            reason: z.string().trim().min(10).max(NEAR_WALLET_LIMITS.reason).describe("What payment buys."),
+          },
+        }),
+      ]
+    : []),
   browserTool({
     name: "request_takeover",
     description: `Ask user to take over (use list_logins/submit_secret first) for unclear OAuth, CAPTCHA, ${passkeysRefused ? "" : "passkeys, "}unsupported payment, or no secure handoff.${passkeysRefused ? " Passkeys fail here; use another method." : ""}`,

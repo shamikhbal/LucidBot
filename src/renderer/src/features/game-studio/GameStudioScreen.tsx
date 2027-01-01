@@ -14,6 +14,7 @@ import type {
   CustomProviderSummary,
   ServerSummary,
 } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import type { StudioAppResult, StudioCopyProblem } from "@openbot/contracts/studio-apps";
 import type { StudioExploreApp, StudioExploreHostInput } from "@openbot/contracts/studio-explore";
 import { STUDIO_APPS_CAPABILITY } from "@openbot/contracts/team-protocol/studio-apps-v1";
@@ -509,7 +510,7 @@ export function GameStudioScreen(props: StudioScreenProps) {
       onSharedChange={refreshSharedStates}
       onRemix={supportsData() && canChange() ? remix : undefined}
       onExploreHost={exploreHostAction()}
-      canSpendCredits={administers()}
+      canSpendCredits={CREDITS_ON && administers()}
       onCaptureCover={captureCover()}
       onOpenSite={openSite}
       exploreOpen={draft.state.exploreOpen}

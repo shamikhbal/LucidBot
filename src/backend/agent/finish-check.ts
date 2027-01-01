@@ -10,6 +10,7 @@ import {
   isRoutineFields,
   ROUTINE_RUN_STATUSES,
 } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import {
   type DynamicRecord,
   isBoolean,
@@ -1121,7 +1122,7 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
       : []),
     ...(input.picturesNeedPaidPlan
       ? [
-          'The ChatGPT sign-in of this agent has no picture tool: that needs a paid ChatGPT plan. When the request needs a picture, and the answer gives this reason and asks the user to use a paid account or to agree to LucidBot credits, that part is "user", also when the answer is not written as a question. Only the user can choose LucidBot credits or a substitute, such as an SVG or a drawing in text: never name one in "missing". When a tool step shows a picture tool of a connected app or MCP server that the agent did not try, choose "continue" and name that tool. This does not cover other parts of the request, or a picture for which the user already chose credits or a substitute.',
+          `The ChatGPT sign-in of this agent has no picture tool: that needs a paid ChatGPT plan. When the request needs a picture, and the answer gives this reason and asks the user to use a paid account${CREDITS_ON ? " or to agree to LucidBot credits" : ""}, that part is "user", also when the answer is not written as a question. Only the user can choose ${CREDITS_ON ? "LucidBot credits or " : ""}a substitute, such as an SVG or a drawing in text: never name one in "missing". When a tool step shows a picture tool of a connected app or MCP server that the agent did not try, choose "continue" and name that tool. This does not cover other parts of the request, or a picture for which the user already chose ${CREDITS_ON ? "credits or " : ""}a substitute.`,
         ]
       : []),
     ...(certificateRefusedLastPage(input)

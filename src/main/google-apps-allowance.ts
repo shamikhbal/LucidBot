@@ -26,6 +26,7 @@ import {
   NO_GOOGLE_APP_CALLS,
 } from "@openbot/contracts/google-apps-usage";
 import { isCount } from "@openbot/contracts/ipc-bounded-values";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import type { GoogleAppsUsageReport } from "@openbot/contracts/signal-protocol/google-oauth";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
@@ -261,6 +262,7 @@ export class GoogleAppsAllowance implements GoogleAppsMeter {
     calls: number,
     month: string,
   ): Effect.fn.Return<BuyOutcome, CentralAuthOperationError | PreferenceFileFailure> {
+    if (!CREDITS_ON) return "unavailable";
     const hostId = this.#credits.hostId();
     if (!hostId) return "unavailable";
     if (this.#reconciled !== month) {

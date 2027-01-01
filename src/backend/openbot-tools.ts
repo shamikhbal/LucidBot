@@ -24,6 +24,7 @@ import {
 } from "@openbot/contracts/health";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { API_KEY_NAME_PATTERN, CONNECTOR_IDS, VAULT_API_KEY_LIMIT, VAULT_NOTES_LIMIT } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { isUiBlockId, UI_ACTION_STYLES, UI_BLOCK_LIMITS } from "@openbot/contracts/ui-blocks";
 import { z } from "zod";
 import pluginCatalog from "../../resources/plugin-catalog/catalog.json";
@@ -394,7 +395,7 @@ export const OPENBOT_TOOL_DEFINITIONS: readonly OpenBotToolDefinition[] = [
   WORKFLOW_ANSWER_TOOL_DEFINITION,
   ...CRM_TOOL_DEFINITIONS,
   ...EMAIL_TOOL_DEFINITIONS,
-  ...CREDIT_MEDIA_TOOL_DEFINITIONS,
+  ...(CREDITS_ON ? CREDIT_MEDIA_TOOL_DEFINITIONS : []),
   ...MCP_SERVER_TOOL_DEFINITIONS,
   {
     name: "list_sites",
