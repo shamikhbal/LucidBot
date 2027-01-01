@@ -808,7 +808,7 @@ the configured HTTPS Cloudflare API. The client stores only encrypted OpenBot se
 authentication records from D1. The embedded browser uses a separate sandboxed Electron session and
 cannot access `window.openbot` or managed local attachments.
 
-To run your own account service, Signal and TURN, see [Self-hosted remote access](docs/self-hosting.md).
+To run your own account service and Signal, see [Self-hosted remote access](docs/self-hosting.md).
 
 To trigger routines from external services, see
 [Webhooks](docs/webhooks.md). Public webhook requests require the host to be online.

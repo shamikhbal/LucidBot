@@ -733,7 +733,7 @@ ticket names `REMOTE_SIGNAL_URL`, as before.
   `/health/ready` (`src/server/signal-entry-failover.ts`). The token needs only `Zone.DNS:Edit` on that
   zone. The test and preview Workers keep the zone empty, so they never change production DNS.
 
-To deploy your own copy of this Worker with your own Signal, see
+To run your own copy of this Worker with your own Signal, see
 [Self-hosted remote access](../../docs/self-hosting.md).
 
 ### Live Activity and notification relay

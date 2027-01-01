@@ -19,7 +19,9 @@ are the ones of OpenBot: its Signal servers, its session webhooks and its admini
   `https://api.example.com`. The service supplies the Signal address.
 - If you give the addresses at start, invitations are `lucidbot://join` links. Copy a link from the app
   and send it yourself. If the addresses are built in, invitations are `/join` links on your account
-  origin, and the app can send them by email.
+  origin. Send these links yourself too: each email goes to the mail catcher, not to the person.
+- Only the addresses in `SIGN_IN_ALLOWED_EMAILS` can sign in. Add the address of a person before you
+  invite them.
 - Hosted servers, the GitHub App, Slack, Discord, the Telegram bot and the iPhone Live Activity relay
   stay off. OpenBot runs them with its own secrets.
 - Site hosting stays off: an agent cannot publish a site, and App Studio has no **Share** button. Published pages
@@ -96,5 +98,11 @@ a user name or password, or is set without `OPENBOT_AUTH_API_URL`.
 
 ## Updates
 
-After each LucidBot update, pull the same version on the server, build the account service again and
-start it with the same `docker compose` command. It applies the new database migrations when it starts.
+After each LucidBot update, do the steps of the [installation](../apps/self-host/README.md#install) again with
+the same version, but keep your settings files:
+
+1. Build the account service with the same two origins.
+2. Pull the same version on the server, and copy the new `apps/auth-api/dist` to it.
+3. Set `LUCIDBOT_SETTINGS` and `LUCIDBOT_BIND` as before, and run the same `docker compose` command.
+
+The service applies the new database migrations when it starts.
