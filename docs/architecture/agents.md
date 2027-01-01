@@ -4286,7 +4286,7 @@ the thread. `packages/contracts/src/chat-links.ts` makes and reads both forms:
 
 - `https://<account host>/app?chat=<serverId>&chatAgent=<agentId>&chatThread=<taskId>` opens the web
   client. The web client of a local development stack copies its own origin; the desktop app always
-  copies `openbot.run`.
+  copies its built-in account origin.
 - `lucidbot://chat/<serverId>/<agentId>?thread=<taskId>` opens the desktop app. The server ID `local`
   names this computer, so a computer with no server identity has only this form.
 

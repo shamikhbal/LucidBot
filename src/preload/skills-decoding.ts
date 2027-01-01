@@ -1,7 +1,7 @@
 import {
+  agentTemplateShareOrigin,
   createAgentTemplateShareUrl,
   isAgentTemplateId,
-  isAgentTemplateShareOrigin,
 } from "@openbot/contracts/agent-template-links";
 import {
   type AgentTemplatePreview,
@@ -257,11 +257,10 @@ export function decodeAgentTemplatePublication(value: unknown): AgentTemplatePub
   if (!isAgentTemplateId(templateId)) throw new Error("Invalid templateId.");
   let origin: string;
   try {
-    origin = new URL(requiredString(item, "shareUrl")).origin;
+    origin = agentTemplateShareOrigin(new URL(requiredString(item, "shareUrl")).origin);
   } catch {
     throw new Error("Invalid shareUrl.");
   }
-  if (!isAgentTemplateShareOrigin(origin)) throw new Error("Invalid shareUrl.");
   return {
     templateId,
     shareUrl: createAgentTemplateShareUrl(templateId, origin),

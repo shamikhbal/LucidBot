@@ -1,7 +1,7 @@
 import {
-  createMarketplaceShareUrl,
   isMarketplaceAgentId,
   isMarketplaceSkillSlug,
+  marketplaceListingPath,
 } from "@openbot/contracts/marketplace-links";
 import { BRAND_PAGE_UPDATED_AT, BRAND_ROUTE } from "../lib/brand-page";
 import { changelogUrl } from "../lib/changelog";
@@ -82,12 +82,12 @@ function marketplaceSitemapEntries(listings: MarketplaceSitemapListings | null):
   return [
     { loc: marketplaceUrl(MARKETPLACE_ROUTE), lastmod: newestListingDate(agents) },
     ...agents.map((agent) => ({
-      loc: createMarketplaceShareUrl({ kind: "agent", id: agent.id }),
+      loc: marketplaceUrl(marketplaceListingPath({ kind: "agent", id: agent.id })),
       lastmod: agent.updatedAt.slice(0, 10),
     })),
     { loc: marketplaceUrl(MARKETPLACE_SKILLS_ROUTE), lastmod: newestListingDate(skills) },
     ...skills.map((skill) => ({
-      loc: createMarketplaceShareUrl({ kind: "skill", id: skill.slug }),
+      loc: marketplaceUrl(marketplaceListingPath({ kind: "skill", id: skill.slug })),
       lastmod: skill.updatedAt.slice(0, 10),
     })),
     apps,

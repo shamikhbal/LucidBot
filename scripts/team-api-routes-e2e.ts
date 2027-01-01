@@ -35174,6 +35174,22 @@ try {
       [secretRefused, summary(published), summary(publishedRead), firstUpload?.html.slice(0, 400)],
     );
 
+    const movedFile = join(root, "moved-dashboard-pages.json");
+    const pagesText = readFileSync(join(root, DASHBOARD_PAGES_FILE), "utf8");
+    writeFileSync(
+      movedFile,
+      pagesText.replaceAll(publicUrl, publicUrl.replace(OPENBOT_ARTIFACT_ORIGIN, "https://old-account.example")),
+    );
+    const movedStore = new DashboardPagesStore(movedFile);
+    await Effect.runPromise(movedStore.initialize());
+    check(
+      "a build with a new account origin keeps every stored page and gives the public link its own origin",
+      pagesText.includes(publicUrl) &&
+        readFileSync(movedFile, "utf8").includes("https://old-account.example/artifacts/") &&
+        isDeepStrictEqual(movedStore.getSnapshot(), dashboardPagesStore.getSnapshot()),
+      movedStore.getSnapshot().pages.map((page) => page.published?.publicUrl),
+    );
+
     const beforeAgentChange = siteCalls.length;
     const agentChange = await tool("agent-ada", {
       action: "write",

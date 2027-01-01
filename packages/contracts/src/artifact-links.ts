@@ -30,9 +30,9 @@ export function artifactPublicUrl(apiOrigin: string, hostname: string): string |
   return label === null ? null : `${artifactShareOrigin(apiOrigin)}${OPENBOT_ARTIFACT_PATH_PREFIX}${label}`;
 }
 
-export function isArtifactPublicUrl(value: string): boolean {
+export function readArtifactPublicUrl(value: string): string | null {
   const url = URL.parse(value);
-  if (url === null || !url.pathname.startsWith(OPENBOT_ARTIFACT_PATH_PREFIX)) return false;
-  if (!isArtifactLabel(url.pathname.slice(OPENBOT_ARTIFACT_PATH_PREFIX.length))) return false;
-  return url.origin === OPENBOT_ARTIFACT_ORIGIN || isLoopbackOrigin(url);
+  if (url === null || !url.pathname.startsWith(OPENBOT_ARTIFACT_PATH_PREFIX)) return null;
+  const label = url.pathname.slice(OPENBOT_ARTIFACT_PATH_PREFIX.length);
+  return isArtifactLabel(label) ? `${artifactShareOrigin(url.origin)}${OPENBOT_ARTIFACT_PATH_PREFIX}${label}` : null;
 }

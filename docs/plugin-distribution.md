@@ -244,7 +244,7 @@ The page has one main button, `Open in OpenBot`, and a second button, `Download 
 ### 4.2 The link shapes
 
 ```
-https://openbot.run/plugins/<slug>    the link a person shares and the app copies
+https://<account host>/plugins/<slug>  the link a person shares and the app copies
 lucidbot://plugins/<slug>              the link the page button opens
 ```
 
@@ -259,7 +259,7 @@ identifier, so a path segment is sufficient. A query form would invite growth, s
 The parser accepts a URL only when:
 
 - the protocol is `openbot:` with the host `plugins`, or the origin is exactly
-  `https://openbot.run` with the path prefix `/plugins/`;
+  the account origin with the path prefix `/plugins/`;
 - there is exactly one path segment after the prefix;
 - the search, the hash, the port, the user name and the password are empty;
 - the slug matches `^[a-z0-9][a-z0-9-]{0,62}$`. Thus a slug cannot contain a dot, and cannot hide
@@ -309,7 +309,7 @@ fetch, so the `connect-src` policy does not change. Two states follow:
 
 `shareUrl` leaves the plugin type. The app builds the link from the slug with
 `createPluginShareUrl(slug)`. Thus catalog data cannot put a foreign URL behind a button that the
-user trusts. The clipboard gets exactly `https://openbot.run/plugins/<slug>`, with no query and no
+user trusts. The clipboard gets exactly `https://<account host>/plugins/<slug>`, with no query and no
 tracking field.
 
 The button becomes the existing `CopyButton` in `packages/ui/src/button.tsx`, which
