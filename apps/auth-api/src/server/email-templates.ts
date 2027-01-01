@@ -6,6 +6,7 @@ import {
 } from "@openbot/contracts/billing";
 import { FEEDBACK_REPOSITORY } from "@openbot/contracts/feedback";
 import type { FIRST_TOUCH_CAMPAIGN_FIELDS, FirstTouch } from "@openbot/contracts/first-touch";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
 import { LICENSE_DEVICES_PER_USER, type LicensePlan, type LicenseTier } from "@openbot/contracts/license";
 import { sourceText } from "@openbot/i18n/source-english";
 import { type AudienceSlug, audiencePath } from "../lib/audience-paths";
@@ -109,7 +110,7 @@ export interface PaymentFailedEmailInput {
 
 const REPOSITORY_URL = `https://github.com/${FEEDBACK_REPOSITORY}`;
 const RELEASES_URL = `${REPOSITORY_URL}/releases`;
-const SITE_URL = "https://openbot.run";
+const SITE_URL = OPENBOT_CONTROL_PLANE_ORIGIN;
 const WEB_APP_URL = `${SITE_URL}/app`;
 const PAYMENT_URL = `${WEB_APP_URL}?${WEB_APP_BILLING_PARAM}=${WEB_APP_BILLING_PAYMENT}`;
 const DOWNLOAD_URL = `${SITE_URL}${OPENBOT_DOWNLOAD_PAGE_LINKS.hub}`;
