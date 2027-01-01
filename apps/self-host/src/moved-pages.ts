@@ -34,3 +34,5 @@ export const MOVED_PAGES: Readonly<Record<string, string>> = {
   ...Object.fromEntries([...OPENBOT_PAGES, ...LOCALES].map((page) => [page, APP])),
   ...Object.fromEntries(OPENBOT_AGREEMENTS.map((page) => [page, TERMS])),
 };
+
+export const OPENBOT_PICTURES: string[] = ["audience", "email", "openbot-demo.png", "openbot-social.png", "social"];
