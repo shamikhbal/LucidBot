@@ -18,9 +18,12 @@ export function compareReleaseVersions(left: string, right: string): number {
   return 0;
 }
 
+function patchOf(version: string): number {
+  return Number(version.split(".")[2]);
+}
+
 function upstreamVersion(build: string): string {
-  const [major, minor, patch] = build.split(".").map(Number);
-  return `${major}.${minor}.${Math.floor((patch ?? 0) / OWN_BUILDS_PER_PATCH)}`;
+  return build.replace(/\d+$/, String(Math.floor(patchOf(build) / OWN_BUILDS_PER_PATCH)));
 }
 
 export function selectWhatsNewReleases(
@@ -32,7 +35,8 @@ export function selectWhatsNewReleases(
     .filter((release) => compareReleaseVersions(release.version, current) <= 0)
     .sort((a, b) => compareReleaseVersions(b.version, a.version));
   if (previous === null) return included.slice(0, 1);
-  const shown = upstreamVersion(previous);
+  const isOwnBuild = Math.max(patchOf(previous), patchOf(current)) >= OWN_BUILDS_PER_PATCH;
+  const shown = isOwnBuild ? upstreamVersion(previous) : previous;
   return included.filter((release) => compareReleaseVersions(release.version, shown) > 0);
 }
 
