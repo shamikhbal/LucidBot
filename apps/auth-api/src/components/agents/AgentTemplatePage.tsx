@@ -1,11 +1,9 @@
 import { createOpenBotAgentTemplateUrl, createWebAppAgentTemplatePath } from "@openbot/contracts/agent-template-links";
 import type { AgentTemplateDetail } from "@openbot/contracts/ipc";
 import { markdownPlainText, markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { Link } from "@tanstack/solid-router";
 import { createMemo, createSignal, For, Loading, lazy, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
-import { LandingFooter } from "../landing/LandingFooter";
-import { SiteHeader } from "../landing/SiteHeader";
+import { OwnSiteFooter, OwnSiteHeader } from "../landing/OwnSiteFrame";
 import { PluginOpenButtons } from "../plugins/PluginOpenButtons";
 import "./AgentTemplate.css";
 
@@ -47,7 +45,7 @@ export function AgentTemplatePage(props: AgentTemplatePageProps) {
 
   return (
     <div class="landing-page agent-share-page" style={accentStyle(accent())}>
-      <SiteHeader page="content" />
+      <OwnSiteHeader />
 
       <main class="agent-share-main">
         <div class="landing-hero-grid" aria-hidden="true" />
@@ -113,24 +111,24 @@ export function AgentTemplatePage(props: AgentTemplatePageProps) {
             </Show>
 
             <hr class="agent-share-divider" />
-            <p class="agent-share-notice">Made by another OpenBot user. It can act on your behalf once added.</p>
+            <p class="agent-share-notice">Made by another LucidBot user. It can act on your behalf once added.</p>
             <div class="agent-share-action">
               <PluginOpenButtons
                 href={openUrl()}
-                label="Add to OpenBot"
-                downloadCopy={`${props.template.name} is added from inside OpenBot. Get the app, then open this link again.`}
+                label="Add to LucidBot"
+                downloadCopy={`${props.template.name} is added from inside LucidBot. Get the app, then open this link again.`}
               />
             </div>
           </div>
         </article>
 
         <p class="agent-share-fallback">
-          OpenBot didn't open? <Link to="/download">Download it</Link>, <a href={openUrl()}>open the app</a>, or{" "}
+          LucidBot didn't open? <a href="/download">Download it</a>, <a href={openUrl()}>open the app</a>, or{" "}
           <a href={createWebAppAgentTemplatePath(props.template.id)}>open in browser</a>.
         </p>
       </main>
 
-      <LandingFooter />
+      <OwnSiteFooter />
     </div>
   );
 }

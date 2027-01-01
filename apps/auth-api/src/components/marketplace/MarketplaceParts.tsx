@@ -6,9 +6,8 @@ import { TextProvider, useText } from "@openbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
 import { createSignal, Loading, lazy, Match, onSettled, Show, Switch } from "solid-js";
-import { LandingFooter } from "../landing/LandingFooter";
 import { LandingIcon } from "../landing/LandingIcon";
-import { SiteHeader } from "../landing/SiteHeader";
+import { OwnSiteFooter, OwnSiteHeader } from "../landing/OwnSiteFrame";
 import { createCopied } from "../ui/createCopied";
 import "../content/Article.css";
 import "./Marketplace.css";
@@ -20,11 +19,11 @@ const AgentAvatar = lazy(() =>
 export function MarketplaceFrame(props: { lang: string; locale: TranslatedLocale; children: JSX.Element }) {
   return (
     <div class="landing-page plugin-index marketplace-site" lang={props.lang}>
-      <SiteHeader page="content" />
+      <OwnSiteHeader />
       <main class="post-main">
         <TextProvider locale={props.locale}>{props.children}</TextProvider>
       </main>
-      <LandingFooter />
+      <OwnSiteFooter />
     </div>
   );
 }

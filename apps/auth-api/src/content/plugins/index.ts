@@ -1,3 +1,4 @@
+import { productText } from "@openbot/i18n/message";
 import { AAVE_PLUGIN_GUIDE } from "./aave";
 import { AIRTABLE_PLUGIN_GUIDE } from "./airtable";
 import { ATLASSIAN_PLUGIN_GUIDE } from "./atlassian";
@@ -97,6 +98,14 @@ const PLUGIN_GUIDES: Readonly<Record<string, PluginGuide>> = {
   atlassian: ATLASSIAN_PLUGIN_GUIDE,
 };
 
+const named = (text: string) => productText(text, "en");
+
 export function findPluginGuide(slug: string): PluginGuide | null {
-  return PLUGIN_GUIDES[slug] ?? null;
+  const guide = PLUGIN_GUIDES[slug];
+  if (!guide) return null;
+  return {
+    ...guide,
+    uses: guide.uses.map((use) => ({ title: named(use.title), text: named(use.text) })),
+    faq: guide.faq.map((entry) => ({ ...entry, question: named(entry.question), answer: named(entry.answer) })),
+  };
 }

@@ -29,16 +29,6 @@ export const OPENBOT_LEGAL_SOCIAL_IMAGE: PageSocialImage = {
   alt: "Plain terms. No surprises. OpenBot agents beside a paper map",
 };
 
-const OPENBOT_NOT_FOUND_SOCIAL_IMAGE: PageSocialImage = {
-  path: "/social/404.png",
-  alt: "Lost in space. Let’s head home. An OpenBot agent reading a paper map",
-};
-
-export function openBotNotFoundSocialMeta(siteUrl: string) {
-  const image = pageSocialImageMeta(OPENBOT_NOT_FOUND_SOCIAL_IMAGE, siteUrl);
-  return [...image.openGraph, { name: "twitter:card", content: "summary_large_image" }, ...image.twitter];
-}
-
 export function pageSocialImageMeta(image: PageSocialImage, siteUrl: string) {
   const url = new URL(image.path, siteUrl).toString();
   return {
@@ -157,9 +147,9 @@ export function openBotRootHead(interLatinFont: string) {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: OPENBOT_SITE_TITLE },
-      { name: "description", content: OPENBOT_SITE_DESCRIPTION },
-      { name: "application-name", content: "OpenBot" },
+      { title: "LucidBot" },
+      { name: "description", content: "Run a team of AI agents on your own computer and your own server." },
+      { name: "application-name", content: "LucidBot" },
       { name: "color-scheme", content: "dark" },
       { name: "theme-color", content: "#1a1a1a" },
     ],

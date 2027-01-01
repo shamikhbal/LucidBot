@@ -13,7 +13,7 @@ export function PageError(props: { lang: string; text: PageErrorText; onRetry: (
         <Button as="button" type="button" variant="primary" size="lg" icon="arrow-right" onClick={props.onRetry}>
           {props.text.reload}
         </Button>
-        <Button href="/" variant="secondary" size="lg" icon="open">
+        <Button href="/app" variant="secondary" size="lg" icon="open">
           {props.text.home}
         </Button>
       </div>

@@ -9,9 +9,16 @@ import {
   collectionFeedUrl,
   collectionIndexUrl,
 } from "./content-collection";
-import { pluginPath, pluginUrl } from "./plugin-links";
+import { ownPageMeta } from "./own-page-meta";
+import { pluginUrl } from "./plugin-links";
 import type { SitePlugin } from "./plugins";
-import { OPENBOT_LOGO_URL, OPENBOT_SITE_TITLE, OPENBOT_SITE_URL, OPENBOT_X_HANDLE } from "./site-metadata";
+import {
+  OPENBOT_LOGO_URL,
+  OPENBOT_SITE_TITLE,
+  OPENBOT_SITE_URL,
+  OPENBOT_X_HANDLE,
+  pageSocialImageMeta,
+} from "./site-metadata";
 import { englishPageHead } from "./site-page-head";
 import { pluginSocialImage } from "./social-cards";
 
@@ -186,15 +193,20 @@ function collectionStructuredData(collection: ContentCollection, siteUrl: string
 }
 
 export function pluginHead(plugin: SitePlugin, siteUrl: string) {
-  const page = englishPageHead(siteUrl, {
-    path: pluginPath(plugin.slug),
-    title: `${plugin.name} MCP Server and Connector for AI Agents — OpenBot`,
-    description: searchDescription(plugin.description),
-    image: pluginSocialImage(plugin),
-  });
+  const url = pluginUrl(plugin.slug, siteUrl);
+  const image = pageSocialImageMeta(pluginSocialImage(plugin), siteUrl);
   return {
-    meta: [...page.meta, { "script:ld+json": pluginStructuredData(plugin, siteUrl) }],
-    links: page.links,
+    meta: [
+      ...ownPageMeta(url, {
+        title: `${plugin.name} MCP Server and Connector for AI Agents — LucidBot`,
+        description: searchDescription(plugin.description),
+      }),
+      ...image.openGraph,
+      { name: "twitter:card", content: "summary_large_image" },
+      ...image.twitter,
+      { "script:ld+json": pluginStructuredData(plugin, siteUrl) },
+    ],
+    links: [{ rel: "canonical", href: url }],
   };
 }
 
@@ -207,7 +219,6 @@ function pluginStructuredData(plugin: SitePlugin, siteUrl: string) {
     applicationCategory: "DeveloperApplication",
     softwareVersion: plugin.version,
     author: { "@type": "Organization", name: plugin.creatorName },
-    isPartOf: { "@type": "SoftwareApplication", name: "OpenBot", url: OPENBOT_SITE_URL },
     mainEntityOfPage: { "@type": "WebPage", "@id": pluginUrl(plugin.slug, siteUrl) },
     url: pluginUrl(plugin.slug, siteUrl),
   };

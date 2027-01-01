@@ -14,7 +14,7 @@ export interface SitePluginSkill {
 }
 
 export const PLUGINS_DESCRIPTION =
-  "Apps and skills an OpenBot agent can use. Open a plugin in the app, and decide there what it connects to.";
+  "Apps and skills a LucidBot agent can use. Open a plugin in the app, and decide there what it connects to.";
 
 export const SITE_PLUGINS: readonly SitePlugin[] = PLUGIN_CATALOG_INDEX.plugins.flatMap((entry) => {
   const detail = PLUGIN_CATALOG_DETAILS[entry.slug];
@@ -115,13 +115,13 @@ export function pluginMcpServers(plugin: SitePlugin): SitePluginMcpServer[] {
       ? {
           app: app.name,
           where: isLoopbackUrl(app.server.url)
-            ? "local MCP server on the computer that runs OpenBot, at"
+            ? "local MCP server on the computer that runs LucidBot, at"
             : "remote MCP server at",
           address: app.server.url,
         }
       : {
           app: app.name,
-          where: "local MCP server that starts on the computer that runs OpenBot with",
+          where: "local MCP server that starts on the computer that runs LucidBot with",
           address: [app.server.command, ...app.server.args].join(" "),
         },
   );
@@ -129,7 +129,7 @@ export function pluginMcpServers(plugin: SitePlugin): SitePluginMcpServer[] {
 
 export function pluginMcpIntro(plugin: SitePlugin): string {
   const servers = plugin.apps.length === 1 ? "this MCP server" : `these ${plugin.apps.length} MCP servers`;
-  return `The ${plugin.name} plugin is the OpenBot connector for ${plugin.name}. It gives your agents the tools of ${servers}:`;
+  return `The ${plugin.name} plugin is the LucidBot connector for ${plugin.name}. It gives your agents the tools of ${servers}:`;
 }
 
 export function pluginConnectSteps(plugin: SitePlugin): SitePluginConnectStep[] {
