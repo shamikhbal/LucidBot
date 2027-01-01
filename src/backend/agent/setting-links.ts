@@ -11,6 +11,7 @@ import {
   type SettingLinkId,
 } from "@openbot/contracts/ipc";
 import { WEB_APP_ADDRESS } from "@openbot/contracts/own-addresses";
+import { CREDITS_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { TRANSLATED_LOCALES, type TranslatedLocale } from "@openbot/i18n/locale";
 import { type PhoneSettingNameKey, type SettingNameKey, settingName } from "@openbot/i18n/setting-names";
 
@@ -923,11 +924,17 @@ const LIMITED_SETTINGS: Partial<Record<SettingLinkId, (query: readonly string[])
 const SETTING_LINK_RESULTS = 7;
 const FILLER_WORDS = terms("an and as at by for from in is it its me my of on or own the to with");
 
+export function settingLinkOn(id: SettingLinkId): boolean {
+  if (id === "billing.credits" || id === "credits.explainer") return CREDITS_ON;
+  if (id === "billing.plans" || id === "billing.license" || id === "referral.invite") return SUBSCRIPTIONS_ON;
+  return true;
+}
+
 export function searchSettingLinks(query: string): SettingLinkSummary[] {
   const queryTerms = terms(query);
   const ids = isUsagePageQuery(queryTerms)
     ? USAGE_SETTINGS
-    : SETTING_LINK_IDS.filter((id) => LIMITED_SETTINGS[id]?.(queryTerms) ?? true);
+    : SETTING_LINK_IDS.filter((id) => settingLinkOn(id) && (LIMITED_SETTINGS[id]?.(queryTerms) ?? true));
   const namedTerms = queryTerms.filter((term) => !FILLER_WORDS.includes(term));
   const ranked = rank(ids, (id) => SETTING_LINKS[id], namedTerms, SETTING_LINK_RESULTS, true, SETTING_LINK_IDS);
   const text = normalized(query);

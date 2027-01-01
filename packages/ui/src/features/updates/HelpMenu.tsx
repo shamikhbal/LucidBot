@@ -1,4 +1,5 @@
 import type { CreditMediaModel } from "@openbot/contracts/credit-media";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { BookOpen, Bug, DropdownMenu, Gift, MotionTooltip } from "@openbot/ui";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
@@ -80,10 +81,12 @@ export function HelpMenu(props: HelpMenuProps) {
               <BookOpen class="agent-context-icon size-4" aria-hidden="true" />
               <span>{t("app.help.guides")}</span>
             </DropdownMenu.Item>
-            <DropdownMenu.Item onSelect={explain}>
-              <CreditIcon class="agent-context-icon size-4" />
-              <span>{t("billing.credits.explainer.title")}</span>
-            </DropdownMenu.Item>
+            <Show when={CREDITS_ON}>
+              <DropdownMenu.Item onSelect={explain}>
+                <CreditIcon class="agent-context-icon size-4" />
+                <span>{t("billing.credits.explainer.title")}</span>
+              </DropdownMenu.Item>
+            </Show>
             <DropdownMenu.Item onSelect={() => props.onReportProblem()}>
               <Bug class="agent-context-icon size-4" aria-hidden="true" />
               <span>{t("app.help.reportProblem")}</span>

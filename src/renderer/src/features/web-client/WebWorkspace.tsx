@@ -57,6 +57,7 @@ import {
 import { licenseOrganizations, type PricingOrder } from "@openbot/contracts/license";
 import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
 import type { McpInstallRequest, McpInstallServer } from "@openbot/contracts/mcp-install-links";
+import { BILLING_ON, CREDITS_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { AGENT_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-access-v1";
 import { AGENT_AUTO_CONTINUE_ROUTES } from "@openbot/contracts/team-protocol/agent-auto-continue-v1";
 import { AGENT_BACKGROUND_WORK_STOP_CAPABILITY } from "@openbot/contracts/team-protocol/agent-background-work-v1";
@@ -3306,7 +3307,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     return serverCanAdminister(current, VAULT_V2_CAPABILITY) ? 2 : 1;
   });
   const vaultImport = createMemo(() => serverCanAdminister(server(), VAULT_IMPORT_CAPABILITY));
-  const vaultNear = createMemo(() => serverCanAdminister(server(), NEAR_WALLET_CAPABILITY));
+  const vaultNear = createMemo(() => CREDITS_ON && serverCanAdminister(server(), NEAR_WALLET_CAPABILITY));
   const webNearWalletStoreApi = () => {
     const api = webNearWalletApi(() => hostRequest(), workspace.onHostEvent);
     return () => api;
@@ -4329,12 +4330,14 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     if (id === "keyboard.shortcuts") return openRow("keyboard");
     if (id === "profile.account" || id === "profile.sessions" || id === "profile.delete-account")
       return openRow("profile");
-    if (id === "referral.invite") return openRow("referral");
-    if (id === "billing.plans" || id === "billing.license" || id === "billing.credits")
+    if (id === "referral.invite") return SUBSCRIPTIONS_ON ? openRow("referral") : undefined;
+    if (id === "billing.plans" || id === "billing.license" || id === "billing.credits") {
+      if (!BILLING_ON) return;
       return () => {
         setBillingRowRequest({ anchor, suggestedBy });
         setBillingOpen(true);
       };
+    }
     if (WEB_PREFERENCE_SETTINGS.has(id)) return openRow("preferences");
     const active = server();
     if (id !== "proactivity.enabled" || !active || !workspace.runtime.followUpRequest?.(active.id)) return;
@@ -5563,7 +5566,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                     restoreFocusTarget={leaveRequest()?.trigger}
                   />
                   <BillingDialog
-                    open={billingOpen()}
+                    open={BILLING_ON && billingOpen()}
                     onOpenChange={(open) => {
                       setBillingOpen(open);
                       if (!open) setLicenseStart(null);
