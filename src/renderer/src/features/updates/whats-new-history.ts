@@ -2,6 +2,7 @@ import type { WhatsNewRelease } from "@openbot/ui/features/updates/whats-new";
 
 const WHATS_NEW_VERSION_KEY = "openbot:whats-new-version";
 const LEGACY_VERSION_KEY = "openbot:analytics-app-version";
+const OWN_BUILDS_PER_PATCH = 1000;
 
 export function releaseVersion(value: string | null): string | null {
   return value !== null && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value) ? value : null;
@@ -17,19 +18,26 @@ export function compareReleaseVersions(left: string, right: string): number {
   return 0;
 }
 
+function patchOf(version: string): number {
+  return Number(version.split(".")[2]);
+}
+
+function upstreamVersion(build: string): string {
+  return build.replace(/\d+$/, String(Math.floor(patchOf(build) / OWN_BUILDS_PER_PATCH)));
+}
+
 export function selectWhatsNewReleases(
   releases: readonly WhatsNewRelease[],
   current: string,
   previous: string | null,
 ): WhatsNewRelease[] {
-  return releases
-    .filter((release) =>
-      previous === null
-        ? release.version === current
-        : compareReleaseVersions(release.version, previous) > 0 &&
-          compareReleaseVersions(release.version, current) <= 0,
-    )
+  const included = releases
+    .filter((release) => compareReleaseVersions(release.version, current) <= 0)
     .sort((a, b) => compareReleaseVersions(b.version, a.version));
+  if (previous === null) return included.slice(0, 1);
+  const isOwnBuild = Math.max(patchOf(previous), patchOf(current)) >= OWN_BUILDS_PER_PATCH;
+  const shown = isOwnBuild ? upstreamVersion(previous) : previous;
+  return included.filter((release) => compareReleaseVersions(release.version, shown) > 0);
 }
 
 export interface VersionStorage {

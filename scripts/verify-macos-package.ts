@@ -178,7 +178,8 @@ for (const key of ["NSLocationUsageDescription", "NSLocationWhenInUseUsageDescri
 
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
 if (!isDynamicRecord(packageJson)) throw new Error("package.json is not a JSON object.");
-expectEqual(plist.CFBundleShortVersionString, packageJson.version, "application version");
+const expectedVersion = process.env.LUCIDBOT_PACKAGE_VERSION ?? packageJson.version;
+expectEqual(plist.CFBundleShortVersionString, expectedVersion, "application version");
 
 const databaseHost = await readFile(databaseHostPath, "utf8");
 if (/from "(?!node:|effect["/])/.test(databaseHost)) {
@@ -239,7 +240,7 @@ await verifyLaunch({
 
 logger.info(`Verified ${appPath}`);
 logger.info(
-  `OpenBot ${String(packageJson.version)} · ${machOArchitecture} · icon · GPL remote runtime · WebRTC remote stack · ASAR integrity · hardened fuses · launch`,
+  `OpenBot ${String(expectedVersion)} · ${machOArchitecture} · icon · GPL remote runtime · WebRTC remote stack · ASAR integrity · hardened fuses · launch`,
 );
 
 async function verifyWebRtcSleepBlockTurnsOff(): Promise<void> {

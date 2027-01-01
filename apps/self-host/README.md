@@ -32,6 +32,30 @@ The service gives the files of the `/updates` volume at `/_openbot/updates/<file
 - Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version. Keep the block maps of older versions, so that an app can download only the changed parts.
 - The service does not support more than one range in a request. Set `useMultipleRangeRequest: false` in the feed settings of the app, or each update downloads the full file.
 
+### macOS
+
+macOS installs an update only if the signature of the new app satisfies the signature rule of the installed app. `bun run dist:mac:own` signs with your own certificate, without an Apple developer account. Run it on a Mac with Rust.
+
+1. Make the signing key one time. Keep both files out of the repository and do not lose the key: without it, each Mac needs a manual install again.
+
+   ```sh
+   (umask 077; mkdir -p ~/.config/lucidbot/mac-signing && cd ~/.config/lucidbot/mac-signing &&
+   /usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days 9125 -subj "/CN=LucidBot own build" \
+     -addext "basicConstraints=critical,CA:FALSE" -addext "keyUsage=critical,digitalSignature" \
+     -addext "extendedKeyUsage=critical,codeSigning" -keyout key.pem -out certificate.pem)
+   ```
+
+2. Build. Use a higher `LUCIDBOT_BUILD_NUMBER` (1 to 999) for each build of the same upstream version. Build 2 of 0.98.1 is version 0.98.1002.
+
+   ```sh
+   LUCIDBOT_ACCOUNT_ORIGIN=https://account.example.com LUCIDBOT_SIGNAL_ORIGIN=wss://signal.example.com \
+     LUCIDBOT_MAC_SIGNING_DIR=~/.config/lucidbot/mac-signing LUCIDBOT_BUILD_NUMBER=1 bun run dist:mac:own
+   ```
+
+3. Copy the `LucidBot-*` files of `dist` to the updates directory, then `latest-mac.yml`. A build is for the processor type of the Mac that made it, and the feed has one type at a time.
+
+Apple does not know the certificate, so macOS stops the first start of a downloaded copy. Open **System Settings > Privacy & Security** and select **Open Anyway**. Later updates do not ask again. Because the certificate has no Apple team, this build turns off the macOS check that the app loads only libraries of its own team.
+
 ## Check
 
 `src/check.ts` loads the game engine, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
