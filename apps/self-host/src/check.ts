@@ -82,6 +82,19 @@ assert.equal(health.status, 200, "The account service is not live.");
 const keys = await (await fetch(new URL("/.well-known/jwks.json", ACCOUNT_URL))).text();
 assert.doesNotMatch(keys, /"d"/u, "The public key list has a private key.");
 
+for (const [file, type] of [
+  ["boot.js", "text/javascript"],
+  ["index.wasm", "application/wasm"],
+] as const) {
+  const engine = await fetch(new URL(`/_openbot/game-engine/4.8/${file}`, ACCOUNT_URL));
+  assert.equal(engine.status, 200, `The game engine file ${file} is missing.`);
+  assert.ok(engine.headers.get("content-type")?.startsWith(type));
+  assert.equal(engine.headers.get("access-control-allow-origin"), "*");
+  const bytes = Buffer.from(await engine.arrayBuffer());
+  assert.ok(file === "boot.js" ? bytes.includes("Godot") : bytes.subarray(0, 4).equals(Buffer.from("\0asm")), file);
+}
+process.stdout.write("The game engine files load.\n");
+
 const browser = await fetch(new URL("/api/browser/email/start", ACCOUNT_URL), {
   method: "POST",
   headers: {

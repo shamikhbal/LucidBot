@@ -794,9 +794,10 @@ engine and the files of this computer. A joined desktop host builds its games af
 
 A joined desktop client plays a Godot game with its own engine download. The web client has no
 engine file, because the file is 32 MB and one asset of the web client can be at most 25 MiB. It
-changes the engine address in the page to `https://play.openbot.site/_openbot/game-engine/4.8/boot.js`
-(`browserGamePage`), so it needs the engine files of the site router. While they are not there, and on
-the phone, the page shows a message.
+changes the engine address in the page to `/_openbot/game-engine/4.8/boot.js` on the account service
+(`browserGamePage`). The [self-hosted service](../../apps/self-host/README.md#game-engine) has these files.
+While they are not there, and on the phone, the page shows a message. An exported web game uses the same
+address, so it plays only on a device that can connect to that service.
 
 A game page can be at most 24 MB (`PAGE_FILE_LIMIT`), which is about 16 MB of pictures, sounds and
 3D models. A shared game can be at most 25 MB. Each saved version of a Godot game

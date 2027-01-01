@@ -10,6 +10,7 @@ import { backUp, backupIsDue, removePartialBackups } from "./backup.ts";
 import { catchEmail } from "./mail-catcher.ts";
 
 const CONFIG = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/server/wrangler.json");
+const ENGINE = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/engine");
 const FRONT = fileURLToPath(new URL("./front.js", import.meta.url));
 const ACCOUNT = "account";
 const refused = z
@@ -62,7 +63,7 @@ const miniflare = new Miniflare(
         modules: [{ type: "ESModule", path: FRONT }],
         modulesRoot: dirname(FRONT),
         bindings: { ACCOUNT_HOST: settings.ACCOUNT_HOST },
-        serviceBindings: { ACCOUNT },
+        serviceBindings: { ACCOUNT, ENGINE: { disk: { path: ENGINE, writable: false } } },
         unsafeDirectSockets: [{ host: settings.SELF_HOST_HOST, port: settings.SELF_HOST_PORT }],
       },
       {

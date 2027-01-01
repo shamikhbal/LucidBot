@@ -1,5 +1,6 @@
 import { type AppLanguage, isAppLanguage } from "./app-language";
 import { PAGE_FILE_LIMIT } from "./input-limits";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
 import { integerInRange, isBoundedString, isIdentifier } from "./ipc-bounded-values";
 import { isDynamicRecord, isOneOf } from "./runtime-values";
 
@@ -132,7 +133,7 @@ export const GAME_ENGINE_SCRIPT = `openbot-game-engine://engine/${GAME_ENGINE_VE
 const HOSTED_GAME_ENGINES = "/_openbot/game-engine/";
 export const HOSTED_GAME_ENGINE_FOLDER = `${HOSTED_GAME_ENGINES}${GAME_ENGINE_VERSION}/`;
 export const HOSTED_GAME_ENGINE_LICENSE = "LICENSE.txt";
-const PUBLIC_GAME_ENGINE_SCRIPT = `https://play.openbot.site${HOSTED_GAME_ENGINE_FOLDER}boot.js`;
+const PUBLIC_GAME_ENGINE_SCRIPT = `${OPENBOT_CONTROL_PLANE_ORIGIN}${HOSTED_GAME_ENGINE_FOLDER}boot.js`;
 
 export function browserGamePage(html: string): string {
   return html.replace(GAME_ENGINE_SCRIPT, PUBLIC_GAME_ENGINE_SCRIPT);
