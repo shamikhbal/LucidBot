@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
@@ -592,6 +592,28 @@ try {
       (await servedId(phone({}, patchScope))) === seventh.update.id,
     seventh.patches,
   );
+
+  const certificatePath = "apps/mobile/certs/certificate.pem";
+  const ignoreFiles = (await run("git", ["ls-files", "--", ".gitignore", "**/.gitignore"], { cwd: ROOT })).stdout
+    .split("\n")
+    .filter(Boolean);
+  const leftOutBy: string[] = [];
+  for (const [index, file] of ignoreFiles.entries()) {
+    const folder = file.slice(0, -".gitignore".length);
+    if (!certificatePath.startsWith(folder)) continue;
+    const alone = join(temp, `ignore-${index}`);
+    await mkdir(alone);
+    await run("git", ["init", "--quiet"], { cwd: alone });
+    await copyFile(join(ROOT, file), join(alone, ".gitignore"));
+    const ignored = await run("git", ["check-ignore", "--quiet", "--no-index", certificatePath.slice(folder.length)], {
+      cwd: alone,
+    }).then(
+      () => true,
+      () => false,
+    );
+    if (ignored) leftOutBy.push(file);
+  }
+  check("the EAS project copy keeps the update signing certificate", leftOutBy.length === 0, leftOutBy);
 
   const android = await fingerprint("android", MOBILE);
   const remote = join(temp, "remote");

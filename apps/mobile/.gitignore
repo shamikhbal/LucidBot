@@ -21,6 +21,7 @@ yarn-error.*
 
 .DS_Store
 *.pem
+!/certs/certificate.pem
 
 .env*.local
 

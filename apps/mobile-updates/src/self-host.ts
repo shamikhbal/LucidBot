@@ -19,13 +19,25 @@ async function storedObject(files: Fetcher, key: string): Promise<UpdateObject |
   };
 }
 
+function compressedAsset(request: Request, response: Response): Response {
+  const isAsset = response.status === 200 && response.headers.get("Content-Type") === "application/octet-stream";
+  if (!isAsset || !/\bgzip\b/u.test(request.headers.get("Accept-Encoding") ?? "")) return response;
+  const headers = new Headers(response.headers);
+  headers.delete("Content-Length");
+  headers.set("Content-Encoding", "gzip");
+  headers.set("Vary", "Accept-Encoding");
+  headers.set("ETag", `W/${headers.get("ETag")}`);
+  return new Response(response.body, { headers });
+}
+
 export default {
   async fetch(request: Request, { FILES }: { FILES: Fetcher }): Promise<Response> {
     const url = new URL(request.url);
     url.pathname = url.pathname.slice(PREFIX.length);
     const UPDATES = { get: (key: string) => storedObject(FILES, key) };
     try {
-      return await Effect.runPromise(routeRequest(new Request(url, request), { UPDATES }));
+      const response = await Effect.runPromise(routeRequest(new Request(url, request), { UPDATES }));
+      return compressedAsset(request, response);
     } catch (error) {
       console.error("The update files cannot be read.", error);
       return new Response("The update server failed.\n", { status: 500 });

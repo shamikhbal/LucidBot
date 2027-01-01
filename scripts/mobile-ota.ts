@@ -365,7 +365,7 @@ async function commandStatus(options: Options) {
   const config = updateConfig();
   const builds = await storeBuilds();
   if (builds.length === 0)
-    out("No store build is recorded. A release workflow records each build as a mobile-build/ tag.");
+    out("No build is recorded. Record each build that you install on phones as a mobile-build/ tag.");
   const seen = new Set<string>();
   for (const build of builds) {
     const scope: UpdateScope = { channel, platform: build.platform, runtimeVersion: build.runtimeVersion };
