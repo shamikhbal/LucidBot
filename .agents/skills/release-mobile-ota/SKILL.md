@@ -1,20 +1,20 @@
 ---
 name: release-mobile-ota
-description: Deliver an over-the-air (OTA) update of the OpenBot mobile app with caution. Audit the commits since the store builds, write and merge the release notes so the update banner shows the changes, dry-run, publish, and check the live update server. Use when asked to ship, publish, release or deliver a mobile OTA update, or to send main to the phones without a store build.
+description: Deliver an over-the-air (OTA) update of the LucidBot mobile app with caution. Audit the commits since the store builds, write and merge the release notes so the update banner shows the changes, dry-run, publish, and check the live update server. Use when asked to ship, publish, release or deliver a mobile OTA update, or to send main to the phones without a store build.
 ---
 
 # Release a mobile OTA update
 
 An OTA update sends a new JavaScript bundle to the phones of a store build, through
-`apps/mobile-updates` at `https://updates.openbot.run`. There is no store review. A bad update
+the phone update service of the own account server. There is no store review. A bad update
 reaches each phone at its next cold start. Read
 [the OTA section of the mobile README](../../../apps/mobile/README.md#over-the-air-updates) first.
 
 When the user invokes this skill, they approve these actions, but only when each gate before them
 is green:
 
-- the merge of the release notes PR, which deploys the account service;
-- the publish of the update.
+- the merge of the release notes PR and the deploy of the account service;
+- the publish of the update and its copy to the server.
 
 Stop and ask when a gate fails, when a step needs a product decision, a force-push or a bypass, and
 before a rollback.
@@ -34,12 +34,15 @@ before a rollback.
 - **`mobile:ota:status` does not see a partial rollout.** It asks with no install ID, so under 100%
   it shows the earlier update or "no update". Use `scripts/probe-update.ts` in this folder.
 - Do not change `updates.url`, the certificate or the key ID.
+- Never print the private key or put it in the repository.
 
 ## Step 0 — prepare
 
 1. Keep a checklist in `TASKS.md` with one item per step.
 2. `git fetch origin main --tags`. Work from a clean tree. `git status --short` must be empty.
 3. In a fresh worktree, run `bun install --frozen-lockfile`.
+4. Set the `EXPO_PUBLIC_` values of the build, `MOBILE_OTA_DIRECTORY` and `MOBILE_OTA_PRIVATE_KEY`, and
+   put the certificate in `apps/mobile/certs`, as the README says.
 
 ## Step 1 — find the store builds and the state of the server
 
@@ -91,15 +94,12 @@ Use a subagent per area when the range is large. Check the evidence in each repo
    `## [<version>.<n>]` section in `apps/mobile/CHANGELOG.md`.
 3. Commit `apps/mobile/CHANGELOG.md` and `apps/mobile/changelog.d`. Do not use `--no-verify`.
 4. Open the PR from `.github/PULL_REQUEST_TEMPLATE.md`. Name the base tag and the store builds.
-5. Turn on auto-merge as the `ship` skill says (Gate 2), after `Release notes` passes: it checks the
-   OTA section, and GitHub does not wait for it. Then take the PR through the NorbiAI review and CI
-   (Gates 3 to 5). GitHub merges it when every required check is green.
-6. Wait for the `Deploy Cloudflare production` job of the `CI` run of the merge commit on `main`.
-   It must succeed.
+5. Merge the PR after its review, when every check is green.
+6. Deploy the account service from the merge commit.
 7. Confirm that the notes are live, for each platform:
 
    ```bash
-   curl -s "https://openbot.run/v1/mobile/changelog?platform=ios&after=<store version>" | jq '.releases[].version'
+   curl -s "$EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN/v1/mobile/changelog?platform=ios&after=<store version>" | jq '.releases[].version'
    ```
 
    The new version must be in the list.
@@ -108,34 +108,29 @@ Use a subagent per area when the range is large. Check the evidence in each repo
 
 ## Step 4 — dry run
 
-The publish runs `.github/workflows/mobile-ota.yml` on the remote branch. The script requires the
-checked-out branch to be `main` or `mobile-hotfix/*`, at the commit of `origin`:
-
 ```bash
 bun run mobile:ota:publish -- --platform all --message "<what the update does>" --dry-run
 ```
 
-In a worktree on another branch, with `HEAD` at `origin/main`, start the same workflow:
-
-```bash
-gh workflow run mobile-ota.yml --ref main -f action=publish -f platform=all -f channel=production \
-  -f "message=<what the update does>" -f rollout=100 -f dry_run=true
-```
-
-Wait for the run. It must succeed, and its log must say that the guard passed and name the store
-builds of Step 1. A dry run does not run `expo export`.
+It must succeed, say that the guard passed, and name the store builds of Step 1. A dry run does not
+run `expo export`.
 
 ## Step 5 — publish
 
-Run the same command without `--dry-run` (or with `-f dry_run=false`), with the rollout of the
-user. Wait for the run. Its summary names one update ID per platform. Record them.
+1. Run the mobile lint, typecheck and tests.
+2. Copy the update files of the server to `MOBILE_OTA_DIRECTORY`.
+3. Run the same command without `--dry-run`, with the rollout of the user. Its summary names one
+   update ID per platform. Record them.
+4. Copy the directory to the server, pointers last. The commands are in
+   [the README](../../../apps/mobile/README.md#copy-an-update-to-the-server).
 
 ## Step 6 — check the live server
 
-Wait 30 seconds for the server cache. For each platform:
+For each platform:
 
 ```bash
 bun .agents/skills/release-mobile-ota/scripts/probe-update.ts \
+  --server "$EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN/_openbot/phone-updates" \
   --platform <ios|android> --runtime <runtime version> --update <update ID> --rollout <percentage>
 ```
 
@@ -153,4 +148,5 @@ next actions:
 - `bun run mobile:ota:rollout -- --platform all --rollout <percentage>`
 - `bun run mobile:ota:rollback -- --platform all`
 
+Each of them also needs the copy from the server before it and the copy to the server after it.
 Do not start a rollout change or a rollback without a request from the user.

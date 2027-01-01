@@ -56,9 +56,13 @@ macOS installs an update only if the signature of the new app satisfies the sign
 
 Apple does not know the certificate, so macOS stops the first start of a downloaded copy. Open **System Settings > Privacy & Security** and select **Open Anyway**. Later updates do not ask again. Because the certificate has no Apple team, this build turns off the macOS check that the app loads only libraries of its own team.
 
+## Phone updates
+
+The service gives over-the-air updates to the phone app at `/_openbot/phone-updates/`, without sign-in. It reads the files from the directory `phone` in the `/updates` volume. Without them, each phone gets the answer that it has no update. The app accepts only an update that your key signed. [The mobile README](../mobile/README.md#over-the-air-updates) tells how to make the key, publish an update and copy the files.
+
 ## Check
 
-`src/check.ts` loads the game engine, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
+`src/check.ts` loads the game engine, asks for a phone update, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
 
 ## Backups
 

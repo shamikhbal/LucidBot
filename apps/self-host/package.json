@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "CLOUDFLARE_ENV=self-host bun run --cwd ../auth-api build && bun ../../scripts/publish-game-engine.ts --self-host=../auth-api/dist",
+    "build": "CLOUDFLARE_ENV=self-host bun run --cwd ../auth-api build && bun ../../scripts/publish-game-engine.ts --self-host=../auth-api/dist && bun build ../mobile-updates/src/self-host.ts --outfile=../auth-api/dist/phone-updates.js",
     "start": "node src/serve.ts",
     "check": "node src/check.ts",
     "create-env": "node src/create-env.ts",

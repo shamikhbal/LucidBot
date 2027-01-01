@@ -8,7 +8,7 @@ const { values } = parseArgs({
     update: { type: "string" },
     rollout: { type: "string", default: "100" },
     channel: { type: "string", default: "production" },
-    server: { type: "string", default: "https://updates.openbot.run" },
+    server: { type: "string" },
   },
 });
 
@@ -16,9 +16,9 @@ const platform = values.platform;
 const runtime = values.runtime;
 const updateId = values.update?.toLowerCase();
 const rollout = Number(values.rollout);
-if ((platform !== "ios" && platform !== "android") || !runtime || !updateId || !(rollout >= 1 && rollout <= 100)) {
+if ((platform !== "ios" && platform !== "android") || !runtime || !updateId || !values.server || !(rollout >= 1 && rollout <= 100)) {
   console.error(
-    "Usage: bun probe-update.ts --platform ios|android --runtime <runtime version> --update <update ID> [--rollout 1-100] [--channel production]",
+    "Usage: bun probe-update.ts --server <address of the phone updates> --platform ios|android --runtime <runtime version> --update <update ID> [--rollout 1-100] [--channel production]",
   );
   process.exit(2);
 }

@@ -1,10 +1,10 @@
 import { execFile } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { S3Client } from "bun";
 import {
   CHANNEL_PATTERN,
   RUNTIME_VERSION_PATTERN,
@@ -13,6 +13,7 @@ import {
 } from "../apps/mobile-updates/src/protocol";
 import {
   changeRollout,
+  directoryStore,
   fingerprint,
   liveUpdateScopes,
   parseStoreBuilds,
@@ -33,10 +34,6 @@ const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "..");
 const MOBILE = join(ROOT, "apps", "mobile");
 const BIN = join(ROOT, "node_modules", ".bin");
-const WORKFLOW = "mobile-ota.yml";
-const DEFAULT_BUCKET = "openbot-mobile-updates";
-const PROBE_TIMEOUT_MS = 120_000;
-const PROBE_INTERVAL_MS = 5_000;
 const RUNTIME_INPUTS = [
   "apps/mobile/app.json",
   "apps/mobile/app.config.js",
@@ -119,23 +116,26 @@ function rolloutOf(options: Options, fallback?: number): number {
   return rollout;
 }
 
-interface AppConfig {
-  version: string;
-  updatesUrl: string;
-  serverUrl: string;
-  certificatePath: string | null;
+interface UpdateConfig {
+  url: string;
+  certificatePath: string;
 }
 
-function appConfig(): AppConfig {
-  const expo = JSON.parse(readFileSync(join(MOBILE, "app.json"), "utf8")).expo;
-  const certificate = expo.updates?.codeSigningCertificate;
-  const updatesUrl = String(expo.updates?.url);
-  return {
-    version: String(expo.version),
-    updatesUrl,
-    serverUrl: new URL(updatesUrl).origin,
-    certificatePath: typeof certificate === "string" ? join(MOBILE, certificate) : null,
-  };
+function expoConfig() {
+  const { expo } = JSON.parse(readFileSync(join(MOBILE, "app.json"), "utf8"));
+  return createRequire(import.meta.url)(join(MOBILE, "app.config.js"))({ config: expo });
+}
+
+function updateConfig(): UpdateConfig {
+  const { updates } = expoConfig();
+  if (!updates.url) {
+    throw new UsageError("Set EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN and put the certificate in apps/mobile/certs.");
+  }
+  return { url: updates.url, certificatePath: join(MOBILE, updates.codeSigningCertificate) };
+}
+
+function serverOf(config: UpdateConfig): string {
+  return new URL(".", config.url).href.slice(0, -1);
 }
 
 async function git(...args: string[]): Promise<string> {
@@ -205,39 +205,15 @@ async function commandCheck(options: Options) {
   return compatible ? 0 : 1;
 }
 
-function s3Store(): UpdateStore {
-  const accessKeyId = process.env.MOBILE_OTA_R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.MOBILE_OTA_R2_SECRET_ACCESS_KEY;
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const endpoint = process.env.MOBILE_OTA_R2_ENDPOINT ?? (account ? `https://${account}.r2.cloudflarestorage.com` : "");
-  if (!accessKeyId || !secretAccessKey || !endpoint) {
-    throw new UsageError(
-      "Set MOBILE_OTA_R2_ACCESS_KEY_ID, MOBILE_OTA_R2_SECRET_ACCESS_KEY, and MOBILE_OTA_R2_ENDPOINT or CLOUDFLARE_ACCOUNT_ID.",
-    );
-  }
-  const client = new S3Client({
-    accessKeyId,
-    secretAccessKey,
-    endpoint,
-    bucket: process.env.MOBILE_OTA_R2_BUCKET ?? DEFAULT_BUCKET,
-    region: "auto",
-  });
-  return {
-    read: async (key) => ((await client.exists(key)) ? await client.file(key).text() : null),
-    readBytes: async (key) => ((await client.exists(key)) ? await client.file(key).bytes() : null),
-    exists: (key) => client.exists(key),
-    write: async (key, body, contentType) => {
-      await client.write(key, body, { type: contentType });
-    },
-  };
+function openStore(): UpdateStore {
+  const directory = process.env.MOBILE_OTA_DIRECTORY;
+  if (!directory) throw new UsageError("Set MOBILE_OTA_DIRECTORY to the full path of the directory for the updates.");
+  return directoryStore(directory);
 }
 
-function signingKeys(config: AppConfig): SigningKeys {
+function signingKeys(config: UpdateConfig): SigningKeys {
   const privateKeyPem = process.env.MOBILE_OTA_PRIVATE_KEY;
   if (!privateKeyPem) throw new UsageError("Set MOBILE_OTA_PRIVATE_KEY to the PEM text of the update signing key.");
-  if (!config.certificatePath || !existsSync(config.certificatePath)) {
-    throw new UsageError("apps/mobile/app.json has no updates.codeSigningCertificate file.");
-  }
   return { privateKeyPem, certificatePem: readFileSync(config.certificatePath, "utf8") };
 }
 
@@ -271,23 +247,12 @@ function summarize(lines: string[]): void {
   if (summary) appendFileSync(summary, `${lines.join("\n")}\n`);
 }
 
-async function waitForServer(serverUrl: string, scope: UpdateScope, id: string): Promise<boolean> {
-  const deadline = Date.now() + PROBE_TIMEOUT_MS;
-  for (;;) {
-    const served = await probeManifest(serverUrl, scope).catch(() => null);
-    if (served?.kind === "update" && served.id === id) return true;
-    if (Date.now() >= deadline) return false;
-    await new Promise((done) => setTimeout(done, PROBE_INTERVAL_MS));
-  }
-}
-
 async function commandPublish(options: Options) {
   const message = options.values.get("message")?.trim();
   if (!message) throw new UsageError("Give --message with a short description of the update.");
   const channel = channelOf(options);
   const rollout = rolloutOf(options, 100);
   const dryRun = options.flags.has("dry-run");
-  const config = appConfig();
   const builds = await storeBuilds();
 
   const checks: RuntimeCheck[] = [];
@@ -307,12 +272,12 @@ async function commandPublish(options: Options) {
     return 0;
   }
 
+  const config = updateConfig();
   const keys = signingKeys(config);
-  const store = s3Store();
+  const store = openStore();
   const commit = await git("rev-parse", "HEAD");
   const expoClient = await publicConfig();
   const lines = ["## Mobile OTA update published", `Commit: ${commit}`, `Message: ${message}`, ""];
-  let served = true;
   for (const check of checks) {
     const scope: UpdateScope = { channel, platform: check.platform, runtimeVersion: check.runtimeVersion };
     const directory = await mkdtemp(join(tmpdir(), `openbot-ota-${check.platform}-`));
@@ -322,7 +287,7 @@ async function commandPublish(options: Options) {
       const result = await publishUpdate(store, {
         scope,
         update: await readExport(directory, check.platform),
-        assetBaseUrl: `${config.serverUrl}/assets`,
+        assetBaseUrl: `${serverOf(config)}/assets`,
         expoClient,
         commit,
         message,
@@ -337,16 +302,12 @@ async function commandPublish(options: Options) {
             : `  - Patch from bundle \`${patch.baseHash}\`: ${patch.bytes} bytes.`,
         ),
       );
-      if (rollout === 100 && !(await waitForServer(config.serverUrl, scope, result.update.id))) {
-        served = false;
-        lines.push(`  The server does not give this update yet. Run \`bun run mobile:ota:status\`.`);
-      }
     } finally {
       await rm(directory, { recursive: true, force: true });
     }
   }
   summarize(lines);
-  return served ? 0 : 1;
+  return 0;
 }
 
 async function liveScopes(options: Options, store: UpdateStore) {
@@ -368,7 +329,7 @@ function skippedLines(skipped: UpdatePlatform[]): string[] {
 
 async function commandRollout(options: Options) {
   const rollout = rolloutOf(options);
-  const store = s3Store();
+  const store = openStore();
   const { scopes, skipped } = await liveScopes(options, store);
   const lines = ["## Mobile OTA rollout changed"];
   for (const scope of scopes) {
@@ -381,8 +342,8 @@ async function commandRollout(options: Options) {
 }
 
 async function commandRollback(options: Options) {
-  const keys = signingKeys(appConfig());
-  const store = s3Store();
+  const keys = signingKeys(updateConfig());
+  const store = openStore();
   const { scopes, skipped } = await liveScopes(options, store);
   const lines = ["## Mobile OTA update taken back"];
   for (const scope of scopes) {
@@ -401,16 +362,16 @@ async function commandRollback(options: Options) {
 
 async function commandStatus(options: Options) {
   const channel = channelOf(options);
-  const config = appConfig();
+  const config = updateConfig();
   const builds = await storeBuilds();
   if (builds.length === 0)
-    out("No store build is recorded. A release workflow records each build as a mobile-build/ tag.");
+    out("No build is recorded. Record each build that you install on phones as a mobile-build/ tag.");
   const seen = new Set<string>();
   for (const build of builds) {
     const scope: UpdateScope = { channel, platform: build.platform, runtimeVersion: build.runtimeVersion };
     if (seen.has(scopeName(scope))) continue;
     seen.add(scopeName(scope));
-    const served = await probeManifest(config.serverUrl, scope);
+    const served = await probeManifest(serverOf(config), scope);
     const text =
       served.kind === "update"
         ? `update ${served.id}${served.commit ? ` of commit ${served.commit.slice(0, 9)}` : ""}`
@@ -442,7 +403,7 @@ interface BinarySettings {
   build: string | null;
 }
 
-async function iosSettings(archive: string, config: AppConfig, channel: string, certificate: string) {
+async function iosSettings(archive: string, config: UpdateConfig, channel: string, certificate: string) {
   const directory = await mkdtemp(join(tmpdir(), "openbot-ipa-"));
   try {
     const read = async (pattern: RegExp, name: string) => {
@@ -453,7 +414,7 @@ async function iosSettings(archive: string, config: AppConfig, channel: string, 
     const expo = await read(/^Payload\/[^/]+\.app\/Expo\.plist$/u, "Expo.plist");
     const info = await read(/^Payload\/[^/]+\.app\/Info\.plist$/u, "Info.plist");
     const settings: BinarySettings = {
-      url: expo.EXUpdatesURL === config.updatesUrl,
+      url: expo.EXUpdatesURL === config.url,
       channel: expo.EXUpdatesRequestHeaders?.["expo-channel-name"] === channel,
       certificate: certificateBody(String(expo.EXUpdatesCodeSigningCertificate ?? "")) === certificate,
       runtimeVersion: (await zipEntry(archive, /^Payload\/[^/]+\.app\/EXUpdates\.bundle\/fingerprint$/u))
@@ -478,10 +439,10 @@ function manifestVersionCode(manifest: string): string | null {
   return null;
 }
 
-async function androidSettings(archive: string, config: AppConfig, channel: string, certificate: string) {
+async function androidSettings(archive: string, config: UpdateConfig, channel: string, certificate: string) {
   const manifest = (await zipEntry(archive, /^base\/manifest\/AndroidManifest\.xml$/u)).toString("latin1");
   const settings: BinarySettings = {
-    url: manifest.includes(config.updatesUrl),
+    url: manifest.includes(config.url),
     channel: manifest.includes(JSON.stringify({ "expo-channel-name": channel })),
     certificate: manifest.includes(certificate.slice(0, 64)),
     runtimeVersion: (await zipEntry(archive, /^base\/assets\/fingerprint$/u)).toString("utf8").trim(),
@@ -495,8 +456,7 @@ async function commandVerifyBuild(options: Options) {
   const artifact = options.values.get("artifact");
   if (!artifact || !existsSync(artifact)) throw new UsageError("Give --artifact with the .ipa or .aab file.");
   const channel = channelOf(options);
-  const config = appConfig();
-  if (!config.certificatePath) throw new UsageError("apps/mobile/app.json has no updates.codeSigningCertificate.");
+  const config = updateConfig();
   const certificate = certificateBody(readFileSync(config.certificatePath, "utf8"));
   const settings =
     platform === "ios"
@@ -509,7 +469,7 @@ async function commandVerifyBuild(options: Options) {
     );
   }
   const problems = [
-    ...(settings.url ? [] : [`The binary does not use the update server ${config.updatesUrl}.`]),
+    ...(settings.url ? [] : [`The binary does not use the update server ${config.url}.`]),
     ...(settings.channel ? [] : [`The binary does not send the channel ${channel}.`]),
     ...(settings.certificate ? [] : ["The binary does not have the update signing certificate of apps/mobile/certs."]),
     ...(settings.runtimeVersion === expected
@@ -524,7 +484,7 @@ async function commandVerifyBuild(options: Options) {
   const output = process.env.GITHUB_OUTPUT;
   if (output) appendFileSync(output, `runtime=${settings.runtimeVersion}\nbuild=${settings.build}\n`);
   summarize([
-    `Over-the-air updates: build ${settings.build}, server ${config.updatesUrl}, channel ${channel}, runtime version \`${settings.runtimeVersion}\`.`,
+    `Over-the-air updates: build ${settings.build}, server ${config.url}, channel ${channel}, runtime version \`${settings.runtimeVersion}\`.`,
   ]);
   return 0;
 }
@@ -537,7 +497,7 @@ async function commandRecordBuild(options: Options) {
   const repository = process.env.GITHUB_REPOSITORY;
   if (!token || !repository) throw new UsageError("Set GH_TOKEN and GITHUB_REPOSITORY.");
   const runtimeVersion = options.values.get("runtime") ?? (await fingerprint(platform, MOBILE));
-  const tag = storeBuildTag({ platform, version: appConfig().version, build, runtimeVersion });
+  const tag = storeBuildTag({ platform, version: String(expoConfig().version), build, runtimeVersion });
   const sha = process.env.GITHUB_SHA ?? (await git("rev-parse", "HEAD"));
   const response = await fetch(`https://api.github.com/repos/${repository}/git/refs`, {
     method: "POST",
@@ -586,44 +546,6 @@ async function commandCompareRuntime(options: Options) {
   return 0;
 }
 
-async function commandDispatch(action: string | undefined, options: Options) {
-  if (action !== "publish" && action !== "rollout" && action !== "rollback") {
-    throw new UsageError("Give dispatch publish, dispatch rollout or dispatch rollback.");
-  }
-  const platform = options.values.get("platform");
-  if (platform !== "ios" && platform !== "android" && platform !== "all") {
-    throw new UsageError("Give --platform ios, android or all.");
-  }
-  let branch = "main";
-  if (action === "publish") {
-    branch = await git("branch", "--show-current");
-    if (branch !== "main" && !branch.startsWith("mobile-hotfix/")) {
-      throw new UsageError("Publish an update from main or from a mobile-hotfix/ branch.");
-    }
-    const remote = (await git("ls-remote", "origin", `refs/heads/${branch}`)).split("\t")[0];
-    if (remote !== (await git("rev-parse", "HEAD"))) {
-      throw new UsageError(`origin/${branch} is not at this commit. Push first: the workflow runs the remote branch.`);
-    }
-  }
-  const fields = [`action=${action}`, `platform=${platform}`, `channel=${channelOf(options)}`];
-  if (action === "publish") {
-    const message = options.values.get("message")?.trim();
-    if (!message) throw new UsageError("Give --message with a short description of the update.");
-    fields.push(`message=${message}`, `rollout=${rolloutOf(options, 100)}`, `dry_run=${options.flags.has("dry-run")}`);
-  }
-  if (action === "rollout") fields.push(`rollout=${rolloutOf(options)}`);
-  if (action === "rollback") fields.push(`to_embedded=${options.flags.has("to-embedded")}`);
-  const runtime = options.values.get("runtime");
-  if (runtime !== undefined && action !== "publish") fields.push(`runtime=${runtime}`);
-  await run("gh", ["workflow", "run", WORKFLOW, "--ref", branch, ...fields.flatMap((field) => ["-f", field])], {
-    cwd: ROOT,
-  });
-  out(
-    `Started the Mobile OTA update workflow (${action}) on ${branch}. Follow it with: gh run list --workflow ${WORKFLOW}`,
-  );
-  return 0;
-}
-
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   switch (command) {
@@ -645,11 +567,9 @@ async function main() {
       return commandRuntimeVersion(parseOptions(rest));
     case "compare-runtime":
       return commandCompareRuntime(parseOptions(rest));
-    case "dispatch":
-      return commandDispatch(rest[0], parseOptions(rest.slice(1)));
     default:
       throw new UsageError(
-        "Give a command: check, status, dispatch, publish, rollout, rollback, runtime-version, verify-build, record-build or compare-runtime.",
+        "Give a command: check, status, publish, rollout, rollback, runtime-version, verify-build, record-build or compare-runtime.",
       );
   }
 }

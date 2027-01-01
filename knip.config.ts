@@ -115,7 +115,7 @@ const config: KnipConfig = {
       ignoreDependencies: ["cloudflare"],
     },
     "apps/mobile-updates": {
-      entry: ["scripts/*.ts"],
+      entry: ["src/self-host.ts", "scripts/*.ts"],
       project: ["src/**/*.ts", "scripts/**/*.ts"],
     },
     "apps/mobile": {

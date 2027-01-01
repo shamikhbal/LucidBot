@@ -43,26 +43,6 @@ const UPDATE_CACHE_SECONDS = 24 * 60 * 60;
 const ASSET_CACHE_CONTROL = "public, max-age=31536000, immutable";
 const PATCH_FORMAT = "bsdiff";
 
-export default {
-  async fetch(request: Request, env: MobileUpdatesEnv, ctx: ExecutionContext): Promise<Response> {
-    try {
-      return await Effect.runPromise(
-        Effect.gen(function* () {
-          const cache = yield* openCache();
-          return yield* routeRequest(
-            request,
-            env,
-            cache ? { cache, schedule: (work) => ctx.waitUntil(Effect.runPromise(work)) } : undefined,
-          );
-        }),
-      );
-    } catch (error) {
-      console.error(JSON.stringify({ event: "mobile_updates_error", message: errorMessage(error) }));
-      return textResponse(500, "The update server failed.");
-    }
-  },
-} satisfies ExportedHandler<MobileUpdatesEnv>;
-
 class UpdateStorageError extends Schema.TaggedError<UpdateStorageError>()("UpdateStorageError", {
   message: Schema.String,
 }) {}
@@ -88,15 +68,6 @@ class UpdateStorage extends Context.Service<
     );
   }
 }
-
-const openCache = Effect.fn("MobileUpdates.openCache")(() =>
-  storageCall(() => caches.open("openbot-mobile-updates-v1")).pipe(
-    Effect.catch((error) => {
-      console.error(JSON.stringify({ event: "mobile_updates_cache_open_error", message: error.message }));
-      return Effect.succeed(undefined);
-    }),
-  ),
-);
 
 export const routeRequest = Effect.fn("MobileUpdates.routeRequest")(
   function* (request: Request, _env: MobileUpdatesEnv, runtime?: MobileUpdatesRuntime) {
