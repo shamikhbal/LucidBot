@@ -14,6 +14,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Questo provider accetta solo il proprio accesso, non una password. OpenBot non può ancora collegarsi.",
   "error.email.signInAgain": "Microsoft ha terminato l'accesso a questa casella. Accedi di nuovo nella pagina Email.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot ha bisogno della tua app di accesso Microsoft per aprire questa casella. Apri Outlook Mail in Marketplace, aggiungi lì l’app di accesso, poi accedi di nuovo qui.",
   "error.email.microsoftRefused":
     "Microsoft non ha aperto questa casella. Scegli l'account Microsoft di questo indirizzo e controlla che IMAP sia attivo nelle impostazioni di Outlook. Per un account aziendale o scolastico, chiedi all'amministratore di attivare IMAP.",
   "error.email.microsoftDeclined":

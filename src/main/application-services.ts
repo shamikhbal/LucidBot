@@ -164,7 +164,7 @@ import { SlackConnectFailed, toSlackConnectFailed } from "../backend/messaging/s
 import { slackDriver } from "../backend/messaging/slack/slack-driver";
 import { telegramDriver } from "../backend/messaging/telegram/telegram-driver";
 import { WhatsAppAgentRuntime, whatsAppAgentDriver } from "../backend/messaging/whatsapp-agent/whatsapp-agent-driver";
-import { microsoftSignIn } from "../backend/microsoft-mcp-sign-in";
+import { microsoftSignIn, savedMicrosoftClientId } from "../backend/microsoft-mcp-sign-in";
 import { systemAddressLookup } from "../backend/network-address";
 import { OpenBotDatabase } from "../backend/openbot-database";
 import { openRouterToolOnlyModels } from "../backend/openrouter-tool-only-models";
@@ -4446,7 +4446,16 @@ export async function createApplicationServices({
       discard: (ids) => Effect.forEach(ids, (id) => Effect.ignore(mailbox.discardDraft(id)), { discard: true }),
     },
     agentIds: () => service.listAgents().map((agent) => agent.id),
-    microsoft: { fetch: sessionFetch },
+    microsoft: {
+      fetch: sessionFetch,
+      clientId: () =>
+        savedMicrosoftClientId(
+          service.listMcpServers().map((server) => server.url),
+          (url) => mcpOAuth.signInApp(url),
+        ) ??
+        mcpMicrosoftSignIn?.clientId ??
+        null,
+    },
   });
   const emailArrivalDelivery: EmailArrivalDelivery = {
     wanted: (arrival) => workflowsOpen && workflowRuntime.matchesEmail(arrival),

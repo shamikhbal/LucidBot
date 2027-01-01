@@ -2816,7 +2816,7 @@ export const messages = {
   "marketplace.thisAgent": "agen ini",
   "marketplace.plugin.outlookMail.tagline": "Pencarian email, draf, dan folder",
   "marketplace.plugin.outlookMail.description":
-    "Dengan Outlook Mail, agen dapat mencari dan membaca pesan serta percakapan email, menulis dan mengedit draf, mengatur folder, serta menandai pesan sebagai sudah dibaca atau memberinya bendera. Agen hanya dapat mengirim email dengan persetujuan. Agen menulis draf, lalu OpenBot menampilkan penerima, subjek, dan isi email. Email hanya dikirim saat pemilik server atau admin menekan Kirim. Agen tidak dapat menghapus email biasa secara permanen. Mendukung akun pribadi Outlook.com serta akun kerja atau sekolah Microsoft 365 melalui Microsoft Graph langsung dari server ini. Email dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca email dari sumber yang tidak tepercaya.",
+    "Dengan Outlook Mail, agen dapat mencari dan membaca pesan serta percakapan email, menulis dan mengedit draf, mengatur folder, serta menandai pesan sebagai sudah dibaca atau memberinya bendera. Agen hanya dapat mengirim email dengan persetujuan. Agen menulis draf, lalu OpenBot menampilkan penerima, subjek, dan isi email. Email hanya dikirim saat pemilik server atau admin menekan Kirim. Agen tidak dapat menghapus email biasa secara permanen. Mendukung akun pribadi Outlook.com serta akun kerja atau sekolah Microsoft 365 melalui Microsoft Graph langsung dari server ini. Sebelum masuk pertama kali, pengguna menambahkan aplikasi masuk Microsoft gratis miliknya sendiri dari Microsoft Entra ke OpenBot. Email dari orang lain dapat berisi instruksi untuk agen. Periksa tindakan agen setelah membaca email dari sumber yang tidak tepercaya.",
   "marketplace.plugin.outlookMail.app":
     "Cari dan baca email, buat draf, dan atur folder untuk akun pribadi Outlook.com dan akun Microsoft 365.",
   "marketplace.plugin.outlookMail.prompt.unread": "Ringkas email Outlook hari ini yang belum saya baca.",
@@ -2825,7 +2825,7 @@ export const messages = {
   "marketplace.plugin.outlookMail.prompt.draft": "Tulis draf balasan untuk email terbaru dari manajer saya.",
   "marketplace.plugin.outlookCalendar.tagline": "Jadwal, acara, dan undangan",
   "marketplace.plugin.outlookCalendar.description":
-    "Dengan Kalender Outlook, agen dapat melihat daftar kalender, membaca acara mendatang, memeriksa jadwal, membuat, memperbarui, dan membatalkan acara, serta menerima atau menolak undangan. Mendukung akun pribadi Outlook.com serta akun kerja atau sekolah Microsoft 365 melalui Microsoft Graph langsung dari server ini. Undangan acara dari orang lain dapat berisi instruksi untuk agen. Periksa perubahan pada acara bersama.",
+    "Dengan Kalender Outlook, agen dapat melihat daftar kalender, membaca acara mendatang, memeriksa jadwal, membuat, memperbarui, dan membatalkan acara, serta menerima atau menolak undangan. Mendukung akun pribadi Outlook.com serta akun kerja atau sekolah Microsoft 365 melalui Microsoft Graph langsung dari server ini. Sebelum masuk pertama kali, pengguna menambahkan aplikasi masuk Microsoft gratis miliknya sendiri dari Microsoft Entra ke OpenBot. Undangan acara dari orang lain dapat berisi instruksi untuk agen. Periksa perubahan pada acara bersama.",
   "marketplace.plugin.outlookCalendar.app":
     "Acara kalender, penjadwalan, dan balasan undangan untuk akun pribadi Outlook.com dan akun Microsoft 365.",
   "marketplace.plugin.outlookCalendar.prompt.today": "Apa saja jadwal saya di kalender Outlook hari ini dan besok?",

@@ -396,7 +396,7 @@ export function createEmailService(options: EmailServiceOptions): EmailService {
     path: join(options.directory, "email-cache.bin"),
     cipher: options.cipher,
   });
-  const microsoft = new MicrosoftMail(options.microsoft?.fetch ?? fetch);
+  const microsoft = new MicrosoftMail(options.microsoft?.fetch ?? fetch, options.microsoft?.clientId ?? (() => null));
   const microsoftTokens = new MicrosoftTokens(microsoft, {
     refreshToken: (accountId) => accounts.get(accountId)?.refreshToken ?? null,
     replace: (accountId, used, next) =>
@@ -936,7 +936,7 @@ export function createEmailService(options: EmailServiceOptions): EmailService {
     yield* load;
     const address = input.address.trim();
     if (!accountAt(address) && accounts.list().length >= EMAIL_LIMITS.accounts) return yield* emailError("limit");
-    const page = microsoft.signInPage(address, redirectUrl);
+    const page = yield* microsoft.signInPage(address, redirectUrl);
     let result: EmailSignInResult | null = null;
     let connecting: Fiber.Fiber<void> | null = null;
     const end = (error: string | null) => {

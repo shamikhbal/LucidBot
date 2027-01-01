@@ -14,6 +14,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Penyedia ini hanya menerima metode masuknya sendiri, bukan kata sandi. OpenBot belum dapat terhubung dengannya.",
   "error.email.signInAgain": "Microsoft mengakhiri sesi masuk ke kotak surat ini. Masuk lagi di halaman Email.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot memerlukan aplikasi masuk Microsoft milik Anda sendiri untuk membuka kotak surat ini. Buka Outlook Mail di Marketplace, tambahkan aplikasi masuk di sana, lalu masuk lagi di sini.",
   "error.email.microsoftRefused":
     "Microsoft tidak membuka kotak surat ini. Pilih akun Microsoft untuk alamat ini, dan pastikan IMAP aktif di pengaturan Outlook. Untuk akun kantor atau sekolah, minta admin Anda mengaktifkan IMAP.",
   "error.email.microsoftDeclined":

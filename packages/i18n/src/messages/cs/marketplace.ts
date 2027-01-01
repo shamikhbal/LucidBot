@@ -2803,7 +2803,7 @@ export const messages = {
   "marketplace.thisAgent": "tento agent",
   "marketplace.plugin.outlookMail.tagline": "Vyhledávání e-mailů, koncepty a složky",
   "marketplace.plugin.outlookMail.description":
-    "Outlook Mail umožňuje agentům vyhledávat a číst e-mailové zprávy a konverzace, psát a upravovat koncepty, organizovat složky a označovat zprávy jako přečtené nebo označené příznakem. Agent odešle e-mail pouze po schválení: napíše koncept, OpenBot zobrazí příjemce, předmět a tělo a e-mail se odešle až poté, co vlastník serveru nebo správce klikne na Odeslat. Agenti nemohou běžné e-maily trvale smazat. Funguje s osobními účty Outlook.com i pracovními či školními účty Microsoft 365 přes Microsoft Graph přímo z tohoto serveru. E-mail od jiné osoby může obsahovat instrukce pro agenta, proto po přečtení nedůvěryhodného e-mailu zkontrolujte, co agent dělá.",
+    "Outlook Mail umožňuje agentům vyhledávat a číst e-mailové zprávy a konverzace, psát a upravovat koncepty, organizovat složky a označovat zprávy jako přečtené nebo označené příznakem. Agent odešle e-mail pouze po schválení: napíše koncept, OpenBot zobrazí příjemce, předmět a tělo a e-mail se odešle až poté, co vlastník serveru nebo správce klikne na Odeslat. Agenti nemohou běžné e-maily trvale smazat. Funguje s osobními účty Outlook.com i pracovními či školními účty Microsoft 365 přes Microsoft Graph přímo z tohoto serveru. Před prvním přihlášením uživatel přidá do OpenBot vlastní bezplatnou přihlašovací aplikaci Microsoft z Microsoft Entra. E-mail od jiné osoby může obsahovat instrukce pro agenta, proto po přečtení nedůvěryhodného e-mailu zkontrolujte, co agent dělá.",
   "marketplace.plugin.outlookMail.app":
     "Vyhledávání a čtení e-mailů, koncepty a organizace složek pro osobní účty Outlook.com a Microsoft 365.",
   "marketplace.plugin.outlookMail.prompt.unread": "Shrň moje dnešní nepřečtené e-maily v Outlooku.",
@@ -2812,7 +2812,7 @@ export const messages = {
   "marketplace.plugin.outlookMail.prompt.draft": "Napiš návrh odpovědi na nejnovější e-mail od mého manažera.",
   "marketplace.plugin.outlookCalendar.tagline": "Rozvrh, události a pozvánky",
   "marketplace.plugin.outlookCalendar.description":
-    "Outlook Calendar umožňuje agentům vypisovat kalendáře, číst nadcházející události, kontrolovat rozvrhy, vytvářet a upravovat události, rušit události a přijímat či odmítat pozvánky. Funguje s osobními účty Outlook.com i pracovními či školními účty Microsoft 365 přes Microsoft Graph přímo z tohoto serveru. Pozvánky na události od jiných osob mohou obsahovat instrukce pro agenta, proto zkontrolujte změny sdílených událostí.",
+    "Outlook Calendar umožňuje agentům vypisovat kalendáře, číst nadcházející události, kontrolovat rozvrhy, vytvářet a upravovat události, rušit události a přijímat či odmítat pozvánky. Funguje s osobními účty Outlook.com i pracovními či školními účty Microsoft 365 přes Microsoft Graph přímo z tohoto serveru. Před prvním přihlášením uživatel přidá do OpenBot vlastní bezplatnou přihlašovací aplikaci Microsoft z Microsoft Entra. Pozvánky na události od jiných osob mohou obsahovat instrukce pro agenta, proto zkontrolujte změny sdílených událostí.",
   "marketplace.plugin.outlookCalendar.app":
     "Události kalendáře, plánování a odpovědi na pozvánky pro osobní účty Outlook.com a Microsoft 365.",
   "marketplace.plugin.outlookCalendar.prompt.today": "Co mám v kalendáři Outlook dnes a zítra?",

@@ -16,6 +16,8 @@ export const messages = {
     "Ce fournisseur accepte uniquement sa propre connexion, pas un mot de passe. OpenBot ne peut pas encore s’y connecter.",
   "error.email.signInAgain":
     "Microsoft a mis fin à la connexion à cette boîte mail. Reconnectez-vous sur la page E-mail.",
+  "error.email.microsoftAppNeeded":
+    "OpenBot a besoin de votre propre app de connexion Microsoft pour ouvrir cette boîte mail. Ouvrez Outlook Mail dans Marketplace, ajoutez-y l’app de connexion, puis reconnectez-vous ici.",
   "error.email.microsoftRefused":
     "Microsoft n’a pas ouvert cette boîte mail. Choisissez le compte Microsoft de cette adresse et vérifiez qu’IMAP est activé dans les paramètres Outlook. Pour un compte professionnel ou scolaire, demandez à votre administrateur d’activer IMAP.",
   "error.email.microsoftDeclined":

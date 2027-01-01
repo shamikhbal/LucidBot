@@ -14,6 +14,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Этот провайдер принимает только собственный вход, а не пароль. OpenBot пока не может к нему подключиться.",
   "error.email.signInAgain": "Microsoft завершила вход в этот почтовый ящик. Войдите снова на странице почты.",
+  "error.email.microsoftAppNeeded":
+    "Чтобы открыть этот почтовый ящик, OpenBot нужно ваше собственное приложение входа Microsoft. Откройте Outlook Mail в разделе Каталог, добавьте там приложение входа, затем войдите здесь снова.",
   "error.email.microsoftRefused":
     "Microsoft не открыла этот почтовый ящик. Выберите учётную запись Microsoft для этого адреса и проверьте, что IMAP включён в настройках Outlook. Для рабочей или учебной учётной записи попросите администратора включить IMAP.",
   "error.email.microsoftDeclined":

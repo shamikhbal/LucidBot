@@ -574,8 +574,8 @@ When the user connects a Google app in Marketplace, the sign-in answers that it 
 OpenBot then saves the connection and shows its **Sign-in app** section on the plugin page
 (`usesOwnMcpSignInApp`). Save the client ID and the client secret there and click **Sign in**. OpenBot asks for
 the scopes of `GOOGLE_MCP_SCOPES` when the user gives none. The code exchange and the refresh go to
-Google directly. The Outlook apps have the same section. The phone app cannot save a sign-in app, so connect
-a Google app on the computer first.
+Google directly. The Outlook apps have the same section. The phone app can change the sign-in app only of
+a saved server, so connect a Google app on the computer first.
 
 **The built-in Google sign-in app.** The rest of this part is only for a host with
 `OPENBOT_GOOGLE_CLIENT_ID`. There is no default. A Google server with no sign-in app that the user saved
@@ -799,11 +799,13 @@ and work or school Microsoft 365 accounts without requiring a Copilot license:
 - `McpOAuth` serves synthetic protected-resource metadata for the two built-in URLs, matches Entra
   `{tenantid}`, `common`, `organizations`, and `consumers` issuers, and omits the RFC 8707
   `resource` parameter on Entra v2 requests (Entra v2 rejects `resource` alongside v2 scopes).
-- OpenBot ships its own public Entra Client ID (`178534fd-cf75-4eec-9579-fdfe51ae459a`, redirect
-  `http://127.0.0.1:28617/mcp-auth`, with `OPENBOT_MICROSOFT_CLIENT_ID` as an env override) for
-  one-click sign-in. In a locked-down tenant, an owner or admin can still save their own Entra
-  Client ID in the server's "Sign-in app" section, and OpenBot supplies the required Microsoft
-  Graph scopes automatically.
+- There is no built-in Entra client. The user registers a free app in Microsoft Entra for accounts in any
+  organization and personal Microsoft accounts, adds the platform **Mobile and desktop applications**
+  with the redirect address `http://127.0.0.1:28617/mcp-auth`, and saves its client ID in the
+  **Sign-in app** section of the plugin (`usesOwnMcpSignInApp`). It needs no client secret. OpenBot
+  supplies the Microsoft Graph scopes. A host can set `OPENBOT_MICROSOFT_CLIENT_ID` to build one in.
+  The phone app can change the sign-in app only of a saved server, so connect Outlook on the computer
+  first. Outlook mailboxes on the Email page use the same app; see [Email](email.md#microsoft-sign-in).
 - The MCP SDK adds `prompt=consent` when the scope has `offline_access`. Entra then ignores consent that
   an admin gave and refuses users who may not consent (AADSTS90094). So each sign-in page on
   `login.microsoftonline.com`, also of other MCP servers, gets `prompt=select_account` instead

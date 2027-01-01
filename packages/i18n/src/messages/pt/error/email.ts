@@ -15,6 +15,8 @@ export const messages = {
   "error.email.oauthOnly":
     "Este provedor aceita apenas o próprio login, não uma senha. O OpenBot ainda não consegue se conectar a ele.",
   "error.email.signInAgain": "A Microsoft encerrou o login nesta caixa de e-mail. Entre de novo na página de e-mail.",
+  "error.email.microsoftAppNeeded":
+    "O OpenBot precisa do seu próprio app de login da Microsoft para abrir esta caixa de correio. Abra o Outlook Mail na Loja, adicione o app de login lá e faça login aqui novamente.",
   "error.email.microsoftRefused":
     "A Microsoft não abriu esta caixa de e-mail. Escolha a conta da Microsoft deste endereço e verifique se o IMAP está ativado nas configurações do Outlook. Em uma conta corporativa ou escolar, peça ao administrador para ativar o IMAP.",
   "error.email.microsoftDeclined":

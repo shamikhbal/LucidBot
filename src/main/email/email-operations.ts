@@ -123,6 +123,7 @@ interface EmailDraftFiles {
 
 interface MicrosoftMailOptions {
   fetch: MailFetch;
+  clientId: () => string | null;
   servers?: Pick<EmailDetectResult, "imap" | "smtp">;
 }
 

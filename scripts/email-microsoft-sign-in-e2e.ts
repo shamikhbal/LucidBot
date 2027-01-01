@@ -57,6 +57,7 @@ class FakeMicrosoft {
   readonly sendTokens = new Set<string>();
   readonly issued: string[] = [];
   readonly graphMail: string[] = [];
+  readonly clientIds = new Set<string | null>();
   account = ADDRESS;
   lifetimeSeconds = 3_600;
   refreshes = 0;
@@ -97,6 +98,7 @@ class FakeMicrosoft {
     }
     assert.equal(url, "https://login.microsoftonline.com/common/oauth2/v2.0/token");
     const form = new URLSearchParams(body);
+    this.clientIds.add(form.get("client_id"));
     const resources = new Set(
       (form.get("scope") ?? "")
         .split(" ")
@@ -321,6 +323,8 @@ const smtp = await listen(createServer(credentials, serveSmtp));
 const loopback = (server: Server) => ({ host: "127.0.0.1", port: portOf(server), security: "tls" as const });
 const accountsFile = join(directory, "email-accounts.json");
 
+const OWN_CLIENT_ID = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+let savedClientId: string | null = null;
 const start = () =>
   createEmailService({
     directory,
@@ -334,7 +338,11 @@ const start = () =>
     onSyncChanged: () => undefined,
     generateText: () => Effect.succeed(""),
     drafts: { read: () => Effect.succeed(null), discard: () => Effect.void },
-    microsoft: { fetch: microsoft.fetch, servers: { imap: loopback(imap), smtp: loopback(smtp) } },
+    microsoft: {
+      fetch: microsoft.fetch,
+      clientId: () => savedClientId,
+      servers: { imap: loopback(imap), smtp: loopback(smtp) },
+    },
   });
 
 const unused = () => assert.fail("Not used by this check.");
@@ -404,6 +412,16 @@ try {
       assert.equal(detected.auth, "oauth-only", address);
     }
     assert.equal((await Effect.runPromise(service.detect({ address: "a@gmail.com" }))).signIn, undefined);
+  });
+
+  await step("without a saved sign-in app no page opens, and the app that the user saves later is used", async () => {
+    const refused = await Effect.runPromise(Effect.result(service.startSignIn({ address: ADDRESS })));
+    assert.ok(Result.isFailure(refused));
+    assert.equal(refused.failure.message, sourceText("error.email.microsoftAppNeeded"));
+    savedClientId = OWN_CLIENT_ID;
+    const flow = await Effect.runPromise(service.startSignIn({ address: ADDRESS }));
+    assert.equal(new URL(flow.pageUrl).searchParams.get("client_id"), OWN_CLIENT_ID);
+    await Effect.runPromise(flow.cancel);
   });
 
   await step("a declined sign-in, and a sign-in with another account, save no mailbox", async () => {
@@ -504,6 +522,22 @@ try {
     assert.equal(await signIn(service), null);
     const again = await onlyAccount(service);
     assert.deepEqual([again.id, again.name, again.aliases, again.state], [accountId, "Anna", [OTHER], "ok"]);
+    assert.ok(Result.isSuccess(await inbox(service, accountId)));
+    assert.deepEqual([...microsoft.clientIds], [OWN_CLIENT_ID]);
+  });
+
+  await step("a removed sign-in app asks for it again, and the mailbox works when it is back", async () => {
+    await service.dispose();
+    savedClientId = null;
+    service = start();
+    const refused = await inbox(service, accountId);
+    assert.ok(Result.isFailure(refused));
+    assert.equal(refused.failure.message, sourceText("error.email.signInAgain"));
+    const page = await Effect.runPromise(Effect.result(service.startSignIn({ address: ADDRESS })));
+    assert.ok(Result.isFailure(page));
+    assert.equal(page.failure.message, sourceText("error.email.microsoftAppNeeded"));
+    assert.equal((await onlyAccount(service)).errorCode, "oauth-only");
+    savedClientId = OWN_CLIENT_ID;
     assert.ok(Result.isSuccess(await inbox(service, accountId)));
   });
 
