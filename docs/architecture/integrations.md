@@ -221,7 +221,7 @@ three start routes, and `provider-account-relay-v1` and `-v2` add one more each.
 | `provider-account/start` | An account after the first of Codex or Claude (`PROVIDER_ACCOUNT_RELAY_PROVIDERS`), new or signed out. The separate capability `provider-account-relay-v1` adds this route ([`provider-account-relay-v1.ts`](../../packages/contracts/src/team-protocol/provider-account-relay-v1.ts)) | It replays the query to the loopback listener of the account's CLI on the host, as for `provider/start`. |
 | `provider-account/v2/start` | An account after the first of Codex, Claude or Gemini (`PROVIDER_ACCOUNT_RELAY_V2_PROVIDERS`), new or signed out. The separate capability `provider-account-relay-v2` adds this route ([`provider-account-relay-v2.ts`](../../packages/contracts/src/team-protocol/provider-account-relay-v2.ts)). A host advertises it with v1, and a client uses the newest one that the host advertises | As for `provider-account/start`. |
 | `mcp/start-return` | As `mcp/start`, with `client` `web` or `app`. The separate capability `sign-in-relay-return-v1` adds this route ([`sign-in-relay-return-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-return-v1.ts)). The web client and the phone app send it. The host registers the hosted return address `https://openbot.run/mcp-sign-in/web` or `/mcp-sign-in/app` ([`mcp-sign-in-return.ts`](../../packages/contracts/src/mcp-sign-in-return.ts)) first, with the same fallback as the deep link: a server that refuses it at registration gets the loopback addresses, and the client shows the paste field. The host takes the site from its account service address (`api.openbot.run` gives `https://openbot.run`). A development stack uses its local API for the web page and the Mobile Connect API address (`OPENBOT_MOBILE_AUTH_API_URL`, a private network address) for the app address, so a real phone can reach it. The development LAN guard (`apps/auth-api/dev-network-access.ts`) lets a phone reach `/mcp-sign-in/app` only. The MCP sign-in waits 10 minutes, as long as a relay flow | The web page gives `{state, query}` to the web client tab of the same browser on the `openbot:mcp-sign-in` `BroadcastChannel`; with no tab, it shows the address to copy. The app address answers 303 to `lucidbot://mcp-sign-in?<query>`, which the phone's auth session takes. The client sends the query with `complete`; the host gives the code to `McpOAuth`. |
-| `mcp/start-deep-link` | As `mcp/start`. The separate capability `sign-in-relay-deep-link-v1` adds this route ([`sign-in-relay-deep-link-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-deep-link-v1.ts)). A desktop client sends it only while its operating system opens `lucidbot://` in OpenBot. After two sign-ins of the same address got no grant back on `127.0.0.1` and on `localhost`, the host registers `lucidbot://mcp-auth`, because some firewalls block a page that returns to a loopback name (#9209). TradingView refuses that link at registration, so the servers in `RELAY_RETURN_MCP_SERVERS` return through `https://openbot.run/oauth/mcp-callback` from the first sign-in (#16846). For the servers in `HIDDEN_FRAME_RETURN_MCP_SERVERS` (Octoparse, #19918), one sign-in with no grant is enough | The client takes the callback from `lucidbot://mcp-auth` by `state` and sends it with `complete`; the host gives the code to `McpOAuth`. |
+| `mcp/start-deep-link` | As `mcp/start`. The separate capability `sign-in-relay-deep-link-v1` adds this route ([`sign-in-relay-deep-link-v1.ts`](../../packages/contracts/src/team-protocol/sign-in-relay-deep-link-v1.ts)). A desktop client sends it only while its operating system opens `lucidbot://` in OpenBot. After two sign-ins of the same address got no grant back on `127.0.0.1` and on `localhost`, the host registers `lucidbot://mcp-auth`, because some firewalls block a page that returns to a loopback name (#9209). TradingView refuses that link at registration, so the servers in `RELAY_RETURN_MCP_SERVERS` return through `/oauth/mcp-callback` of the built-in account origin from the first sign-in (#16846). For the servers in `HIDDEN_FRAME_RETURN_MCP_SERVERS` (Octoparse, #19918), one sign-in with no grant is enough | The client takes the callback from `lucidbot://mcp-auth` by `state` and sends it with `complete`; the host gives the code to `McpOAuth`. |
 
 ### Sequence
 
@@ -291,8 +291,8 @@ socket of a suspended app. The phone uses the external browser and the paste fie
 no such module, the port is in use, or the user closes the session. When the operating system refuses
 the auth session, the app clears it and opens the page in the external browser: the hosted return then
 arrives as the `lucidbot://mcp-sign-in` link, and a loopback return uses the paste field. The support
-log gets only the error code, because the error text can hold the page address. Meta Ads returns through
-`openbot.run/oauth/mcp-callback`, so it keeps the paste field. `bun run test:mobile-sign-in-return`
+log gets only the error code, because the error text can hold the page address. Meta's MCP server returns
+through `/oauth/mcp-callback` of the account service. `bun run test:mobile-sign-in-return`
 drives the Swift file on macOS, and the Kotlin file with `--kotlinc=<path>`.
 
 A page with no callback, such as the Muse device page, has nothing to take. The client opens it and
@@ -474,25 +474,28 @@ flow for it, or leave it out. The smoke reads metadata only. It never registers 
 sends a credential.
 
 A server with no `registration_endpoint` that sets `client_id_metadata_document_supported` gets
-OpenBot's client metadata document (CIMD, SEP-991) as the `client_id`:
-`https://openbot.run/oauth/mcp-client.json`, which `apps/auth-api` serves
-([`mcp-client[.]json.ts`](../../apps/auth-api/src/routes/oauth/mcp-client%5B.%5Djson.ts)). Its
-`redirect_uris` holds `http://127.0.0.1:28617/mcp-auth` and the two hosted return addresses
-(`/mcp-sign-in/app` and `/mcp-sign-in/web`). ElevenLabs refuses a document that also lists a custom
-scheme such as `lucidbot://mcp-auth` (#5748). For a sign-in from the phone app or the web client, the
-host reads the document first. It uses the hosted address only when the document lists it. If the
-read fails or takes more than 3 seconds, it uses the loopback address and the client shows the paste
-field (#36330). `scripts/mcp-sign-in-hosted-return-e2e.ts` checks these cases. A server that
-offers registration keeps it. ElevenLabs accepts only the document. When port 28617 is in use, the
-loopback address has another port, and a server that compares ports refuses it.
+LucidBot's client metadata document (CIMD, SEP-991) as the `client_id`:
+`https://shamikhbal.github.io/LucidBot/mcp-client.json`. The sign-in server of the provider reads this
+document, so it must be on the public internet, and a private account service cannot serve it. GitHub
+Pages serves it from the `gh-pages` branch of this repository. A fork with other addresses publishes its
+own document and changes `MCP_CLIENT_METADATA_URL`. The `redirect_uris` of the document holds only
+`http://127.0.0.1:28617/mcp-auth`, because each self-hosted account service has another address. Thus a
+sign-in from the phone app or the web client uses the loopback address with these servers. ElevenLabs
+refuses a document that also lists a custom scheme such as `lucidbot://mcp-auth` (#5748). For a sign-in
+from the phone app or the web client, the host reads the document first. It uses the hosted address only
+when the document lists it. If the read fails or takes more than 3 seconds, it uses the loopback address
+and the client shows the paste field (#36330). `scripts/mcp-sign-in-hosted-return-e2e.ts` checks these
+cases. A server that offers registration keeps it. ElevenLabs accepts only the document. When port 28617
+is in use, the loopback address has another port, and a server that compares ports refuses it.
 
 The exception to "a server that offers registration keeps it" is `HOSTED_RETURN_DOCUMENT_MCP_SERVERS`
 in [`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts), matched by resource and issuer.
 HeyGen (#36137) answers each registration with 201 and the same shared client, but its sign-in page
 refuses each address of that client that is not loopback. OpenBot does not see that refusal. HeyGen
-accepts the hosted addresses of the document, so a sign-in from the phone app or the web client uses
-the document there, and replaces a client that an earlier try saved. A desktop sign-in still
-registers. If the document cannot be read or does not list the hosted address, the registration stays.
+accepts the hosted addresses that a document lists, so a sign-in from the phone app or the web client
+uses the document there when it lists the hosted address, and replaces a client that an earlier try
+saved. LucidBot's document does not list one, so the registration with the loopback address stays. A
+desktop sign-in also registers.
 Do not use the document first for all servers: Canva and others list support for it and refuse the
 hosted address. `scripts/mcp-sign-in-client-refused-e2e.ts` checks these cases.
 
@@ -512,13 +515,14 @@ answers OpenBot's registration with 401 and refuses the client document with `cl
 servers in `KNOWN_APPS_ONLY_MCP_SERVERS`, OpenBot offers no Sign in card, a sign-in ends with
 `error.backend.mcpRegistrationRefused` before a page opens, and `test_mcp_server` tells the agent to
 offer the service's website. The public tools and a saved sign-in app still work. Remove the entry
-when the sign-in page of GoDaddy accepts `https://openbot.run/oauth/mcp-client.json`.
+when the sign-in page of GoDaddy accepts
+`https://shamikhbal.github.io/LucidBot/mcp-client.json`.
 
 Xero (#25257, `https://mcp.xero.com/mcp`) is in the same list. It gives no tools without a sign-in, so
 the agent gets a different text: the service's website, or a local MCP server. Xero lists support for
 client documents and has no registration endpoint, but accepts the documents of known apps only. It
-answers `The redirect_uri is not registered for this client.` to the hosted addresses that OpenBot's
-document lists, and its firewall answers a 403 page to each request that contains `127.0.0.1`. Thus a
+answered `The redirect_uri is not registered for this client.` to the hosted addresses that OpenBot's
+document listed, and its firewall answers a 403 page to each request that contains `127.0.0.1`. Thus a
 saved sign-in app also ends on that page. Remove the entry when Xero's sign-in page accepts
 OpenBot's document.
 
@@ -534,36 +538,23 @@ because the settings page of the desktop and the web client reads it too. For a 
 page shows the refusal and does not ask for a sign-in app, and a new server can still be saved. The
 error key stays `error.backend.mcpRegistrationRefused`: released phone apps and clients know it.
 
-A server that registers only the clients it approved, and that approved OpenBot's own app, gets a
-**built-in client** (`BUILT_IN_MCP_CLIENTS` in
-[`mcp-oauth-provider.ts`](../../src/backend/mcp-oauth-provider.ts)), chosen by the MCP server
-address and the issuer that discovery finds. Both must match: any server can name an issuer in its
-metadata, and the token goes to the server that asked for it. Meta Ads (`https://www.facebook.com/ads`) is one: its registration endpoint answers
-"Dynamic registration is not available for this client", and it refuses every `http` redirect,
-loopback too. Its client is the OpenBot Meta app 1139966428441871, with no secret. Its redirect is
-`https://openbot.run/oauth/mcp-callback`
-([`mcp-callback.ts`](../../apps/auth-api/src/routes/oauth/mcp-callback.ts)), which answers 302 to
-`http://127.0.0.1:28617/mcp-auth` with the query unchanged. So the grant still arrives at the MCP
+Meta's MCP server (`https://mcp.facebook.com/ads`, issuer `https://www.facebook.com/ads`) registers no
+new clients: its registration endpoint answers "Dynamic registration is not available for this client".
+LucidBot has no Meta app, so the catalog does not list Meta Ads. An admin can add that address as an own
+MCP server and save an own Meta app as its sign-in app. Meta refuses every `http` redirect, loopback too
+(#13663), so `RELAY_RETURN_MCP_SERVERS` sends the sign-in through `/oauth/mcp-callback` of the built-in
+account origin ([`mcp-callback.ts`](../../apps/auth-api/src/routes/oauth/mcp-callback.ts)), which answers
+302 to `http://127.0.0.1:28617/mcp-auth` with the query unchanged. So the grant still arrives at the MCP
 listener of the computer where the browser runs, and a joined server uses the
-[callback relay](#remote-sign-in-the-callback-relay) as before. The relay always names port 28617:
-when another program holds that port, the sign-in cannot finish. A sign-in app that the admin saves
-replaces the built-in client, but it keeps the built-in client's redirect: Meta refuses the loopback
-address for every app (#13663). The "Sign-in app" section shows that redirect as its callback URL.
-The Meta app must list the relay address in "Valid OAuth Redirect URIs", and a user who has no role on the app can sign in only after Meta's
-App Review puts the app in Live mode. `bun run test:mcp-sign-in-https-relay` checks the Meta page,
-the permissions, the relay, a server that gets no metadata from Facebook, and that another server that
-names Meta's issuer does not get the app.
-
-A built-in client has a fixed `scope`: only the permissions that the provider approved for the app.
-The Meta Ads server lists ten permissions, and Meta approved five of them for other people's accounts:
-`ads_management`, `ads_read`, `business_management`, `pages_show_list` and `ads_mcp_management`. A
-page that asks for a permission without approval can fail for a user who has no role on the app. When
-a tool needs a permission outside the list, OpenBot says that the sign-in cannot give it, and does
-not ask for a new sign-in. After Meta approves one more permission, add it to `scope`. A sign-in app
-that the admin saves does not use this list.
+[callback relay](#remote-sign-in-the-callback-relay) as before. The relay always names port 28617: when
+another program holds that port, the sign-in cannot finish. The "Sign-in app" section shows the relay
+address as its callback URL, and the Meta app must list it in "Valid OAuth Redirect URIs". A build without
+a built-in account origin has no relay address, so these sign-ins cannot finish there.
+`bun run test:mcp-sign-in-https-relay` checks the refusal without an app, the Meta page, the relay and a
+server that gets no metadata from Facebook.
 
 TradingView registers clients, but it accepts neither a loopback address on its sign-in page nor
-`lucidbot://` at registration. `RELAY_RETURN_MCP_SERVERS` gives it the same `openbot.run` redirect with a
+`lucidbot://` at registration. `RELAY_RETURN_MCP_SERVERS` gives it the same redirect with a
 client that OpenBot registers. NoCFO is in the same list, because its firewall answers 403 to each
 registration, sign-in page and token request that names a loopback address. Found is in the list too, because
 its registration accepts only `https` return addresses. The dialog of a joined server shows that OpenBot waits for the browser

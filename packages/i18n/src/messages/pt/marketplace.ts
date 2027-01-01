@@ -1837,17 +1837,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "Quais são os saldos atuais das minhas contas do Mercury?",
   "marketplace.plugin.mercury.prompt.spend": "Resuma os gastos com cartão do mês passado por categoria.",
   "marketplace.plugin.mercury.prompt.receipts": "Quais transações deste mês estão sem comprovante ou sem nota?",
-  "marketplace.plugin.metaAds.tagline": "Campanhas de anúncios no Facebook e no Instagram",
-  "marketplace.plugin.metaAds.description":
-    "Os agentes podem ler os resultados de campanhas, conjuntos de anúncios e anúncios e rascunhar mudanças nas campanhas das contas de anúncios que você gerencia.",
-  "marketplace.plugin.metaAds.app":
-    "Relatórios e gestão de campanhas, através do servidor MCP da Meta com login pelo navegador.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "Como foram minhas campanhas na semana passada? Mostre gasto, resultados e custo por resultado.",
-  "marketplace.plugin.metaAds.prompt.underperform":
-    "Quais conjuntos de anúncios têm o maior custo por resultado neste mês?",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "Rascunhe três opções de título e de texto principal para um novo anúncio da liquidação de primavera.",
   "marketplace.plugin.metricool.tagline": "Análises e planejamento de redes sociais",
   "marketplace.plugin.metricool.description":
     "O Metricool permite que agentes leiam análises de redes sociais e de anúncios das marcas conectadas e planejem posts no calendário de conteúdo. Cada usuário entra com a própria conta Metricool pelo navegador.",

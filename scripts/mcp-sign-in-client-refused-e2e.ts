@@ -3,7 +3,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, request as httpRequest, type Server, type ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import { text } from "node:stream/consumers";
-import { MCP_OAUTH_RELAY_URL, MCP_SIGN_IN_RETURN_URLS } from "@openbot/contracts/mcp-sign-in-return";
+import {
+  MCP_OAUTH_RELAY_URL,
+  MCP_SIGN_IN_RETURN_ORIGIN,
+  MCP_SIGN_IN_RETURN_URLS,
+} from "@openbot/contracts/mcp-sign-in-return";
 import { translateFor } from "@openbot/i18n";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
@@ -527,7 +531,7 @@ async function newRelicCase(
             { status: 400 },
           );
         const refused = [
-          ...(hostedRefused ? ["https://openbot.run/mcp-sign-in/"] : []),
+          ...(hostedRefused ? [`${MCP_SIGN_IN_RETURN_ORIGIN}/mcp-sign-in/`] : []),
           ...(localhostRefused ? ["http://localhost"] : []),
         ];
         if (asked.redirect_uris.some((address) => refused.some((start) => address.startsWith(start))))
@@ -808,7 +812,7 @@ async function listenerCase(): Promise<ListenerCase> {
 
 const HEYGEN_MCP_URL = "https://mcp.heygen.com/mcp/v1/";
 const HEYGEN_ISSUER = "https://api2.heygen.com";
-const CLIENT_DOCUMENT_URL = "https://openbot.run/oauth/mcp-client.json";
+const CLIENT_DOCUMENT_URL = "https://shamikhbal.github.io/LucidBot/mcp-client.json";
 const HEYGEN_CLIENTS = { shared: "e2e-heygen-shared-client", app: "e2e-heygen-sign-in-app" } as const;
 
 async function heyGenCase(

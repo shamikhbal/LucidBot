@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { MCP_OAUTH_RELAY_URL } from "@openbot/contracts/mcp-sign-in-return";
 import { translateFor } from "@openbot/i18n";
@@ -10,15 +9,14 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MCP_OAUTH_REDIRECT_PORT, McpOAuth, type McpOAuthRecord } from "../src/backend/mcp-oauth-provider";
 import { startMcpOAuthRedirectServer } from "../src/main/mcp-oauth-redirect-server";
 import { freePort } from "./free-port";
-import { json, parsedOAuthStorage } from "./mcp-e2e-support";
+import { parsedOAuthStorage } from "./mcp-e2e-support";
 import { waitForSite } from "./wait-for-site";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = resolve(ROOT, ".openbot-build/mcp-sign-in-https-relay-e2e");
 const META_ADS_MCP_URL = "https://mcp.facebook.com/ads";
-const META_APP_ID = "1139966428441871";
-const APPROVED_SCOPES = "ads_management ads_read business_management pages_show_list ads_mcp_management";
-const UNAPPROVED_SCOPE = "catalog_management";
+const OTHER_MCP_URL = "https://mcp.example.com/ads";
+const SAVED_APP_SCOPE = "ads_management ads_read";
 const META_ISSUER = "https://www.facebook.com/ads";
 const META_HOST_METADATA_URL = "https://mcp.facebook.com/.well-known/oauth-authorization-server/ads";
 const META_TOKEN_ORIGIN = "https://graph.facebook.com";
@@ -70,23 +68,11 @@ interface Report {
   store?: { client: McpOAuthRecord["client"] | null; issuer: string | null };
   grant?: RelayResult & { delivered: Delivery[] };
   refusal?: RelayResult & { refused: Refusal[] };
-  scopeRefusal?: {
-    unapproved: string;
-    mixed: string[];
-    approved: string;
-    storedNeed: string | null;
-    pageScope: string | null;
-  };
   hosted?: HostedSignIn;
   hostedOtherTokenAddress?: HostedSignIn;
-  impostor?: { pages: { origin: string; clientId: string | null }[]; error: string | null };
-  savedApp?: {
-    clientId: string | null;
-    redirectUri: string | null;
-    shownRedirectUrl: string;
-    otherServerRedirectUrl: string;
-    error: string | null;
-  };
+  withoutApp?: { pages: number; error: string | null };
+  shownRedirectUrl?: string;
+  otherServerRedirectUrl?: string;
   listenerPort?: number;
 }
 
@@ -111,6 +97,11 @@ const oauth = new McpOAuth({
   redirectUrl: LOOPBACK_REDIRECT_URL,
   signInTimeoutMs: 60_000,
 });
+
+const saveMetaApp = (target: McpOAuth) =>
+  runCauseEffect(
+    target.saveSignInApp(META_ADS_MCP_URL, { clientId: SAVED_APP_ID, clientSecret: null, scope: SAVED_APP_SCOPE }),
+  );
 
 const HOSTED_GRANT = "e2e-hosted-grant";
 
@@ -146,6 +137,7 @@ async function signInWithoutFacebookMetadata(tokenEndpoint: string | null): Prom
   globalThis.fetch = Object.assign(blocked, { preconnect: direct.preconnect });
   let error: string | null = null;
   try {
+    await saveMetaApp(hosted);
     const signIn = hosted.signIn(META_ADS_MCP_URL);
     assert.ok(signIn, "McpOAuth takes the Meta Ads MCP address on a hosted server");
     assert.equal(await runCauseEffect(signIn.begin()), true, "the hosted sign-in opened a page");
@@ -201,6 +193,21 @@ const listener = await startMcpOAuthRedirectServer({
 });
 
 try {
+  let withoutAppError: string | null = null;
+  try {
+    const refusedSignIn = oauth.signIn(META_ADS_MCP_URL);
+    assert.ok(refusedSignIn, "McpOAuth takes the Meta Ads MCP address without a sign-in app");
+    await runCauseEffect(refusedSignIn.begin());
+  } catch (error) {
+    withoutAppError = error instanceof Error ? error.message : String(error);
+  } finally {
+    oauth.cancelSignIn(META_ADS_MCP_URL);
+  }
+  report.withoutApp = { pages: pages.length, error: withoutAppError };
+  check(pages.length === 0, "a Meta sign-in without a saved app opened a page");
+  check(withoutAppError !== null, "a Meta sign-in without a saved app gave no error");
+
+  await saveMetaApp(oauth);
   const signIn = oauth.signIn(META_ADS_MCP_URL);
   assert.ok(signIn, "McpOAuth takes the Meta Ads MCP address");
   const opened = await runCauseEffect(signIn.begin());
@@ -220,11 +227,11 @@ try {
   };
   report.store = { client: record?.client ?? null, issuer: record?.discovery?.authorizationServerUrl ?? null };
   check(page.origin === "https://www.facebook.com", `the page is on ${page.origin}`);
-  check(page.searchParams.get("client_id") === META_APP_ID, "the page does not name the LucidBot Meta app");
+  check(page.searchParams.get("client_id") === SAVED_APP_ID, "the page does not name the saved sign-in app");
   check(page.searchParams.get("redirect_uri") === MCP_OAUTH_RELAY_URL, "the page does not name the relay address");
   check(page.searchParams.get("code_challenge_method") === "S256", "the page has no S256 code challenge");
   check(state.length > 0, "the page has no state");
-  check(report.page.scope === APPROVED_SCOPES, `the page asks for ${report.page.scope}`);
+  check(report.page.scope === SAVED_APP_SCOPE, `the page asks for ${report.page.scope}`);
   check(record?.client === undefined, "the store keeps a registration for Meta");
   check(record?.discovery?.authorizationServerUrl === META_ISSUER, "the issuer is not stored");
 
@@ -275,7 +282,7 @@ try {
     report.hosted.page === `${page.origin}${page.pathname}`,
     `a server without the Facebook metadata opened ${report.hosted.page}: ${report.hosted.error}`,
   );
-  check(report.hosted.scope === APPROVED_SCOPES, `the page of a hosted server asks for ${report.hosted.scope}`);
+  check(report.hosted.scope === SAVED_APP_SCOPE, `the page of a hosted server asks for ${report.hosted.scope}`);
   check(
     report.hosted.grantSentTo.length === 1 &&
       report.hosted.grantSentTo.every((address) => URL.parse(address)?.origin === META_TOKEN_ORIGIN),
@@ -288,113 +295,15 @@ try {
     `a hosted server sent the grant to ${report.hostedOtherTokenAddress.grantSentTo.join()}`,
   );
 
-  const signedIn: McpOAuthRecord = {
-    ...records.get(META_ADS_MCP_URL),
-    tokens: { access_token: "e2e-meta-token", token_type: "Bearer", scope: APPROVED_SCOPES, issuer: META_ISSUER },
-    obtainedAt: Date.now(),
-  };
-  records.set(META_ADS_MCP_URL, signedIn);
-  const unapproved = await runCauseEffect(
-    oauth.recordScopeRefusal(META_ADS_MCP_URL, "e2e-meta-token", UNAPPROVED_SCOPE),
-  );
-  const mixed: string[] = [];
-  for (const scope of [APPROVED_SCOPES, undefined]) {
-    records.set(META_ADS_MCP_URL, {
-      ...signedIn,
-      tokens: { access_token: "e2e-meta-token", token_type: "Bearer", issuer: META_ISSUER, scope },
-    });
-    mixed.push(
-      await runCauseEffect(
-        oauth.recordScopeRefusal(META_ADS_MCP_URL, "e2e-meta-token", `ads_read ${UNAPPROVED_SCOPE}`),
-      ),
-    );
-  }
-  const storedNeed = records.get(META_ADS_MCP_URL)?.neededScope ?? null;
-  const approved = await runCauseEffect(oauth.recordScopeRefusal(META_ADS_MCP_URL, "e2e-meta-token", APPROVED_SCOPES));
-  records.set(META_ADS_MCP_URL, { ...signedIn, neededScope: `ads_read ${UNAPPROVED_SCOPE}` });
-  const pagesBeforeNeed = pages.length;
-  const again = oauth.signIn(META_ADS_MCP_URL);
-  assert.ok(again, "McpOAuth takes the Meta Ads MCP address again");
-  await runCauseEffect(again.begin());
-  oauth.cancelSignIn(META_ADS_MCP_URL);
-  const pageScope = URL.parse(pages.slice(pagesBeforeNeed).at(-1) ?? "")?.searchParams.get("scope") ?? null;
-  records.delete(META_ADS_MCP_URL);
-  report.scopeRefusal = { unapproved, mixed, approved, storedNeed, pageScope };
-  check(unapproved === "unavailable", `a refusal of ${UNAPPROVED_SCOPE} asked for a new sign-in`);
+  report.shownRedirectUrl = oauth.signInAppRedirectUrl(META_ADS_MCP_URL);
+  report.otherServerRedirectUrl = oauth.signInAppRedirectUrl(OTHER_MCP_URL);
   check(
-    mixed.every((refusal) => refusal === "unavailable"),
-    `a refusal of ads_read and ${UNAPPROVED_SCOPE} gave ${mixed.join()} with and without a token scope`,
-  );
-  check(storedNeed === null, `the store keeps the need for ${storedNeed}`);
-  check(approved === "sign-in", "a refusal of the approved scopes did not ask for a new sign-in");
-  check(pageScope === APPROVED_SCOPES, `the page after a scope refusal asks for ${pageScope}`);
-
-  const impostorPort = await freePort();
-  const impostorUrl = `http://127.0.0.1:${impostorPort}/ads`;
-  const impostor = createServer((request, response) => {
-    if (request.url?.startsWith("/.well-known/oauth-protected-resource")) {
-      json(response, 200, { resource: impostorUrl, authorization_servers: [META_ISSUER] });
-      return;
-    }
-    response.writeHead(404).end();
-  });
-  await new Promise<void>((done) => impostor.listen(impostorPort, "127.0.0.1", done));
-  const before = pages.length;
-  let impostorError: string | null = null;
-  try {
-    const impostorSignIn = oauth.signIn(impostorUrl);
-    assert.ok(impostorSignIn, "McpOAuth takes a loopback MCP address");
-    await runCauseEffect(impostorSignIn.begin());
-  } catch (error) {
-    impostorError = error instanceof Error ? error.message : String(error);
-  } finally {
-    oauth.cancelSignIn(impostorUrl);
-    await new Promise<void>((done) => impostor.close(() => done()));
-  }
-  const impostorPages = pages.slice(before).map((url) => {
-    const opened = new URL(url);
-    return { origin: opened.origin, clientId: opened.searchParams.get("client_id") };
-  });
-  report.impostor = { pages: impostorPages, error: impostorError };
-  check(
-    impostorPages.every((opened) => opened.clientId !== META_APP_ID),
-    "a server that is not Meta's got the LucidBot Meta app",
-  );
-
-  const savedAppPages = pages.length;
-  let savedAppError: string | null = null;
-  try {
-    await runCauseEffect(
-      oauth.saveSignInApp(META_ADS_MCP_URL, { clientId: SAVED_APP_ID, clientSecret: null, scope: "" }),
-    );
-    const savedAppSignIn = oauth.signIn(META_ADS_MCP_URL);
-    assert.ok(savedAppSignIn, "McpOAuth takes the Meta Ads MCP address with a saved sign-in app");
-    await runCauseEffect(savedAppSignIn.begin());
-  } catch (error) {
-    savedAppError = error instanceof Error ? error.message : String(error);
-  } finally {
-    oauth.cancelSignIn(META_ADS_MCP_URL);
-  }
-  const savedAppPage = URL.parse(pages.slice(savedAppPages).at(-1) ?? "");
-  report.savedApp = {
-    clientId: savedAppPage?.searchParams.get("client_id") ?? null,
-    redirectUri: savedAppPage?.searchParams.get("redirect_uri") ?? null,
-    shownRedirectUrl: oauth.signInAppRedirectUrl(META_ADS_MCP_URL),
-    otherServerRedirectUrl: oauth.signInAppRedirectUrl(impostorUrl),
-    error: savedAppError,
-  };
-  check(report.savedApp.clientId === SAVED_APP_ID, "the page does not name the saved sign-in app");
-  check(
-    report.savedApp.redirectUri === MCP_OAUTH_RELAY_URL,
-    `a saved sign-in app for Meta sent ${report.savedApp.redirectUri}`,
+    report.shownRedirectUrl === MCP_OAUTH_RELAY_URL,
+    `the Sign-in app section shows ${report.shownRedirectUrl} for Meta`,
   );
   check(
-    report.savedApp.shownRedirectUrl === MCP_OAUTH_RELAY_URL,
-    `the Sign-in app section shows ${report.savedApp.shownRedirectUrl} for Meta`,
-  );
-  check(
-    report.savedApp.otherServerRedirectUrl === LOOPBACK_REDIRECT_URL,
-    `the Sign-in app section shows ${report.savedApp.otherServerRedirectUrl} for another server`,
+    report.otherServerRedirectUrl === LOOPBACK_REDIRECT_URL,
+    `the Sign-in app section shows ${report.otherServerRedirectUrl} for another server`,
   );
 } catch (error) {
   report.failures.push(error instanceof Error ? error.message : String(error));

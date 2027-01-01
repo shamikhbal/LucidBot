@@ -1,4 +1,5 @@
 import { GOOGLE_MCP_SCOPES } from "./google-mcp";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
 import { isBoundedString } from "./ipc-bounded-values";
 import { loopbackCallback } from "./ipc-mcp-servers";
 import { isPrivateIpv4 } from "./local-network-host";
@@ -8,7 +9,7 @@ import { isDynamicRecord } from "./runtime-values";
 export const MCP_SIGN_IN_RETURN_CLIENTS = ["web", "app"] as const;
 export type McpSignInReturnClient = (typeof MCP_SIGN_IN_RETURN_CLIENTS)[number];
 
-export const MCP_SIGN_IN_RETURN_ORIGIN = "https://openbot.run";
+export const MCP_SIGN_IN_RETURN_ORIGIN = OPENBOT_CONTROL_PLANE_ORIGIN;
 
 export const MCP_SIGN_IN_RETURN_PATHS = {
   web: "/mcp-sign-in/web",

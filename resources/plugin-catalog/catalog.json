@@ -181,7 +181,6 @@
     { "slug": "massive", "version": "1.0.0", "featured": false },
     { "slug": "mem", "version": "1.0.0", "featured": false },
     { "slug": "mercury", "version": "1.0.0", "featured": false },
-    { "slug": "meta-ads", "version": "1.0.0", "featured": false },
     { "slug": "metricool", "version": "1.0.0", "featured": false },
     { "slug": "miro", "version": "1.0.0", "featured": false },
     { "slug": "mixpanel", "version": "1.0.0", "featured": false },

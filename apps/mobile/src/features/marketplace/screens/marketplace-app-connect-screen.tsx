@@ -1,5 +1,5 @@
 import { type McpAuthValues, mcpFlowComplete } from "@openbot/contracts/mcp-connect-flows";
-import { META_ADS_MCP_URL, mcpSignInReturnsToLoopback } from "@openbot/contracts/mcp-sign-in-return";
+import { mcpSignInReturnsToLoopback } from "@openbot/contracts/mcp-sign-in-return";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";
 import { Button, Spinner, Typography } from "heroui-native";
@@ -61,7 +61,7 @@ export function MarketplaceAppConnectScreen() {
   const signingIn = connect.state.phase === "signIn" ? connect.state : null;
   const appUrl = app?.server.transport === "http" ? app.server.url : null;
   const returnsToLoopback = !canReturnToApp || (appUrl !== null && mcpSignInReturnsToLoopback(appUrl));
-  const expectsPaste = returnsToLoopback && (!takesLoopbackSignInReturns || appUrl === META_ADS_MCP_URL);
+  const expectsPaste = returnsToLoopback && !takesLoopbackSignInReturns;
   const pasteSteps = signingIn ? signingIn.paste && !signingIn.returnsToApp : expectsPaste;
   const step = signingIn ? 1 : 0;
 

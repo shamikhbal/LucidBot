@@ -132,8 +132,8 @@ does not load under Bun.
 ## MCP sign-in
 
 A server that supports Client ID Metadata Documents can still allow only some clients. Before you
-add a `link` listing, open its `/oauth/authorize` with the OpenBot client ID
-(`https://openbot.run/oauth/mcp-client.json`). An `unauthorized_client` error means that the server
+add a `link` listing, open its `/oauth/authorize` with the LucidBot client ID
+(`https://shamikhbal.github.io/LucidBot/mcp-client.json`). An `unauthorized_client` error means that the server
 does not allow OpenBot yet. The catalog smoke reads only the metadata, so it does not find this. A
 server can also answer `initialize` with no sign-in and ask for it only on some tools, so check that
 Connect starts the OAuth flow for such a server.

@@ -270,15 +270,6 @@ sqlite3 "$HOME/Library/Application Support/LucidBot/openbot.db" \
 Any row means the messages are still on disk and are recoverable. Report the output with the details
 below, and keep the folder where it is until then.
 
-## Facebook shows "App inactive" when you connect Meta Ads
-
-Older versions of OpenBot use a sign-in app or permissions that Facebook does not accept for every account.
-Update OpenBot, and the server if you connect from a joined server. Then connect Meta Ads again.
-
-If you see "Feature unavailable", Meta possibly has not turned on this feature for your ad account.
-Check the [Meta Ads issue](https://github.com/openbot-hub/openbot/issues/13492) for updates.
-Do not post a sign-in link, code or access token in the issue.
-
 ## Use a site where you already signed in to Chrome
 
 1. In the OpenBot Chrome extension, open **Settings** and turn on **Share browser tabs**.

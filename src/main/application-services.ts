@@ -5235,8 +5235,7 @@ export async function createApplicationServices({
     atHost: (sessionId) => localServerChild !== null && teamStore.isStoredOwnerSession(sessionId),
     returnOrigin: (client) => {
       const apiOrigin = new URL(centralAuthApiUrl()).origin;
-      const phoneOrigin = readMobileConnectApiUrl(process.env.OPENBOT_MOBILE_AUTH_API_URL, apiOrigin);
-      return client === "app" && phoneOrigin !== apiOrigin ? phoneOrigin : agentTemplateShareOrigin(apiOrigin);
+      return client === "app" ? readMobileConnectApiUrl(process.env.OPENBOT_MOBILE_AUTH_API_URL, apiOrigin) : apiOrigin;
     },
   });
   teardown.push(TEARDOWN_ORDER.mcpHostSignIns, "MCP sign-ins of joined servers", () =>

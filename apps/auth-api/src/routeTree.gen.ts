@@ -87,7 +87,6 @@ import { Route as NewsSlugRouteImport } from './routes/news/$slug'
 import { Route as NewsOpenbotVsGrokbotRouteImport } from './routes/news/openbot-vs-grokbot'
 import { Route as NewsRssDotxmlRouteImport } from './routes/news/rss[.]xml'
 import { Route as OauthMcpCallbackRouteImport } from './routes/oauth/mcp-callback'
-import { Route as OauthMcpClientDotjsonRouteImport } from './routes/oauth/mcp-client[.]json'
 import { Route as PluginsIndexRouteImport } from './routes/plugins/index'
 import { Route as PluginsSlugRouteImport } from './routes/plugins/$slug'
 import { Route as ProvidersIndexRouteImport } from './routes/providers/index'
@@ -750,11 +749,6 @@ const NewsRssDotxmlRoute = NewsRssDotxmlRouteImport.update({
 const OauthMcpCallbackRoute = OauthMcpCallbackRouteImport.update({
   id: '/oauth/mcp-callback',
   path: '/oauth/mcp-callback',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OauthMcpClientDotjsonRoute = OauthMcpClientDotjsonRouteImport.update({
-  id: '/oauth/mcp-client.json',
-  path: '/oauth/mcp-client.json',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PluginsIndexRoute = PluginsIndexRouteImport.update({
@@ -2297,7 +2291,6 @@ export interface FileRoutesByFullPath {
   '/news/openbot-vs-grokbot': typeof NewsOpenbotVsGrokbotRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
   '/oauth/mcp-callback': typeof OauthMcpCallbackRoute
-  '/oauth/mcp-client.json': typeof OauthMcpClientDotjsonRoute
   '/plugins/$slug': typeof PluginsSlugRoute
   '/providers/$slug': typeof ProvidersSlugRoute
   '/providers/rss.xml': typeof ProvidersRssDotxmlRoute
@@ -2649,7 +2642,6 @@ export interface FileRoutesByTo {
   '/news/openbot-vs-grokbot': typeof NewsOpenbotVsGrokbotRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
   '/oauth/mcp-callback': typeof OauthMcpCallbackRoute
-  '/oauth/mcp-client.json': typeof OauthMcpClientDotjsonRoute
   '/plugins/$slug': typeof PluginsSlugRoute
   '/providers/$slug': typeof ProvidersSlugRoute
   '/providers/rss.xml': typeof ProvidersRssDotxmlRoute
@@ -3005,7 +2997,6 @@ export interface FileRoutesById {
   '/news/openbot-vs-grokbot': typeof NewsOpenbotVsGrokbotRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
   '/oauth/mcp-callback': typeof OauthMcpCallbackRoute
-  '/oauth/mcp-client.json': typeof OauthMcpClientDotjsonRoute
   '/plugins/$slug': typeof PluginsSlugRoute
   '/providers/$slug': typeof ProvidersSlugRoute
   '/providers/rss.xml': typeof ProvidersRssDotxmlRoute
@@ -3360,7 +3351,6 @@ export interface FileRouteTypes {
     | '/news/openbot-vs-grokbot'
     | '/news/rss.xml'
     | '/oauth/mcp-callback'
-    | '/oauth/mcp-client.json'
     | '/plugins/$slug'
     | '/providers/$slug'
     | '/providers/rss.xml'
@@ -3712,7 +3702,6 @@ export interface FileRouteTypes {
     | '/news/openbot-vs-grokbot'
     | '/news/rss.xml'
     | '/oauth/mcp-callback'
-    | '/oauth/mcp-client.json'
     | '/plugins/$slug'
     | '/providers/$slug'
     | '/providers/rss.xml'
@@ -4067,7 +4056,6 @@ export interface FileRouteTypes {
     | '/news/openbot-vs-grokbot'
     | '/news/rss.xml'
     | '/oauth/mcp-callback'
-    | '/oauth/mcp-client.json'
     | '/plugins/$slug'
     | '/providers/$slug'
     | '/providers/rss.xml'
@@ -4403,7 +4391,6 @@ export interface RootRouteChildren {
   NewsOpenbotVsGrokbotRoute: typeof NewsOpenbotVsGrokbotRoute
   NewsRssDotxmlRoute: typeof NewsRssDotxmlRoute
   OauthMcpCallbackRoute: typeof OauthMcpCallbackRoute
-  OauthMcpClientDotjsonRoute: typeof OauthMcpClientDotjsonRoute
   PluginsSlugRoute: typeof PluginsSlugRoute
   ProvidersSlugRoute: typeof ProvidersSlugRoute
   ProvidersRssDotxmlRoute: typeof ProvidersRssDotxmlRoute
@@ -5133,13 +5120,6 @@ declare module '@tanstack/solid-router' {
       path: '/oauth/mcp-callback'
       fullPath: '/oauth/mcp-callback'
       preLoaderRoute: typeof OauthMcpCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth/mcp-client.json': {
-      id: '/oauth/mcp-client.json'
-      path: '/oauth/mcp-client.json'
-      fullPath: '/oauth/mcp-client.json'
-      preLoaderRoute: typeof OauthMcpClientDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plugins/': {
@@ -7519,7 +7499,6 @@ const rootRouteChildren: RootRouteChildren = {
   NewsOpenbotVsGrokbotRoute: NewsOpenbotVsGrokbotRoute,
   NewsRssDotxmlRoute: NewsRssDotxmlRoute,
   OauthMcpCallbackRoute: OauthMcpCallbackRoute,
-  OauthMcpClientDotjsonRoute: OauthMcpClientDotjsonRoute,
   PluginsSlugRoute: PluginsSlugRoute,
   ProvidersSlugRoute: ProvidersSlugRoute,
   ProvidersRssDotxmlRoute: ProvidersRssDotxmlRoute,

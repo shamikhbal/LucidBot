@@ -114,7 +114,7 @@ There is no configuration for a developer or for a packaged build:
   origin of that server. The MCP server writes the document, so without the second rule it could send
   the client secret or the refresh token to another server. Sign-in, renewal, sign-out and the sign-in
   offer use the same rule. When the issuer has a path, OpenBot reads
-  `/.well-known/oauth-authorization-server<path>` first. Meta Ads needs this on some hosted servers,
+  `/.well-known/oauth-authorization-server<path>` first. Meta's MCP server needs this on some hosted servers,
   where Facebook answers with an HTML page (#45131). `OTHER_ISSUER_ORIGINS` pins the two other origins
   that Meta uses, `graph.facebook.com` for the token and `mcp.facebook.com` for the registration. Add
   an origin there only when the provider owns it.
@@ -143,7 +143,7 @@ There is no configuration for a developer or for a packaged build:
   registration refuses `lucidbot://` ("entries must use https, an RFC 8252 loopback http URI, or an
   allowed private-use scheme"), so no address of the list above worked (#16846). The servers in
   `RELAY_RETURN_MCP_SERVERS`, matched by resource and issuer, return through
-  `https://openbot.run/oauth/mcp-callback` on each attempt, as Meta Ads does. The web client and the
+  `/oauth/mcp-callback` of the built-in account origin on each attempt. Meta's MCP server is in the same list. The web client and the
   phone keep their own hosted return address. That site always names port 28617. When the MCP
   listener of this computer has another port, a sign-in in its own browser opens no page and says
   what to do. NoCFO (#44566) is in the same list: its firewall answers 403 to a registration, a

@@ -34,7 +34,7 @@ const LOOPBACK = "http://127.0.0.1:28617/mcp-auth";
 const TOOLS = ["search_profiles", "read_posts"];
 const POLL_MS = 50;
 const PAGE_TIMEOUT_MS = 60_000;
-const CLIENT_DOCUMENT_URL = "https://openbot.run/oauth/mcp-client.json";
+const CLIENT_DOCUMENT_URL = "https://shamikhbal.github.io/LucidBot/mcp-client.json";
 
 type ClientSupport = "registration" | "document" | "refused-registration";
 type ServedDocument = "current" | "loopback-only" | "unreachable";
@@ -83,7 +83,7 @@ const report: { passed: boolean; cases: CaseResult[]; failures: string[] } = {
 
 const registrationRequest = z.object({ redirect_uris: z.array(z.string()) });
 
-function serveClientDocument(origin: string): (served: ServedDocument) => void {
+function serveClientDocument(): (served: ServedDocument) => void {
   const network = globalThis.fetch;
   let current: ServedDocument = "current";
   const answer = async (...[input, init]: Parameters<typeof fetch>): Promise<Response> => {
@@ -92,7 +92,10 @@ function serveClientDocument(origin: string): (served: ServedDocument) => void {
     if (current === "unreachable") throw new TypeError("fetch failed");
     if (current === "loopback-only")
       return Response.json({ client_id: CLIENT_DOCUMENT_URL, redirect_uris: [LOOPBACK] });
-    return network(`${origin}/oauth/mcp-client.json`, init);
+    return Response.json({
+      client_id: CLIENT_DOCUMENT_URL,
+      redirect_uris: [LOOPBACK, MCP_SIGN_IN_RETURN_URLS.app, MCP_SIGN_IN_RETURN_URLS.web],
+    });
   };
   globalThis.fetch = Object.assign(answer, { preconnect: network.preconnect });
   return (served) => {
@@ -494,7 +497,7 @@ async function main(): Promise<void> {
       report.cases.push(refused);
     }
 
-    const serve = serveClientDocument(origin);
+    const serve = serveClientDocument();
     for (const { name, client, served, clients, savedClient, expected } of [
       {
         name: "phone app: a server that takes only the client document returns to the app",
