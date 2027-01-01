@@ -47,6 +47,8 @@ jobs:
         with:
           install: ignore-scripts
       - run: bun run dist:linux:own
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Allow the Electron sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Check the package and start it
@@ -68,6 +70,8 @@ jobs:
         with:
           install: ignore-scripts
       - run: bun run dist:win:own
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Check the package and start it
         shell: bash
         run: |
