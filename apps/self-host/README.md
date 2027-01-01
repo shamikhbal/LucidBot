@@ -25,7 +25,12 @@ The build also downloads the web files of the Godot engine from its GitHub relea
 
 ## Desktop updates
 
-The service gives the files of the `/updates` volume at `/_openbot/updates/<file>` to each person who can connect, without sign-in. It gives only `latest*.yml` and the LucidBot installers, archives and block maps. To use a directory of the server, set `LUCIDBOT_UPDATES` to its full path. Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version.
+The service gives the files of the `/updates` volume at `/_openbot/updates/<file>` to each person who can connect, without sign-in. It gives only `latest*.yml` and the LucidBot installers, archives and block maps.
+
+- To supply files, set `LUCIDBOT_UPDATES` to the full path of a directory on the server, each time that you start the containers. Without it, the service uses an empty volume that it cannot write to.
+- The service runs as user 1000. That user must be able to read the files.
+- Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version. Keep the block maps of older versions, so that an app can download only the changed parts.
+- The service does not support more than one range in a request. Set `useMultipleRangeRequest: false` in the feed settings of the app, or each update downloads the full file.
 
 ## Check
 
