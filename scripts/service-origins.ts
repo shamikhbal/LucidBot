@@ -3,9 +3,14 @@ export function buildAccountOrigin(): string | null {
 }
 
 export function serviceOriginsDefine(): Record<string, string> {
+  const accountOrigin = buildAccountOrigin();
+  const signalOrigin = readOrigin("LUCIDBOT_SIGNAL_ORIGIN", "wss:");
+  if (accountOrigin && !signalOrigin) {
+    throw new Error("Set LUCIDBOT_SIGNAL_ORIGIN together with LUCIDBOT_ACCOUNT_ORIGIN.");
+  }
   return {
-    __LUCIDBOT_ACCOUNT_ORIGIN__: JSON.stringify(buildAccountOrigin()),
-    __LUCIDBOT_SIGNAL_ORIGIN__: JSON.stringify(readOrigin("LUCIDBOT_SIGNAL_ORIGIN", "wss:")),
+    __LUCIDBOT_ACCOUNT_ORIGIN__: JSON.stringify(accountOrigin),
+    __LUCIDBOT_SIGNAL_ORIGIN__: JSON.stringify(signalOrigin),
   };
 }
 

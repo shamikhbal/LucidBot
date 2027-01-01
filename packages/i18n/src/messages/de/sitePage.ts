@@ -135,7 +135,6 @@ export const messages = {
   "sitePage.report.sending": "Wird gesendet…",
   "sitePage.report.tooMany": "Zu viele Meldungen. Versuche es später erneut.",
   "sitePage.report.sendFailed": "Die Meldung konnte nicht gesendet werden. Versuche es erneut.",
-  "sitePage.report.writeTo": "Du kannst auch an {email} schreiben.",
   "sitePage.report.sentTitle": "Meldung gesendet",
   "sitePage.report.sentBody": "Danke. Wir haben deine Meldung erhalten.",
   "sitePage.report.home": "Zur Startseite",

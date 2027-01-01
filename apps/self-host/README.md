@@ -13,7 +13,7 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 
 ## Install
 
-1. Build the Worker on a computer with 4 GB of free memory: `bun install --frozen-lockfile --ignore-scripts`, then `LUCIDBOT_ACCOUNT_ORIGIN=https://<account host> bun run --cwd apps/self-host build`.
+1. Build the Worker on a computer with 4 GB of free memory: `bun install --frozen-lockfile --ignore-scripts`, then `LUCIDBOT_ACCOUNT_ORIGIN=https://<account host> LUCIDBOT_SIGNAL_ORIGIN=wss://<Signal host> bun run --cwd apps/self-host build`.
 2. Copy the repository and `apps/auth-api/dist` to the server.
 3. Make the settings files: `node apps/self-host/src/create-env.ts <directory> <account host> <Signal host> <email,email>`. Keep these files private and keep a copy of them.
 4. Set `LUCIDBOT_SETTINGS` to the full path of the settings directory. Set `LUCIDBOT_BIND` to the IPv4 address that the proxy uses.

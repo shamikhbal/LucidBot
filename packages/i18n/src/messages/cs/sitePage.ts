@@ -159,7 +159,6 @@ export const messages = {
   "sitePage.report.sending": "Odesílání…",
   "sitePage.report.tooMany": "Příliš mnoho hlášení. Zkuste to později.",
   "sitePage.report.sendFailed": "Hlášení se nepodařilo odeslat. Zkuste to znovu.",
-  "sitePage.report.writeTo": "Můžete také napsat na {email}.",
   "sitePage.report.sentTitle": "Hlášení odesláno",
   "sitePage.report.sentBody": "Děkujeme. Vaše hlášení jsme obdrželi.",
   "sitePage.report.home": "Přejít na domovskou stránku",

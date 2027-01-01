@@ -97,9 +97,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "여기서 새 팀을 만듭니다. 서버의 에이전트와 채팅은 그대로 유지됩니다.",
   "onboarding.existing.openFailed":
     "OpenBot이 {name}을(를) 열 수 없습니다. 그 컴퓨터가 켜져 있고 OpenBot이 열려 있는지 확인하세요. 이 컴퓨터에서 새로 시작할 수도 있습니다.",
-  "onboarding.consent.notice": "계속하면 {terms}에 동의하고 {privacy}을 확인한 것으로 간주됩니다.",
-  "onboarding.consent.termsLink": "서비스 약관",
-  "onboarding.consent.privacyLink": "개인정보 처리방침",
   "onboarding.opening": "OpenBot 여는 중…",
   "onboarding.launch.downloading": "무료 AI를 준비하는 중…",
   "onboarding.launch.agents": "에이전트 설정 중…",

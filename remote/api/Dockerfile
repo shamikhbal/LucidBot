@@ -23,6 +23,7 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=dependencies /app/remote/api/node_modules ./remote/api/node_modules
 COPY packages/contracts ./packages/contracts
 COPY packages/i18n ./packages/i18n
+COPY --from=dependencies /app/packages/i18n/node_modules ./packages/i18n/node_modules
 COPY remote/api ./remote/api
 RUN mkdir -p /var/lib/openbot-signal && chown bun:bun /var/lib/openbot-signal && chmod 700 /var/lib/openbot-signal
 USER bun

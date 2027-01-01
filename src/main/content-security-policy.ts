@@ -1,9 +1,6 @@
 import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
 import { isMobileConnectDevelopmentHost } from "@openbot/contracts/mobile-connect";
-
-declare const __LUCIDBOT_SIGNAL_ORIGIN__: string | null | undefined;
-
-const BUILT_IN_SIGNAL_ORIGIN = typeof __LUCIDBOT_SIGNAL_ORIGIN__ === "string" ? __LUCIDBOT_SIGNAL_ORIGIN__ : null;
+import { BUILT_IN_SIGNAL_ORIGIN } from "@openbot/contracts/own-addresses";
 
 const GEMINI_LIVE_ORIGIN = "wss://generativelanguage.googleapis.com";
 

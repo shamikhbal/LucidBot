@@ -12,7 +12,8 @@ const SOURCE_INPUT = '    task.inputs.files(workspaceBundleSources).withProperty
 const BUNDLE_INPUTS = `${SOURCE_INPUT}
     task.inputs.property("appEnvironment", providers.environmentVariable("EXPO_PUBLIC_APP_ENV").orElse(""))
     task.inputs.property("androidTestBrowser", providers.environmentVariable("EXPO_PUBLIC_OPENBOT_ANDROID_TEST_BROWSER").orElse(""))
-    task.inputs.property("accountOrigin", providers.environmentVariable("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN").orElse(""))`;
+    task.inputs.property("accountOrigin", providers.environmentVariable("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN").orElse(""))
+    task.inputs.property("signalOrigin", providers.environmentVariable("EXPO_PUBLIC_LUCIDBOT_SIGNAL_ORIGIN").orElse(""))`;
 
 /** The real directory of the installed package `name`, from the closest `node_modules` link. */
 function packageDirectory(name, from) {

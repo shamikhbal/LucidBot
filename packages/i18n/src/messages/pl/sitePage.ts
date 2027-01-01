@@ -128,7 +128,6 @@ export const messages = {
   "sitePage.report.sending": "Wysyłanie…",
   "sitePage.report.tooMany": "Za dużo zgłoszeń. Spróbuj później.",
   "sitePage.report.sendFailed": "Nie można wysłać zgłoszenia. Spróbuj ponownie.",
-  "sitePage.report.writeTo": "Możesz też napisać na {email}.",
   "sitePage.report.sentTitle": "Zgłoszenie wysłane",
   "sitePage.report.sentBody": "Dziękujemy. Otrzymaliśmy Twoje zgłoszenie.",
   "sitePage.report.home": "Przejdź do strony głównej",

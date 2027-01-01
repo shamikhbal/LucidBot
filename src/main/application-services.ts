@@ -65,6 +65,7 @@ import {
 import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
 import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
 import { decodeMcpLinkResult } from "@openbot/contracts/openbot-mcp";
+import { RELEASES_URL } from "@openbot/contracts/own-addresses";
 import { POKKA_MINI_MODEL_DIRECTORY, POKKA_MODEL_DIRECTORY } from "@openbot/contracts/pokka-models";
 import { isValidSemver } from "@openbot/contracts/release-version";
 import {
@@ -386,7 +387,6 @@ import {
   readDevelopmentHostEmail,
   startDevelopmentRemoteRole,
 } from "./development-remote-bootstrap";
-import { DOWNLOAD_URL } from "./download-url";
 import type { DynamicIslandWindowController } from "./dynamic-island-window";
 import type { EmailArrivalDelivery, EmailService } from "./email/email-operations";
 import { createEmailService } from "./email/email-service";
@@ -6675,7 +6675,7 @@ export async function createApplicationServices({
             : {
                 openDownloadPage: () =>
                   externalLinks
-                    .open(DOWNLOAD_URL)
+                    .open(RELEASES_URL)
                     .pipe(Effect.mapError((cause) => new UpdateOperationFailure({ cause }))),
               }),
         }

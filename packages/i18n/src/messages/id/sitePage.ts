@@ -156,7 +156,6 @@ export const messages = {
   "sitePage.report.sending": "Mengirim…",
   "sitePage.report.tooMany": "Terlalu banyak laporan. Coba lagi nanti.",
   "sitePage.report.sendFailed": "Gagal mengirim laporan. Coba lagi.",
-  "sitePage.report.writeTo": "Anda juga dapat mengirim email ke {email}.",
   "sitePage.report.sentTitle": "Laporan dikirim",
   "sitePage.report.sentBody": "Terima kasih. Kami sudah menerima laporan Anda.",
   "sitePage.report.home": "Buka beranda",

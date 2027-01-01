@@ -42,9 +42,3 @@
   margin-top: var(--openbot-space-4);
   color: var(--openbot-text-muted);
 }
-
-.sign-in-footer .first-run-consent-notice {
-  width: auto;
-  margin: 0;
-  text-align: inherit;
-}

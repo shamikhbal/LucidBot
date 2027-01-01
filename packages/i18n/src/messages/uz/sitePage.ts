@@ -161,7 +161,6 @@ export const messages = {
   "sitePage.report.sending": "Yuborilmoqda…",
   "sitePage.report.tooMany": "Xabarlar juda koʻp. Keyinroq qayta urinib koʻring.",
   "sitePage.report.sendFailed": "Xabarni yuborib boʻlmadi. Qayta urinib koʻring.",
-  "sitePage.report.writeTo": "Shuningdek, {email} manziliga ham yozishingiz mumkin.",
   "sitePage.report.sentTitle": "Xabar yuborildi",
   "sitePage.report.sentBody": "Rahmat. Xabaringizni qabul qildik.",
   "sitePage.report.home": "Bosh sahifaga oʻtish",

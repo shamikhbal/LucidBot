@@ -1,10 +1,10 @@
+import { RELEASES_URL } from "@openbot/contracts/own-addresses";
 import type { AppTextKey, AppTranslate, TranslatedLocale } from "@openbot/i18n";
 import { localeDirection } from "@openbot/i18n";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import { app, BrowserWindow, dialog, nativeTheme, shell } from "electron";
 import { runCauseEffect } from "../backend/effect-boundary";
 import { escapeHtml } from "../backend/html-text";
-import { DOWNLOAD_URL, RELEASES_URL } from "./download-url";
 import { lockedDataPagePreferences } from "./locked-data-page";
 import { exportStartDiagnostics } from "./maintenance-service";
 import type { StartAttemptsSummary } from "./start-attempts";
@@ -220,7 +220,7 @@ async function runAction(
   try {
     if (action === "previous-version" || action === "latest-version") {
       await shell.openExternal(
-        previousRelease ? `${RELEASES_URL}/tag/v${encodeURIComponent(previousRelease)}` : DOWNLOAD_URL,
+        previousRelease ? `${RELEASES_URL}/tag/v${encodeURIComponent(previousRelease)}` : RELEASES_URL,
       );
       return null;
     }

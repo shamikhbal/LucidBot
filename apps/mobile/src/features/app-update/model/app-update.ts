@@ -29,7 +29,6 @@ const IOS_STORE_WEB_URL = "https://apps.apple.com/app/id6807024266";
 const ANDROID_STORE_URL = "market://details?id=io.github.shamikhbal.lucidbot.mobile";
 const ANDROID_STORE_WEB_URL = "https://openbot.run/download/android";
 
-export const MOBILE_CHANGELOG_URL = "https://openbot.run/changelog?platform=mobile";
 const NOTES_STALE_MS = 10 * 60_000;
 
 const key = "openbot.mobile.appUpdate.dismissed.v1";

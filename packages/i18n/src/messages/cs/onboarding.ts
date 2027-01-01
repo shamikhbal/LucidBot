@@ -99,9 +99,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "Vytvořte zde nový tým. Vaše servery si ponechají své agenty a chaty.",
   "onboarding.existing.openFailed":
     "OpenBot nemohl otevřít {name}. Zkontrolujte, zda je počítač zapnutý a je na něm otevřený OpenBot. Můžete také začít znovu na tomto počítači.",
-  "onboarding.consent.notice": "Pokračováním přijímáte {terms} a berete na vědomí {privacy}.",
-  "onboarding.consent.termsLink": "Podmínky služby",
-  "onboarding.consent.privacyLink": "Zásady ochrany soukromí",
   "onboarding.opening": "Otevírání OpenBotu…",
   "onboarding.launch.downloading": "Příprava bezplatné AI…",
   "onboarding.launch.agents": "Nastavování vašich agentů…",

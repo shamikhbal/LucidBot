@@ -4,7 +4,7 @@ import {
   type Message,
   type MessageCatalog,
   type PartialTranslation,
-  productText,
+  shownText,
 } from "./message";
 import { source as en } from "./messages/en/source";
 
@@ -29,9 +29,9 @@ function escapeRegExp(text: string): string {
 }
 
 function forms(message: Message): readonly string[] {
-  if (typeof message === "string") return [productText(message, "en")];
+  if (typeof message === "string") return [shownText(message, "en")];
   return [message.zero, message.one, message.two, message.few, message.many, message.other].flatMap((form) =>
-    form === undefined ? [] : [productText(form, "en")],
+    form === undefined ? [] : [shownText(form, "en")],
   );
 }
 

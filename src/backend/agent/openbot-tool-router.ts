@@ -122,6 +122,7 @@ import {
   withoutWorkflowBuilder,
   workspaceAccessEnforced,
 } from "@openbot/contracts/ipc";
+import { WEB_APP_ADDRESS } from "@openbot/contracts/own-addresses";
 import { isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { isUiBlockId, normalizeUiBlockSpec } from "@openbot/contracts/ui-blocks";
 import { sourceText } from "@openbot/i18n/source";
@@ -590,8 +591,7 @@ const MARKETPLACE_APP_PLATFORMS: Readonly<Record<string, readonly string[]>> = {
   whatsapp: ["whatsapp", "whatsapp-agent"],
 };
 
-const WHATSAPP_CONNECT_WAYS =
-  ' WhatsApp connects in two ways, and Marketplace > Apps > WhatsApp is not the same on a computer and in the LucidBot phone app. On a computer (the desktop app or openbot.run/app) it has both ways. One: an API key from Settings > Agents in the WhatsApp app on the phone. That menu is in WhatsApp, not in LucidBot, so no LucidBot role hides it, but not every WhatsApp account has it. Two: a linked number with a QR code, with "Link a number instead" in the connect dialog or the switch "Link a number as a device". When the user has no Agents menu in WhatsApp, tell them to use the second way. In the LucidBot phone app, that page has only a linked number, with a pairing code: "Link WhatsApp", then "Get code". It has no API key, no QR code and no switch, so do not send a user of the phone app to Settings > Agents.';
+const WHATSAPP_CONNECT_WAYS = ` WhatsApp connects in two ways, and Marketplace > Apps > WhatsApp is not the same on a computer and in the LucidBot phone app. On a computer (the desktop app or ${WEB_APP_ADDRESS}) it has both ways. One: an API key from Settings > Agents in the WhatsApp app on the phone. That menu is in WhatsApp, not in LucidBot, so no LucidBot role hides it, but not every WhatsApp account has it. Two: a linked number with a QR code, with "Link a number instead" in the connect dialog or the switch "Link a number as a device". When the user has no Agents menu in WhatsApp, tell them to use the second way. In the LucidBot phone app, that page has only a linked number, with a pairing code: "Link WhatsApp", then "Get code". It has no API key, no QR code and no switch, so do not send a user of the phone app to Settings > Agents.`;
 
 const LINKED_NUMBER_DOWN_STATES: ReadonlySet<string> = new Set(["connecting", "reconnecting", "error"]);
 
@@ -4670,7 +4670,7 @@ export class OpenBotToolRouter {
                   ? "A server place has no id and no card: when it fits, give the user its steps in words, and say who can do it."
                   : "",
                 appNames
-                  ? "The app shows these names in its interface language, which can differ from the chat language. appNames has them by language: computer is for the desktop app and openbot.run/app, and phone has only the names that differ in the phone app. Every time you write one of them, write the name in the user's language first, then the English name in parentheses, such as Sejf (Vault). A language that is not there shows the English name."
+                  ? `The app shows these names in its interface language, which can differ from the chat language. appNames has them by language: computer is for the desktop app and ${WEB_APP_ADDRESS}, and phone has only the names that differ in the phone app. Every time you write one of them, write the name in the user's language first, then the English name in parentheses, such as Sejf (Vault). A language that is not there shows the English name.`
                   : "",
                 chatPlaces.length > 0
                   ? "A chat place is a feature of the chat itself, with no id and no card: when it fits, tell the user in words where it is and what it does."
@@ -4710,11 +4710,11 @@ export class OpenBotToolRouter {
           setting === "proactivity.enabled"
             ? "Explain the relevant choice in Settings > Proactivity in the user's language. The user controls it. Do not claim that you changed it."
             : setting === "credits.explainer"
-              ? "The card is in the chat. Its Open button shows a short explainer of LucidBot credits, on the desktop app and the web client. The LucidBot phone app shows no setting card and cannot sell credits, so in one or two sentences, answer the user's question about credits, and when they want more credits, tell them to buy them on a computer: the credits button in the narrow bar on the left, in the desktop app or at openbot.run/app. Do not describe the card or show it again."
+              ? `The card is in the chat. Its Open button shows a short explainer of LucidBot credits, on the desktop app and the web client. The LucidBot phone app shows no setting card and cannot sell credits, so in one or two sentences, answer the user's question about credits, and when they want more credits, tell them to buy them on a computer: the credits button in the narrow bar on the left, in the desktop app or at ${WEB_APP_ADDRESS}. Do not describe the card or show it again.`
               : connection
                 ? browserComputerNext(connection === "member-offline", inChannel)
                 : SETTING_LINK_SCOPES[setting] !== "agent"
-                  ? `The card is in the chat. On the LucidBot desktop app, its Open button opens the row in LucidBot Settings of the computer that shows the chat; on the web client, its Open button opens the settings that openbot.run/app supports, and desktop-only settings show only where they are. ${SETTING_CARD_ANSWER_NEXT}`
+                  ? `The card is in the chat. On the LucidBot desktop app, its Open button opens the row in LucidBot Settings of the computer that shows the chat; on the web client, its Open button opens the settings that ${WEB_APP_ADDRESS} supports, and desktop-only settings show only where they are. ${SETTING_CARD_ANSWER_NEXT}`
                   : inChannel
                     ? `The card is in the channel. In a channel it has no Open button: the user opens the row in your agent settings from their own chat with you. ${SETTING_CARD_ANSWER_NEXT}`
                     : `The card is in the chat. Its Open button shows the row in your agent settings in the side panel. ${SETTING_CARD_ANSWER_NEXT}`,

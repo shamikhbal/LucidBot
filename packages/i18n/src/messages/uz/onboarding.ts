@@ -103,10 +103,6 @@ export const messages = {
     "Bu yerda yangi jamoa yarating. Serverlaringiz oʻz agentlari va chatlarini saqlab qoladi.",
   "onboarding.existing.openFailed":
     "OpenBot {name} ni ocha olmadi. Kompyuter yoqilgani va unda OpenBot ochiqligiga ishonch hosil qiling. Shuningdek, bu kompyuterda yangidan boshlashingiz mumkin.",
-  "onboarding.consent.notice":
-    "Davom etish orqali siz {terms} ni qabul qilasiz va {privacy} bilan tanishganingizni tasdiqlaysiz.",
-  "onboarding.consent.termsLink": "Xizmat shartlari",
-  "onboarding.consent.privacyLink": "Maxfiylik siyosati",
   "onboarding.opening": "OpenBot ochilmoqda…",
   "onboarding.launch.downloading": "Bepul sunʼiy intellekt tayyorlanmoqda…",
   "onboarding.launch.agents": "Agentlaringiz sozlanmoqda…",

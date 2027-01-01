@@ -105,9 +105,6 @@ export const messages = {
     "ここで新しいチームを作ります。サーバーのエージェントとチャットはそのまま残ります。",
   "onboarding.existing.openFailed":
     "OpenBot は {name} を開けませんでした。そのコンピューターの電源が入っていて、OpenBot が開いているか確認してください。このコンピューターで新しく始めることもできます。",
-  "onboarding.consent.notice": "続行すると、{terms}に同意し、{privacy}を確認したものとみなされます。",
-  "onboarding.consent.termsLink": "利用規約",
-  "onboarding.consent.privacyLink": "プライバシーポリシー",
   "onboarding.opening": "OpenBot を起動中…",
   "onboarding.launch.downloading": "無料のAIを準備しています…",
   "onboarding.launch.agents": "エージェントを設定しています…",

@@ -131,7 +131,6 @@ export const messages = {
   "sitePage.report.sending": "Отправка…",
   "sitePage.report.tooMany": "Слишком много жалоб. Попробуйте позже.",
   "sitePage.report.sendFailed": "Не удалось отправить жалобу. Попробуйте снова.",
-  "sitePage.report.writeTo": "Также можно написать на {email}.",
   "sitePage.report.sentTitle": "Жалоба отправлена",
   "sitePage.report.sentBody": "Спасибо. Мы получили вашу жалобу.",
   "sitePage.report.home": "На главную страницу",

@@ -123,7 +123,6 @@ export const messages = {
   "sitePage.report.sending": "جارٍ الإرسال…",
   "sitePage.report.tooMany": "بلاغات كثيرة جدًا. أعد المحاولة لاحقًا.",
   "sitePage.report.sendFailed": "تعذّر إرسال البلاغ. أعد المحاولة.",
-  "sitePage.report.writeTo": "يمكنك أيضًا الكتابة إلى {email}.",
   "sitePage.report.sentTitle": "أُرسل البلاغ",
   "sitePage.report.sentBody": "شكرًا. تلقّينا بلاغك.",
   "sitePage.report.home": "الانتقال إلى الصفحة الرئيسية",

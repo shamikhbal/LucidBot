@@ -1,3 +1,4 @@
+import { PRIVACY_URL, PROJECT_URL } from "@openbot/contracts/own-addresses";
 import Constants from "expo-constants";
 import * as Updates from "expo-updates";
 import { Typography } from "heroui-native";
@@ -24,10 +25,10 @@ export function AboutSettingsScreen() {
   return (
     <SettingsContent>
       <SettingsSection title={t("mobile.settings.about.resources")}>
-        <SettingsRow onPress={() => open("https://openbot.run")}>
+        <SettingsRow onPress={() => open(PROJECT_URL)}>
           <Typography.Paragraph>{t("mobile.settings.about.website")}</Typography.Paragraph>
         </SettingsRow>
-        <SettingsRow onPress={() => open("https://openbot.run/privacy-policy")}>
+        <SettingsRow onPress={() => open(PRIVACY_URL)}>
           <Typography.Paragraph>{t("mobile.settings.about.privacy")}</Typography.Paragraph>
         </SettingsRow>
       </SettingsSection>

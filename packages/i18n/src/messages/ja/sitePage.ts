@@ -129,7 +129,6 @@ export const messages = {
   "sitePage.report.sending": "送信中…",
   "sitePage.report.tooMany": "報告が多すぎます。しばらくしてからもう一度お試しください。",
   "sitePage.report.sendFailed": "報告を送信できませんでした。もう一度お試しください。",
-  "sitePage.report.writeTo": "{email} に連絡することもできます。",
   "sitePage.report.sentTitle": "報告を送信しました",
   "sitePage.report.sentBody": "ありがとうございます。報告を受け付けました。",
   "sitePage.report.home": "ホームページへ",

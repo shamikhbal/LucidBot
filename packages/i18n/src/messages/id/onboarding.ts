@@ -99,9 +99,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "Buat tim baru di sini. Agen dan obrolan di server Anda tetap tersimpan.",
   "onboarding.existing.openFailed":
     "OpenBot tidak dapat membuka {name}. Pastikan komputernya menyala dan OpenBot terbuka di sana. Anda juga dapat memulai dari awal di komputer ini.",
-  "onboarding.consent.notice": "Dengan melanjutkan, Anda menyetujui {terms} dan menyatakan telah membaca {privacy}.",
-  "onboarding.consent.termsLink": "Ketentuan Layanan",
-  "onboarding.consent.privacyLink": "Kebijakan Privasi",
   "onboarding.opening": "Membuka OpenBot…",
   "onboarding.launch.downloading": "Menyiapkan AI gratis…",
   "onboarding.launch.agents": "Menyiapkan agen Anda…",

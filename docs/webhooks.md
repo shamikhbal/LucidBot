@@ -62,15 +62,15 @@ the same. Copy the new URL into the sending service.
 
 An owner or admin can show webhook URLs on their own domain, for example `hooks.example.com`. Put a
 reverse proxy with a valid TLS certificate on that domain. The proxy must send each request to
-`https://hooks.openbot.run` with the same path, headers and body. In the routine editor, select
-**Use your own domain** under the URL, type the domain and press **Save**.
+your Signal address (the host of `LUCIDBOT_SIGNAL_ORIGIN` in the build) with the same path, headers
+and body. In the routine editor, select **Use your own domain** under the URL, type the domain and press **Save**.
 
 Before it saves, the host sends two unsigned test requests through the domain to
 `/v1/webhooks/openbot-domain-check`. Signal must answer `415` to the first (`text/plain`) and `401`
 to the second (`application/json`). If the domain does not answer, or the answers are different,
 the domain is not saved. After a save, the URL of each webhook routine, channel routine and workflow
 webhook trigger on that server uses the domain. The route IDs and secrets do not change. Copy the new
-URLs into the senders. The old URLs on `hooks.openbot.run` continue to work.
+URLs into the senders. The old URLs on the Signal address continue to work.
 
 To go back to the default URLs, select **Change domain**, clear the field and press **Save**.
 

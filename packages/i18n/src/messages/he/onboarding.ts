@@ -97,9 +97,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "יצירת צוות חדש כאן. השרתים שלך שומרים על הסוכנים והצ׳אטים שלהם.",
   "onboarding.existing.openFailed":
     "ל-OpenBot לא הצליח לפתוח את {name}. כדאי לבדוק שהמחשב דולק ושהאפליקציה OpenBot פתוחה בו. אפשר גם להתחיל מחדש במחשב הזה.",
-  "onboarding.consent.notice": "המשך מהווה הסכמה ל-{terms} ואישור קריאה של {privacy}.",
-  "onboarding.consent.termsLink": "תנאי השירות",
-  "onboarding.consent.privacyLink": "מדיניות הפרטיות",
   "onboarding.opening": "פותח את OpenBot…",
   "onboarding.launch.downloading": "מכין את ה־AI החינמי…",
   "onboarding.launch.agents": "מגדיר את הסוכנים שלך…",

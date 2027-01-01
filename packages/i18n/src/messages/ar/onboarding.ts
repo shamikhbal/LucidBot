@@ -97,9 +97,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "أنشئ فريقًا جديدًا هنا. تحتفظ خوادمك بوكلائها ومحادثاتها.",
   "onboarding.existing.openFailed":
     "تعذّر على OpenBot فتح {name}. تأكد من أن الكمبيوتر يعمل وأن OpenBot مفتوح عليه. يمكنك أيضًا البدء من جديد على هذا الكمبيوتر.",
-  "onboarding.consent.notice": "بالمتابعة، أنت توافق على {terms} وتُقرّ بـ {privacy}.",
-  "onboarding.consent.termsLink": "شروط الخدمة",
-  "onboarding.consent.privacyLink": "سياسة الخصوصية",
   "onboarding.opening": "جارٍ فتح OpenBot…",
   "onboarding.launch.downloading": "جارٍ تجهيز الذكاء الاصطناعي المجاني…",
   "onboarding.launch.agents": "جارٍ إعداد وكلائك…",

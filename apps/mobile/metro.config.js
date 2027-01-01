@@ -6,12 +6,21 @@ const { createTransformCacheStore } = require("./metro-cache");
 
 const config = getDefaultConfig(__dirname);
 const accountOrigin = process.env.EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN;
-if (accountOrigin) {
-  const url = new URL(accountOrigin);
-  if (url.protocol !== "https:" || url.port !== "" || url.origin !== accountOrigin) {
-    throw new Error("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN must be an HTTPS origin without a port or a path.");
+const signalOrigin = process.env.EXPO_PUBLIC_LUCIDBOT_SIGNAL_ORIGIN;
+/** @param {string} name @param {string} origin @param {string} protocol */
+function checkOrigin(name, origin, protocol) {
+  const url = new URL(origin);
+  if (url.protocol !== protocol || url.port !== "" || url.origin !== origin) {
+    throw new Error(`${name} must be an origin that starts with ${protocol}//, without a port or a path.`);
   }
-  config.cacheVersion = [config.cacheVersion, accountOrigin].filter(Boolean).join(":");
+}
+if (accountOrigin) {
+  if (!signalOrigin) {
+    throw new Error("Set EXPO_PUBLIC_LUCIDBOT_SIGNAL_ORIGIN together with EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN.");
+  }
+  checkOrigin("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN", accountOrigin, "https:");
+  checkOrigin("EXPO_PUBLIC_LUCIDBOT_SIGNAL_ORIGIN", signalOrigin, "wss:");
+  config.cacheVersion = [config.cacheVersion, accountOrigin, signalOrigin].filter(Boolean).join(":");
 }
 const expoTransformOptions = config.transformer.getTransformOptions;
 config.transformer.getTransformOptions = async (...args) => {

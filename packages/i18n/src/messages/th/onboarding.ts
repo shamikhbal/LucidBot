@@ -96,9 +96,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "สร้างทีมใหม่ที่นี่ เซิร์ฟเวอร์ของคุณยังเก็บเอเจนต์และแชทไว้เหมือนเดิม",
   "onboarding.existing.openFailed":
     "OpenBot เปิด {name} ไม่สำเร็จ ตรวจสอบว่าคอมพิวเตอร์เครื่องนั้นเปิดอยู่และเปิด OpenBot ไว้ คุณเริ่มใหม่บนคอมพิวเตอร์เครื่องนี้ได้เช่นกัน",
-  "onboarding.consent.notice": "เมื่อดำเนินการต่อ คุณยอมรับ{terms}และรับทราบ{privacy}",
-  "onboarding.consent.termsLink": "ข้อกำหนดการให้บริการ",
-  "onboarding.consent.privacyLink": "นโยบายความเป็นส่วนตัว",
   "onboarding.opening": "กำลังเปิด OpenBot…",
   "onboarding.launch.downloading": "กำลังเตรียม AI ฟรี…",
   "onboarding.launch.agents": "กำลังตั้งค่าเอเจนต์ของคุณ…",
