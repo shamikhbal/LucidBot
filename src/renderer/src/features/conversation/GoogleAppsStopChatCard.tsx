@@ -70,7 +70,7 @@ export function GoogleAppsStopChatCard(props: GoogleAppsStopChatCardProps) {
 
   const thisMonth = () => props.marker.timestamp.slice(0, 7) === googleAppsMonth(new Date());
   const shown = () =>
-    props.latest && thisMonth() && phase() !== "resolved" && !googleAppsStopDismissed(props.messageId);
+    CREDITS_ON && props.latest && thisMonth() && phase() !== "resolved" && !googleAppsStopDismissed(props.messageId);
   const usageServerId = () => {
     const serverId = server()?.id;
     return shown() && admin() ? serverId : undefined;

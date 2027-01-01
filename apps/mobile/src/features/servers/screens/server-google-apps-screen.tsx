@@ -11,7 +11,7 @@ import {
 } from "@openbot/contracts/google-apps-usage";
 import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect } from "react";
 import { View } from "react-native";
@@ -57,6 +57,7 @@ function creditsText({ t, format }: Text, credits: number): string {
 export function ServerGoogleAppsScreen() {
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMobileWorkspaceSelector((workspace) => workspace.canManageGoogleAppsUsage(serverId));
+  if (!CREDITS_ON) return <Redirect href={{ pathname: "/server-settings", params: { serverId } }} />;
   if (!available)
     return (
       <ServerUnavailablePage serverId={serverId} permits={(checks) => checks.canManageGoogleAppsUsage(serverId)} />
