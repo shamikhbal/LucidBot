@@ -8,6 +8,8 @@ const ENGINE_TYPES = {
 const UPDATE_FILE =
   /^\/_openbot\/updates\/(latest[a-z0-9-]*\.yml|LucidBot-[\w.+-]+\.(?:zip|dmg|exe|AppImage)(?:\.blockmap)?)$/;
 
+const PLUGIN_PICTURE = /^\/social\/plugins\/[\w-]+\.png$/;
+
 const INSTALLER = /^LucidBot-(\d+\.\d+\.\d+)-(arm64|x64|x86_64)\.(dmg|exe|AppImage)$/;
 const SYSTEMS = { dmg: "macOS", exe: "Windows", AppImage: "Linux" };
 const GUIDES = "https://github.com/shamikhbal/LucidBot/blob/main";
@@ -102,7 +104,7 @@ function firstPathPart(pathname) {
 }
 
 export default {
-  fetch(request, { ACCOUNT, ACCOUNT_HOST, ENGINE, MOVED_PAGES, PHONE_UPDATES, UPDATES }) {
+  fetch(request, { ACCOUNT, ACCOUNT_HOST, ENGINE, MOVED_PAGES, OPENBOT_PICTURES, PHONE_UPDATES, UPDATES }) {
     const url = new URL(request.url);
     if (url.hostname !== ACCOUNT_HOST && !LOCAL_HOSTS.includes(url.hostname)) {
       return new Response("This service does not answer for this host name.\n", { status: 421 });
@@ -113,6 +115,9 @@ export default {
     const page = firstPathPart(url.pathname);
     if (Object.hasOwn(MOVED_PAGES, page)) {
       return new Response(null, { status: 302, headers: { Location: MOVED_PAGES[page], "Cache-Control": "no-store" } });
+    }
+    if (OPENBOT_PICTURES.includes(page) && !PLUGIN_PICTURE.test(url.pathname)) {
+      return new Response("Not found.\n", { status: 404 });
     }
     if (page === "download") return downloadPage(request, UPDATES);
     if (request.headers.get("X-Forwarded-Proto") === "https") url.protocol = "https:";

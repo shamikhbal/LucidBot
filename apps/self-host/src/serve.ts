@@ -8,7 +8,7 @@ import { applyLocalD1Migrations } from "../../../scripts/local-worker-storage.ts
 import { readLocalRuntimeVars } from "../../auth-api/src/server/runtime-env.ts";
 import { backUp, backupIsDue, removePartialBackups } from "./backup.ts";
 import { catchEmail } from "./mail-catcher.ts";
-import { MOVED_PAGES } from "./moved-pages.ts";
+import { MOVED_PAGES, OPENBOT_PICTURES } from "./moved-pages.ts";
 
 const CONFIG = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/server/wrangler.json");
 const ENGINE = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/engine");
@@ -65,7 +65,7 @@ const miniflare = new Miniflare(
         name: "front",
         modules: [{ type: "ESModule", path: FRONT }],
         modulesRoot: dirname(FRONT),
-        bindings: { ACCOUNT_HOST: settings.ACCOUNT_HOST, MOVED_PAGES },
+        bindings: { ACCOUNT_HOST: settings.ACCOUNT_HOST, MOVED_PAGES, OPENBOT_PICTURES },
         serviceBindings: {
           ACCOUNT,
           PHONE_UPDATES: "phone-updates",
