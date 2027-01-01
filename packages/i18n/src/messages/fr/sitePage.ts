@@ -134,7 +134,6 @@ export const messages = {
   "sitePage.report.sending": "Envoi…",
   "sitePage.report.tooMany": "Trop de signalements. Réessayez plus tard.",
   "sitePage.report.sendFailed": "Impossible d’envoyer le signalement. Réessayez.",
-  "sitePage.report.writeTo": "Vous pouvez aussi écrire à {email}.",
   "sitePage.report.sentTitle": "Signalement envoyé",
   "sitePage.report.sentBody": "Merci. Nous avons reçu votre signalement.",
   "sitePage.report.home": "Aller à la page d’accueil",

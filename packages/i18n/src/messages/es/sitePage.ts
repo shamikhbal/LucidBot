@@ -132,7 +132,6 @@ export const messages = {
   "sitePage.report.sending": "Enviando…",
   "sitePage.report.tooMany": "Demasiadas denuncias. Inténtalo más tarde.",
   "sitePage.report.sendFailed": "No se pudo enviar la denuncia. Inténtalo de nuevo.",
-  "sitePage.report.writeTo": "También puedes escribir a {email}.",
   "sitePage.report.sentTitle": "Denuncia enviada",
   "sitePage.report.sentBody": "Gracias. Hemos recibido tu denuncia.",
   "sitePage.report.home": "Ir a la página de inicio",

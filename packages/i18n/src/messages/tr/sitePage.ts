@@ -129,7 +129,6 @@ export const messages = {
   "sitePage.report.sending": "Gönderiliyor…",
   "sitePage.report.tooMany": "Çok fazla bildirim. Daha sonra tekrar deneyin.",
   "sitePage.report.sendFailed": "Bildirim gönderilemedi. Tekrar deneyin.",
-  "sitePage.report.writeTo": "{email} adresine de yazabilirsiniz.",
   "sitePage.report.sentTitle": "Bildirim gönderildi",
   "sitePage.report.sentBody": "Teşekkürler. Bildiriminizi aldık.",
   "sitePage.report.home": "Ana sayfaya git",

@@ -40,7 +40,6 @@ interface AccountLoginProps {
   onOpenHumanCheck?: (url: string) => Promise<boolean>;
   embedHumanCheck?: boolean;
   consent?: JSX.Element;
-  notice?: JSX.Element;
   recoveryMessage?: string | undefined;
   language?: TranslatedLocale;
   onChangeLanguage?: () => void;
@@ -804,7 +803,6 @@ export function AccountLogin(props: AccountLoginProps) {
             <Lock size={14} aria-hidden="true" />
             {t("account.login.localData")}
           </p>
-          <Show when={emailFormShown()}>{props.notice}</Show>
         </footer>
       </div>
       <For each={bursts()}>{(burst) => <Confetti origin={burst.origin} />}</For>

@@ -1,4 +1,4 @@
-import { type Message, productText } from "./message";
+import { type Message, shownText } from "./message";
 import { source as en } from "./messages/en/source";
 import type { SourceMessages } from "./source-english";
 import { sourceMatcher } from "./source-matcher";
@@ -24,7 +24,7 @@ const templates: Readonly<Record<string, Message>> = en;
 export function isFixedSourceText(text: string): boolean {
   return matchingSourceKeys(text).some((key) => {
     const message = templates[key];
-    return typeof message === "string" && productText(message, "en") === text;
+    return typeof message === "string" && shownText(message, "en") === text;
   });
 }
 

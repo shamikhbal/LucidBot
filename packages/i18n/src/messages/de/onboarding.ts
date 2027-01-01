@@ -103,9 +103,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "Erstelle hier ein neues Team. Deine Server behalten ihre Agenten und Chats.",
   "onboarding.existing.openFailed":
     "OpenBot konnte {name} nicht öffnen. Prüfe, ob der Computer eingeschaltet und OpenBot dort geöffnet ist. Du kannst auch auf diesem Computer neu beginnen.",
-  "onboarding.consent.notice": "Wenn du fortfährst, akzeptierst du die {terms} und nimmst die {privacy} zur Kenntnis.",
-  "onboarding.consent.termsLink": "Nutzungsbedingungen",
-  "onboarding.consent.privacyLink": "Datenschutzerklärung",
   "onboarding.opening": "OpenBot wird geöffnet…",
   "onboarding.launch.downloading": "Die kostenlose KI wird vorbereitet…",
   "onboarding.launch.agents": "Deine Agenten werden eingerichtet…",

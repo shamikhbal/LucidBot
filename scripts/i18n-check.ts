@@ -4,7 +4,7 @@ import { BUILT_IN_MCP_PLUGINS } from "@openbot/contracts/built-in-mcp-plugins";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import type { Message, PluralMessage } from "@openbot/i18n";
 import { TRANSLATED_LOCALES } from "@openbot/i18n";
-import { productText } from "@openbot/i18n/message";
+import { shownText } from "@openbot/i18n/message";
 import { matchingSourceKeys } from "@openbot/i18n/source";
 import { createOpenBotLogger } from "@openbot/logging";
 import { MARKETPLACE_PLUGINS } from "../src/renderer/src/features/settings/marketplace-plugin-catalog";
@@ -340,7 +340,7 @@ for (const [name, messages] of english) {
   if (!name.startsWith("error/") && !name.startsWith("status/")) continue;
   for (const [key, message] of Object.entries(messages)) {
     for (const form of forms(message)) {
-      const sample = productText(form, "en").replaceAll("{count}", "2");
+      const sample = shownText(form, "en").replaceAll("{count}", "2");
       const matches = [...new Set(matchingSourceKeys(sample))];
       if (matches.length !== 1 || matches[0] !== key) {
         failures.push(
@@ -362,7 +362,7 @@ const pluginTextKeys = new Set(pluginTexts.map(([key]) => key));
 for (const [key, text] of pluginTexts) {
   const name = owner.get(key);
   const source = name === undefined ? undefined : english.get(name)?.[key];
-  if (typeof source !== "string" || productText(source, "en") !== text) {
+  if (typeof source !== "string" || shownText(source, "en") !== text) {
     failures.push(`${key}: add it to en/marketplace.ts with the Marketplace catalog text ${JSON.stringify(text)}.`);
   }
 }

@@ -127,7 +127,6 @@ export const messages = {
   "sitePage.report.sending": "보내는 중…",
   "sitePage.report.tooMany": "신고가 너무 많아요. 나중에 다시 시도해 주세요.",
   "sitePage.report.sendFailed": "신고를 보낼 수 없어요. 다시 시도해 주세요.",
-  "sitePage.report.writeTo": "{email}(으)로 직접 메일을 보낼 수도 있어요.",
   "sitePage.report.sentTitle": "신고를 보냈어요",
   "sitePage.report.sentBody": "감사합니다. 신고를 받았어요.",
   "sitePage.report.home": "홈 페이지로 이동",

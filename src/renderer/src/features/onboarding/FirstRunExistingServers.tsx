@@ -5,7 +5,6 @@ import { ServerMark } from "@openbot/ui/features/servers/ServerRail";
 import { useText } from "@openbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import { ConsentNotice } from "./AnalyticsConsent";
 import type { OnboardingAvatarVariant } from "./onboarding-avatars";
 
 export type FirstRunServer = Pick<ServerSummary, "id" | "name" | "state" | "logoUrl" | "appearance">;
@@ -18,8 +17,6 @@ export interface FirstRunExistingServersProps {
   onOpen: (server: FirstRunServer) => void;
   onStartNew: () => void;
   onJoinServer: () => void;
-  onOpenTerms: () => void;
-  onOpenPrivacy: () => void;
 }
 
 export function FirstRunExistingServers(props: FirstRunExistingServersProps) {
@@ -87,7 +84,6 @@ export function FirstRunExistingServers(props: FirstRunExistingServersProps) {
       >
         {t("onboarding.choice.join")}
       </Button>
-      <ConsentNotice onOpenTerms={() => props.onOpenTerms()} onOpenPrivacy={() => props.onOpenPrivacy()} />
     </>
   );
 }

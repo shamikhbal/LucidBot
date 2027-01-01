@@ -152,7 +152,6 @@ export const messages = defineMessages("sitePage", {
   "sitePage.report.sending": "Sending…",
   "sitePage.report.tooMany": "Too many reports. Try again later.",
   "sitePage.report.sendFailed": "Could not send the report. Try again.",
-  "sitePage.report.writeTo": "You can also write to {email}.",
   "sitePage.report.sentTitle": "Report sent",
   "sitePage.report.sentBody": "Thanks. We received your report.",
   "sitePage.report.home": "Go to the home page",

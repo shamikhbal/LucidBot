@@ -46,7 +46,6 @@ import { clearSavedSends } from "../conversation/stores/pending-send-storage";
 import { clearStorageUsageCache } from "../files/storage-usage";
 import { forgetFirstRun } from "../first-morning/first-morning-store";
 import { forgetUnsavedAppData } from "../game-studio/studio-app-data";
-import { ConsentNotice } from "../onboarding/AnalyticsConsent";
 import { SignInScene } from "../onboarding/SignInScene";
 import { keepLoadedSchedules } from "../schedule/schedule-cache";
 import { connectionBarToastOffset } from "../servers/connection-bar";
@@ -692,12 +691,6 @@ function WebAppContent() {
                           draft.resendAt = 0;
                         });
                       }}
-                      notice={
-                        <ConsentNotice
-                          onOpenTerms={() => window.open("/terms", "_blank", "noopener")}
-                          onOpenPrivacy={() => window.open("/privacy", "_blank", "noopener")}
-                        />
-                      }
                     />
                   </Show>
                 }

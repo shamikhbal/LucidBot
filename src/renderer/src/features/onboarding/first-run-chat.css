@@ -688,35 +688,6 @@
   -webkit-app-region: no-drag;
 }
 
-.setup-meet .setup-footer .first-run-consent-notice {
-  width: auto;
-  margin: 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-xs);
-  line-height: var(--openbot-leading-xs);
-  text-align: start;
-}
-
-.setup-meet .setup-footer .first-run-consent-link {
-  color: var(--openbot-text-secondary);
-  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
-  transition:
-    color var(--openbot-duration-fast) ease-out,
-    text-decoration-color var(--openbot-duration-fast) ease-out;
-}
-
-.setup-meet .setup-footer .first-run-consent-link:hover {
-  color: var(--openbot-text-primary);
-  text-decoration-color: currentcolor;
-}
-
-.setup-meet .setup-footer .first-run-consent-link:focus-visible {
-  border-radius: var(--openbot-radius-xs);
-  outline: 1px solid var(--openbot-border-focus);
-  outline-offset: 1px;
-  color: var(--openbot-text-primary);
-}
-
 .setup-meet .setup-typing-dots {
   position: absolute;
   display: flex;

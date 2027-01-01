@@ -121,7 +121,6 @@ export const messages = {
   "sitePage.report.sending": "提交中…",
   "sitePage.report.tooMany": "檢舉次數過多。請稍後重試。",
   "sitePage.report.sendFailed": "無法提交檢舉。請重試。",
-  "sitePage.report.writeTo": "你也可以發郵件到 {email}。",
   "sitePage.report.sentTitle": "檢舉已提交",
   "sitePage.report.sentBody": "謝謝。我們已收到你的檢舉。",
   "sitePage.report.home": "回到主頁",

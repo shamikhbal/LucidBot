@@ -101,9 +101,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "Создайте здесь новую команду. Агенты и чаты останутся на ваших серверах.",
   "onboarding.existing.openFailed":
     "OpenBot не удалось открыть {name}. Проверьте, что тот компьютер включён и OpenBot на нём открыт. Можно также начать заново на этом компьютере.",
-  "onboarding.consent.notice": "Продолжая, вы принимаете {terms}. Подробнее о данных: {privacy}.",
-  "onboarding.consent.termsLink": "Условия использования",
-  "onboarding.consent.privacyLink": "Политика конфиденциальности",
   "onboarding.opening": "OpenBot открывается…",
   "onboarding.launch.downloading": "Готовим бесплатный ИИ…",
   "onboarding.launch.agents": "Настраиваю агентов…",

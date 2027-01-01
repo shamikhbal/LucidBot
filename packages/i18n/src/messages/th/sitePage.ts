@@ -120,7 +120,6 @@ export const messages = {
   "sitePage.report.sending": "กำลังส่ง…",
   "sitePage.report.tooMany": "มีรายงานมากเกินไป ลองอีกครั้งภายหลัง",
   "sitePage.report.sendFailed": "ส่งรายงานไม่สำเร็จ ลองอีกครั้ง",
-  "sitePage.report.writeTo": "คุณยังเขียนถึง {email} ได้ด้วย",
   "sitePage.report.sentTitle": "ส่งรายงานแล้ว",
   "sitePage.report.sentBody": "ขอบคุณ เราได้รับรายงานของคุณแล้ว",
   "sitePage.report.home": "ไปที่หน้าแรก",

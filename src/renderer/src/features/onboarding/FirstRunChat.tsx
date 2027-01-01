@@ -72,7 +72,6 @@ interface FirstRunChatPlan {
   connected: boolean;
   choosing: boolean;
   provider: string;
-  consent: () => JSX.Element;
   card: () => JSX.Element;
   actions?: () => JSX.Element;
   downloading: boolean;
@@ -788,9 +787,6 @@ export function FirstRunChat(props: FirstRunChatProps) {
             </Show>
           </div>
         </div>
-        <Show when={state.step === "plan" && props.plan}>
-          {(plan) => <footer class="setup-footer">{plan().consent()}</footer>}
-        </Show>
         <Show when={downloadShown()}>
           <footer class="setup-footer">
             <SetupDownload progress={props.plan?.progress ?? null} />

@@ -97,9 +97,6 @@ export const messages = {
   "onboarding.existing.startNewDetail": "在這裡建立新團隊。你的伺服器會保留其助手和對話。",
   "onboarding.existing.openFailed":
     "OpenBot 無法開啟 {name}。請確認那台電腦已開機，並且已開啟 OpenBot。你也可以在這台電腦上重新開始。",
-  "onboarding.consent.notice": "繼續即表示你接受{terms}並已閱讀{privacy}。",
-  "onboarding.consent.termsLink": "服務條款",
-  "onboarding.consent.privacyLink": "隱私政策",
   "onboarding.opening": "OpenBot 啟動中…",
   "onboarding.launch.downloading": "正在準備免費 AI…",
   "onboarding.launch.agents": "正在設定你的智慧體…",
