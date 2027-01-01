@@ -859,8 +859,8 @@ The service stores:
   it, the model, the credits held and charged, the result (completed, failed, canceled, refused or
   expired), whether welcome credits paid for it, the media generation processor and its job ID, and
   the times. It keeps no prompt, picture or result file. The hold records stay after you delete the account.
-  When a server pays credits for Gmail, Google Calendar and Google Drive calls through the OpenBot
-  Google sign-in app, the server sends only the month and a random request ID. The service keeps a
+  When a server pays credits for Gmail, Google Calendar and Google Drive calls through a built-in
+  Google sign-in app (`OPENBOT_GOOGLE_CLIENT_ID`), the server sends only the month and a random request ID. The service keeps a
   hold record of the model `google-apps` with the server, the month, that ID, the credits and the
   times. The calls, the app of each call and the Google account stay on the server. For the free
   monthly credits of a paid license, it keeps a grant record: the license, the account or server that
@@ -2134,7 +2134,7 @@ the repositories that its GitHub triggers watch, and the requests to webhook rou
 see [Workflows](#workflows), [Slack connections](#slack-connections),
 [Discord connections](#discord-connections), [Telegram connections](#telegram-connections), and
 [Webhook routines](#webhook-routines). For Discord and Telegram, Signal also carries the host's
-answers to the platform. For a Google MCP server, Signal carries only the host's token requests to
+answers to the platform. For a Google MCP server with a built-in sign-in app, Signal carries only the host's token requests to
 Google and Google's answers; see [Other network connections](#other-network-connections).
 
 An owner or admin of a joined server can manage its host from their own computer, or from the
@@ -2315,17 +2315,19 @@ Network traffic can also occur when:
   to `127.0.0.1` on the same computer. The grant cannot be used without a code that only OpenBot on
   that computer holds. For Google's MCP servers (Gmail,
   Google Drive, Google Docs, Google Sheets, Google Slides and Google Calendar) and for Google Search
-  Console, OpenBot uses its own Google sign-in app and does not register. The two token requests of that sign-in, the exchange of the grant and
-  the renewal of the token, go through OpenBot's Signal service (`signal.openbot.run`) with a ticket
-  of the computer, because only Signal holds the app's client secret. Signal passes the grant, the
-  PKCE verifier or the refresh token to Google, and returns Google's answer with the new tokens to the
-  computer. It does not store or log them. With each of these requests the computer also sends, for
-  the daily OpenBot limit of that Google app, a hash of the app and the sign-in (not the email address),
-  the day and the number of calls on that day. Signal keeps the highest number for each computer and
-  sign-in in memory until the end of the day, Pacific time. For Gmail, Google Calendar and Google
-  Drive, the computer also sends the month, the number of calls of the server in that month and a
-  receipt that the account service signed with the credits that the server paid this month. Signal
-  uses them only to answer that request and does not keep them. The tokens stay on the computer, and the emails, files and
+  Console, OpenBot uses the Google sign-in app that the user saved and does not register. The two token
+  requests of that sign-in, the exchange of the grant and the renewal of the token, go from the computer
+  to Google directly, with the client ID and the client secret of that app. Only when
+  `OPENBOT_GOOGLE_CLIENT_ID` is set on the computer and the user saved no app, these requests go through
+  your Signal service with a ticket of the computer. Signal then adds the client secret of that app,
+  passes the grant, the PKCE verifier or the refresh token to Google, and returns Google's answer. It
+  does not store or log them. With each of these requests the computer also sends, for the daily limit
+  of that app, a hash of the app and the sign-in (not the email address), the day and the number of calls
+  on that day. Signal keeps the highest number for each computer and sign-in in memory until the end of
+  the day, Pacific time. For Gmail, Google Calendar and Google Drive, the computer also sends the month,
+  the number of calls of the server in that month and a receipt that the account service signed with the
+  credits that the server paid this month. Signal uses them only to answer that request and does not keep
+  them. The tokens stay on the computer, and the emails, files and
   events that an agent reads or changes go between the computer and Google directly, not through
   Signal. When an agent asks to send a Gmail draft, the computer reads the draft from the Gmail API
   (`gmail.googleapis.com`) with the token of that Gmail sign-in and shows its sender, recipients,

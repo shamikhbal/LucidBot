@@ -28,7 +28,7 @@ export const GMAIL_PLUGIN_GUIDE: PluginGuide = {
     {
       question: "Does the Gmail plugin need an API key or Google Cloud setup?",
       answer:
-        "No. You click Sign in, choose your Google account, and approve the access on Google's consent page. OpenBot uses its own Google sign-in app, so you do not need a Google Cloud project, an API key or a client ID. OpenBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go through OpenBot's Signal service, which adds the sign-in app's secret and stores nothing. Your email messages do not go through OpenBot's servers: they go directly between your computer and Google.",
+        "You do not need an API key, but you need your own Google sign-in app. Create a free OAuth client in your Google Cloud project, turn on the API and the MCP API of this app there, and add the client ID and secret in the Sign-in app section of this plugin in OpenBot. Then you click Sign in, choose your Google account, and approve the access on Google's consent page. OpenBot keeps the tokens in encrypted storage on the computer that runs it and adds the Authorization header itself, so agents never get a token. The exchange of the sign-in code and each token refresh go from that computer to Google directly. Your email messages do not go through OpenBot's servers: they go directly between your computer and Google.",
     },
     {
       question: "What can the agent see and change in Gmail?",

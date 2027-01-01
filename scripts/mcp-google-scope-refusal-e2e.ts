@@ -175,11 +175,13 @@ const records = new Map<string, McpOAuthRecord>([
   ],
 ]);
 const opened: string[] = [];
-const google = googleSignIn({
+const host = {
   prepare: () => Effect.void,
   ticket: () => Promise.reject(new Error("This check needs no host ticket.")),
-});
-assert.ok(google, "the LucidBot Google sign-in app is available");
+};
+assert.equal(googleSignIn(host, {}), null, "No Google sign-in app is built in.");
+const google = googleSignIn(host, { OPENBOT_GOOGLE_CLIENT_ID: "123-e2e.apps.googleusercontent.com" });
+assert.ok(google, "the configured Google sign-in app is available");
 const oauth = new McpOAuth({
   storage: memoryOAuthStorage(records),
   openExternal: async (url) => void opened.push(url),

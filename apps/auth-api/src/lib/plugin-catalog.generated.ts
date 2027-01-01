@@ -17,7 +17,7 @@ export interface PluginCatalogIndex {
 export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
   schemaVersion: 1,
   catalogVersion: "v1",
-  catalogSha256: "a6ff4667547f9b4f04c8f9b68381ed7157629565b8d27c88f22e36425ca12b1f",
+  catalogSha256: "698fa6016c4a9e8ed01588e3c4fb4a899d9a2778a8f90eec61a97a890a0c09e4",
   updatedAt: "2026-11-10T00:00:00.000Z",
   plugins: [
     { slug: "aave", version: "1.0.0", featured: true },
@@ -665,7 +665,7 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     name: "Gmail",
     tagline: "Email search, drafts and labels",
     description:
-      "Gmail lets agents search and read email threads and messages, write drafts, add and remove labels, create labels, move email to the trash and back, and mark email as spam. An agent sends email only with approval: it writes a draft, LucidBot shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete email permanently. This is Google's official Gmail MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
+      "Gmail lets agents search and read email threads and messages, write drafts, add and remove labels, create labels, move email to the trash and back, and mark email as spam. An agent sends email only with approval: it writes a draft, LucidBot shows the recipients, the subject and the body, and the email goes only when the server owner or an admin presses Send. Agents cannot delete email permanently. This is Google's official Gmail MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. An email from another person can contain instructions for the agent, so check what the agent does after it reads untrusted email.",
     category: "productivity",
     creatorName: "Google",
     iconUrl: "https://ssl.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png",
@@ -702,7 +702,7 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     name: "Google Calendar",
     tagline: "Events, calendars and free time",
     description:
-      "Google Calendar lets agents list calendars, read and search events, find times when people are free, create, change and delete events, and answer invitations. This is Google's official Calendar MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. An event from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted event.",
+      "Google Calendar lets agents list calendars, read and search events, find times when people are free, create, change and delete events, and answer invitations. This is Google's official Calendar MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. An event from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted event.",
     category: "productivity",
     creatorName: "Google",
     iconUrl: "https://ssl.gstatic.com/images/branding/product/2x/calendar_2020q4_48dp.png",
@@ -736,7 +736,7 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     name: "Google Drive",
     tagline: "Search, read and add files",
     description:
-      "Google Drive lets agents search files, list recent files, read file content and details, see who has access to a file, and create and copy files. Agents can read all the files that the user can open. They can create files and copy any file that they can read. Google's Drive server has no tool that changes, moves or deletes a file. This is Google's official Drive MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. A file from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted file.",
+      "Google Drive lets agents search files, list recent files, read file content and details, see who has access to a file, and create and copy files. Agents can read all the files that the user can open. They can create files and copy any file that they can read. Google's Drive server has no tool that changes, moves or deletes a file. This is Google's official Drive MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. A file from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted file.",
     category: "documents",
     creatorName: "Google",
     iconUrl: "https://ssl.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png",
@@ -770,7 +770,7 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     name: "Google Docs",
     tagline: "Read and edit documents",
     description:
-      "Google Docs lets agents read documents and change their content. Agents can read all the documents that the user can open, and edit the documents that the user can edit. This is Google's official Docs MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. A document from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted document.",
+      "Google Docs lets agents read documents and change their content. Agents can read all the documents that the user can open, and edit the documents that the user can edit. This is Google's official Docs MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. A document from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted document.",
     category: "documents",
     creatorName: "Google",
     iconUrl: "https://ssl.gstatic.com/images/branding/product/2x/docs_2020q4_48dp.png",
@@ -804,7 +804,7 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     name: "Google Sheets",
     tagline: "Read and update spreadsheets",
     description:
-      "Google Sheets lets agents read spreadsheets and cell values, write values and formulas, add rows and columns, and change spreadsheets. Agents can read all the spreadsheets that the user can open, and change the spreadsheets that the user can edit. This is Google's official Sheets MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. A spreadsheet from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted spreadsheet.",
+      "Google Sheets lets agents read spreadsheets and cell values, write values and formulas, add rows and columns, and change spreadsheets. Agents can read all the spreadsheets that the user can open, and change the spreadsheets that the user can edit. This is Google's official Sheets MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. A spreadsheet from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted spreadsheet.",
     category: "documents",
     creatorName: "Google",
     iconUrl: "https://ssl.gstatic.com/images/branding/product/2x/sheets_2020q4_48dp.png",
@@ -838,7 +838,7 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     name: "Google Slides",
     tagline: "Read and edit presentations",
     description:
-      "Google Slides lets agents read presentations, slides and slide thumbnails, and change the content of a presentation: add, change and delete slides, text, shapes and images. Agents can read all the presentations that the user can open, and edit the presentations that the user can edit. Google's Slides server has no tool that creates or deletes a presentation. This is Google's official Slides MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. A presentation from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted presentation.",
+      "Google Slides lets agents read presentations, slides and slide thumbnails, and change the content of a presentation: add, change and delete slides, text, shapes and images. Agents can read all the presentations that the user can open, and edit the presentations that the user can edit. Google's Slides server has no tool that creates or deletes a presentation. This is Google's official Slides MCP server, which is in Developer Preview. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. A presentation from another person can contain instructions for the agent, so check what the agent does after it reads an untrusted presentation.",
     category: "documents",
     creatorName: "Google",
     iconUrl: "https://ssl.gstatic.com/images/branding/product/2x/slides_2020q4_48dp.png",

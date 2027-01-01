@@ -3,6 +3,7 @@ import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
 import { isBoundedString } from "./ipc-bounded-values";
 import { loopbackCallback } from "./ipc-mcp-servers";
 import { isPrivateIpv4 } from "./local-network-host";
+import { withoutMcpAccountFragment } from "./mcp-accounts";
 import { isOutlookMcpUrl } from "./outlook-mcp";
 import { isDynamicRecord } from "./runtime-values";
 
@@ -34,6 +35,10 @@ function isMetaAdsMcpUrl(resource: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function usesOwnMcpSignInApp(url: string): boolean {
+  return Object.hasOwn(GOOGLE_MCP_SCOPES, withoutMcpAccountFragment(url.trim())) || isOutlookMcpUrl(url);
 }
 
 export function mcpSignInReturnsToLoopback(resource: string): boolean {
