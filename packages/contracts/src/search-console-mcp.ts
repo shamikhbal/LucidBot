@@ -18,7 +18,7 @@ export const SEARCH_CONSOLE_MCP_PLUGIN: CatalogPlugin = {
   name: "Google Search Console",
   tagline: "Search performance and page indexing",
   description:
-    "Google Search Console lets agents read how your websites do in Google Search. Agents can list the sites in your account, read clicks, impressions, click rate and average position by search, page, country, device or date, and check whether Google indexed a page. Agents can only read: they cannot change a setting, submit a sitemap or ask Google to index a page. Each user signs in to their own Google account through the browser and approves access on Google's consent page. LucidBot has its own Google sign-in app, so the user does not set up Google Cloud. Other people write the searches in these reports, and a search can contain instructions for the agent, so check what the agent does after it reads them.",
+    "Google Search Console lets agents read how your websites do in Google Search. Agents can list the sites in your account, read clicks, impressions, click rate and average position by search, page, country, device or date, and check whether Google indexed a page. Agents can only read: they cannot change a setting, submit a sitemap or ask Google to index a page. Each user signs in to their own Google account through the browser and approves access on Google's consent page. Before the first sign-in, the user adds their own free Google sign-in app from Google Cloud to LucidBot. Other people write the searches in these reports, and a search can contain instructions for the agent, so check what the agent does after it reads them.",
   category: "data-analytics",
   creatorName: "Google",
   iconUrl: SEARCH_CONSOLE_ICON,

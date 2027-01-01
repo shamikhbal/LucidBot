@@ -39,8 +39,16 @@ export function grantableScope(scope: string, allowed: string, granted: string |
   return grantsMore ? within.join(" ") : "";
 }
 
-export function isGoogleSignInApp(resource: string, app: { clientSecret?: string | undefined }): boolean {
-  return Object.hasOwn(GOOGLE_MCP_SCOPES, resource) && app.clientSecret === undefined;
+export function googleScopeForResource(resource: string): string | undefined {
+  return Object.hasOwn(GOOGLE_MCP_SCOPES, resource) ? GOOGLE_MCP_SCOPES[resource] : undefined;
+}
+
+export function isGoogleSignInApp(
+  resource: string,
+  app: { clientSecret?: string | undefined },
+  google: GoogleSignIn | undefined,
+): boolean {
+  return google !== undefined && googleScopeForResource(resource) !== undefined && app.clientSecret === undefined;
 }
 
 const GOOGLE_ISSUER = "https://accounts.google.com";

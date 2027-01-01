@@ -1,5 +1,6 @@
 import type { McpServerConfig, McpSignInState, McpTestResult } from "@openbot/contracts/ipc";
 import { isKnownAppsOnlyMcpUrl } from "@openbot/contracts/known-apps-only-mcp";
+import { usesOwnMcpSignInApp } from "@openbot/contracts/mcp-sign-in-return";
 import type { McpSignInLinkSource } from "@openbot/ui/features/settings/McpSignInDialog";
 import type { McpSignInPageSource, McpSignInRelaySource } from "@openbot/ui/features/settings/McpSignInPage";
 import { useText } from "@openbot/ui/text";
@@ -137,7 +138,7 @@ export function useMcpRuns(tools: () => McpServerTools) {
   }
 
   const takesSignInApp = (config: McpServerConfig) =>
-    tools().signIn()?.app !== undefined && !tools().isCatalogServer(config);
+    tools().signIn()?.app !== undefined && (!tools().isCatalogServer(config) || usesOwnMcpSignInApp(config.url));
 
   function signInRefused(error: string, config: McpServerConfig, toolCount: number): SettledTest | null {
     const needed = isMcpRegistrationRefused(error) || mcpFailureKind(error) === "sign-in-app";

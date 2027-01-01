@@ -92,6 +92,27 @@ export const CustomServerSignInApp = at(
   { signInAppNeeded: true },
 );
 
+export const PluginOwnSignInApp = at(plugin("gmail"), {
+  catalog: ["gmail"],
+  held: { gmail: "signInNeeded" },
+  signInAppNeeded: true,
+  startServers: [
+    {
+      id: "gmail-row",
+      name: "Gmail",
+      transport: "http",
+      enabled: true,
+      command: "",
+      args: [],
+      env: [],
+      envPassthrough: [],
+      workingDirectory: "",
+      url: "https://gmailmcp.googleapis.com/mcp/v1",
+      headers: [],
+    },
+  ],
+});
+
 export const CustomServerOff = at((nav) => nav.go({ kind: "appGroup", category: "other" }), {
   startServers: [
     ...STORY_MCP_SERVERS.slice(0, 1),

@@ -23,6 +23,8 @@ const cases = [
   "network error",
   "live OpenID",
   "custom client",
+  "own app only",
+  "no app",
   "unfinished",
 ] as const;
 
@@ -30,9 +32,19 @@ async function check(scenario: (typeof cases)[number]) {
   const records = new Map<string, McpOAuthRecord>();
   if (scenario === "cached resource origin")
     records.set(gmail, { discovery: { authorizationServerUrl: new URL("/", gmail).href } });
-  if (scenario === "custom client") records.set(gmail, { app: { clientId: "custom", clientSecret: "example" } });
+  if (scenario === "custom client" || scenario === "own app only")
+    records.set(gmail, { app: { clientId: "custom", clientSecret: "example" } });
   const pages: URL[] = [];
   const grants: string[] = [];
+  const tokens = (grant: string) => {
+    grants.push(grant);
+    return Response.json({
+      access_token: `test-${grants.length}`,
+      refresh_token: "example",
+      token_type: "Bearer",
+      expires_in: 3600,
+    });
+  };
   const oauth = new McpOAuth({
     storage: {
       read: (key) => records.get(key) ?? null,
@@ -42,25 +54,30 @@ async function check(scenario: (typeof cases)[number]) {
     lookup,
     redirectUrl,
     openExternal: async (url) => void pages.push(new URL(url)),
-    googleSignIn: {
-      clientId: "test",
-      usage: new GoogleMcpUsage(),
-      prepare: () => Effect.void,
-      broker: async (request) => {
-        grants.push(request.grant);
-        return Response.json({
-          access_token: `test-${grants.length}`,
-          refresh_token: "example",
-          token_type: "Bearer",
-          expires_in: 3600,
-        });
-      },
-    },
+    ...(scenario === "own app only" || scenario === "no app"
+      ? {}
+      : {
+          googleSignIn: {
+            clientId: "test",
+            usage: new GoogleMcpUsage(),
+            prepare: () => Effect.void,
+            broker: async (request: { grant: string }) => tokens(request.grant),
+          },
+        }),
   });
   const realFetch = globalThis.fetch;
   globalThis.fetch = Object.assign(
-    async (input: Parameters<typeof fetch>[0]) => {
+    async (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
+      if (scenario === "own app only" && url.href === GOOGLE_TOKEN_ENDPOINT) {
+        const body = new URLSearchParams(String(init?.body));
+        const basic = new Headers(init?.headers).get("authorization");
+        assert.ok(
+          (body.get("client_id") === "custom" && body.get("client_secret") === "example") ||
+            basic === `Basic ${btoa("custom:example")}`,
+        );
+        return tokens(body.get("grant_type") ?? "");
+      }
       assert.ok(url.pathname.startsWith("/.well-known/"));
       if (scenario === "network error") throw new TypeError("fetch failed");
       if (scenario === "resource at root" && url.pathname.endsWith("/mcp/v1"))
@@ -85,6 +102,16 @@ async function check(scenario: (typeof cases)[number]) {
     if (scenario === "transport") {
       const fetchFn = attempt.watchRegistration(secureOAuthFetch({ resource: gmail, mcpTraffic: true, lookup }));
       assert.equal(await auth(attempt.provider, { serverUrl: gmail, fetchFn }), "REDIRECT");
+    } else if (scenario === "no app") {
+      const refusal = await runCauseEffect(attempt.begin()).then(
+        () => null,
+        (cause: unknown) => cause,
+      );
+      assert.ok(refusal instanceof Error);
+      process.stdout.write(`${refusal.name}: ${refusal.message}\n`);
+      assert.equal(pages.length, 0, "A Google page opened without a sign-in app.");
+      attempt.abandon();
+      return { scenario, path: null, grants };
     } else assert.ok(await runCauseEffect(attempt.begin()));
     const [page] = pages;
     assert.ok(page);
@@ -92,7 +119,8 @@ async function check(scenario: (typeof cases)[number]) {
     const query = page.searchParams;
     if (scenario === "custom client") {
       assert.equal(query.get("client_id"), "custom");
-      assert.notEqual(page.pathname, "/o/oauth2/v2/auth");
+      assert.equal(page.pathname, "/o/oauth2/v2/auth");
+      assert.equal(query.get("scope"), GOOGLE_MCP_SCOPES[gmail]);
       attempt.abandon();
       await runCauseEffect(oauth.dropUnfinishedSignIn(gmail));
       assert.equal(records.get(gmail)?.app?.clientId, "custom");
@@ -105,6 +133,8 @@ async function check(scenario: (typeof cases)[number]) {
       assert.equal(records.has(gmail), false, "An unfinished Google sign-in kept its record.");
     } else {
       assert.equal(page.pathname, scenario === "live OpenID" ? "/discovered" : "/o/oauth2/v2/auth");
+      assert.equal(query.get("client_id"), scenario === "own app only" ? "custom" : "test");
+      assert.equal(query.get("access_type"), "offline");
       assert.equal(query.get("redirect_uri"), redirectUrl);
       assert.equal(query.get("scope"), GOOGLE_MCP_SCOPES[gmail]);
       assert.equal(query.get("code_challenge_method"), "S256");

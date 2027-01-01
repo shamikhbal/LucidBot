@@ -7,6 +7,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { mcpKeyField } from "@openbot/contracts/mcp-connect-flows";
 import type { McpInstallServer } from "@openbot/contracts/mcp-install-links";
+import { usesOwnMcpSignInApp } from "@openbot/contracts/mcp-sign-in-return";
 import { pluginLinkText } from "@openbot/contracts/plugin-links";
 import type { AppTextKey } from "@openbot/i18n";
 import {
@@ -99,6 +100,14 @@ function PluginAppPage(props: { scope: MarketplaceScope; app: PluginApp }) {
     model().canConnectApps() && plugin().apps.some((app) => app.macAutomation?.length)
       ? model().macAutomation
       : undefined;
+  const signInAppRows = () =>
+    model().canConnectApps()
+      ? plugin().apps.flatMap((entry) =>
+          entry.server.transport === "http" && usesOwnMcpSignInApp(entry.server.url)
+            ? (props.app.connections[entry.id]?.accounts ?? [])
+            : [],
+        )
+      : [];
   const accessRows = () => plugin().apps.flatMap((entry) => props.app.connections[entry.id]?.accounts ?? []);
   const access = () => {
     if (accessRows().length === 0) return undefined;
@@ -247,6 +256,13 @@ function PluginAppPage(props: { scope: MarketplaceScope; app: PluginApp }) {
             </Show>
           </ItemGroup>
         </SettingsSection>
+      </Show>
+      <Show when={model().servers}>
+        {(slots) => (
+          <For each={signInAppRows()} keyed={(row) => row.id}>
+            {(row) => <>{slots().controls({ id: row().id })}</>}
+          </For>
+        )}
       </Show>
       <Show when={access()}>
         {(held) => (

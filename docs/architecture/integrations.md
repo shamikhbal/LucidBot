@@ -556,10 +556,29 @@ only when the listener of that computer has port 28617, and always takes a paste
 When the page returns to a loopback address, or through this redirect, and OpenBot cannot receive it, the
 dialog shows the paste steps and says that the last page does not load (`signInPageReturnsToLoopback`).
 
-The one exception is the Google apps (Gmail, Drive, Docs, Sheets, Slides, Calendar, Search Console). OpenBot brings its
-own Google sign-in app for them ([`google-mcp-sign-in.ts`](../../src/backend/google-mcp-sign-in.ts)):
-`GOOGLE_MCP_SCOPES` names each server URL and its scopes, and the smoke skips the registration check
-for these URLs. A Google server with no sign-in app that the user saved gets the OpenBot app. The
+The one exception is the Google apps (Gmail, Drive, Docs, Sheets, Slides, Calendar, Search Console). Google
+does not register apps, so the user saves their own Google sign-in app
+([`google-mcp-sign-in.ts`](../../src/backend/google-mcp-sign-in.ts)). `GOOGLE_MCP_SCOPES` names each
+server URL and its scopes, and the smoke skips the registration check for these URLs.
+
+**The user's own Google sign-in app.** This is the default. In the user's Google Cloud project:
+
+1. Turn on the API and the MCP API of each app, for example `gmail.googleapis.com` and
+   `gmailmcp.googleapis.com`.
+2. Set up the consent screen. For an External app, add the Google account as a test user. While its
+   status is Testing, Google ends the sign-in after 7 days.
+3. Create an OAuth client. For the type Web application, add the redirect address that OpenBot shows,
+   `http://127.0.0.1:28617/mcp-auth`.
+
+When the user connects a Google app in Marketplace, the sign-in answers that it needs a sign-in app.
+OpenBot then saves the connection and shows its **Sign-in app** section on the plugin page
+(`usesOwnMcpSignInApp`). Save the client ID and the client secret there and click **Sign in**. OpenBot asks for
+the scopes of `GOOGLE_MCP_SCOPES` when the user gives none. The code exchange and the refresh go to
+Google directly. The Outlook apps have the same section.
+
+**The built-in Google sign-in app.** The rest of this part is only for a host with
+`OPENBOT_GOOGLE_CLIENT_ID`. There is no default. A Google server with no sign-in app that the user saved
+then gets this app, which the text below calls the OpenBot app. The
 client ID is public ([`google-token-broker.ts`](../../src/main/google-token-broker.ts)); the client
 secret is only in Signal. So the code exchange and the refresh go to Signal
 (`POST /v1/google/oauth/token`, with the host's remote ticket), which adds the secret and returns
@@ -813,11 +832,11 @@ and work or school Microsoft 365 accounts without requiring a Copilot license:
 Google Search Console is a built-in app like the Outlook apps, gated on the host capability
 `search-console-mcp-v1`. The host answers its address in process
 (`src/backend/google-search-console-mcp.ts`) and calls the Search Console API with the token of the
-signed-in user. All tools only read, with the scope `webmasters.readonly`. Sign-in uses the OpenBot
-Google app without the `resource` parameter, and the OpenBot daily limit does not apply.
+signed-in user. All tools only read, with the scope `webmasters.readonly`. Sign-in uses the user's own
+Google sign-in app without the `resource` parameter, and no daily limit applies.
 
-Before a release, enable the Search Console API in the OpenBot Google Cloud project and add the scope
-to its OAuth consent screen. Google blocks the sign-in page until it accepts the scope.
+The user turns on the Search Console API in their Google Cloud project and adds the scope
+to its OAuth consent screen.
 `bun run test:search-console-mcp` checks the tools, the refusals, the sign-in and a token renewal.
 
 ## Add a connector

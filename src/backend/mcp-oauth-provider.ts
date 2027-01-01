@@ -30,7 +30,6 @@ import {
 } from "@modelcontextprotocol/sdk/shared/auth.js";
 import { checkResourceAllowed, resourceUrlFromServerUrl } from "@modelcontextprotocol/sdk/shared/auth-utils.js";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { GOOGLE_MCP_SCOPES } from "@openbot/contracts/google-mcp";
 import { MCP_SIGN_IN_TIMEOUT_MS, relayCallbackQuery } from "@openbot/contracts/ipc";
 import { KNOWN_APPS_ONLY_MCP_SERVERS } from "@openbot/contracts/known-apps-only-mcp";
 import { mcpAccountFragment } from "@openbot/contracts/mcp-accounts";
@@ -48,6 +47,7 @@ import {
   GoogleBrokerRefused,
   GoogleRenewalUnavailable,
   type GoogleSignIn,
+  googleScopeForResource,
   grantableScope,
   isGoogleSignInApp,
   withGoogleDiscoveryFallback,
@@ -320,8 +320,10 @@ export class McpOAuth implements McpOAuthAuthority {
     if (refusal) throw new Error(refusal);
     this.googleMcpUsage = options.googleSignIn?.usage;
     this.#storedRecords = options.storage;
-    let storage = withMicrosoftSignInApp(options.storage, options.microsoftSignIn);
-    if (options.googleSignIn) storage = withGoogleSignInApp(storage, options.googleSignIn);
+    const storage = withGoogleSignInApp(
+      withMicrosoftSignInApp(options.storage, options.microsoftSignIn),
+      options.googleSignIn,
+    );
     this.#options = { ...options, storage };
   }
 
@@ -433,8 +435,9 @@ export class McpOAuth implements McpOAuthAuthority {
   }).bind(this);
 
   #googleSignInAppScope(server: string, app: McpOAuthApp | undefined): string | undefined {
-    if (!this.#options.googleSignIn || !app || !isGoogleSignInApp(server, app)) return undefined;
-    return GOOGLE_MCP_SCOPES[server];
+    return app && isGoogleSignInApp(server, app, this.#options.googleSignIn)
+      ? googleScopeForResource(server)
+      : undefined;
   }
 
   readonly #end = Effect.fn("McpOAuth.end")(function* (this: McpOAuth, key: string, rejected: string) {
@@ -523,8 +526,9 @@ export class McpOAuth implements McpOAuthAuthority {
       ),
       resource,
     );
-    if (!googleSignIn) return base;
-    return withGoogleTokenBroker(this.#googleDiscovery(key, resource, base), googleSignIn, signal, {
+    const discovered = this.#googleDiscovery(resource, base);
+    if (!googleSignIn) return discovered;
+    return withGoogleTokenBroker(discovered, googleSignIn, signal, {
       account: this.#googleUsageAccountOf(key),
       resource,
     });
@@ -540,9 +544,8 @@ export class McpOAuth implements McpOAuthAuthority {
     return signInId ? `${key} ${signInId}` : key;
   }
 
-  #googleDiscovery(key: string, resource: string, fetch: FetchLike): FetchLike {
-    const app = this.#options.storage.read(key)?.app;
-    return this.#googleSignInAppScope(resource, app) === undefined
+  #googleDiscovery(resource: string, fetch: FetchLike): FetchLike {
+    return googleScopeForResource(resource) === undefined
       ? fetch
       : withGoogleDiscoveryFallback(fetch, resource, this.#options.logger);
   }
@@ -734,7 +737,7 @@ export class McpOAuth implements McpOAuthAuthority {
       registrationRedirectRefused: () => provider.redirectRefused,
       signInServerHost: () => provider.signInServerHost,
       watchRegistration: (fetch) =>
-        provider.watchRegistration(this.#googleDiscovery(key, resource, withHostSignInMetadata(fetch, resource))),
+        provider.watchRegistration(this.#googleDiscovery(resource, withHostSignInMetadata(fetch, resource))),
       cancelled: () => cancelled,
       exchangeFailed: () => exchangeFailed,
     };
@@ -937,7 +940,10 @@ export class McpOAuth implements McpOAuthAuthority {
   }
 
   #isOwnGoogleApp(server: string, app: McpOAuthApp): boolean {
-    return isGoogleSignInApp(server, app) && app.clientId === this.#options.googleSignIn?.clientId;
+    return (
+      isGoogleSignInApp(server, app, this.#options.googleSignIn) &&
+      app.clientId === this.#options.googleSignIn?.clientId
+    );
   }
 
   readonly signOut = Effect.fn("McpOAuth.signOut")(function* (this: McpOAuth, url: string) {
@@ -991,7 +997,7 @@ export class McpOAuth implements McpOAuthAuthority {
     const key = mcpOAuthAccountKey(url);
     const app = key ? this.#options.storage.read(key)?.app : undefined;
     const server = key ? mcpOAuthServerUrl(key) : null;
-    if (server && app && isGoogleSignInApp(server, app)) return null;
+    if (server && app && isGoogleSignInApp(server, app, this.#options.googleSignIn)) return null;
     if (server && app && isMicrosoftSignInApp(server, app, this.#options.microsoftSignIn)) return null;
     return app ? { clientId: app.clientId, secretSaved: app.clientSecret !== undefined, scope: app.scope ?? "" } : null;
   }
@@ -1020,7 +1026,8 @@ export class McpOAuth implements McpOAuthAuthority {
         : undefined;
     const boundApp = { ...app, ...(issuer ? { issuer } : {}) };
     if (sameClient) {
-      const defaultScope = microsoftScopeForResource(mcpOAuthServerUrl(key)) ?? "";
+      const server = mcpOAuthServerUrl(key);
+      const defaultScope = microsoftScopeForResource(server) ?? googleScopeForResource(server) ?? "";
       const savedScope = scope || defaultScope;
       const currentScope = record.app?.scope ?? defaultScope;
       if (!sameScopes(savedScope, currentScope)) this.#cancelAttempts(key);
@@ -1053,7 +1060,7 @@ export class McpOAuth implements McpOAuthAuthority {
       !key ||
       !server ||
       !record?.app ||
-      isGoogleSignInApp(server, record.app) ||
+      isGoogleSignInApp(server, record.app, this.#options.googleSignIn) ||
       isMicrosoftSignInApp(server, record.app, this.#options.microsoftSignIn)
     )
       return false;
@@ -1682,7 +1689,7 @@ class McpOAuthClientProvider implements OAuthClientProvider {
           renewalFailedAt: undefined,
           ...(this.#exchangingCode ? { neededScope: undefined, replacedAppScope: undefined } : {}),
           ...(this.#exchangingCode && app?.clientSecret ? { app: { ...app, tokenEndpointAuthMethod } } : {}),
-          ...(this.#exchangingCode && Object.hasOwn(GOOGLE_MCP_SCOPES, this.#options.resource)
+          ...(this.#exchangingCode && googleScopeForResource(this.#options.resource) !== undefined
             ? { googleSignInId: randomUUID() }
             : {}),
         });
@@ -2260,15 +2267,17 @@ function withMicrosoftSignInApp(storage: McpOAuthStorage, microsoft: MicrosoftSi
   };
 }
 
-function withGoogleSignInApp(storage: McpOAuthStorage, google: GoogleSignIn): McpOAuthStorage {
+function withGoogleSignInApp(storage: McpOAuthStorage, google: GoogleSignIn | undefined): McpOAuthStorage {
   return {
     read: (key) => {
       const record = storage.read(key);
       const server = mcpOAuthServerUrl(key);
-      const scope = Object.hasOwn(GOOGLE_MCP_SCOPES, server) ? GOOGLE_MCP_SCOPES[server] : undefined;
+      const scope = googleScopeForResource(server);
       if (!scope) return record;
       const app = record?.app;
-      if (app && !isGoogleSignInApp(server, app)) return record;
+      if (app && !isGoogleSignInApp(server, app, google))
+        return app.scope ? record : { ...record, app: { ...app, scope } };
+      if (!google) return record;
       const discovery = record?.discovery;
       const stale =
         discovery && !record?.tokens && issuersMatch(discovery.authorizationServerUrl, new URL(server).origin);
