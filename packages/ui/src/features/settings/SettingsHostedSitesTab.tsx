@@ -1,5 +1,6 @@
 import { HOSTED_SITE_EXTRA_SLOT_CREDITS } from "@openbot/contracts/hosted-sites";
 import type { HostedSiteSummary } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { Badge, Button, Card, ConfirmDialog, Item, ItemGroup, SettingsSection, Text, toast } from "@openbot/ui";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
@@ -225,7 +226,7 @@ export function SettingsHostedSitesTab(props: SettingsHostedSitesTabProps) {
                     onShare={managedApp().apps.share}
                     onRemix={managedApp().apps.remix}
                     onExploreHost={managedApp().apps.exploreHost}
-                    canSpendCredits={props.canDelete}
+                    canSpendCredits={CREDITS_ON && props.canDelete}
                     onSharedChange={() => void props.store.load()}
                     onOpenSite={props.onOpenSite}
                     onClose={() => setManagedId(null)}

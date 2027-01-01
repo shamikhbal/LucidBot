@@ -11,6 +11,7 @@ import {
   type TeamPresenceMember,
   type UpdateTeamMemberInput,
 } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { APP_STUDIO_SETTING_CAPABILITY } from "@openbot/contracts/team-protocol/app-studio-setting-v1";
 import { BACKGROUND_COMPACTION_CAPABILITY } from "@openbot/contracts/team-protocol/background-compaction-v1";
 import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
@@ -339,7 +340,7 @@ const SECTION_ROWS: Partial<Record<ServerSettingsSection, readonly AppTextKey[]>
     "settings.voice.language.section",
     "server.settings.agentTaskLimit",
     "server.settings.mediaApprovalAgents",
-    "server.settings.mediaApprovalCredits",
+    ...(CREDITS_ON ? (["server.settings.mediaApprovalCredits"] as const) : []),
     "agentSettings.automation.title",
     "agentSettings.agentNewChat.title",
     "agentSettings.quickAcknowledgement.title",
@@ -362,7 +363,7 @@ const SECTION_ROWS: Partial<Record<ServerSettingsSection, readonly AppTextKey[]>
   ],
   providers: ["provider.settings.accounts", "provider.account.add"],
   storage: ["settings.backgroundProcesses.title"],
-  "google-apps": ["settings.googleApps.limit.title", "settings.googleApps.balance.title"],
+  "google-apps": CREDITS_ON ? ["settings.googleApps.limit.title", "settings.googleApps.balance.title"] : [],
   sharing: ["server.settings.sharingAddComputer", "server.settings.experimentalTitle"],
   experimental: [
     "server.settings.appStudio",

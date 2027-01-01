@@ -455,6 +455,7 @@ import {
   searchSettingLinks,
   serverPlaceNames,
   settingLinkDetails,
+  settingLinkOn,
   settingLinkSummary,
 } from "./setting-links";
 import {
@@ -4642,7 +4643,7 @@ export class OpenBotToolRouter {
       const args = params.arguments;
       if (!isRecord(args) || !isString(args.setting)) throw new Error("setting must be a setting id or words.");
       const setting = args.setting.trim();
-      if (!isSettingLinkId(setting)) {
+      if (!isSettingLinkId(setting) || !settingLinkOn(setting)) {
         const matches = searchSettingLinks(setting).map((match) => this.#settingForCaller(match, senderAgentId));
         const serverPlaces = searchServerPlaces(setting);
         const appNames = serverPlaceNames(serverPlaces);

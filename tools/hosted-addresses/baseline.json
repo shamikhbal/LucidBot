@@ -1076,13 +1076,7 @@
   "scripts/umbrel-app.ts": {
     "openbot-hub": 1
   },
-  "src/backend/agent/hosted-site-coordinator.ts": {
-    "openbot.site": 2
-  },
   "src/backend/agent/hosted-site-events.ts": {
-    "openbot.site": 1
-  },
-  "src/backend/agent/setting-links.ts": {
     "openbot.site": 1
   },
   "src/main/host-release-service.ts": {

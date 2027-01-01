@@ -1,4 +1,5 @@
 import type { AppInfo, ServerSummary } from "@openbot/contracts/ipc";
+import { BILLING_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import type { AppTextKey } from "@openbot/i18n";
 import {
   AudioLines,
@@ -460,6 +461,8 @@ export function settingsTabShown(
   window: { platform: AppInfo["platform"] | undefined; chatWindow: boolean; proactivity?: boolean },
 ): boolean {
   if (tab === "hosted-servers") return false;
+  if (tab === "billing") return BILLING_ON;
+  if (tab === "referral") return SUBSCRIPTIONS_ON;
   if (tab === "proactivity") return window.proactivity === true;
   if (tab === "dynamic-island") return dynamicIslandSettingsShown(window.platform, window.chatWindow);
   if (tab === "agent-dock") return window.platform !== undefined && !window.chatWindow;

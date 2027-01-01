@@ -25,6 +25,7 @@ import {
 } from "@openbot/contracts/custom-widgets";
 import { HEALTH_TOTAL_TYPES } from "@openbot/contracts/health";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { Effect, Result, Schema } from "effect";
 import { z } from "zod";
@@ -72,7 +73,7 @@ const inside = (family: WidgetDesignFamily) =>
 export const CUSTOM_WIDGET_GUIDANCE = [
   `List first, update matches. Short user-language labels; no unasked private data. System adds ${WIDGET_CONTENT_MARGIN}pt margins & ${WIDGET_CORNER_RADIUS}pt corners (no outer padding, inner radius <=16). Inner pt: ${WIDGET_DESIGN_FAMILIES.map(inside).join(", ")}. Design all 4 sizes (extraLarge: add rows/2nd chart).`,
   "Parts: vstack/hstack/zstack (children,spacing=8,align,padding,background,radius,fill), text ({key},style caption2..largeTitle,weight,design,color,lines,align), date (time|date|relative|timer), icon, picture, shape, chart (bar|line|area,points,labels), progress (bar|ring,label), spacer.",
-  "Bg: gradient or no-text generate_image (~1000px) with tone(dark|light)+dim(0-0.7). Contrast: <title3 4.5:1, else 3:1; picture=#595959(dark)/#C8C8C8(light) dimmed; use hex/{light,dark} on non-system bg; no text over picture parts.",
+  `Bg: gradient or no-text ${CREDITS_ON ? "generate_image" : "picture"} (~1000px) with tone(dark|light)+dim(0-0.7). Contrast: <title3 4.5:1, else 3:1; picture=#595959(dark)/#C8C8C8(light) dimmed; use hex/{light,dark} on non-system bg; no text over picture parts.`,
   'values: {key} in text, {"value":key} in date/icon/chart/progress. refresh: {command,everyMinutes} (last line {"values":{...}}; test via refresh) or {health}. Preview first.',
   WIDGET_EXAMPLE,
 ].join("\n");

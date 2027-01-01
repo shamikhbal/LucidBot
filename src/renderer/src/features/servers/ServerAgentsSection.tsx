@@ -13,6 +13,7 @@ import {
   type UpdateAgentDefaultsInput,
   withAgentVoiceChange,
 } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { AGENT_PENDING_RUNTIME_CAPABILITY } from "@openbot/contracts/team-protocol/agent-pending-runtime-v1";
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@openbot/contracts/team-protocol/provider-accounts-v1";
 import { Alert, AlertContent, AlertDescription, ItemGroup, SettingsSection } from "@openbot/ui";
@@ -174,7 +175,7 @@ export function createServerAgentsSection(
       ? props.geminiLiveKey
       : undefined;
   const mediaApprovalCredits = () =>
-    serverCanAdminister(props.server, "media-approval-credits-v1") && actionsAvailable()
+    CREDITS_ON && serverCanAdminister(props.server, "media-approval-credits-v1") && actionsAvailable()
       ? props.mediaApprovalCredits
       : undefined;
   const voicesAvailable = () => defaultsAvailable() && serverCanAdminister(props.server, "agent-voices-v1");

@@ -1,4 +1,5 @@
 import type { SettingLinkId } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import {
   Bell,
   Brain,
@@ -125,7 +126,7 @@ function CreditsExplainerChatCard() {
 
 export function SettingLinkChatCard(props: SettingLinkChatCardProps) {
   return (
-    <Show when={props.settingId !== "credits.explainer"} fallback={<CreditsExplainerChatCard />}>
+    <Show when={props.settingId !== "credits.explainer"} fallback={CREDITS_ON ? <CreditsExplainerChatCard /> : null}>
       <SettingRowChatCard {...props} />
     </Show>
   );

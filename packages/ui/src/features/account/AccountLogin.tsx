@@ -1,5 +1,6 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type { AppVariant, CentralAuthIssue, CentralAuthState, SavedAccount } from "@openbot/contracts/ipc";
+import { SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { referralCodeFromInput } from "@openbot/contracts/referral";
 import { normalizeEmailAddress, normalizeOneTimeCode } from "@openbot/contracts/validation";
 import type { TranslatedLocale } from "@openbot/i18n";
@@ -111,7 +112,8 @@ export function AccountLogin(props: AccountLoginProps) {
   onCleanup(clearEmailErrorTimers);
   onCleanup(() => window.clearTimeout(burstTimer));
 
-  let linkCelebrated = !untrack(() => props.inviteField && inviteCode());
+  const inviteField = () => SUBSCRIPTIONS_ON && props.inviteField;
+  let linkCelebrated = !untrack(() => inviteField() && inviteCode());
   createEffect(
     () => props.revealed ?? true,
     (revealed) => {
@@ -407,7 +409,7 @@ export function AccountLogin(props: AccountLoginProps) {
     }
     const normalizedEmail = normalizeEmailAddress(email());
     if (!normalizedEmail) return;
-    sentInviteCode = props.inviteField ? (inviteCode() ?? undefined) : undefined;
+    sentInviteCode = inviteField() ? (inviteCode() ?? undefined) : undefined;
     const action: PendingAction = emailDeliveryUncertain() ? "check" : "send";
     setEmail(normalizedEmail);
     setIssueVisible(false);
@@ -796,7 +798,7 @@ export function AccountLogin(props: AccountLoginProps) {
         </section>
 
         <footer class="sign-in-footer">
-          <Show when={emailFormShown() && props.inviteField}>
+          <Show when={emailFormShown() && inviteField()}>
             <InviteCorner code={inviteCode()} onChange={setInviteCode} onAdded={celebrate} />
           </Show>
           <p class="sign-in-local-data">

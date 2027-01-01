@@ -15,6 +15,7 @@ import {
   googleAppsTierChanged,
   isGoogleAppsLimit,
 } from "@openbot/contracts/google-apps-usage";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import {
   Alert,
   AlertActions,
@@ -190,7 +191,8 @@ function MonthBar(props: { plan: UsagePlan; disabled: boolean; onSetLimit: (limi
     });
   const need = () =>
     props.plan.pacedCredits > 0
-      ? text.t("settings.googleApps.bar.need", {
+      ? CREDITS_ON &&
+        text.t("settings.googleApps.bar.need", {
           credits: text.credits(props.plan.pacedCredits),
           month: text.month(props.plan),
         })
@@ -454,7 +456,7 @@ export function GoogleAppsUsageSection(props: GoogleAppsUsageSectionProps) {
     },
   );
   const plan = createMemo((previous?: UsagePlan | null) => {
-    const usage = props.usage;
+    const usage = props.usage && { ...props.usage, limitCredits: CREDITS_ON ? props.usage.limitCredits : null };
     return usage ? planUsage(usage, props.balances, Date.now()) : (previous ?? null);
   });
   const disabled = () => props.disabled === true;
@@ -507,11 +509,15 @@ export function GoogleAppsUsageSection(props: GoogleAppsUsageSectionProps) {
             </Show>
             <SettingsSection
               title={text.t("settings.googleApps.month.title")}
-              description={text.t("settings.googleApps.month.description", {
-                free: text.format.number(current().usage.freeCalls),
-                perCredit: text.format.number(current().usage.callsPerCredit),
-                search: text.format.number(GOOGLE_APPS_SEARCH_CALLS),
-              })}
+              description={
+                CREDITS_ON
+                  ? text.t("settings.googleApps.month.description", {
+                      free: text.format.number(current().usage.freeCalls),
+                      perCredit: text.format.number(current().usage.callsPerCredit),
+                      search: text.format.number(GOOGLE_APPS_SEARCH_CALLS),
+                    })
+                  : text.t("chat.googleAppsStop.search", { search: text.format.number(GOOGLE_APPS_SEARCH_CALLS) })
+              }
             >
               <ItemGroup class="settings-modal-card">
                 <Item class="settings-modal-row">
@@ -523,12 +529,14 @@ export function GoogleAppsUsageSection(props: GoogleAppsUsageSectionProps) {
                 <Show when={current().balances}>
                   {(balances) => <BalanceRow plan={current()} balances={balances()} onBuy={props.onBuy} />}
                 </Show>
-                <LimitRows
-                  plan={current()}
-                  disabled={disabled()}
-                  lastLimit={lastLimit()}
-                  onSetLimit={props.onSetLimit}
-                />
+                <Show when={CREDITS_ON}>
+                  <LimitRows
+                    plan={current()}
+                    disabled={disabled()}
+                    lastLimit={lastLimit()}
+                    onSetLimit={props.onSetLimit}
+                  />
+                </Show>
               </ItemGroup>
             </SettingsSection>
             <SettingsSection

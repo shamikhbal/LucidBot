@@ -10,6 +10,7 @@ import {
   type RoutineFields,
   type ServerSummary,
 } from "@openbot/contracts/ipc";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
 import {
   CLIENT_COMPUTER_CAPABILITY,
@@ -764,7 +765,7 @@ function ServerSettings() {
   const vaultTwoStep = createMemo(() => serverCanAdminister(serverSettingsTarget(), VAULT_V3_CAPABILITY));
   const nearAgents = () => (activeServer()?.kind === "local" ? agentList() : undefined);
   const vaultImport = createMemo(() => serverCanAdminister(serverSettingsTarget(), VAULT_IMPORT_CAPABILITY));
-  const vaultNear = createMemo(() => serverCanAdminister(serverSettingsTarget(), NEAR_WALLET_CAPABILITY));
+  const vaultNear = createMemo(() => CREDITS_ON && serverCanAdminister(serverSettingsTarget(), NEAR_WALLET_CAPABILITY));
   const vault = createMemo(() => {
     const serverId = vaultServerId();
     if (serverId === undefined) return undefined;
@@ -774,11 +775,12 @@ function ServerSettings() {
       apiKeys: vaultApiKeys(),
       twoStep: vaultTwoStep(),
       link: local ? createLinkAccountStore() : undefined,
-      near: local
-        ? createNearWalletStore()
-        : vaultNear()
-          ? createNearWalletStore(() => serverNearWalletApi(serverId))
-          : undefined,
+      near:
+        CREDITS_ON && local
+          ? createNearWalletStore()
+          : vaultNear()
+            ? createNearWalletStore(() => serverNearWalletApi(serverId))
+            : undefined,
       nearAgents,
       listAgents: () => listAgentsWithoutGames(serverId),
     };
