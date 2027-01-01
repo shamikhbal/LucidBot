@@ -50,7 +50,6 @@ import {
   type GoogleSignIn,
   grantableScope,
   isGoogleSignInApp,
-  scopesWithin,
   withGoogleDiscoveryFallback,
   withGoogleTokenBroker,
 } from "./google-mcp-sign-in";
@@ -84,7 +83,7 @@ import {
 } from "./network-address";
 import { withTimeout } from "./with-timeout";
 
-const MCP_CLIENT_METADATA_URL = "https://openbot.run/oauth/mcp-client.json";
+const MCP_CLIENT_METADATA_URL = "https://shamikhbal.github.io/LucidBot/mcp-client.json";
 
 const CLIENT_DOCUMENT_TIMEOUT_MS = 3_000;
 
@@ -94,39 +93,11 @@ const MCP_CLIENT_NAME = "LucidBot";
 
 export const MCP_OAUTH_REDIRECT_PORT = 28_617;
 
-interface BuiltInMcpClient {
-  resource: string;
-  issuer: string;
-  clientId: string;
-  redirectUrl: string;
-  scope: string;
-}
-
-const BUILT_IN_MCP_CLIENTS: readonly BuiltInMcpClient[] = [
-  {
-    resource: META_ADS_MCP_URL,
-    issuer: "https://www.facebook.com/ads",
-    clientId: "1139966428441871",
-    redirectUrl: MCP_OAUTH_RELAY_URL,
-    scope: "ads_management ads_read business_management pages_show_list ads_mcp_management",
-  },
-];
-
-function builtInResourceKey(url: string): string | null {
+function signInResourceKey(url: string): string | null {
   const resource = normalizeResource(url);
   if (!resource) return null;
   const parsed = new URL(resource);
   return `${parsed.origin}${parsed.pathname.replace(/\/+$/, "")}`;
-}
-
-function builtInMcpClients(resource: string): readonly BuiltInMcpClient[] {
-  const key = builtInResourceKey(resource);
-  return key === null ? [] : BUILT_IN_MCP_CLIENTS.filter((client) => builtInResourceKey(client.resource) === key);
-}
-
-function builtInMcpClient(resource: string, issuer: string | undefined): BuiltInMcpClient | undefined {
-  if (!issuer) return undefined;
-  return builtInMcpClients(resource).find((client) => issuersMatch(client.issuer, issuer));
 }
 
 interface McpSignInServer {
@@ -146,6 +117,7 @@ const LOOPBACK_ONLY_MCP_SERVERS: readonly McpSignInServer[] = [
   { resource: "https://mcp.swiggy.com/im", issuer: "https://mcp.swiggy.com/auth" },
   { resource: "https://mcp.swiggy.com/food", issuer: "https://mcp.swiggy.com/auth" },
   { resource: "https://mcp.swiggy.com/dineout", issuer: "https://mcp.swiggy.com/auth" },
+  { resource: "https://mcp.heygen.com/mcp/v1", issuer: "https://api2.heygen.com" },
 ];
 
 const LOCALHOST_FIRST_MCP_SERVERS: readonly McpSignInServer[] = [
@@ -154,15 +126,12 @@ const LOCALHOST_FIRST_MCP_SERVERS: readonly McpSignInServer[] = [
   { resource: "https://mcp.gojiberry.ai", issuer: "https://mcp.gojiberry.ai" },
 ];
 
-const HOSTED_RETURN_DOCUMENT_MCP_SERVERS: readonly McpSignInServer[] = [
-  { resource: "https://mcp.heygen.com/mcp/v1", issuer: "https://api2.heygen.com" },
-];
-
 const HIDDEN_FRAME_RETURN_MCP_SERVERS: readonly McpSignInServer[] = [
   { resource: "https://mcp.octoparse.com", issuer: "https://identity.octoparse.com" },
 ];
 
 const RELAY_RETURN_MCP_SERVERS: readonly McpSignInServer[] = [
+  { resource: META_ADS_MCP_URL, issuer: "https://www.facebook.com/ads" },
   { resource: "https://mcp.tradingview.com/mcp", issuer: "https://www.tradingview.com" },
   { resource: "https://mcp.nocfo.io", issuer: "https://login.nocfo.io" },
   { resource: "https://my.found.com/api/mcp", issuer: "https://my.found.com" },
@@ -170,15 +139,15 @@ const RELAY_RETURN_MCP_SERVERS: readonly McpSignInServer[] = [
 
 function listsSignInServer(servers: readonly McpSignInServer[], resource: string, issuer: string | undefined): boolean {
   if (!issuer) return false;
-  const key = builtInResourceKey(resource);
-  return servers.some((server) => builtInResourceKey(server.resource) === key && issuersMatch(server.issuer, issuer));
+  const key = signInResourceKey(resource);
+  return servers.some((server) => signInResourceKey(server.resource) === key && issuersMatch(server.issuer, issuer));
 }
 
 function signInAppRedirectUrl(resource: string, own: string): string {
-  const key = builtInResourceKey(resource);
-  if (RELAY_RETURN_MCP_SERVERS.some((server) => builtInResourceKey(server.resource) === key))
-    return MCP_OAUTH_RELAY_URL;
-  return builtInMcpClients(resource)[0]?.redirectUrl ?? own;
+  const key = signInResourceKey(resource);
+  return RELAY_RETURN_MCP_SERVERS.some((server) => signInResourceKey(server.resource) === key)
+    ? MCP_OAUTH_RELAY_URL
+    : own;
 }
 
 export const MCP_OAUTH_CALLBACK_PATH = "/callback";
@@ -451,9 +420,9 @@ export class McpOAuth implements McpOAuthAuthority {
   ): Effect.fn.Return<McpScopeRefusal, McpOperationError> {
     const key = mcpOAuthAccountKey(url);
     const stored = key === null ? null : yield* mcpSync(() => this.#options.storage.read(key));
-    const appScope = key === null ? undefined : this.#ownAppScope(mcpOAuthServerUrl(key), stored);
-    const granted = stored?.tokens?.scope ?? (stored?.tokens && !stored.app ? appScope : undefined);
-    const named = scope !== null && appScope !== undefined ? grantableScope(scope, appScope, granted) : scope;
+    const appScope = key === null ? undefined : this.#googleSignInAppScope(mcpOAuthServerUrl(key), stored?.app);
+    const named =
+      scope !== null && appScope !== undefined ? grantableScope(scope, appScope, stored?.tokens?.scope) : scope;
     if (named === "") return "unavailable";
     if (key === null || stored?.tokens?.access_token !== rejected) return "sign-in";
     const union = scopeUnion(stored.neededScope, named);
@@ -462,11 +431,6 @@ export class McpOAuth implements McpOAuthAuthority {
     if (neededScope !== stored.neededScope) yield* this.#options.storage.write(key, { ...stored, neededScope });
     return "sign-in";
   }).bind(this);
-
-  #ownAppScope(server: string, stored: McpOAuthRecord | null | undefined): string | undefined {
-    if (stored?.app) return this.#googleSignInAppScope(server, stored.app);
-    return builtInMcpClient(server, stored?.discovery?.authorizationServerUrl)?.scope;
-  }
 
   #googleSignInAppScope(server: string, app: McpOAuthApp | undefined): string | undefined {
     if (!this.#options.googleSignIn || !app || !isGoogleSignInApp(server, app)) return undefined;
@@ -1223,7 +1187,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
   readonly #offeredRedirectUrl: string | null;
   readonly #deepLinkAfterLoopback: string | null;
   #documentRedirectUrl: string | null = null;
-  #documentReplacesRegistration = false;
   #openedRedirectUrl: string | null = null;
   #openedUrl: string | null = null;
   #authorizedClient: OAuthClientInformationFull | undefined;
@@ -1324,8 +1287,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
     const record = this.#record();
     const own = this.#options.redirectUrl;
     if (record.app) return signInAppRedirectUrl(this.#options.resource, own);
-    const builtIn = builtInMcpClient(this.#options.resource, this.#activeIssuer);
-    if (builtIn) return builtIn.redirectUrl;
     const client = this.#registeredClient ?? record.client;
     if (!client) return own;
     const deepLink = this.#deepLinkRedirectUrl;
@@ -1386,14 +1347,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
         ...(this.#sendsAppSecretInPost(record.app) ? { token_endpoint_auth_method: "client_secret_post" } : {}),
       };
     }
-    const builtIn = builtInMcpClient(this.#options.resource, this.#activeIssuer);
-    if (builtIn)
-      return {
-        client_id: builtIn.clientId,
-        redirect_uris: [builtIn.redirectUrl],
-        token_endpoint_auth_method: "none",
-        issuer: builtIn.issuer,
-      };
     if (listsSignInServer(KNOWN_APPS_ONLY_MCP_SERVERS, this.#options.resource, this.#activeIssuer))
       throw new Error(sourceText("error.backend.mcpRegistrationRefused"));
     const authorized = this.#exchangingCode ? this.#authorizedClient : undefined;
@@ -1407,7 +1360,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
     const discovery = this.#discoveryState;
     if (client.client_id === MCP_CLIENT_METADATA_URL && discovery?.authorizationServerMetadata?.registration_endpoint)
       return this.#register();
-    if (this.#documentReplacesRegistration && client.client_id !== MCP_CLIENT_METADATA_URL) return this.#register();
     const retry = this.#retryRedirectUrl;
     if (retry && client.client_id !== MCP_CLIENT_METADATA_URL && !registersAddress(client.redirect_uris, retry))
       return this.#register();
@@ -1863,14 +1815,11 @@ class McpOAuthClientProvider implements OAuthClientProvider {
           return yield* mcpFailure(new Error(sourceText("error.backend.mcpSignInNotWebPage")));
         const { app, neededScope, tokens } = this.#record();
         const serverPromptUrl = withServerPrompt(authorizationUrl);
-        const builtIn = app ? undefined : builtInMcpClient(this.#options.resource, this.#activeIssuer);
-        const ownScope = app?.scope ?? builtIn?.scope;
-        const scoped = ownScope
-          ? withAppScope(serverPromptUrl, ownScope)
+        const scoped = app?.scope
+          ? withAppScope(serverPromptUrl, app.scope)
           : withOfflineAccess(serverPromptUrl, this.#discoveryState?.authorizationServerMetadata);
         const prompted = serverPublishesPrompt(authorizationUrl) ? scoped : withMicrosoftAccountChoice(scoped);
-        const needed = builtIn && neededScope ? scopesWithin(neededScope, builtIn.scope) : neededScope;
-        const url = withGoogleOfflineAccess(withNeededScope(prompted, needed, tokens?.scope));
+        const url = withGoogleOfflineAccess(withNeededScope(prompted, neededScope, tokens?.scope));
         const clientId = url.searchParams.get("client_id");
         const google = this.#options.googleSignIn;
         if (google && clientId === google.clientId) {
@@ -1905,17 +1854,6 @@ class McpOAuthClientProvider implements OAuthClientProvider {
         if (metadata && !metadata.registration_endpoint) {
           this.clientMetadataUrl = MCP_CLIENT_METADATA_URL;
           if (metadata.client_id_metadata_document_supported === true) yield* this.#findDocumentRedirect();
-        }
-        if (
-          metadata?.registration_endpoint &&
-          this.#acceptsPublicClientDocument() &&
-          listsSignInServer(HOSTED_RETURN_DOCUMENT_MCP_SERVERS, this.#options.resource, this.#activeIssuer)
-        ) {
-          yield* this.#findDocumentRedirect();
-          if (this.#documentRedirectUrl) {
-            this.clientMetadataUrl = MCP_CLIENT_METADATA_URL;
-            this.#documentReplacesRegistration = true;
-          }
         }
         if (
           this.#options.hasUnboundCredentials &&

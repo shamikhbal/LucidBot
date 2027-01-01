@@ -1789,16 +1789,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "Mercury hesaplarımın güncel bakiyeleri nedir?",
   "marketplace.plugin.mercury.prompt.spend": "Geçen ayın kart harcamalarını kategoriye göre özetle.",
   "marketplace.plugin.mercury.prompt.receipts": "Bu ay hangi işlemlerin fişi veya notu eksik?",
-  "marketplace.plugin.metaAds.tagline": "Facebook ve Instagram reklam kampanyaları",
-  "marketplace.plugin.metaAds.description":
-    "Ajanlar kampanya, reklam seti ve reklam sonuçlarını okuyabilir ve yönettiğiniz reklam hesaplarındaki kampanyalarda değişiklik taslakları hazırlayabilir.",
-  "marketplace.plugin.metaAds.app":
-    "Kampanya raporlama ve kampanya yönetimi, tarayıcıyla oturum açarak Meta'nın MCP sunucusu üzerinden.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "Kampanyalarım geçen hafta nasıl performans gösterdi? Harcamayı, sonuçları ve sonuç başına maliyeti göster.",
-  "marketplace.plugin.metaAds.prompt.underperform": "Bu ay hangi reklam setlerinde sonuç başına maliyet en yüksek?",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "Yeni bir bahar indirimi reklamı için üç başlık ve ana metin seçeneği taslağı hazırla.",
   "marketplace.plugin.metricool.tagline": "Sosyal medya analitiği ve planlama",
   "marketplace.plugin.metricool.description":
     "Metricool, ajanların bağlı markalar için sosyal medya ve reklam analitiğini okumasına ve içerik takviminde gönderi planlamasına olanak tanır. Her kullanıcı tarayıcı üzerinden kendi Metricool hesabında oturum açar.",

@@ -1602,14 +1602,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "מהן היתרות הנוכחיות בחשבונות Mercury שלי?",
   "marketplace.plugin.mercury.prompt.spend": "סכם את ההוצאות בכרטיסים בחודש שעבר לפי קטגוריה.",
   "marketplace.plugin.mercury.prompt.receipts": "אילו עסקאות החודש חסרות קבלה או הערה?",
-  "marketplace.plugin.metaAds.tagline": "קמפייני פרסום ב-Facebook וב-Instagram",
-  "marketplace.plugin.metaAds.description":
-    "הסוכנים יכולים לקרוא תוצאות של קמפיינים, סטי מודעות ומודעות, ולנסח שינויים בקמפיינים בחשבונות הפרסום שבניהולך.",
-  "marketplace.plugin.metaAds.app": "דוחות קמפיינים וניהול קמפיינים, דרך שרת MCP של Meta עם התחברות בדפדפן.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "איך הקמפיינים שלי הצליחו בשבוע שעבר? הצג הוצאה, תוצאות ועלות לתוצאה.",
-  "marketplace.plugin.metaAds.prompt.underperform": "לאילו סטי מודעות יש החודש העלות הגבוהה ביותר לתוצאה?",
-  "marketplace.plugin.metaAds.prompt.draftAd": "נסח שלוש אפשרויות לכותרת ולטקסט ראשי למודעה חדשה למבצע האביב.",
   "marketplace.plugin.metricool.tagline": "ניתוח נתונים ותכנון לרשתות חברתיות",
   "marketplace.plugin.metricool.description":
     "Metricool מאפשר לסוכנים לקרוא ניתוח נתונים של רשתות חברתיות ופרסום למותגים מחוברים ולתכנן פוסטים ביומן התוכן. כל משתמש מתחבר לחשבון Metricool שלו דרך הדפדפן.",

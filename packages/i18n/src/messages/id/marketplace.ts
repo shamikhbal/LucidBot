@@ -1835,16 +1835,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "Berapa saldo rekening Mercury saya saat ini?",
   "marketplace.plugin.mercury.prompt.spend": "Ringkas pengeluaran kartu bulan lalu per kategori.",
   "marketplace.plugin.mercury.prompt.receipts": "Transaksi mana bulan ini yang belum ada struk atau catatannya?",
-  "marketplace.plugin.metaAds.tagline": "Kampanye iklan Facebook dan Instagram",
-  "marketplace.plugin.metaAds.description":
-    "Agen dapat membaca hasil kampanye, set iklan, dan iklan serta membuat draf perubahan kampanye di akun iklan yang Anda kelola.",
-  "marketplace.plugin.metaAds.app":
-    "Pelaporan dan pengelolaan kampanye melalui server MCP Meta dengan proses masuk di browser.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "Bagaimana performa kampanye saya minggu lalu? Tampilkan pengeluaran, hasil, dan biaya per hasil.",
-  "marketplace.plugin.metaAds.prompt.underperform": "Set iklan mana yang biaya per hasilnya paling tinggi bulan ini?",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "Buat draf tiga pilihan judul dan teks utama untuk iklan obral musim semi yang baru.",
   "marketplace.plugin.metricool.tagline": "Analitik dan perencanaan media sosial",
   "marketplace.plugin.metricool.description":
     "Metricool memungkinkan agen membaca analitik media sosial dan iklan untuk merek yang terhubung serta merencanakan postingan di kalender konten. Setiap pengguna masuk ke akun Metricool sendiri melalui browser.",

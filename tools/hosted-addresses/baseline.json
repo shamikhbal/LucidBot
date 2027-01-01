@@ -120,9 +120,6 @@
   "apps/auth-api/src/routes/guides/$slug.tsx": {
     "openbot-hub": 1
   },
-  "apps/auth-api/src/routes/oauth/mcp-client[.]json.ts": {
-    "openbot.run": 3
-  },
   "apps/auth-api/src/server/avatar-storage.ts": {
     "api.openbot.run": 1
   },
@@ -358,9 +355,6 @@
   },
   "packages/contracts/src/live-app-client.ts": {
     "openbot.site": 1
-  },
-  "packages/contracts/src/mcp-sign-in-return.ts": {
-    "openbot.run": 1
   },
   "packages/contracts/src/outlook-mcp.ts": {
     "openbot.run": 2
@@ -1120,9 +1114,6 @@
   "src/backend/agent/setting-links.ts": {
     "openbot.run": 16,
     "openbot.site": 1
-  },
-  "src/backend/mcp-oauth-provider.ts": {
-    "openbot.run": 1
   },
   "src/main/content-security-policy.ts": {
     "openbot.site": 1

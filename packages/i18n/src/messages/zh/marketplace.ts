@@ -1510,13 +1510,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "我的 Mercury 账户当前的余额是多少？",
   "marketplace.plugin.mercury.prompt.spend": "按类别总结一下上个月的刷卡支出。",
   "marketplace.plugin.mercury.prompt.receipts": "本月哪些交易缺少收据或备注？",
-  "marketplace.plugin.metaAds.tagline": "Facebook 和 Instagram 广告活动",
-  "marketplace.plugin.metaAds.description":
-    "助手可以读取广告活动、广告组和广告的结果，并起草你所管理的广告账户中广告活动的修改。",
-  "marketplace.plugin.metaAds.app": "通过 Meta 的 MCP 服务器，用浏览器登录后查看广告活动报告并管理广告活动。",
-  "marketplace.plugin.metaAds.prompt.performance": "我的广告活动上周表现如何？显示花费、结果和单次结果成本。",
-  "marketplace.plugin.metaAds.prompt.underperform": "本月哪些广告组的单次结果成本最高？",
-  "marketplace.plugin.metaAds.prompt.draftAd": "为新的春季促销广告起草三组标题和主要文案。",
   "marketplace.plugin.metricool.tagline": "社交媒体分析与规划",
   "marketplace.plugin.metricool.description":
     "Metricool 让助手可以读取已连接品牌的社交媒体和广告分析数据，并在内容日历中规划帖子。每位用户通过浏览器登录自己的 Metricool 账户。",

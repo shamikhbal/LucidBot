@@ -1624,13 +1624,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "내 Mercury 계좌의 현재 잔액은 얼마야?",
   "marketplace.plugin.mercury.prompt.spend": "지난달 카드 지출을 카테고리별로 요약해 줘.",
   "marketplace.plugin.mercury.prompt.receipts": "이번 달 거래 중 영수증이나 메모가 빠진 건 뭐야?",
-  "marketplace.plugin.metaAds.tagline": "Facebook 및 Instagram 광고 캠페인",
-  "marketplace.plugin.metaAds.description":
-    "에이전트는 내가 관리하는 광고 계정에서 캠페인, 광고 세트, 광고 결과를 읽고 캠페인 변경 초안을 쓸 수 있어요.",
-  "marketplace.plugin.metaAds.app": "캠페인 리포트와 캠페인 관리를 브라우저 로그인 방식의 Meta MCP 서버로 제공해요.",
-  "marketplace.plugin.metaAds.prompt.performance": "지난주 내 캠페인 성과는 어땠어? 지출, 결과, 결과당 비용을 보여 줘.",
-  "marketplace.plugin.metaAds.prompt.underperform": "이번 달에 결과당 비용이 가장 높은 광고 세트는 뭐야?",
-  "marketplace.plugin.metaAds.prompt.draftAd": "새 봄 세일 광고의 제목과 기본 문구 옵션을 세 개씩 써 줘.",
   "marketplace.plugin.metricool.tagline": "소셜 미디어 분석과 계획",
   "marketplace.plugin.metricool.description":
     "Metricool을 사용하면 에이전트가 연결된 브랜드의 소셜 미디어와 광고 분석을 읽고 콘텐츠 캘린더에 게시물을 계획할 수 있어요. 사용자는 각자 브라우저에서 자신의 Metricool 계정으로 로그인해요.",

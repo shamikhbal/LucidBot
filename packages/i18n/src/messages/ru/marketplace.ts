@@ -1812,17 +1812,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "Каковы текущие балансы моих счетов Mercury?",
   "marketplace.plugin.mercury.prompt.spend": "Кратко опишите расходы по картам за прошлый месяц по категориям.",
   "marketplace.plugin.mercury.prompt.receipts": "В каких транзакциях этого месяца нет чека или заметки?",
-  "marketplace.plugin.metaAds.tagline": "Рекламные кампании в Facebook и Instagram",
-  "marketplace.plugin.metaAds.description":
-    "Агенты могут читать результаты кампаний, групп объявлений и объявлений и готовить черновики изменений кампаний в рекламных аккаунтах, которыми вы управляете.",
-  "marketplace.plugin.metaAds.app":
-    "Отчёты по кампаниям и управление ими через сервер MCP Meta со входом через браузер.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "Как показали себя мои кампании на прошлой неделе? Покажите расходы, результаты и стоимость результата.",
-  "marketplace.plugin.metaAds.prompt.underperform":
-    "У каких групп объявлений в этом месяце самая высокая стоимость результата?",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "Подготовьте три варианта заголовка и основного текста для нового объявления весенней распродажи.",
   "marketplace.plugin.metricool.tagline": "Аналитика и планирование для соцсетей",
   "marketplace.plugin.metricool.description":
     "Metricool позволяет агентам читать аналитику соцсетей и рекламы для подключённых брендов и планировать посты в календаре контента. Каждый пользователь входит в свой аккаунт Metricool через браузер.",

@@ -17,7 +17,7 @@ export interface PluginCatalogIndex {
 export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
   schemaVersion: 1,
   catalogVersion: "v1",
-  catalogSha256: "c7c0ca808a5e279cdcaf2749c4075043b6082cef60d6f5e724dbbf4670217c76",
+  catalogSha256: "a6ff4667547f9b4f04c8f9b68381ed7157629565b8d27c88f22e36425ca12b1f",
   updatedAt: "2026-11-10T00:00:00.000Z",
   plugins: [
     { slug: "aave", version: "1.0.0", featured: true },
@@ -199,7 +199,6 @@ export const PLUGIN_CATALOG_INDEX: PluginCatalogIndex = {
     { slug: "massive", version: "1.0.0", featured: false },
     { slug: "mem", version: "1.0.0", featured: false },
     { slug: "mercury", version: "1.0.0", featured: false },
-    { slug: "meta-ads", version: "1.0.0", featured: false },
     { slug: "metricool", version: "1.0.0", featured: false },
     { slug: "miro", version: "1.0.0", featured: false },
     { slug: "mixpanel", version: "1.0.0", featured: false },
@@ -6882,45 +6881,6 @@ export const PLUGIN_CATALOG_DETAILS: Record<string, PluginCatalogDetail> = {
     websiteUrl: "https://mercury.com",
     privacyPolicyUrl: "https://mercury.com/legal/privacy",
     termsUrl: "https://mercury.com/legal/terms",
-    skills: [],
-  },
-  "meta-ads": {
-    slug: "meta-ads",
-    name: "Meta Ads",
-    tagline: "Facebook and Instagram ad campaigns",
-    description:
-      "Agents can read campaign, ad set and ad results and draft changes to campaigns in the ad accounts you manage.",
-    category: "data-analytics",
-    creatorName: "Meta",
-    iconUrl:
-      "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/e1/2b/aee12bef-5d1f-62dc-1e55-f18ef82c4f93/AppIcon-MetaBrand-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-    version: "1.0.0",
-    prompts: [
-      {
-        id: "prompt-performance",
-        text: "How did my campaigns perform last week? Show spend, results, and cost per result.",
-      },
-      { id: "prompt-underperform", text: "Which ad sets have the highest cost per result this month?" },
-      { id: "prompt-draft-ad", text: "Draft three headline and primary text options for a new spring sale ad." },
-    ],
-    apps: [
-      {
-        id: "app-meta-ads-mcp",
-        name: "Meta Ads",
-        description: "Campaign reporting and campaign management, over Meta's MCP server with browser sign-in.",
-        iconUrl:
-          "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/e1/2b/aee12bef-5d1f-62dc-1e55-f18ef82c4f93/AppIcon-MetaBrand-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-        server: {
-          name: "meta-ads",
-          transport: "http",
-          url: "https://mcp.facebook.com/ads",
-          auth: [{ id: "meta-ads-oauth", kind: "link", label: "Sign in" }],
-        },
-      },
-    ],
-    websiteUrl: "https://www.facebook.com/business",
-    privacyPolicyUrl: "https://www.facebook.com/privacy/policy/",
-    termsUrl: "https://www.facebook.com/legal/terms",
     skills: [],
   },
   metricool: {

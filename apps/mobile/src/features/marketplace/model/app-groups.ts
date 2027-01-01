@@ -185,7 +185,6 @@ const GROUP_SLUGS: Partial<Record<AppGroup, readonly string[]>> = {
     "kit",
     "klaviyo",
     "mailerlite",
-    "meta-ads",
     "metricool",
     "northbeam",
     "omneky",

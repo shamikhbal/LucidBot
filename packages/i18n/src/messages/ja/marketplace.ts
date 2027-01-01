@@ -1832,16 +1832,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "私の Mercury の口座の現在の残高はいくらですか？",
   "marketplace.plugin.mercury.prompt.spend": "先月のカード利用を、カテゴリー別にまとめてください。",
   "marketplace.plugin.mercury.prompt.receipts": "今月の取引のうち、領収書やメモがないものはどれですか？",
-  "marketplace.plugin.metaAds.tagline": "Facebook と Instagram の広告キャンペーン",
-  "marketplace.plugin.metaAds.description":
-    "エージェントはあなたが管理する広告アカウントで、キャンペーン、広告セット、広告の成果を読み取り、キャンペーンの変更を下書きできます。",
-  "marketplace.plugin.metaAds.app":
-    "キャンペーンのレポートとキャンペーンの管理を、ブラウザーでサインインする Meta の MCP サーバーで提供します。",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "先週の私のキャンペーンの成果はどうでしたか？費用、結果、結果あたりの費用を見せてください。",
-  "marketplace.plugin.metaAds.prompt.underperform": "今月、結果あたりの費用が最も高い広告セットはどれですか？",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "春のセールの新しい広告用に、見出しとメインテキストの案を 3 つ下書きしてください。",
   "marketplace.plugin.metricool.tagline": "SNS の分析と投稿計画",
   "marketplace.plugin.metricool.description":
     "Metricool を使うと、エージェントは接続済みのブランドの SNS と広告の分析を読み取り、コンテンツカレンダーに投稿を計画できます。各ユーザーはブラウザーで自分の Metricool アカウントにサインインします。",

@@ -1599,14 +1599,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "ตอนนี้ยอดคงเหลือในบัญชี Mercury ของฉันเป็นเท่าไร",
   "marketplace.plugin.mercury.prompt.spend": "สรุปการใช้จ่ายด้วยบัตรของเดือนที่แล้วแยกตามหมวดหมู่",
   "marketplace.plugin.mercury.prompt.receipts": "ธุรกรรมไหนในเดือนนี้ยังขาดใบเสร็จหรือยังขาดโน้ต",
-  "marketplace.plugin.metaAds.tagline": "แคมเปญโฆษณา Facebook และ Instagram",
-  "marketplace.plugin.metaAds.description":
-    "เอเจนต์จะอ่านผลลัพธ์ของแคมเปญ ชุดโฆษณา และโฆษณา และร่างการแก้ไขแคมเปญในบัญชีโฆษณาที่คุณจัดการได้",
-  "marketplace.plugin.metaAds.app": "รายงานและจัดการแคมเปญ ผ่านเซิร์ฟเวอร์ MCP ของ Meta โดยลงชื่อเข้าใช้ผ่านเบราว์เซอร์",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "แคมเปญของฉันสัปดาห์ที่แล้วทำผลงานได้อย่างไร แสดงค่าใช้จ่าย ผลลัพธ์ และต้นทุนต่อผลลัพธ์",
-  "marketplace.plugin.metaAds.prompt.underperform": "ชุดโฆษณาไหนมีต้นทุนต่อผลลัพธ์สูงที่สุดในเดือนนี้",
-  "marketplace.plugin.metaAds.prompt.draftAd": "ร่างพาดหัวและข้อความหลักสามแบบสำหรับโฆษณาลดราคาฤดูใบไม้ผลิชิ้นใหม่",
   "marketplace.plugin.metricool.tagline": "การวิเคราะห์และวางแผนโซเชียลมีเดีย",
   "marketplace.plugin.metricool.description":
     "Metricool ให้เอเจนต์อ่านสถิติโซเชียลมีเดียและโฆษณาของแบรนด์ที่เชื่อมต่อ และวางแผนโพสต์ในปฏิทินคอนเทนต์ ผู้ใช้แต่ละคนลงชื่อเข้าใช้บัญชี Metricool ของตัวเองผ่านเบราว์เซอร์",

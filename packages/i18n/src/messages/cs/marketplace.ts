@@ -1798,16 +1798,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "Jaké jsou aktuální zůstatky mých účtů v Mercury?",
   "marketplace.plugin.mercury.prompt.spend": "Shrň karetní útratu za minulý měsíc podle kategorií.",
   "marketplace.plugin.mercury.prompt.receipts": "U kterých transakcí z tohoto měsíce chybí účtenka nebo poznámka?",
-  "marketplace.plugin.metaAds.tagline": "Reklamní kampaně na Facebooku a Instagramu",
-  "marketplace.plugin.metaAds.description":
-    "Agenti mohou číst výsledky kampaní, reklamních sestav a reklam a připravovat návrhy změn kampaní v reklamních účtech, které spravujete.",
-  "marketplace.plugin.metaAds.app": "Přehledy a správa kampaní přes server MCP služby Meta s přihlášením v prohlížeči.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "Jak si minulý týden vedly moje kampaně? Ukaž útratu, výsledky a cenu za výsledek.",
-  "marketplace.plugin.metaAds.prompt.underperform":
-    "Které reklamní sestavy mají tento měsíc nejvyšší cenu za výsledek?",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "Navrhni tři varianty nadpisu a hlavního textu pro novou reklamu k jarnímu výprodeji.",
   "marketplace.plugin.metricool.tagline": "Analytika a plánování sociálních sítí",
   "marketplace.plugin.metricool.description":
     "Metricool umožňuje agentům číst analytiku sociálních sítí a reklam pro připojené značky a plánovat příspěvky v obsahovém kalendáři. Každý uživatel se přihlásí ke svému účtu Metricool v prohlížeči.",

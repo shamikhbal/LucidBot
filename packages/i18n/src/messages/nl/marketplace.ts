@@ -1822,17 +1822,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.spend": "Vat de kaartuitgaven van vorige maand samen per categorie.",
   "marketplace.plugin.mercury.prompt.receipts":
     "Bij welke transacties van deze maand ontbreekt een bonnetje of een notitie?",
-  "marketplace.plugin.metaAds.tagline": "Advertentiecampagnes op Facebook en Instagram",
-  "marketplace.plugin.metaAds.description":
-    "Agents kunnen de resultaten van campagnes, advertentiesets en advertenties lezen en conceptwijzigingen voor campagnes schrijven in de advertentieaccounts die je beheert.",
-  "marketplace.plugin.metaAds.app":
-    "Campagnerapportage en campagnebeheer, via de MCP-server van Meta met browserlogin.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "Hoe presteerden mijn campagnes vorige week? Toon uitgaven, resultaten en kosten per resultaat.",
-  "marketplace.plugin.metaAds.prompt.underperform":
-    "Welke advertentiesets hebben deze maand de hoogste kosten per resultaat?",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "Schrijf drie opties voor kop en hoofdtekst voor een nieuwe advertentie voor de lentesale.",
   "marketplace.plugin.metricool.tagline": "Socialmedia-analyse en planning",
   "marketplace.plugin.metricool.description":
     "Met Metricool lezen agents socialmedia- en advertentieanalyses voor verbonden merken en plannen ze berichten in de contentkalender. Elke gebruiker logt via de browser in op een eigen Metricool-account.",

@@ -3,7 +3,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, request as httpRequest, type Server, type ServerResponse } from "node:http";
 import { resolve } from "node:path";
 import { text } from "node:stream/consumers";
-import { MCP_OAUTH_RELAY_URL, MCP_SIGN_IN_RETURN_URLS } from "@openbot/contracts/mcp-sign-in-return";
+import {
+  MCP_OAUTH_RELAY_URL,
+  MCP_SIGN_IN_RETURN_ORIGIN,
+  MCP_SIGN_IN_RETURN_URLS,
+} from "@openbot/contracts/mcp-sign-in-return";
 import { translateFor } from "@openbot/i18n";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
@@ -527,7 +531,7 @@ async function newRelicCase(
             { status: 400 },
           );
         const refused = [
-          ...(hostedRefused ? ["https://openbot.run/mcp-sign-in/"] : []),
+          ...(hostedRefused ? [`${MCP_SIGN_IN_RETURN_ORIGIN}/mcp-sign-in/`] : []),
           ...(localhostRefused ? ["http://localhost"] : []),
         ];
         if (asked.redirect_uris.some((address) => refused.some((start) => address.startsWith(start))))
@@ -808,7 +812,7 @@ async function listenerCase(): Promise<ListenerCase> {
 
 const HEYGEN_MCP_URL = "https://mcp.heygen.com/mcp/v1/";
 const HEYGEN_ISSUER = "https://api2.heygen.com";
-const CLIENT_DOCUMENT_URL = "https://openbot.run/oauth/mcp-client.json";
+const CLIENT_DOCUMENT_URL = "https://shamikhbal.github.io/LucidBot/mcp-client.json";
 const HEYGEN_CLIENTS = { shared: "e2e-heygen-shared-client", app: "e2e-heygen-sign-in-app" } as const;
 
 async function heyGenCase(
@@ -817,8 +821,6 @@ async function heyGenCase(
     mcpUrl = HEYGEN_MCP_URL,
     issuer = HEYGEN_ISSUER,
     offeredRedirect,
-    document = "current",
-    documentSupported = true,
     registers = true,
     stored = null,
     renew = false,
@@ -828,33 +830,24 @@ async function heyGenCase(
     issuer?: string;
     offeredRedirect?: string;
     asksOffer?: boolean;
-    document?: "current" | "loopback-only" | "unreachable";
-    documentSupported?: boolean;
     registers?: boolean;
     stored?: "shared" | "document" | "app" | null;
     renew?: boolean;
   },
 ): Promise<Case> {
   const ownListener = "http://127.0.0.1:28617/mcp-auth";
-  const listed = [ownListener, MCP_SIGN_IN_RETURN_URLS.app, MCP_SIGN_IN_RETURN_URLS.web];
   const steps: string[] = [];
   const registrations: (string | null)[] = [];
   const pages: string[] = [];
   const clientName = (id: string | null) =>
     id === CLIENT_DOCUMENT_URL ? "document" : id === HEYGEN_CLIENTS.shared ? "shared" : "app";
-  const accepts = (id: string | null, address: string) =>
-    address.startsWith("http://127.0.0.1:") || (id === CLIENT_DOCUMENT_URL && listed.includes(address));
+  const accepts = (address: string) => address.startsWith("http://127.0.0.1:");
   const realFetch = globalThis.fetch;
   globalThis.fetch = Object.assign(
     async (input: Parameters<typeof fetch>[0], init?: RequestInit): Promise<Response> => {
       const target = new URL(input instanceof Request ? input.url : input);
-      if (target.href === CLIENT_DOCUMENT_URL) {
-        if (document === "unreachable") throw new TypeError("fetch failed");
-        return Response.json({
-          client_id: CLIENT_DOCUMENT_URL,
-          redirect_uris: document === "current" ? listed : [ownListener],
-        });
-      }
+      if (target.href === CLIENT_DOCUMENT_URL)
+        return Response.json({ client_id: CLIENT_DOCUMENT_URL, redirect_uris: [ownListener] });
       if (target.pathname.startsWith("/.well-known/oauth-protected-resource"))
         return Response.json({ resource: new URL(mcpUrl).origin, authorization_servers: [issuer] });
       if (target.pathname.startsWith("/.well-known/oauth-authorization-server"))
@@ -863,7 +856,7 @@ async function heyGenCase(
           authorization_endpoint: `${issuer}/v1/oauth/authorize`,
           token_endpoint: `${issuer}/v1/oauth/token`,
           ...(registers ? { registration_endpoint: `${issuer}/v1/oauth/register` } : {}),
-          client_id_metadata_document_supported: documentSupported,
+          client_id_metadata_document_supported: true,
           response_types_supported: ["code"],
           code_challenge_methods_supported: ["S256"],
           grant_types_supported: ["authorization_code", "refresh_token"],
@@ -932,9 +925,9 @@ async function heyGenCase(
         const address = searchParams.get("redirect_uri") ?? "";
         const state = searchParams.get("state");
         assert.ok(state, "the page has a state");
-        steps.push(`${accepts(id, address) ? "page" : "refused-page"} ${clientName(id)} ${address}`);
+        steps.push(`${accepts(address) ? "page" : "refused-page"} ${clientName(id)} ${address}`);
         setTimeout(() => {
-          if (accepts(id, address)) oauth.receiveAuthorizationCode(state, "e2e-grant");
+          if (accepts(address)) oauth.receiveAuthorizationCode(state, "e2e-grant");
           else oauth.cancelSignIn(mcpUrl);
         }, 50);
       },
@@ -1823,30 +1816,29 @@ async function main(): Promise<void> {
     report.failures.push(...report.listener.failures);
 
     const { web, app } = MCP_SIGN_IN_RETURN_URLS;
-    const withDocument = (address: string) => [`page document ${address}`, `token document ${address}`];
     const withSharedClient = [`register ${loopback}`, `page shared ${loopback}`, `token shared ${loopback}`];
     const refusedOnPage = [`register ${web}`, `refused-page shared ${web}`];
     const heyGenCases = [
-      { name: "heygen-web-client-uses-document", options: { offeredRedirect: web }, expected: withDocument(web) },
-      { name: "heygen-phone-uses-document", options: { offeredRedirect: app }, expected: withDocument(app) },
+      { name: "heygen-web-client-uses-loopback", options: { offeredRedirect: web }, expected: withSharedClient },
+      { name: "heygen-phone-uses-loopback", options: { offeredRedirect: app }, expected: withSharedClient },
       {
-        name: "heygen-address-without-last-slash-uses-document",
+        name: "heygen-address-without-last-slash-uses-loopback",
         options: { offeredRedirect: web, mcpUrl: "https://mcp.heygen.com/mcp/v1" },
-        expected: withDocument(web),
+        expected: withSharedClient,
       },
       {
-        name: "heygen-web-client-replaces-client-of-failed-try",
+        name: "heygen-web-client-after-failed-try",
         options: { offeredRedirect: web, stored: "shared" },
-        expected: withDocument(web),
+        expected: withSharedClient,
       },
       {
-        name: "heygen-web-client-renews-with-document",
+        name: "heygen-web-client-renews",
         options: { offeredRedirect: web, renew: true },
-        expected: [...withDocument(web), "token document refresh_token"],
+        expected: [...withSharedClient, "token shared refresh_token"],
       },
       { name: "heygen-desktop-keeps-registration", options: {}, expected: withSharedClient },
       {
-        name: "heygen-desktop-deep-link-offer-skips-document",
+        name: "heygen-desktop-deep-link-offer-uses-loopback",
         options: { offeredRedirect: "lucidbot://mcp-auth" },
         expected: withSharedClient,
       },
@@ -1859,21 +1851,6 @@ async function main(): Promise<void> {
         name: "heygen-saved-sign-in-app-comes-first",
         options: { offeredRedirect: web, stored: "app" },
         expected: [`page app ${loopback}`, `token app ${loopback}`],
-      },
-      {
-        name: "heygen-unreachable-document-keeps-registration",
-        options: { offeredRedirect: web, document: "unreachable" },
-        expected: refusedOnPage,
-      },
-      {
-        name: "heygen-document-without-hosted-address-keeps-registration",
-        options: { offeredRedirect: web, document: "loopback-only" },
-        expected: refusedOnPage,
-      },
-      {
-        name: "heygen-without-document-support-keeps-registration",
-        options: { offeredRedirect: web, documentSupported: false },
-        expected: refusedOnPage,
       },
       {
         name: "heygen-address-with-other-issuer-keeps-registration",

@@ -1701,15 +1701,6 @@ export const messages = {
   "marketplace.plugin.mercury.prompt.balances": "ما الأرصدة الحالية لحسابات Mercury الخاصة بي؟",
   "marketplace.plugin.mercury.prompt.spend": "لخّص إنفاق البطاقات في الشهر الماضي بحسب الفئة.",
   "marketplace.plugin.mercury.prompt.receipts": "ما المعاملات هذا الشهر التي ينقصها إيصال أو ملاحظة؟",
-  "marketplace.plugin.metaAds.tagline": "حملات إعلانات Facebook وInstagram",
-  "marketplace.plugin.metaAds.description":
-    "يستطيع الوكلاء قراءة نتائج الحملات والمجموعات الإعلانية والإعلانات وصياغة تغييرات على الحملات في الحسابات الإعلانية التي تديرها.",
-  "marketplace.plugin.metaAds.app": "تقارير الحملات وإدارتها، عبر خادم MCP الخاص بـ Meta مع تسجيل الدخول عبر المتصفح.",
-  "marketplace.plugin.metaAds.prompt.performance":
-    "كيف كان أداء حملاتي الأسبوع الماضي؟ اعرض الإنفاق والنتائج وتكلفة النتيجة.",
-  "marketplace.plugin.metaAds.prompt.underperform": "ما المجموعات الإعلانية الأعلى تكلفة للنتيجة هذا الشهر؟",
-  "marketplace.plugin.metaAds.prompt.draftAd":
-    "اكتب مسودة ثلاثة خيارات للعنوان والنص الرئيسي لإعلان جديد عن تخفيضات الربيع.",
   "marketplace.plugin.metricool.tagline": "تحليلات وسائل التواصل الاجتماعي وتخطيطها",
   "marketplace.plugin.metricool.description":
     "يتيح Metricool للوكلاء قراءة تحليلات وسائل التواصل الاجتماعي والإعلانات للعلامات التجارية المتصلة، وتخطيط المنشورات في تقويم المحتوى. يسجّل كل مستخدم الدخول إلى حساب Metricool الخاص به عبر المتصفح.",

@@ -178,7 +178,6 @@ export const MARKETPLACE_PLUGIN_SLUGS: ReadonlySet<string> = new Set([
   "massive",
   "mem",
   "mercury",
-  "meta-ads",
   "metricool",
   "miro",
   "mixpanel",
