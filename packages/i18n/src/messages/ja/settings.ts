@@ -598,8 +598,6 @@ export const messages = {
   "settings.mobileConnect.add.install.note":
     "スマートフォンのカメラをコードに向け、OpenBot をインストールしてから続行してください。",
   "settings.mobileConnect.add.continue": "サインインに進む",
-  "settings.mobileConnect.qr.appStore": "App Store が開きます",
-  "settings.mobileConnect.qr.playStore": "Google Play が開きます",
   "settings.mobileConnect.qr.signIn": "OpenBot アプリでスキャン",
   "settings.mobileConnect.qr.permanent": "永続コード",
   "settings.mobileConnect.qr.connected": "{name} を接続しました",
@@ -612,8 +610,6 @@ export const messages = {
   "settings.mobileConnect.install.platformLabel": "スマートフォン",
   "settings.mobileConnect.app.copyLink": "リンクをコピー",
   "settings.mobileConnect.app.linkCopied": "リンクをコピーしました",
-  "settings.mobileConnect.iosApp.qrLabel": "App Store の QR コード",
-  "settings.mobileConnect.androidApp.qrLabel": "Google Play の QR コード",
   "settings.mobileConnect.signIn.title": "スマートフォンでサインイン",
   "settings.mobileConnect.generating": "生成中…",
   "settings.mobileConnect.code.cancel": "コードをキャンセル",

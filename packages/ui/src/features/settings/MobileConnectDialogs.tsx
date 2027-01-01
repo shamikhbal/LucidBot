@@ -39,7 +39,6 @@ interface PhoneApp {
   label: AppTextKey;
   url: string;
   qrLabel: AppTextKey;
-  tag: AppTextKey;
 }
 
 const PHONE_APPS = [
@@ -47,15 +46,13 @@ const PHONE_APPS = [
     platform: "ios",
     label: "sidebar.mobileApp.iphone",
     url: IOS_APP_STORE_URL,
-    qrLabel: "settings.mobileConnect.iosApp.qrLabel",
-    tag: "settings.mobileConnect.qr.appStore",
+    qrLabel: "webClient.phoneApp.ios",
   },
   {
     platform: "android",
     label: "sidebar.mobileApp.android",
     url: ANDROID_PLAY_STORE_URL,
-    qrLabel: "settings.mobileConnect.androidApp.qrLabel",
-    tag: "settings.mobileConnect.qr.playStore",
+    qrLabel: "webClient.phoneApp.android",
   },
 ] as const satisfies readonly PhoneApp[];
 
@@ -277,7 +274,7 @@ export function MobileConnectAddPhoneDialog(props: {
                   {(phone) => (
                     <div class="settings-mobile-qr">
                       <MobileInstallCode app={phone} />
-                      <QrTag kind="store">{t(phone.tag)}</QrTag>
+                      <QrTag kind="store">{t("common.download")}</QrTag>
                     </div>
                   )}
                 </Show>

@@ -84,8 +84,6 @@ export function FirstRunPhone(props: {
 }) {
   const { t } = useText();
   const app = () => mobileStoreApp(props.platform);
-  const storeName = () =>
-    props.platform === "ios" ? t("onboarding.chat.phone.appStore") : t("onboarding.chat.phone.googlePlay");
   const step = () => (props.phone.signingIn() ? 1 : 0);
   const titles = () => [
     t("onboarding.chat.phone.install", { platform: t(app().label) }),
@@ -113,7 +111,7 @@ export function FirstRunPhone(props: {
                 <div class="setup-phone-links">
                   <Button variant="secondary" onClick={() => void onboardingPort().openUrl(app().url)}>
                     <PlatformLogo platform={props.platform} class="setup-phone-platform" />
-                    {storeName()}
+                    {t("common.download")}
                     <ArrowUpRight aria-hidden="true" />
                   </Button>
                   <LabelTooltip content={copyLabel()}>

@@ -258,15 +258,12 @@ async function checkPhoneInstall(
   calls: Awaited<ReturnType<typeof phoneActions>>,
 ) {
   const qrLabel =
-    url === IOS_APP_STORE_URL
-      ? t("settings.mobileConnect.iosApp.qrLabel")
-      : t("settings.mobileConnect.androidApp.qrLabel");
+    platform === t("sidebar.mobileApp.iphone") ? t("webClient.phoneApp.ios") : t("webClient.phoneApp.android");
   await page.getByRole("img", { name: qrLabel }).locator("img").waitFor();
   assert.equal(await signInCode(page).count(), 0);
   assert.equal(await button(page, t("onboarding.action.open")).count(), 0);
   await page.getByRole("heading", { name: t("onboarding.chat.phone.install", { platform }), exact: true }).waitFor();
-  const store = url === IOS_APP_STORE_URL ? t("onboarding.chat.phone.appStore") : t("onboarding.chat.phone.googlePlay");
-  await button(page, store).click();
+  await button(page, t("common.download")).click();
   await button(page, t("settings.mobileConnect.app.copyLink")).click();
   await button(page, t("settings.mobileConnect.app.linkCopied")).waitFor();
   assert.deepEqual(await calls.jsonValue(), { opened: url, copied: url, created: 0, cancelled: 0 });
@@ -1570,7 +1567,7 @@ try {
         return pending.resolve;
       });
       const signIn = button(page, t("settings.mobileConnect.add.continue"));
-      const qr = page.getByRole("img", { name: t("settings.mobileConnect.iosApp.qrLabel") });
+      const qr = page.getByRole("img", { name: t("webClient.phoneApp.ios") });
       const installBox = await qr.boundingBox();
       const later = button(page, t("onboarding.chat.phone.no"));
       const laterBox = await later.boundingBox();

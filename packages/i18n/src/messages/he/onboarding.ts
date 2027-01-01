@@ -184,8 +184,6 @@ export const messages = {
   "onboarding.chat.phone.install": "הורדת OpenBot ל־{platform}",
   "onboarding.chat.phone.scan": "כדי להתקין את האפליקציה, יש לסרוק את הקוד במצלמת הטלפון.",
   "onboarding.chat.phone.signIn": "באפליקציית OpenBot, יש להקיש על ״סריקת קוד QR״.",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "בסדר. אפליקציית הטלפון תמיד זמינה בהגדרות.",
   "onboarding.chat.nextNamed": "מה ננסה קודם, {name}?",
   "onboarding.chat.tour": "מה אפשר לעשות עם OpenBot?",

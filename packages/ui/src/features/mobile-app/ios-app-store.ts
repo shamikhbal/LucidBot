@@ -1,1 +1,3 @@
-export const IOS_APP_STORE_URL = "https://apps.apple.com/us/app/openbot-run/id6807024266";
+import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+
+export const IOS_APP_STORE_URL = RELEASES_URL;

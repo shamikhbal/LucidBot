@@ -657,8 +657,6 @@ export const messages = {
   "settings.mobileConnect.add.install.note":
     "Skieruj aparat telefonu na kod, zainstaluj OpenBot, a potem przejdź dalej.",
   "settings.mobileConnect.add.continue": "Przejdź do logowania",
-  "settings.mobileConnect.qr.appStore": "Otwiera App Store",
-  "settings.mobileConnect.qr.playStore": "Otwiera Google Play",
   "settings.mobileConnect.qr.signIn": "Zeskanuj w aplikacji OpenBot",
   "settings.mobileConnect.qr.permanent": "Stały kod",
   "settings.mobileConnect.qr.connected": "Połączono: {name}",
@@ -671,8 +669,6 @@ export const messages = {
   "settings.mobileConnect.install.platformLabel": "Telefon",
   "settings.mobileConnect.app.copyLink": "Kopiuj link",
   "settings.mobileConnect.app.linkCopied": "Skopiowano link",
-  "settings.mobileConnect.iosApp.qrLabel": "Kod QR App Store",
-  "settings.mobileConnect.androidApp.qrLabel": "Kod QR Google Play",
   "settings.mobileConnect.signIn.title": "Zaloguj się na telefonie",
   "settings.mobileConnect.generating": "Generowanie…",
   "settings.mobileConnect.code.cancel": "Anuluj kod",

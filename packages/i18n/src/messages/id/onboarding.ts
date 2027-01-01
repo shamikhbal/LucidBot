@@ -195,8 +195,6 @@ export const messages = {
   "onboarding.chat.phone.install": "Dapatkan OpenBot untuk {platform}",
   "onboarding.chat.phone.scan": "Pindai dengan kamera ponsel Anda untuk menginstal aplikasi.",
   "onboarding.chat.phone.signIn": "Di aplikasi OpenBot, ketuk “Pindai kode QR”.",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "Baik. Aplikasi ponsel ada di Pengaturan saat Anda memerlukannya.",
   "onboarding.chat.nextNamed": "Apa yang sebaiknya kita coba dulu, {name}?",
   "onboarding.chat.tour": "Apa yang dapat saya lakukan dengan OpenBot?",
