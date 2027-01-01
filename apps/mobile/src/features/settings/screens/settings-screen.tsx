@@ -1,4 +1,5 @@
 import { primaryCreditServer } from "@openbot/contracts/credits";
+import { CREDITS_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { APP_LANGUAGE_OPTIONS } from "@openbot/i18n/languages";
 import { router, useFocusEffect } from "expo-router";
 import { Typography } from "heroui-native";
@@ -51,6 +52,8 @@ export function SettingsScreen() {
   const cloudServersOn = useRefreshedMobileFeature(apiUrl, "cloudServers");
   const billing = useBillingState(cloudServersOn);
   const showsBilling = cloudServersOn && billing.data?.available !== false;
+  const showsCredits = CREDITS_ON && session !== null;
+  const showsInvite = SUBSCRIPTIONS_ON && session !== null;
   const planCount = billing.data?.servers.length;
   const credits = useCreditsState();
   const creditHint = serverCreditHint(credits.data, text);
@@ -84,7 +87,7 @@ export function SettingsScreen() {
           <Typography.Paragraph>{displayName}</Typography.Paragraph>
         </SettingsRow>
       </SettingsSection>
-      {showsBilling || session ? (
+      {showsBilling || showsCredits || showsInvite ? (
         <SettingsSection>
           {showsBilling ? (
             <SettingsRow
@@ -101,7 +104,7 @@ export function SettingsScreen() {
               <Typography.Paragraph>{t("mobile.settings.billing.title")}</Typography.Paragraph>
             </SettingsRow>
           ) : null}
-          {session && credits.data?.available !== false ? (
+          {showsCredits && credits.data?.available !== false ? (
             <SettingsRow
               leading={<CreditStar />}
               onPress={() => router.push("/settings/credits")}
@@ -115,7 +118,7 @@ export function SettingsScreen() {
               <Typography.Paragraph>{t("mobile.settings.credits.title")}</Typography.Paragraph>
             </SettingsRow>
           ) : null}
-          {session ? (
+          {showsInvite ? (
             <SettingsRow leading={<RowIcon icon={Gift} />} onPress={() => router.push("/settings/invite")}>
               <Typography.Paragraph>{t("mobile.settings.invite.title")}</Typography.Paragraph>
             </SettingsRow>
