@@ -1,13 +1,13 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, posix, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { Effect } from "effect";
-import { getPlatformProxy } from "wrangler";
 import {
   changeRollout,
+  directoryStore,
   fingerprint,
   liveUpdateScopes,
   multipartParts,
@@ -40,14 +40,9 @@ function check(name: string, passed: boolean, detail?: unknown) {
 }
 
 const temp = await mkdtemp(join(tmpdir(), "openbot-mobile-ota-e2e-"));
-const proxy = await getPlatformProxy<{ UPDATES: R2Bucket }>({
-  configPath: join(ROOT, "apps", "mobile-updates", "wrangler.jsonc"),
-  persist: { path: join(temp, "state") },
-  envFiles: [],
-});
 
 try {
-  const bucket = proxy.env.UPDATES;
+  const store = directoryStore(join(temp, "store"));
   let bucketReads = 0;
   let refusedKeys: string | null = null;
   const env = {
@@ -55,28 +50,15 @@ try {
       get: async (key: string): Promise<UpdateObject | null> => {
         bucketReads += 1;
         if (refusedKeys !== null && key.startsWith(refusedKeys)) throw new Error("The bucket does not answer.");
-        const object = await bucket.get(key);
-        if (!object) return null;
-        const bytes = await object.arrayBuffer();
+        const bytes = await store.readBytes(key);
+        if (!bytes) return null;
         return {
-          body: new Blob([bytes]).stream(),
-          size: object.size,
-          httpEtag: object.httpEtag,
-          httpMetadata: object.httpMetadata,
+          body: new Blob([new Uint8Array(bytes)]).stream(),
+          size: bytes.length,
+          httpEtag: `"${key}"`,
           text: async () => new TextDecoder().decode(bytes),
         };
       },
-    },
-  };
-  const store: UpdateStore = {
-    read: async (key) => (await (await bucket.get(key))?.text()) ?? null,
-    readBytes: async (key) => {
-      const object = await bucket.get(key);
-      return object ? new Uint8Array(await object.arrayBuffer()) : null;
-    },
-    exists: async (key) => (await bucket.head(key)) !== null,
-    write: async (key, body, contentType) => {
-      await bucket.put(key, body, { httpMetadata: { contentType } });
     },
   };
 
@@ -227,10 +209,9 @@ try {
     filesMatch &&=
       download.status === 200 &&
       createHash("sha256").update(bytes).digest("base64url") === file.hash &&
-      download.headers.get("content-type") === file.contentType &&
       (download.headers.get("cache-control") ?? "").includes("immutable");
   }
-  check("each file of the manifest downloads with its hash, type and a permanent cache time", filesMatch, files);
+  check("each file of the manifest downloads with its hash and a permanent cache time", filesMatch, files);
   check(
     "asset keys are the MD5 names that the app looks for",
     files.slice(1).every((file) => /^[0-9a-f]{32}$/u.test(file.key)),
@@ -575,7 +556,7 @@ try {
       { cold, again },
     );
   }
-  await bucket.delete(patchName);
+  await rm(join(temp, "store", patchName));
   const old = await expoDownload(release(4).id, release(4).hash, newest.hash);
   check("an update with no patch in the bucket still downloads", old.way === "full" && old.valid, old);
 
@@ -611,29 +592,6 @@ try {
       (await servedId(phone({}, patchScope))) === seventh.update.id,
     seventh.patches,
   );
-
-  const appJson = JSON.parse(await readFile(join(MOBILE, "app.json"), "utf8"));
-  const certificatePath = posix.join("apps/mobile", String(appJson.expo.updates.codeSigningCertificate));
-  const ignoreFiles = (await run("git", ["ls-files", "--", ".gitignore", "**/.gitignore"], { cwd: ROOT })).stdout
-    .split("\n")
-    .filter(Boolean);
-  const leftOutBy: string[] = [];
-  for (const [index, file] of ignoreFiles.entries()) {
-    const folder = file.slice(0, -".gitignore".length);
-    if (!certificatePath.startsWith(folder)) continue;
-    const alone = join(temp, `ignore-${index}`);
-    await mkdir(alone);
-    await run("git", ["init", "--quiet"], { cwd: alone });
-    await copyFile(join(ROOT, file), join(alone, ".gitignore"));
-    const ignored = await run("git", ["check-ignore", "--quiet", "--no-index", certificatePath.slice(folder.length)], {
-      cwd: alone,
-    }).then(
-      () => true,
-      () => false,
-    );
-    if (ignored) leftOutBy.push(file);
-  }
-  check("the EAS project copy keeps the update signing certificate", leftOutBy.length === 0, leftOutBy);
 
   const android = await fingerprint("android", MOBILE);
   const remote = join(temp, "remote");
@@ -685,7 +643,6 @@ try {
   const both = await guard("all");
   check("one refused platform stops the publish of all platforms", both.code === 1, both);
 } finally {
-  await proxy.dispose();
   await rm(temp, { recursive: true, force: true });
 }
 

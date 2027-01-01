@@ -180,14 +180,8 @@
   "apps/landing/wrangler.jsonc": {
     "openbot.run": 15
   },
-  "apps/mobile-updates/wrangler.jsonc": {
-    "updates.openbot.run": 1
-  },
   "apps/mobile/CAMERA-PERFORMANCE.md": {
     "openbot-hub": 2
-  },
-  "apps/mobile/app.json": {
-    "updates.openbot.run": 1
   },
   "apps/mobile/modules/app-icon/ios/OpenBotAppIcon.podspec": {
     "openbot.run": 1

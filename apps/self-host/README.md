@@ -32,9 +32,13 @@ The service gives the files of the `/updates` volume at `/_openbot/updates/<file
 - Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version. Keep the block maps of older versions, so that an app can download only the changed parts.
 - The service does not support more than one range in a request. Set `useMultipleRangeRequest: false` in the feed settings of the app, or each update downloads the full file.
 
+## Phone updates
+
+The service gives over-the-air updates to the phone app at `/_openbot/phone-updates/`, without sign-in. It reads the files from the directory `phone` in the `/updates` volume. Without them, each phone gets the answer that it has no update. The app accepts only an update that your key signed. [The mobile README](../mobile/README.md#over-the-air-updates) tells how to make the key, publish an update and copy the files.
+
 ## Check
 
-`src/check.ts` loads the game engine, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
+`src/check.ts` loads the game engine, asks for a phone update, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
 
 ## Backups
 

@@ -12,6 +12,7 @@ import { MOVED_PAGES } from "./moved-pages.ts";
 
 const CONFIG = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/server/wrangler.json");
 const ENGINE = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/engine");
+const PHONE_UPDATES = join(dirname(fileURLToPath(import.meta.url)), "../../auth-api/dist/phone-updates.js");
 const FRONT = fileURLToPath(new URL("./front.js", import.meta.url));
 const ACCOUNT = "account";
 const refused = z
@@ -67,10 +68,18 @@ const miniflare = new Miniflare(
         bindings: { ACCOUNT_HOST: settings.ACCOUNT_HOST, MOVED_PAGES },
         serviceBindings: {
           ACCOUNT,
+          PHONE_UPDATES: "phone-updates",
           ENGINE: { disk: { path: ENGINE, writable: false } },
           UPDATES: { disk: { path: settings.SELF_HOST_UPDATES, writable: false } },
         },
         unsafeDirectSockets: [{ host: settings.SELF_HOST_HOST, port: settings.SELF_HOST_PORT }],
+      },
+      {
+        name: "phone-updates",
+        modules: [{ type: "ESModule", path: PHONE_UPDATES }],
+        modulesRoot: dirname(PHONE_UPDATES),
+        compatibilityDate: "2026-08-18",
+        serviceBindings: { FILES: { disk: { path: settings.SELF_HOST_UPDATES, writable: false } } },
       },
       {
         ...options,

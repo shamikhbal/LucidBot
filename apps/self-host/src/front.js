@@ -60,13 +60,14 @@ function firstPathPart(pathname) {
 }
 
 export default {
-  fetch(request, { ACCOUNT, ACCOUNT_HOST, ENGINE, MOVED_PAGES, UPDATES }) {
+  fetch(request, { ACCOUNT, ACCOUNT_HOST, ENGINE, MOVED_PAGES, PHONE_UPDATES, UPDATES }) {
     const url = new URL(request.url);
     if (url.hostname !== ACCOUNT_HOST && !LOCAL_HOSTS.includes(url.hostname)) {
       return new Response("This service does not answer for this host name.\n", { status: 421 });
     }
     if (url.pathname.startsWith("/_openbot/game-engine/")) return engineFile(request, ENGINE);
     if (url.pathname.startsWith("/_openbot/updates/")) return updateFile(request, UPDATES);
+    if (url.pathname.startsWith("/_openbot/phone-updates/")) return PHONE_UPDATES.fetch(request);
     const page = firstPathPart(url.pathname);
     if (Object.hasOwn(MOVED_PAGES, page)) {
       return new Response(null, { status: 302, headers: { Location: MOVED_PAGES[page], "Cache-Control": "no-store" } });

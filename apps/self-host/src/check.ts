@@ -95,6 +95,16 @@ for (const [file, type] of [
 }
 process.stdout.write("The game engine files load.\n");
 
+const phone = await fetch(new URL("/_openbot/phone-updates/manifest", ACCOUNT_URL), {
+  headers: {
+    "expo-platform": "android",
+    "expo-protocol-version": "1",
+    "expo-runtime-version": "self-host-check",
+    "expo-channel-name": "production",
+  },
+});
+assert.equal(phone.status, 204, "The phone update service does not answer.");
+
 const browser = await fetch(new URL("/api/browser/email/start", ACCOUNT_URL), {
   method: "POST",
   headers: {

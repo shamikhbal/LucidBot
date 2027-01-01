@@ -7,12 +7,21 @@ const locales = require("./plugins/native-names.json");
 // gets no notifications on Android. The file has public identifiers only; the account service has the
 // key that sends.
 const GOOGLE_SERVICES_FILE = "./google-services.json";
+const UPDATE_CERTIFICATE = "./certs/certificate.pem";
 const accountOrigin = process.env.EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN;
 
 /** @param {{ config: import('expo/config').ExpoConfig }} context */
 module.exports = ({ config }) => ({
   ...config,
   locales,
+  updates:
+    accountOrigin && existsSync(join(__dirname, UPDATE_CERTIFICATE))
+      ? {
+          url: new URL("/_openbot/phone-updates/manifest", accountOrigin).href,
+          codeSigningCertificate: UPDATE_CERTIFICATE,
+          codeSigningMetadata: { keyid: "main", alg: "rsa-v1_5-sha256" },
+        }
+      : { enabled: false },
   ...(accountOrigin
     ? { ios: { ...config.ios, associatedDomains: [`applinks:${new URL(accountOrigin).hostname}`] } }
     : {}),
