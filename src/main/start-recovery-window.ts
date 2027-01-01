@@ -1,4 +1,4 @@
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import type { AppTextKey, AppTranslate, TranslatedLocale } from "@openbot/i18n";
 import { localeDirection } from "@openbot/i18n";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
@@ -214,14 +214,12 @@ function noticeText(t: AppTranslate, notice: Notice | null): string | null {
 
 async function runAction(
   action: Exclude<RecoveryAction, "retry" | "quit">,
-  { summary, previousRelease, translate }: StartRecoveryOptions,
+  { summary, translate }: StartRecoveryOptions,
   window: BrowserWindow | null,
 ): Promise<Notice | null> {
   try {
     if (action === "previous-version" || action === "latest-version") {
-      await shell.openExternal(
-        previousRelease ? `${RELEASES_URL}/tag/v${encodeURIComponent(previousRelease)}` : RELEASES_URL,
-      );
+      await shell.openExternal(DOWNLOAD_URL);
       return null;
     }
     if (action === "open-data-folder") {

@@ -51,8 +51,7 @@ export const messages = {
   "mobile.app.update.later": "Sonra",
   "mobile.app.update.failedTitle": "Güncellenemedi",
   "mobile.app.update.restartFailed": "Güncellemeyi bitirmek için OpenBot'u kapatıp yeniden açın.",
-  "mobile.app.update.storeFailed":
-    "github.com/shamikhbal/LucidBot/releases adresini açıp OpenBot'u oradan güncelleyin.",
+  "mobile.app.update.storeFailed": "openbot.run/download adresini açıp OpenBot'u oradan güncelleyin.",
   "mobile.app.update.whatsNew": "Yenilikler",
   "mobile.app.update.hideWhatsNew": "Gizle",
   "mobile.app.update.releaseTitle": "OpenBot {version}",

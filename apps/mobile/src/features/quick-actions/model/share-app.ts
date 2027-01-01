@@ -1,11 +1,11 @@
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import { Share } from "react-native";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";
 import { isIOS } from "@/shared/lib/platform";
 
 export async function shareDownloadLink(): Promise<"succeeded" | "cancelled" | "failed"> {
   try {
-    const shared = await Share.share(isIOS ? { url: RELEASES_URL } : { message: RELEASES_URL });
+    const shared = await Share.share(isIOS ? { url: DOWNLOAD_URL } : { message: DOWNLOAD_URL });
     return shared.action === Share.dismissedAction ? "cancelled" : "succeeded";
   } catch (error) {
     supportLog.add("warn", "app", `Share sheet not opened: ${supportLogValue(error)}`);

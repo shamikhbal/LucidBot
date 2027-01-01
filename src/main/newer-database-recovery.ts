@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { UpdateStatus } from "@openbot/contracts/ipc";
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import { isNewerRelease, isValidSemver } from "@openbot/contracts/release-version";
 import type { AppTextKey, AppTranslate } from "@openbot/i18n";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
@@ -228,7 +228,7 @@ async function showDownloadRequired(translate: AppTranslate, { title, body, guid
     defaultId: 0,
     cancelId: 2,
   });
-  if (response === 0) await shell.openExternal(RELEASES_URL);
+  if (response === 0) await shell.openExternal(DOWNLOAD_URL);
   if (response === 1) await shell.openExternal(guideUrl);
 }
 
@@ -245,6 +245,6 @@ async function showLatestDidNotStart(translate: AppTranslate, loopVersion: strin
     defaultId: 0,
     cancelId: 2,
   });
-  if (response === 0) await shell.openExternal(RELEASES_URL);
+  if (response === 0) await shell.openExternal(DOWNLOAD_URL);
   if (response === 1) await shell.openExternal(GUIDE_URL);
 }

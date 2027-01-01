@@ -1,3 +1,3 @@
-import { RELEASES_URL } from "./own-addresses";
+import { DOWNLOAD_URL } from "./own-addresses";
 
-export const CHROME_EXTENSION_URL = RELEASES_URL;
+export const CHROME_EXTENSION_URL = DOWNLOAD_URL;

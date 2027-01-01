@@ -1,6 +1,6 @@
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import { resolveLocale, translateFor } from "@openbot/i18n";
 import { app, dialog, shell } from "electron";
-import { DOWNLOAD_URL } from "./download-url";
 import { leaveUnusableWorkingDirectory } from "./launch-working-directory";
 import { singleInstanceExitMessage, singleInstanceOwnerPid } from "./single-instance-owner";
 

@@ -53,5 +53,5 @@ export const messages = {
   "error.auth.companySignInDomainTaken": "Jedna z těchto domén se už přihlašuje přes jiný server.",
   "error.auth.companySignInNoServer": "Před nastavením firemního přihlášení spusťte tento server.",
   "error.auth.browserExtensionNotListed":
-    "OpenBot toto rozšíření nerozpoznává. Klikněte na Zrušit a nainstalujte OpenBot z Internetového obchodu Chrome. E-mailový kód použijte pouze tehdy, pokud jste toto rozšíření získali z repozitáře OpenBot na GitHubu.",
+    "OpenBot toto rozšíření nerozpoznává. Klikněte na Zrušit a nainstalujte rozšíření OpenBot podle pokynů na openbot.run/download. E-mailový kód použijte pouze tehdy, pokud jste toto rozšíření získali z repozitáře OpenBot na GitHubu.",
 } as const satisfies PartialTranslation<typeof source>;

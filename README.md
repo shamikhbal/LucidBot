@@ -6,8 +6,9 @@ LucidBot is an independent fork of [OpenBot](https://github.com/openbot-hub/open
 affiliated with OpenBot, and the OpenBot project does not endorse it. The goal is an app that you
 host fully yourself. It is for noncommercial use only: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-LucidBot has no releases yet. It uses its own name, app ID, folders and ports, so it can run beside
-OpenBot. The text below comes from OpenBot. Its download, demo and service links go to OpenBot.
+LucidBot has no public releases, because each build holds the addresses of its own account service.
+It uses its own name, app ID, folders and ports, so it can run beside OpenBot. The text below comes
+from OpenBot. Its demo and service links go to OpenBot.
 
 <p align="center">
   <strong>Run a team of AI agents on your computer.</strong><br>
@@ -15,7 +16,7 @@ OpenBot. The text below comes from OpenBot. Its download, demo and service links
 </p>
 
 <p align="center">
-  <a href="https://github.com/openbot-hub/openbot/releases/latest"><strong>Download</strong></a>
+  <a href="#install"><strong>Install</strong></a>
   &nbsp; · &nbsp;
   <a href="https://openbot.run/#demo">Try the demo</a>
   &nbsp; · &nbsp;
@@ -100,25 +101,28 @@ visited pages use the network, and installed plugins may connect to their own se
 
 ## Install
 
-OpenBot is ready for production use. A new release ships almost every day.
+Your [own account service](apps/self-host/README.md) lists the installers that you built at
+`<account host>/download`. See [Self-hosting](docs/self-hosting.md) for a build with your own addresses.
 
 OpenBot supports macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64 systems, and x64
 or arm64 Linux as an AppImage.
 
 ### macOS
 
-1. Download the latest `OpenBot-*-arm64.dmg` (or `OpenBot-*-x64.dmg` on an Intel Mac) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
-2. Drag OpenBot to Applications and open it.
+1. Download the latest `LucidBot-*-arm64.dmg` (or `LucidBot-*-x64.dmg` on an Intel Mac) from `<account host>/download`.
+2. Drag LucidBot to Applications and open it.
+3. At the first start, macOS stops the app. Open **System Settings > Privacy & Security** and select
+   **Open Anyway**. See [the macOS build](apps/self-host/README.md#macos) for the reason.
 
 ### Windows
 
-1. Download the latest `OpenBot-*-x64.exe` from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
-2. Run the installer and open OpenBot.
+1. Download the latest `LucidBot-*-x64.exe` from `<account host>/download`.
+2. Run the installer and open LucidBot.
 
 ### Linux
 
-1. Download the latest `OpenBot-*-x86_64.AppImage` (or `OpenBot-*-arm64.AppImage` on arm64) from [GitHub Releases](https://github.com/openbot-hub/openbot/releases).
-2. Make it executable with `chmod +x OpenBot-*.AppImage`, then run it.
+1. Download the latest `LucidBot-*-x86_64.AppImage` (or `LucidBot-*-arm64.AppImage` on arm64) from `<account host>/download`.
+2. Make it executable with `chmod +x LucidBot-*.AppImage`, then run it.
 
 The AppImage does not need libfuse2, so it also runs on Arch Linux and Omarchy. It mounts itself
 with `fusermount3` from the `fuse3` package.

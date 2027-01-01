@@ -32,6 +32,8 @@ The service gives the files of the `/updates` volume at `/_openbot/updates/<file
 - Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version. Keep the block maps of older versions, so that an app can download only the changed parts.
 - The service does not support more than one range in a request. Set `useMultipleRangeRequest: false` in the feed settings of the app, or each update downloads the full file.
 
+The page `/download` lists the installers that are in the directory, the newest first. The download links of the apps open it. Keep the previous installer there too: a person who needs to go back can get it from that page.
+
 ### macOS
 
 macOS installs an update only if the signature of the new app satisfies the signature rule of the installed app. `bun run dist:mac:own` signs with your own certificate, without an Apple developer account. Run it on a Mac with Rust.

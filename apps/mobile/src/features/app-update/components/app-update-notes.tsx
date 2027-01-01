@@ -1,5 +1,5 @@
 import type { MobileReleaseNoteGroup, MobileReleaseNotes } from "@openbot/contracts/mobile-features";
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { CHANGELOG_URL } from "@openbot/contracts/own-addresses";
 import { Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { type PropsWithChildren, type ReactNode, useState } from "react";
@@ -271,7 +271,7 @@ export function AppUpdateNotes({
     opacity: open.get() > 0 ? 1 : 0,
     transform: [{ translateY: -(1 - open.get()) * height }],
   }));
-  const openChangelog = () => void Linking.openURL(RELEASES_URL).catch(() => undefined);
+  const openChangelog = () => void Linking.openURL(CHANGELOG_URL).catch(() => undefined);
 
   return (
     <Animated.View

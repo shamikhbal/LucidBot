@@ -109,7 +109,6 @@ export interface PaymentFailedEmailInput {
 }
 
 const REPOSITORY_URL = `https://github.com/${FEEDBACK_REPOSITORY}`;
-const RELEASES_URL = `${REPOSITORY_URL}/releases`;
 const SITE_URL = OPENBOT_CONTROL_PLANE_ORIGIN;
 const WEB_APP_URL = `${SITE_URL}/app`;
 const PAYMENT_URL = `${WEB_APP_URL}?${WEB_APP_BILLING_PARAM}=${WEB_APP_BILLING_PAYMENT}`;
@@ -345,7 +344,7 @@ export function renderComputerLinkEmail(): RenderedEmail {
   return {
     subject,
     preheader: intro,
-    text: textBody([intro, "", ...steps.map((step, index) => `${index + 1}. ${step}`), "", RELEASES_URL], footer),
+    text: textBody([intro, "", ...steps.map((step, index) => `${index + 1}. ${step}`), "", DOWNLOAD_URL], footer),
     html: renderLayout({
       title: subject,
       preheader: intro,
@@ -354,8 +353,8 @@ export function renderComputerLinkEmail(): RenderedEmail {
         paragraph(escapeHtml(intro)),
         ...steps.map((step, index) => paragraph(`${index + 1}. ${escapeHtml(step)}`, { gap: 8 })),
         `<div style="height:12px;line-height:12px;">&nbsp;</div>`,
-        button(download, RELEASES_URL),
-        linkFallback(RELEASES_URL),
+        button(download, DOWNLOAD_URL),
+        linkFallback(DOWNLOAD_URL),
       ].join(""),
       footer,
     }),

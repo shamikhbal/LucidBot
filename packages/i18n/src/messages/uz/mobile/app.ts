@@ -51,8 +51,7 @@ export const messages = {
   "mobile.app.update.later": "Keyinroq",
   "mobile.app.update.failedTitle": "Yangilab boʻlmadi",
   "mobile.app.update.restartFailed": "Yangilanishni yakunlash uchun OpenBotʼni yoping va qayta oching.",
-  "mobile.app.update.storeFailed":
-    "github.com/shamikhbal/LucidBot/releases sahifasini oching va OpenBotʼni oʻsha yerdan yangilang.",
+  "mobile.app.update.storeFailed": "openbot.run/download sahifasini oching va OpenBotʼni oʻsha yerdan yangilang.",
   "mobile.app.update.whatsNew": "Yangiliklar",
   "mobile.app.update.hideWhatsNew": "Yashirish",
   "mobile.app.update.releaseTitle": "OpenBot {version}",

@@ -14,7 +14,7 @@ import type {
   UpdateCustomProviderInput,
 } from "@openbot/contracts/ipc";
 import { decodeRegistryEntries, decodeRegistryInstallResult, decodeRegistryOperations } from "@openbot/contracts/ipc";
-import { GUIDES_URL, RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { CHANGELOG_URL, GUIDES_URL } from "@openbot/contracts/own-addresses";
 import { ACP_REGISTRY_ROUTES } from "@openbot/contracts/team-protocol/acp-registry-v1";
 import { AGENT_CYBER_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-cyber-access-v1";
 import { CLAUDE_API_KEY_CAPABILITY } from "@openbot/contracts/team-protocol/claude-api-key-v1";
@@ -180,7 +180,7 @@ const CODE_LOGIN_POLL_MS = 3000;
 const WEB_EXTERNAL_DESTINATIONS: Partial<Record<ExternalDestination, string>> = {
   "opencode-auth": "https://opencode.ai/auth",
   "report-problem": bugReportFormUrl({ platform: "Web client" }),
-  changelog: RELEASES_URL,
+  changelog: CHANGELOG_URL,
   guides: GUIDES_URL,
   "chrome-extension": CHROME_EXTENSION_URL,
 };

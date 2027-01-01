@@ -7,7 +7,19 @@ const root = path.join(import.meta.dirname, "..");
 const ROUTES = path.join(root, "apps/auth-api/src/routes");
 const KEPT = [
   ...[".well-known", "api", "health", "oauth", "scim", "v1", "v2"],
-  ...["agents", "app", "artifacts", "billing", "discord", "human-check", "join", "marketplace", "mcp", "mcp-sign-in"],
+  ...[
+    "agents",
+    "app",
+    "artifacts",
+    "billing",
+    "discord",
+    "download",
+    "human-check",
+    "join",
+    "marketplace",
+    "mcp",
+    "mcp-sign-in",
+  ],
   ...["near", "plugins", "slack"],
 ];
 
@@ -45,6 +57,13 @@ async function openUpdate(file: string, init?: RequestInit): Promise<Response> {
   return front.fetch(request, { ACCOUNT_HOST: "account.test", MOVED_PAGES, UPDATES });
 }
 
+async function openDownloads(names: string[]): Promise<string> {
+  const { default: front } = await import(path.join(root, "apps/self-host/src/front.js"));
+  const UPDATES = { fetch: async () => Response.json(names.map((name) => ({ name, type: "file" }))) };
+  const request = new Request("https://account.test/download");
+  return (await front.fetch(request, { ACCOUNT_HOST: "account.test", MOVED_PAGES, UPDATES })).text();
+}
+
 describe("self-hosted front", () => {
   it("has a decision for each route of the account Worker", () => {
     const files = readdirSync(ROUTES, { recursive: true, encoding: "utf8" }).filter(
@@ -72,11 +91,25 @@ describe("self-hosted front", () => {
     expect(response.headers.get("Location")).toBe("/app");
   });
 
-  it("sends OpenBot's agreements and downloads to the repository", async () => {
-    for (const page of ["/terms", "/privacy-policy", "/download/macos/latest"]) {
+  it("sends OpenBot's agreements to the repository", async () => {
+    for (const page of ["/terms", "/privacy-policy"]) {
       const response = await open(`https://account.test${page}`);
       expect(response.headers.get("Location")).toMatch(/^https:\/\/github\.com\/shamikhbal\/LucidBot/u);
     }
+  });
+
+  it("lists the installers, the newest first", async () => {
+    const page = await openDownloads([
+      ...["latest-mac.yml", "LucidBot-0.9.2-arm64.dmg", "LucidBot-0.10.0-arm64.dmg", "LucidBot-0.10.0-arm64.zip"],
+      ...["LucidBot-0.10.0-arm64.dmg.blockmap", "LucidBot-0.10.0-x64.exe", '"><script>.dmg'],
+    ]);
+    expect([...page.matchAll(/updates\/([^"]+)">([^<]+)/gu)].map(([, file, label]) => [file, label])).toEqual([
+      ["LucidBot-0.10.0-arm64.dmg", "macOS, Apple silicon"],
+      ["LucidBot-0.10.0-x64.exe", "Windows, x64"],
+      ["LucidBot-0.9.2-arm64.dmg", "macOS, Apple silicon"],
+    ]);
+    expect(page).not.toContain("<script>");
+    expect(await openDownloads([])).toContain("no installers yet");
   });
 
   it("gives each other page to the account Worker", async () => {

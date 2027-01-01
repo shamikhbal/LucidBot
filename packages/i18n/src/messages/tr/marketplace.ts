@@ -144,8 +144,8 @@ export const messages = {
   "marketplace.xApp.extensionStepTitle": "OpenBot'u Chrome'a ekleyin",
   "marketplace.xApp.extensionStepDescription":
     "Uzantı, @openbot_ ile yanıtladığınızda X'teki gönderiyi okur ve bu sunucuya gönderir.",
-  "marketplace.xApp.extensionStepStore": "Chrome Web Store'da OpenBot sayfasını açın",
-  "marketplace.xApp.extensionStepAdd": "“Chrome'a ekle” düğmesini tıklayın",
+  "marketplace.xApp.extensionStepStore": "OpenBot indirme sayfasını açın",
+  "marketplace.xApp.extensionStepAdd": "Uzantıyı kılavuzuna göre Chrome’a ekleyin",
   "marketplace.xApp.extensionStepSignIn": "OpenBot yan panelini açın ve bu sunucuda oturum açın",
   "marketplace.xApp.agentStepTitle": "X ajanını ekleyin",
   "marketplace.xApp.agentStepDescription": "X, X'ten gönderdiğiniz gönderileri alır. OpenBot onu bu sunucuya ekler.",

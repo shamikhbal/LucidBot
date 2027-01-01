@@ -1,4 +1,4 @@
-import { RELEASES_URL, withOwnAddresses } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL, withOwnAddresses } from "@openbot/contracts/own-addresses";
 import { appTranslation } from "@openbot/i18n/app-catalogs";
 import { TRANSLATED_LOCALES } from "@openbot/i18n/locale";
 import { shownText } from "@openbot/i18n/message";
@@ -13,9 +13,9 @@ describe("own addresses", () => {
     expect(withOwnAddresses("Open https://openbot.run/join or openbot.run.")).toBe(
       "Open https://lucidbot.invalid/join or lucidbot.invalid.",
     );
-    expect(withOwnAddresses("from openbot.run/download and github.com/openbot-hub/openbot/releases")).toBe(
-      "from github.com/shamikhbal/LucidBot/releases and github.com/shamikhbal/LucidBot/releases",
-    );
+    expect(
+      withOwnAddresses("openbot.run/download, github.com/openbot-hub/openbot/releases, github.com/openbot-hub/openbot"),
+    ).toBe("lucidbot.invalid/download, lucidbot.invalid/download, github.com/shamikhbal/LucidBot");
     for (const text of ["licenses@openbot.run", "updates.openbot.run", "openbot.run_workflow", "notopenbot.run"]) {
       expect(withOwnAddresses(text)).toBe(text);
     }
@@ -54,7 +54,7 @@ describe("own addresses", () => {
 
   it("shows no upstream address in an error text, and still finds its translation", () => {
     const english = sourceText("error.update.notInstalledAgain");
-    expect(english).toContain(RELEASES_URL.replace("https://", ""));
+    expect(english).toContain(DOWNLOAD_URL.replace("https://", ""));
     for (const locale of TRANSLATED_LOCALES) {
       if (locale !== "en") expect(localizeSourceText(english, locale)).not.toBe(english);
       const shown = [...fixedErrorTexts(locale)];

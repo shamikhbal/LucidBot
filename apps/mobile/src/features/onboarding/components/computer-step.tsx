@@ -1,4 +1,4 @@
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -23,7 +23,7 @@ import { useMobileFeature } from "@/shared/lib/mobile-features";
 import { useText } from "@/shared/lib/text";
 import { Check, Copy, Mail, RefreshCw } from "@/shared/ui/icons";
 
-const DOWNLOAD_LINK_TEXT = RELEASES_URL.replace("https://", "");
+const DOWNLOAD_LINK_TEXT = DOWNLOAD_URL.replace("https://", "");
 
 const EMAIL_REST_MS = 30_000;
 
@@ -66,7 +66,7 @@ export function ComputerStep({ motion, connecting }: { motion: OnboardingMotion;
   }, [serverListOutdated]);
 
   const copy = async () => {
-    const done = await copyToClipboard(RELEASES_URL, "mobile.browser.notice.copyLinkFailed", t);
+    const done = await copyToClipboard(DOWNLOAD_URL, "mobile.browser.notice.copyLinkFailed", t);
     setCopied(done);
     mobileAnalytics.track("computer_setup_action", { action: "link_copied", result: done ? "succeeded" : "failed" });
   };
