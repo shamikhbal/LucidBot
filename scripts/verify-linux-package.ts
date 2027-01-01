@@ -190,9 +190,10 @@ try {
 }
 if (
   updateMetadata !== null &&
-  (!updateMetadata.includes("provider: github") || !updateMetadata.includes("owner: shamikhbal"))
+  !(updateMetadata.includes("provider: github") && updateMetadata.includes("owner: shamikhbal")) &&
+  !(updateMetadata.includes("provider: generic") && /^url: https:\/\/[^/\s]+\/_openbot\/updates$/m.test(updateMetadata))
 ) {
-  throw new Error("The packaged update provider is not the LucidBot GitHub repository.");
+  throw new Error("The packaged update provider is not LucidBot's.");
 }
 
 await verifyFuses(executablePath);

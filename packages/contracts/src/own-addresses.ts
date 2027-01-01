@@ -3,7 +3,11 @@ import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
 declare const __LUCIDBOT_SIGNAL_ORIGIN__: string | null | undefined;
 
 export const PROJECT_URL = "https://github.com/shamikhbal/LucidBot";
+/** Files of `main` that an installed app reads. */
+export const PROJECT_FILES_URL = "https://raw.githubusercontent.com/shamikhbal/LucidBot/main";
 export const RELEASES_URL = `${PROJECT_URL}/releases`;
+/** The update files of the own account service: installers and the `latest*.yml` feeds. */
+export const UPDATES_URL = `${OPENBOT_CONTROL_PLANE_ORIGIN}/_openbot/updates`;
 export const GUIDES_URL = `${PROJECT_URL}/tree/main/docs`;
 export const PRIVACY_URL = `${PROJECT_URL}/blob/main/PRIVACY.md`;
 

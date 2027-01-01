@@ -19,6 +19,7 @@ import type { ConversationMessage } from "./ipc-conversation-messages";
 import type { MachineMetrics } from "./ipc-machine-resources";
 import type { StorageDisk } from "./ipc-storage";
 import { type LicenseOrder, parseLicenseOrder } from "./license";
+import { PROJECT_FILES_URL, UPDATES_URL } from "./own-addresses";
 import { isBoolean, isDynamicRecord, isNumber, isOneOf, isString } from "./runtime-values";
 import { serverNameIssue, slugifyTeamServerName } from "./validation";
 
@@ -542,8 +543,9 @@ export function parseServerClaim(value: unknown): ServerClaim | null {
   return { claim: value.claim, expiresAt: value.expiresAt };
 }
 
-export const INSTALL_SERVER_SCRIPT_URL =
-  "https://raw.githubusercontent.com/openbot-hub/openbot/main/scripts/install-server.sh";
+export const INSTALL_SERVER_SCRIPT_URL = `${PROJECT_FILES_URL}/scripts/install-server.sh`;
+/** The line before the install script. It names the service that has the release. */
+export const INSTALL_SERVER_UPDATES_LINE = `LUCIDBOT_UPDATES_URL=${UPDATES_URL}`;
 
 function shellWord(value: string): string {
   return `'${value.replaceAll("'", "'\\''")}'`;
@@ -551,7 +553,7 @@ function shellWord(value: string): string {
 
 export function installServerCommand(claim: string, name?: string): string {
   const named = name === undefined ? "" : ` -- --name ${shellWord(name)}`;
-  return `{ echo OPENBOT_CLAIM=${claim}; curl -fsSL ${INSTALL_SERVER_SCRIPT_URL}; } | sudo bash -s${named}`;
+  return `{ echo OPENBOT_CLAIM=${claim}; echo ${INSTALL_SERVER_UPDATES_LINE}; curl -fsSL ${INSTALL_SERVER_SCRIPT_URL}; } | sudo bash -s${named}`;
 }
 
 const SERVER_INSTALL_ITEM_TYPE_PREFIX = "server-install:";
