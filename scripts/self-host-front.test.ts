@@ -42,7 +42,11 @@ async function openUpdate(file: string, init?: RequestInit): Promise<Response> {
   const { default: front } = await import(path.join(root, "apps/self-host/src/front.js"));
   const UPDATES = {
     fetch: async (address: string, { headers }: { headers: { Range?: string } }) => {
-      if (!["/latest-mac.yml", "/LucidBot-1.2.3-arm64.zip"].includes(new URL(address).pathname)) {
+      if (
+        !["/latest-mac.yml", "/LucidBot-1.2.3-arm64.zip", "/LucidBot-1.2.3.4-arm64.apk"].includes(
+          new URL(address).pathname,
+        )
+      ) {
         return new Response(null, { status: 404 });
       }
       const [, from, to] = /^bytes=(\d+)-(\d*)$/u.exec(headers.Range ?? "") ?? [];
@@ -135,8 +139,11 @@ describe("self-hosted front", () => {
     const page = await openDownloads([
       ...["latest-mac.yml", "LucidBot-0.9.2-arm64.dmg", "LucidBot-0.10.0-arm64.dmg", "LucidBot-0.10.0-arm64.zip"],
       ...["LucidBot-0.10.0-arm64.dmg.blockmap", "LucidBot-0.10.0-x64.exe", "LucidBot-0.11.0-beta.1-arm64.dmg", "phone"],
+      ...["LucidBot-1.4.20.9-arm64.apk", "LucidBot-1.4.20.10-arm64.apk"],
     ]);
     expect([...page.matchAll(/updates\/([^"]+)">([^<]+)/gu)].map(([, file, label]) => [file, label])).toEqual([
+      ["LucidBot-1.4.20.10-arm64.apk", "Android, arm64"],
+      ["LucidBot-1.4.20.9-arm64.apk", "Android, arm64"],
       ["LucidBot-0.10.0-arm64.dmg", "macOS, Apple silicon"],
       ["LucidBot-0.10.0-x64.exe", "Windows, x64"],
       ["LucidBot-0.9.2-arm64.dmg", "macOS, Apple silicon"],
@@ -176,6 +183,10 @@ describe("self-hosted front", () => {
     expect([part.status, part.headers.get("Content-Range"), await part.text()]).toEqual([206, "bytes 2-4/10", "234"]);
     const late = await openUpdate("LucidBot-1.2.3-arm64.zip", { headers: { Range: "bytes=20-" } });
     expect(late.status).toBe(416);
+    const phone = await openUpdate("LucidBot-1.2.3.4-arm64.apk");
+    expect([phone.status, phone.headers.get("Content-Type")]).toEqual([200, "application/vnd.android.package-archive"]);
+    expect(whole.headers.get("Content-Type")).toBe("text/yaml; charset=utf-8");
+    expect(part.headers.get("Content-Type")).toBe("application/octet-stream");
   });
 
   it.each(["", "notes.txt", "private/latest-mac.yml", "..%2Flatest-mac.yml", ".env", "LucidBot-9.9.9-arm64.zip"])(
