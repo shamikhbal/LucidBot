@@ -833,9 +833,6 @@ The publish jobs wait for every platform job, so a failed attempt publishes noth
 
 ### After the tag run
 
-- The `nix-sources` job opens a `build(nix)` PR and turns on auto-merge. Only some maintainers can
-  push to `main`, and GitHub cannot add GitHub Actions to that list, so a maintainer merges the PR
-  when its checks pass. First compare its hashes with the `SHA256SUMS*.txt` files of the release.
 - When the release changed the database schema, the `released-schemas` job opens a PR with
   `src/backend/released-schemas/releases.json` and turns on auto-merge. When the job fails, run
   `bun scripts/released-schema-fixtures.ts` with the tags fetched, and open the PR with the

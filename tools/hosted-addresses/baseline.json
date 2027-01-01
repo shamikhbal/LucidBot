@@ -284,30 +284,8 @@
   "apps/web/wrangler.jsonc": {
     "openbot.run": 1
   },
-  "docker/Dockerfile": {
-    "nightly-labs/openbot": 1
-  },
-  "docker/compose.yaml": {
-    "openbot-hub": 1
-  },
-  "docker/instances/compose.yaml": {
-    "openbot-hub": 1
-  },
-  "docker/instances/openbot-instance": {
-    "nightly-labs/openbot": 1
-  },
-  "docker/umbrel/openbot/docker-compose.yml": {
-    "openbot-hub": 1
-  },
-  "docker/umbrel/openbot/umbrel-app.yml": {
-    "openbot-hub": 2,
-    "openbot.run": 3
-  },
   "native-runtime.lock.json": {
     "openbot-hub": 1
-  },
-  "nix/package.nix": {
-    "openbot-hub": 3
   },
   "packages/contracts/src/credits.ts": {
     "openbot.run": 1
@@ -1074,9 +1052,6 @@
     "api.openbot.run": 1,
     "internal9671.workers.dev": 1
   },
-  "scripts/hosting/openbot-container": {
-    "openbot-hub": 1
-  },
   "scripts/hosting/release-boat-template.sh": {
     "api.openbot.run": 1
   },
@@ -1086,9 +1061,6 @@
   },
   "scripts/near-wallet-live-smoke.ts": {
     "api.openbot.run": 1
-  },
-  "scripts/nix-sources.ts": {
-    "openbot-hub": 1
   },
   "scripts/norbiai-review-case-prs.json": {
     "openbot.run": 13
@@ -1123,9 +1095,6 @@
   },
   "scripts/team-webrtc-live-smoke.mjs": {
     "signal.openbot.run": 1
-  },
-  "scripts/umbrel-app.ts": {
-    "openbot-hub": 1
   },
   "src/backend/agent/hosted-site-events.ts": {
     "openbot.site": 1

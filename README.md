@@ -216,40 +216,13 @@ Then use it from the desktop app, the iPhone app or `<account host>/app`. See
 
 #### Docker
 
-The same server runs as a container (`linux/amd64` and `linux/arm64`). The seccomp profile lets the
-Electron sandbox stay on:
-
-```bash
-curl -fsSLO https://raw.githubusercontent.com/openbot-hub/openbot/main/docker/seccomp.json
-docker run -d --name openbot --restart unless-stopped \
-  --security-opt seccomp=seccomp.json --security-opt no-new-privileges:true \
-  --shm-size 1g --stop-timeout 60 -v openbot-data:/data \
-  ghcr.io/openbot-hub/openbot:latest
-docker exec -it openbot openbot login
-```
-
-See [Docker](docs/docker.md) for Compose, the data volume, upgrades and the security limits. For Amazon ECS,
-see [AWS ECS](docs/aws-ecs.md). For an Umbrel home server, see [Umbrel](docs/umbrel.md).
-
-### Nix
-
-The flake installs the desktop app from the latest release on x64 or arm64 Linux and on Apple silicon:
-
-```bash
-nix run github:openbot-hub/openbot
-nix profile install github:openbot-hub/openbot
-```
-
-`overlays.default` adds `pkgs.openbot`. OpenBot is not free software, so your nixpkgs must allow it,
-for example with `nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "openbot";`.
-Nix installs OpenBot updates. OpenBot does not update itself from the Nix store. On Linux, the Nix
-package does not include the remote desktop runtime, because nixpkgs does not have a library that it
-needs.
+The same server runs as a container. You build the image from your own Linux build, because LucidBot
+publishes none. See [Docker](docs/docker.md) for the build, the data volume, upgrades and the security
+limits.
 
 > [!IMPORTANT]
-> Windows releases are signed by `SYNTHETIFY LABS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ`. Older
-> releases are not code-signed. SmartScreen can still warn about a new release. Check the release
-> checksum or GitHub build attestation before you run the installer.
+> Your own Windows build is not code-signed, so SmartScreen warns about it. Check the SHA-512 in
+> `latest.yml` before you run an installer that you copied from another computer.
 
 ### Agent setup
 
@@ -400,7 +373,7 @@ self-hosting and testing. The [PolyForm Noncommercial License 1.0.0](LICENSE) ap
 
 ## Development
 
-[![CI](https://github.com/openbot-hub/openbot/actions/workflows/ci.yml/badge.svg)](https://github.com/openbot-hub/openbot/actions/workflows/ci.yml)
+[![CI](https://github.com/shamikhbal/LucidBot/actions/workflows/ci.yml/badge.svg)](https://github.com/shamikhbal/LucidBot/actions/workflows/ci.yml)
 
 Development requires stable [Bun](https://bun.sh/) 1.4.2, Node.js 24 (the version in `.nvmrc`, matching
 the Node that Electron bundles - run `nvm use`), and at least one supported agent CLI.
@@ -418,8 +391,8 @@ iex "& {$(irm https://bun.com/install.ps1)} -Version 1.4.2"
 ```
 
 ```bash
-git clone https://github.com/openbot-hub/openbot.git
-cd openbot
+git clone https://github.com/shamikhbal/LucidBot.git
+cd LucidBot
 bun install --frozen-lockfile
 bun run codex:doctor
 bun run dev
@@ -832,14 +805,10 @@ described above.
 
 ## Releases
 
-Releases are tag-driven. `bun run release:patch`, `release:minor`, or `release:major` prepares the
-version and changelog. After review, commit, preflight, and tag the release; pushing the tag builds a
-signed and notarized macOS ARM64 and x64 release, a signed Windows x64 release, and unsigned Linux x64
-and arm64 AppImages in GitHub Actions. After the release is published, the workflow pushes the Docker
-image to `ghcr.io/openbot-hub/openbot`.
-Installed builds check GitHub Releases for updates and expose download/restart controls in the account
-popover. Release signing secrets and the complete procedure are documented in
-[docs/RELEASING.md](docs/RELEASING.md).
+LucidBot has no public releases, because a build contains the addresses of your account service. You
+build the apps and put them on your own server. See [Updates](apps/self-host/README.md) for the
+commands. Installed apps look for updates on that server.
+[docs/RELEASING.md](docs/RELEASING.md) describes the releases of OpenBot.
 
 ## Contributing
 

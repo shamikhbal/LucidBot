@@ -5,13 +5,16 @@ on:
     branches: [main]
     paths:
       - .github/workflows/packages.yml
+      - docker/**
       - electron-builder.yml
       - native-runtime.lock.json
       - pokka-runtime.lock.json
       - tinyasr-runtime.lock.json
       - scripts/dist-own.ts
+      - scripts/hosting/openbot-container
       - scripts/install-cua-driver.ts
       - scripts/install-remote-desktop-runtime.ts
+      - scripts/instance-backup-e2e.ts
       - scripts/own-build.ts
       - scripts/package-launch-check.ts
       - scripts/packaged-archive.ts
@@ -57,6 +60,41 @@ jobs:
           sudo apt-get install --no-install-recommends --yes xvfb
           LUCIDBOT_PACKAGE_VERSION=$(sed -n 's/^version: //p' dist/latest-linux.yml) \
             xvfb-run -a bun run verify:package:linux --require-update-metadata
+      - name: Build the Docker image and start it
+        run: |
+          version=$(sed -n 's/^version: //p' dist/latest-linux.yml)
+          docker build --file docker/Dockerfile --tag lucidbot:latest --build-arg VERSION="$version" \
+            --build-arg REVISION="$GITHUB_SHA" dist
+          cd docker
+          trap 'docker compose logs' ERR
+          docker compose pull
+          docker compose up --detach
+          status=
+          for _ in $(seq 1 120); do
+            if docker compose exec -T openbot test -S /run/openbot/control.sock; then
+              status=$(docker compose exec -T openbot openbot status)
+              grep -Fxq "Account: loading" <<<"$status" || break
+            fi
+            sleep 1
+          done
+          echo "$status"
+          grep -Fxq "Account: signed out. Sign in with: openbot login" <<<"$status"
+          docker compose exec -T openbot test -f /data/.config/LucidBot/openbot.db
+          docker compose stop
+          test "$(docker inspect "$(docker compose ps --all --quiet openbot)" --format '{{.State.ExitCode}}')" = 0
+
+  docker-instances:
+    name: Docker instances
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          install: ignore-scripts
+      - run: bun scripts/instance-backup-e2e.ts
 
   windows:
     name: Windows

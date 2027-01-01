@@ -53,8 +53,8 @@ These labels show the state of an issue:
 ## Development setup
 
 ```bash
-git clone https://github.com/openbot-hub/openbot.git
-cd openbot
+git clone https://github.com/shamikhbal/LucidBot.git
+cd LucidBot
 bun install --frozen-lockfile
 bun run check
 bun run dev
@@ -84,7 +84,7 @@ Type-only imports (`import type`) are erased by the compiler and stay allowed in
 1. Make sure that the change is one you can send: see [What you can send](#what-you-can-send).
 2. Start a new branch from the current `main`. If `origin` points to this repository, run
    `git fetch origin main` and `git switch -c my-change origin/main`. For a fork, use the
-   remote that points to `openbot-hub/openbot` in both commands.
+   remote that points to `shamikhbal/LucidBot` in both commands.
 3. Test behavior changes and reproduced bugs as [AGENTS.md, Tests](AGENTS.md#tests) describes.
 4. Run `bun run check`. Coding agents do not: see [AGENTS.md, Checks](AGENTS.md#checks).
 5. Describe user-visible changes, risks, and manual verification in the pull request. Link the
