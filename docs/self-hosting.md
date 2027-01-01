@@ -3,14 +3,12 @@
 This guide tells you how to run your own account service (the Account API Worker), Signal and TURN
 for remote access. LucidBot has no hosted account service, so remote access needs one of your own.
 
-Our Worker does not issue a ticket for another Signal. A ticket gives access to a host, and our key
-signs it, so a ticket for your Signal would also open our Signal. Thus a self-hosted Signal needs a
-self-hosted account service with its own keys. See
-[issue #1263](https://github.com/openbot-hub/openbot/issues/1263).
+An account service gives access to a host with a ticket that its own key signs, and only for its own
+Signal. Thus your Signal needs your account service, with its own keys.
 
 ## What changes
 
-- Accounts on your service are separate from accounts on `openbot.run`. Each person signs in again.
+- Accounts on your service are separate from OpenBot accounts. Each person signs in again.
 - Each desktop and phone that connects to a host must use the same service.
 - In the [Obsidian plugin](../apps/obsidian-plugin/README.md), open **Account service URL**
   before sign-in. Enter the HTTPS origin of your account service, for example
@@ -21,8 +19,8 @@ self-hosted account service with its own keys. See
 - The browser client (`/app`) and the `/join` page need the build in
   [apps/self-host](../apps/self-host/README.md). The Cloudflare steps below deploy only the account
   service, so give the addresses at start with that setup.
-- Hosted servers, the OpenBot GitHub App, Slack, the OpenBot Telegram bot and the iPhone Live
-  Activity relay stay off. Each needs secrets that only we have.
+- Hosted servers, the GitHub App, Slack, the Telegram bot and the iPhone Live Activity relay stay
+  off. OpenBot runs them with its own secrets.
 - Site hosting stays off: an agent cannot publish a site, and App Studio has no **Share** button. Published pages
   need a site domain on the Public Suffix List, so that one page cannot set cookies for another.
 - The other network connections in [PRIVACY.md](../PRIVACY.md) do not change.
@@ -33,7 +31,7 @@ self-hosted account service with its own keys. See
 - A Linux server with Docker Engine, Docker Compose and a static public IPv4 address. See the
   [Signal production requirements](../remote/README.md#production-requirements) for ports and DNS.
 - An SMTP account that accepts TLS on port 465. Sign-in sends a one-time code by email.
-- A clone of the OpenBot release that you run, and [Bun](https://bun.sh).
+- A clone of the LucidBot version that you run, and [Bun](https://bun.sh).
 
 In the examples, the account service is `api.example.com`, Signal is `signal.example.com` and TURN is
 `turn.example.com`. Use your own names.
@@ -200,6 +198,6 @@ a user name or password, or is set without `OPENBOT_AUTH_API_URL`.
 
 ## Updates
 
-After each OpenBot update, pull the same release, keep your `wrangler.jsonc` changes and deploy the
+After each LucidBot update, pull the same version, keep your `wrangler.jsonc` changes and deploy the
 Worker again. The deploy applies the new D1 migrations. Then rebuild Signal with the same
 `docker compose` command.

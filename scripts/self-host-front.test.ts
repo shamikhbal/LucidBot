@@ -8,7 +8,7 @@ const ROUTES = path.join(root, "apps/auth-api/src/routes");
 const KEPT = [
   ...[".well-known", "api", "health", "oauth", "scim", "v1", "v2"],
   ...["agents", "app", "artifacts", "billing", "discord", "human-check", "join", "marketplace", "mcp", "mcp-sign-in"],
-  ...["near", "plugins", "report-site", "slack"],
+  ...["near", "plugins", "slack"],
 ];
 
 function firstPathPart(file: string): string {

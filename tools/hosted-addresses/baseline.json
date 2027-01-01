@@ -126,9 +126,6 @@
   "apps/auth-api/src/server/d1-split-pop-cache.ts": {
     "openbot.run": 1
   },
-  "apps/auth-api/src/server/email-templates.ts": {
-    "openbot.run": 1
-  },
   "apps/auth-api/src/server/github-response-cache.ts": {
     "openbot.run": 1
   },
