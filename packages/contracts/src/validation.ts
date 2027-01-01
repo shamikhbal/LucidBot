@@ -5,8 +5,6 @@ const EMAIL_LOCAL_PART_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/u;
 export const ONE_TIME_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const ONE_TIME_CODE_LENGTH = 8;
 const UUID_V4_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
-const TEAM_HOST_PATTERN = /^([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)-([a-z2-7]{8})-host\.openbot\.run$/u;
-const TEAM_HOST_SLUG_MIN_LENGTH = 6;
 const TEAM_HOST_SLUG_MAX_LENGTH = 44;
 const ACCOUNT_NAME_UNSAFE_CHARACTER_PATTERN = /[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u;
 const ACCOUNT_NAME_FORMAT_CHARACTER_PATTERN = /\p{Cf}/u;
@@ -145,11 +143,6 @@ export function isUuidV4(value: string): boolean {
   return UUID_V4_PATTERN.test(value);
 }
 
-export function isOpenBotTeamApiHostname(value: string): boolean {
-  const match = TEAM_HOST_PATTERN.exec(value);
-  return Boolean(match && !value.startsWith("vnc-") && isValidTeamHostSlug(match[1]));
-}
-
 export type ServerNameIssue = "length" | "control-characters";
 
 export function serverNameIssue(value: string): ServerNameIssue | null {
@@ -168,15 +161,6 @@ export function slugifyTeamServerName(value: string): string {
     .replace(/^-+|-+$/gu, "")
     .slice(0, TEAM_HOST_SLUG_MAX_LENGTH)
     .replace(/-+$/gu, "");
-}
-
-function isValidTeamHostSlug(value: string | undefined): boolean {
-  return Boolean(
-    value &&
-      value.length >= TEAM_HOST_SLUG_MIN_LENGTH &&
-      value.length <= TEAM_HOST_SLUG_MAX_LENGTH &&
-      !value.includes("--"),
-  );
 }
 
 export function legacyAgentId(agentId: string): string {

@@ -1212,7 +1212,7 @@ written. For the report, the phone also masks:
 - each server ID, which becomes `server-1`, `server-2`;
 - each network address, which keeps only its kind (`[private-ip]`, `[shared-ip]`, `[public-ip]`,
   `[ipv6]`);
-- each host name that is not an OpenBot service (`openbot.run`), which becomes `[host]`;
+- each host name, which becomes `[host]`;
 - each record ID and hash, which becomes `[id]`, and the name of a user folder.
 
 The message of an error is free text, so it can still hold a word that these rules do not know. The
@@ -2162,7 +2162,7 @@ can receive the text. Removing the plugin or signing out does not delete sent me
 
 The plugin writes to the clipboard only when you select **Copy**. It does not read the clipboard.
 
-The plugin uses `https://api.openbot.run` or the service you select. It sends an email
+The plugin uses the account service you select. It sends an email
 address, the sign-in code, a random device ID and the device name `Obsidian` to sign in.
 It uses the account service to list servers and get connection tickets. Signal sets up WebRTC.
 A TURN relay can carry the encrypted traffic. If WebRTC is slow to connect and both ends

@@ -5,6 +5,13 @@ const { withUniwindConfig } = require("uniwind/metro");
 const { createTransformCacheStore } = require("./metro-cache");
 
 const config = getDefaultConfig(__dirname);
+const accountOrigin = process.env.EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN;
+if (accountOrigin) {
+  if (!accountOrigin.startsWith("https://") || new URL(accountOrigin).origin !== accountOrigin) {
+    throw new Error("EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN must be an HTTPS origin without a path.");
+  }
+  config.cacheVersion = [config.cacheVersion, accountOrigin].filter(Boolean).join(":");
+}
 const expoTransformOptions = config.transformer.getTransformOptions;
 config.transformer.getTransformOptions = async (...args) => {
   const options = await expoTransformOptions(...args);

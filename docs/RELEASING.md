@@ -39,7 +39,7 @@ Create the `release` environment in `openbot-hub/openbot`, then add these enviro
 
 - `CSC_LINK` — a base64-encoded Developer ID Application `.p12` file.
 - `MAC_PROVISIONING_PROFILE` — the base64-encoded Developer ID provisioning profile for
-  `io.github.shamikhbal.lucidbot.desktop`, with the `applinks:openbot.run` entitlement.
+  `io.github.shamikhbal.lucidbot.desktop`, with the `applinks:<account host>` entitlement.
 - `CSC_KEY_PASSWORD` — the application `.p12` export password.
 - `CSC_INSTALLER_LINK` — a base64-encoded **Developer ID Installer** `.p12` file for team `ZTRDTUL87R`.
 - `CSC_INSTALLER_KEY_PASSWORD` — the installer `.p12` export password.

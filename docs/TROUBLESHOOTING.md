@@ -479,9 +479,8 @@ Ask the network administrator to allow these hosts over HTTPS (TCP 443) and WebS
 
 | Host | Use |
 | --- | --- |
-| `api.openbot.run` | Accounts, sign-in, teams, and hosted servers |
-| `signal.openbot.run` | Connection setup for teams and remote servers |
-| `openbot.run` | Public site and images in invitation emails |
+| Your account host | Accounts, sign-in, teams and the web client |
+| Your Signal host | Connection setup for teams and remote servers |
 | `*.openbot.run` | Hosted servers and sites |
 | `github.com`, `*.githubusercontent.com` | App updates |
 

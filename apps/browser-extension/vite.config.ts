@@ -3,10 +3,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { build, defineConfig, type Plugin } from "vite";
 import rootPackage from "../../package.json" with { type: "json" };
 import { X_PAGE_RULES_ROUTE } from "../../packages/contracts/src/browser-extension-x";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "../../packages/contracts/src/invite-links";
 import { lazyLanguageCatalogs } from "../../packages/i18n/src/vite-plugin";
-
-const PRODUCTION_API_URL = "https://api.openbot.run";
-const PRODUCTION_WEB_URL = "https://openbot.run";
+import { buildAccountOrigin, serviceOriginsDefine } from "../../scripts/service-origins";
 
 const X_CONTENT_SCRIPT = "x-content.js";
 const X_PAGES = ["https://x.com/*", "https://twitter.com/*"];
@@ -83,11 +82,12 @@ function xContentScript(development: boolean): Plugin {
 
 export default defineConfig(({ mode }) => {
   const development = mode === "development";
-  const apiUrl = process.env.VITE_OPENBOT_API_URL ?? PRODUCTION_API_URL;
-  const webUrl = process.env.VITE_OPENBOT_WEB_URL ?? (process.env.VITE_OPENBOT_API_URL ? apiUrl : PRODUCTION_WEB_URL);
+  const apiUrl = process.env.VITE_OPENBOT_API_URL ?? buildAccountOrigin() ?? OPENBOT_CONTROL_PLANE_ORIGIN;
+  const webUrl = process.env.VITE_OPENBOT_WEB_URL ?? apiUrl;
   return {
     base: "./",
     define: {
+      ...serviceOriginsDefine(),
       "import.meta.env.VITE_OPENBOT_API_URL": JSON.stringify(apiUrl),
       "import.meta.env.VITE_OPENBOT_WEB_URL": JSON.stringify(webUrl),
       "import.meta.env.VITE_OPENBOT_X_RULES_URL": JSON.stringify(

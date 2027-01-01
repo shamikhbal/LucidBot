@@ -35,10 +35,10 @@ For a manual update, disable OpenBot, replace the three files and enable it agai
 
 1. Select the chat icon in the ribbon or run **OpenBot: Open chat** from the command palette.
 2. Enter the email address of your OpenBot account.
-3. Keep the default **Account service URL** for an OpenBot account on `openbot.run`.
-   This also works when your server runs on your own computer or VPS. If you run
-   [your own account service](../../docs/self-hosting.md), enter its HTTPS origin,
-   for example `https://api.example.com`. Check the address before you request a code.
+3. In **Account service URL**, enter the HTTPS origin of
+   [your account service](../../docs/self-hosting.md), for example `https://api.example.com`.
+   A build with `LUCIDBOT_ACCOUNT_ORIGIN` shows that origin first. Check the address before you
+   request a code.
 4. Select **Send sign-in code**. Enter the eight characters from your email.
 5. Choose the server and agent. The panel selects the only available option automatically.
 
@@ -66,7 +66,7 @@ A message can include the file name and quoted text. The plugin masks recognized
 but you must check for private information before you send it. People with access to the
 chat and the agent's model provider can receive that text.
 
-The account service at `https://api.openbot.run` or the service you select handles sign-in and
+The account service you select handles sign-in and
 connection tickets. Signal sets up WebRTC. A TURN relay can carry the encrypted traffic.
 If WebRTC is slow to connect and both ends support the Team relay, the plugin can use
 an encrypted WebSocket connection through Signal.

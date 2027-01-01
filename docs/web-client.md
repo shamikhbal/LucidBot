@@ -74,8 +74,7 @@ mock. The separate web preview implements the browser runtime with that same moc
   desktop only.
 - Sign-in credentials are cookie-only. The browser receives a short connection ticket for the
   existing Signal handshake. Session creation, ticket issue and end are bound to its credential.
-- The production website accepts invitation links for `https://api.openbot.run`; the request still
-  goes to its own origin. Other services are refused. Host fingerprints are checked before use.
+- The web client accepts invitation links of its own origin. Other services are refused. Host fingerprints are checked before use.
 - One tab can connect to a given host with an account. Other accounts and hosts have separate
   locks. A second tab gets an explicit message instead of replacing the first tab's peer.
 - As on mobile, the server rail shows the real state of every host. Each host that no tab has open

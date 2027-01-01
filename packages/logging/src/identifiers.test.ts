@@ -14,7 +14,7 @@ describe("maskIdentifiers", () => {
     expect(maskIdentifiers("LucidBot 1.4.0 (212), 999.1.1.1")).toBe("LucidBot 1.4.0 (212), 999.1.1.1");
   });
 
-  it("masks each host name that is not a LucidBot service", () => {
+  it("masks each host name but not localhost", () => {
     expect(maskIdentifiers("GET https://anna.example.com:8443/v1/me -> failed")).toBe(
       "GET https://[host]:8443/v1/me -> failed",
     );
@@ -22,8 +22,8 @@ describe("maskIdentifiers", () => {
     expect(maskIdentifiers("Failed to resolve nas.anna.pl, then anna-pages.openbot.site.")).toBe(
       "Failed to resolve [host], then [host].",
     );
-    const service = "GET https://api.openbot.run/v1/me and turn2.openbot.run and http://localhost:8081/status";
-    expect(maskIdentifiers(service)).toBe(service);
+    const local = "GET http://localhost:8081/status";
+    expect(maskIdentifiers(local)).toBe(local);
   });
 
   it("masks record IDs, hashes and the name of a user folder", () => {

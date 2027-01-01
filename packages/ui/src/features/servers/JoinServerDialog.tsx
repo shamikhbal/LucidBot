@@ -1,6 +1,6 @@
 import { AppLogo } from "@openbot/brand";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isNeverExpiringInvite } from "@openbot/contracts/invite-links";
+import { isNeverExpiringInvite, OPENBOT_INVITE_ORIGIN, OPENBOT_INVITE_PATH } from "@openbot/contracts/invite-links";
 import type { InvitePreview, JoinServerInput } from "@openbot/contracts/ipc";
 import type { AppFormat, AppTranslate } from "@openbot/i18n";
 import {
@@ -34,7 +34,7 @@ interface JoinServerDialogProps {
 
 type DialogPhase = "idle" | "previewing" | "joining";
 
-const INVITE_URL_PLACEHOLDER = "https://openbot.run/join?…";
+const INVITE_URL_PLACEHOLDER = `${OPENBOT_INVITE_ORIGIN}${OPENBOT_INVITE_PATH}?…`;
 
 export function JoinServerDialog(props: JoinServerDialogProps) {
   const { t, errorDetails } = useText();

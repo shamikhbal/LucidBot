@@ -6,6 +6,7 @@ import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import { defineConfig, type Plugin, type UserConfig } from "vite";
 import { lazyLanguageCatalogs } from "../../packages/i18n/src/vite-plugin";
 import { assertApiFiles } from "../../scripts/cloudflare-api-packages";
+import { serviceOriginsDefine } from "../../scripts/service-origins";
 import { DEVELOPMENT_APNS_PATH, developmentApnsProxy } from "./dev-apns-proxy";
 import { developmentNetworkRequestAllowed } from "./dev-network-access";
 import { rendererPreviewAlias, rendererWebAlias } from "./renderer-preview-alias";
@@ -26,6 +27,7 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
     localRuntimeVars.APNS_ORIGIN = `http://127.0.0.1:${port}${DEVELOPMENT_APNS_PATH}`;
   }
   return {
+    define: serviceOriginsDefine(),
     publicDir: account ? false : "public",
     resolve: {
       dedupe: ["solid-js", "@solidjs/web", "@solidjs/signals"],
