@@ -544,7 +544,6 @@ export function parseServerClaim(value: unknown): ServerClaim | null {
 }
 
 export const INSTALL_SERVER_SCRIPT_URL = `${PROJECT_FILES_URL}/scripts/install-server.sh`;
-/** The line before the install script. It names the service that has the release. */
 export const INSTALL_SERVER_UPDATES_LINE = `LUCIDBOT_UPDATES_URL=${UPDATES_URL}`;
 
 function shellWord(value: string): string {
