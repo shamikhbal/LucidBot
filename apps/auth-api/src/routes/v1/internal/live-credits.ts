@@ -23,7 +23,7 @@ export const Route = createFileRoute("/v1/internal/live-credits")({
             if (!(yield* requireLiveCreditsSecret(request))) {
               return apiError(401, "unauthorized", "Internal authorization is required.");
             }
-            const off = creditsOffResponse();
+            const off = creditsOffResponse(402);
             if (off) return off;
             const parsed = parseLiveAppCreditsChargeRequest(yield* readJsonObject(request));
             if (!parsed) return apiError(400, "invalid_request", "The live credits request is invalid.");

@@ -1,5 +1,5 @@
 import { ACCOUNT_LIVE_BROWSER_PATH, ACCOUNT_LIVE_PATH, hostLiveHostId } from "@openbot/contracts/account-live";
-import { SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
+import { CREDITS_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { Effect, Exit, Result } from "effect";
 import { routeRequest as routeHostedSiteRequest } from "../../../site-router/src/index";
 import type { LiveBindings } from "../../../site-router/src/live-route";
@@ -354,27 +354,28 @@ export function createWorkerHandler(
             ),
           ),
         ]);
-        await runApiEffect(delivery);
-        if (!SUBSCRIPTIONS_ON) return;
         await Promise.all([
-          withHostD1Truth(bindings, () => {
-            const { analytics, flush } = tickAnalytics(bindings);
-            return runApiEffect(
-              deliverCustomServerReadyEmails(bindings, analytics, controller.scheduledTime).pipe(
-                Effect.catch(() => Effect.sync(() => console.warn("Custom server email check failed."))),
-                Effect.ensuring(flush),
-              ),
-            );
-          }).catch(() => console.warn("Custom server email check failed.")),
-          withHostD1Truth(bindings, () => {
-            const { analytics, flush } = tickAnalytics(bindings);
-            return runApiEffect(
-              deliverPaymentReminders(bindings, analytics, controller.scheduledTime).pipe(
-                Effect.catch(() => Effect.sync(() => console.warn("Payment reminder check failed."))),
-                Effect.ensuring(flush),
-              ),
-            );
-          }).catch(() => console.warn("Payment reminder check failed.")),
+          runApiEffect(delivery),
+          SUBSCRIPTIONS_ON &&
+            withHostD1Truth(bindings, () => {
+              const { analytics, flush } = tickAnalytics(bindings);
+              return runApiEffect(
+                deliverCustomServerReadyEmails(bindings, analytics, controller.scheduledTime).pipe(
+                  Effect.catch(() => Effect.sync(() => console.warn("Custom server email check failed."))),
+                  Effect.ensuring(flush),
+                ),
+              );
+            }).catch(() => console.warn("Custom server email check failed.")),
+          SUBSCRIPTIONS_ON &&
+            withHostD1Truth(bindings, () => {
+              const { analytics, flush } = tickAnalytics(bindings);
+              return runApiEffect(
+                deliverPaymentReminders(bindings, analytics, controller.scheduledTime).pipe(
+                  Effect.catch(() => Effect.sync(() => console.warn("Payment reminder check failed."))),
+                  Effect.ensuring(flush),
+                ),
+              );
+            }).catch(() => console.warn("Payment reminder check failed.")),
         ]);
         return;
       }
@@ -544,7 +545,7 @@ const tickCreditHolds = Effect.fn("CreditHolds.tick")(function* (
     database: bindings.DB,
     hosts: hostD1Rows(bindings),
     billing: billingD1(bindings),
-    gateway: mediaGatewayFromBinding(bindings.MEDIA_GATEWAY),
+    gateway: CREDITS_ON ? mediaGatewayFromBinding(bindings.MEDIA_GATEWAY) : null,
     now: () => now,
     analytics,
     hostOwner: hostTruthOwnerReader(bindings),

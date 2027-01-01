@@ -456,8 +456,8 @@ export function requestCreditsBilling(): BillingService | null {
   return CREDITS_ON ? requestStripeBilling() : null;
 }
 
-export function creditsOffResponse(): Response | null {
-  return CREDITS_ON ? null : apiError(503, "credits_unavailable", sourceText("error.billing.creditsUnavailable"));
+export function creditsOffResponse(status: 402 | 503 = 503): Response | null {
+  return CREDITS_ON ? null : apiError(status, "credits_unavailable", sourceText("error.billing.creditsUnavailable"));
 }
 
 export function requestCustomServerOffers(): CustomServerOffers {
