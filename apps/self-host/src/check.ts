@@ -99,6 +99,16 @@ const download = await fetch(new URL("/download", ACCOUNT_URL), { redirect: "man
 assert.equal(download.status, 200, "The download page does not open.");
 assert.match(await download.text(), /<h1>Download LucidBot<\/h1>/u);
 
+for (const [picture, status] of [
+  ["/openbot-social.png", 404],
+  ["/social/home.png", 404],
+  ["/social/plugins/linear.png", 200],
+  ["/icon-512x512.png", 200],
+] as const) {
+  const response = await fetch(new URL(picture, ACCOUNT_URL));
+  assert.equal(response.status, status, `The picture ${picture} answered ${response.status}.`);
+}
+
 const phone = await fetch(new URL("/_openbot/phone-updates/manifest", ACCOUNT_URL), {
   headers: {
     "expo-platform": "android",
