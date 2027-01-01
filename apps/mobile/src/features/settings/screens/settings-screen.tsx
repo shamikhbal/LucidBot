@@ -52,10 +52,10 @@ export function SettingsScreen() {
   const cloudServersOn = useRefreshedMobileFeature(apiUrl, "cloudServers");
   const billing = useBillingState(cloudServersOn);
   const showsBilling = cloudServersOn && billing.data?.available !== false;
-  const showsCredits = CREDITS_ON && session !== null;
   const showsInvite = SUBSCRIPTIONS_ON && session !== null;
   const planCount = billing.data?.servers.length;
   const credits = useCreditsState();
+  const showsCredits = CREDITS_ON && session !== null && credits.data?.available !== false;
   const creditHint = serverCreditHint(credits.data, text);
   const { refetch: refetchCredits, dataUpdatedAt: creditsUpdatedAt } = credits;
   const signedIn = session !== null;
@@ -104,7 +104,7 @@ export function SettingsScreen() {
               <Typography.Paragraph>{t("mobile.settings.billing.title")}</Typography.Paragraph>
             </SettingsRow>
           ) : null}
-          {showsCredits && credits.data?.available !== false ? (
+          {showsCredits ? (
             <SettingsRow
               leading={<CreditStar />}
               onPress={() => router.push("/settings/credits")}
