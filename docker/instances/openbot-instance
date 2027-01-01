@@ -15,9 +15,9 @@ LOCKS=/run
 LXCFS=/var/lib/lxcfs
 LXCFS_FILES=(proc/cpuinfo proc/stat proc/meminfo proc/swaps)
 LXCFS_DROP_IN=/etc/systemd/system/lxcfs.service.d/openbot.conf
-REQUIRED_FILES=(.config/OpenBot/openbot.db .local/share/keyrings/login.keyring .config/openbot-container/keyring-password)
-SHARED_DATABASE=OpenBot/Shared/Data/agent-data.db
-IMAGE_LABEL=org.opencontainers.image.source=https://github.com/nightly-labs/openbot
+REQUIRED_FILES=(.config/LucidBot/openbot.db .local/share/keyrings/login.keyring .config/openbot-container/keyring-password)
+SHARED_DATABASE=LucidBot/Shared/Data/agent-data.db
+IMAGE_LABEL=org.opencontainers.image.source=https://github.com/shamikhbal/LucidBot
 
 fail() {
   echo "$*" >&2
@@ -36,7 +36,7 @@ Usage: openbot-instance <command>
   list                        Show the instances, their state and disk use.
   up | down | restart <name>  Start, stop or restart an instance. The data stays.
   logs <name> [-f]            Show the log of an instance.
-  upgrade <name> | --all      Pull the image and make the container again.
+  upgrade <name> | --all      Make the container again from the image on this host.
   update-request <name>       Run by openbot-instance-update@<name>.service when the app asks
                               for an update.
   run <name> <command>        Run `openbot <command>` in the instance, for example
@@ -285,6 +285,7 @@ create() {
   [ ! -e "$env" ] || fail "The instance $name exists."
   [ ! -e "$folder" ] || fail "$folder exists. Move it away or choose another name."
   [ "$(id -u)" -eq 0 ] || fail "Run create as root."
+  docker image inspect lucidbot:latest >/dev/null 2>&1 || fail "This host has no image lucidbot:latest. Build it or load it first."
   ready
 
   install -d -m 0755 "$DATA"
@@ -718,9 +719,9 @@ restore() {
   target=$(release_version "$(compose "$name" config --images | head -n 1)")
   if [ -n "$version" ] && [ -n "$target" ] && [ "$version" != "$target" ] &&
     [ "$(printf '%s\n%s\n' "$version" "$target" | sort -V | tail -n 1)" = "$version" ]; then
-    fail "The backup is from OpenBot $version, and the image of $name is $target. Pull a newer image first."
+    fail "The backup is from OpenBot $version, and the image of $name is $target. Build a newer image first."
   fi
-  [ -n "$target" ] || echo "The version of the image of $name is not known. Pull it with docker compose first." >&2
+  [ -n "$target" ] || echo "The version of the image of $name is not known. Build it or load it first." >&2
   [ -n "$version" ] ||
     echo "The backup has no OpenBot version. Make sure that the image of $name is not older than the backup." >&2
   if [ -n "$(find "$data" -mindepth 1 -maxdepth 1 ! -name lost+found -print -quit)" ] && [ "$replace" -eq 0 ]; then

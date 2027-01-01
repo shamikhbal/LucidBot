@@ -1,6 +1,7 @@
 services:
   openbot:
-    image: ghcr.io/openbot-hub/openbot:latest
+    image: lucidbot:latest
+    pull_policy: never
     restart: unless-stopped
     security_opt:
       - seccomp=./seccomp.json
