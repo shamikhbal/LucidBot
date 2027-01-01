@@ -2646,8 +2646,8 @@ Network traffic can also occur when:
   from `openbot.site`. The request contains no account or conversation data;
 - a user opens **Explore** in App Studio. OpenBot loads the list of apps and their cover pictures from the account
   service. When the user puts their own app there, see [Apps in Explore](#apps-in-explore);
-- a user plays a Godot game in the web client. The game page loads the engine from
-  the account service. The request does not contain the game or an account;
+- a person plays a Godot game in the web client or as an exported web game. The game page loads the
+  engine from the account service. The request does not contain the game or an account;
 - App Studio tests an app. OpenBot runs a separate copy of the app on the
   computer that hosts the project. The test window blocks external requests. The model provider
   receives images of the app, visible text, canvas labels and filtered errors and warnings.

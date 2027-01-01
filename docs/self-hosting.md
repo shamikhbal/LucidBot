@@ -147,7 +147,7 @@ account origin. It has the pages that the invitations open.
 A build without an account origin uses `https://lucidbot.invalid`, which does not exist. Such a
 desktop app needs the variables below. Email sign-in on the phone needs the built-in origin.
 Links to agents, plugins, Marketplace items, chats, emails and published pages also need it, and
-so do the app icons in the Marketplace. MCP sign-in to TradingView, NoCFO, Found and Meta also needs
+so do the app icons in the Marketplace, Godot games in the web client and exported web games. MCP sign-in to TradingView, NoCFO, Found and Meta also needs
 it, because these services return only to an `https` address. LucidBot has no Meta app: to connect Meta's
 MCP server, add `https://mcp.facebook.com/ads` as an own MCP server, save your own Meta app as its
 sign-in app, and add `<account origin>/oauth/mcp-callback` to the redirect addresses of that app.

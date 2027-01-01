@@ -21,7 +21,7 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 
 ## Game engine
 
-The build also downloads the web files of the Godot engine from its GitHub release, checks them, and puts them in `apps/auth-api/dist/engine`. The service gives them at `/_openbot/game-engine/<version>/` to each person who can connect, without sign-in. The web client and exported web games load the engine from there. A game that was exported with an older engine version stops when the new build does not have that version.
+The build also downloads the web files of the Godot engine from its GitHub release, checks them, and puts them in `apps/auth-api/dist/engine`. The service gives them at `/_openbot/game-engine/<version>/` to each person who can connect, without sign-in. The web client and exported web games load the engine from there. A game that was exported with an older engine version stops when the new build does not have that version. The service does not start without this directory, so do not copy `dist` from a build that failed.
 
 ## Check
 

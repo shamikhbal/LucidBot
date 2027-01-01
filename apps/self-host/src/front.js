@@ -13,7 +13,7 @@ async function engineFile(request, files) {
   return new Response(request.method === "HEAD" ? null : found.body, {
     headers: {
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": "public, max-age=86400",
       "Content-Encoding": "gzip",
       "Content-Type": ENGINE_TYPES[kind],
       "Cross-Origin-Resource-Policy": "cross-origin",
