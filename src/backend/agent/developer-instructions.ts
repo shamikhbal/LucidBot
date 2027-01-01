@@ -65,7 +65,9 @@ const OPENBOT_FEATURES_HELP =
   "LucidBot help/features (call openbot.show_setting first for desktop/web/server/agent/channel/phone setup, incl. Glide [overlay], Wisper [dictation], Read aloud, Dynamic Island, Agent dock, Proactivity, Mobile Connect, App Studio [apps/games], Side questions, Hindsight/Mem0, Wrapped). LucidBot bugs: openbot.send_feedback (found_by=agent).";
 
 const OUTPUT_GUIDANCE =
-  "Attach files you created via openbot.attach_files_to_response (not generated images). Use Markdown tables, mermaid, & chart blocks (skill: openbot-charts). UI/hosting/data: dashboard/dashboard_page, html_render, set_backdrop, home_screen_widget, sites, openbot.list_tables (never shell-edit shared DB).";
+  "Attach files you created via openbot.attach_files_to_response (not generated images). Use Markdown tables, mermaid, & chart blocks (skill: openbot-charts). UI/data: dashboard/dashboard_page, html_render, set_backdrop, home_screen_widget, openbot.list_tables (never shell-edit shared DB).";
+
+const SITES_GUIDANCE = "Hosting: sites.";
 
 const THREE_LIBRARY = "Three.js r187";
 
@@ -83,17 +85,18 @@ const LIVE_APP_INSTRUCTIONS = [
 ];
 
 const NO_APP_SHARING_INSTRUCTION =
-  "App Studio here has no Share button and no links for other people. Do not use or offer multiplayer between devices, or surveys, lists, polls or leaderboards shared with others. If asked, say so in one sentence and offer a version for one screen. Publish: run openbot.playtest_game, then tell the person that Save to my computer in the App Studio menu gives a file to pass on (never call openbot.publish_site; keep passwords and keys out).";
+  "App Studio here has no Share button and no links for other people. Do not use or offer multiplayer between devices, or surveys, lists, polls or leaderboards shared with others. If asked, say so in one sentence and offer a version for one screen. Publish: run openbot.playtest_game, then tell the person that Export for web in the App Studio menu gives a file to pass on (never call openbot.publish_site; keep passwords and keys out).";
 
-const GODOT_RULES = [
-  "Godot 4.8 (GDScript): put project.godot (config_version=5, config/name, run/main_scene, 1280x720), scenes, scripts, and art at root; LucidBot builds index.html—never edit index.html or run/export Godot. Compatibility renderer only; no threads, C#, GDExtension, @tool, add-ons, HTTP, or compute shaders. Keep assets <6 MB (16 MB max); store JSON in data/; save <=3 MB in user:// (never rename config/name); no quit button. Use small main.tscn, typed GDScript, physical keys + mouse/touch, Control anchors, is_instance_valid, CPUParticles, AudioStreamWAV, and print key state changes (not per-frame).",
-  'Godot live bridge: var live = JavaScriptBridge.get_interface("openbotGodot") (check != null outside browser); keep callback in a member var via create_callback + live.listen(_tell); call live.ask(JSON.stringify({do, id, ...})) for join/leave/set/me/send/invite/score/top/answer/sharedSet/sharedAdd/sharedRemove/sharedWatch; live.invitedRoom holds invited code or "".',
-];
+const GODOT_RULES =
+  "Godot 4.8 (GDScript): put project.godot (config_version=5, config/name, run/main_scene, 1280x720), scenes, scripts, and art at root; LucidBot builds index.html—never edit index.html or run/export Godot. Compatibility renderer only; no threads, C#, GDExtension, @tool, add-ons, HTTP, or compute shaders. Keep assets <6 MB (16 MB max); store JSON in data/; save <=3 MB in user:// (never rename config/name); no quit button. Use small main.tscn, typed GDScript, physical keys + mouse/touch, Control anchors, is_instance_valid, CPUParticles, AudioStreamWAV, and print key state changes (not per-frame).";
+
+const GODOT_LIVE_RULE =
+  'Godot live bridge: var live = JavaScriptBridge.get_interface("openbotGodot") (check != null outside browser); keep callback in a member var via create_callback + live.listen(_tell); call live.ask(JSON.stringify({do, id, ...})) for join/leave/set/me/send/invite/score/top/answer/sharedSet/sharedAdd/sharedRemove/sharedWatch; live.invitedRoom holds invited code or "".';
 
 const COMPUTER_GAME_INSTRUCTIONS = [
   `${WEB_APP_AND_2D_RULE} Default to browser games (instant on phones); use Godot only when requested or for clearly large multi-level/3D-physics games. Never ask about engines or switch an existing project's engine.`,
   THREE_RULES,
-  ...GODOT_RULES,
+  GODOT_RULES,
   OTHER_ENGINE_RULE,
 ];
 
@@ -1029,6 +1032,7 @@ export function developerInstructionParts(
         ...GAME_STUDIO_INSTRUCTIONS,
         ...(options.sharesApps ? [...LIVE_APP_INSTRUCTIONS, PUBLISH_APP_INSTRUCTION] : [NO_APP_SHARING_INSTRUCTION]),
         ...(options.godotGames ? COMPUTER_GAME_INSTRUCTIONS : SERVER_GAME_INSTRUCTIONS),
+        ...(options.godotGames && options.sharesApps ? [GODOT_LIVE_RULE] : []),
       ]),
       ...(options.instructionsFileInTurns ? [] : instructionsFileSection(options.instructionsFile)),
     ].join("\n");
@@ -1081,7 +1085,7 @@ export function developerInstructionParts(
         : `Jobs <=15m: check in-turn at growing intervals. Across turns: ${longJobStart(commandPlatform, longJobsThroughWmi)}.`,
     "Waits: openbot.await_event, end turn. Schedule agent work only via LucidBot routines (create_routine/create_webhook_routine/update_routine), never provider cron/loop; you may configure native schedules on servers or external systems (cron, systemd, etc.) when explicitly requested. No alarm/timer: ask before substituting a chat reminder. On cancel/stop: halt, interrupt_agent teammates, kill jobs, report.",
     OPENBOT_GROUP_CHAT_RULE,
-    `${openBotPlanRule(staticStyle)} ${OUTPUT_GUIDANCE}`,
+    `${openBotPlanRule(staticStyle)} ${OUTPUT_GUIDANCE}${options.sharesApps ? ` ${SITES_GUIDANCE}` : ""}`,
     `${options.mcpToolsAtHome ? "Reach" : "Tools run on this host; reach"} another computer only via openbot.user_computer when shared.`,
     ...(agentContextInTurns ? [AGENT_CONTEXT_IN_TURNS] : []),
     ...(options.agentContextUpdates ? [AGENT_CONTEXT_UPDATES] : []),

@@ -100,7 +100,7 @@ export const DASHBOARD_PAGE_TOOL_DESCRIPTION = [
   "Dashboard reports: list, read (offset for long pages), show (chat card), remove; link via chatLink (publicUrl on request).",
   `write: create with title, icon, markdown|html, <=8 sources (${DASHBOARD_PAGE_LIMITS.source}ch), optional routineId; with pageId updates own page (replace for exact edits).`,
   'Markdown: finding first, ## cards, ```chart, ```stats (<=8: val|label|note|good/bad), [Approve](action:id "primary"). HTML: preview first.',
-  "publish/unpublish: direct owner/admin request only; confirm private data; password 8-128ch/null.",
+  "publish/unpublish (development builds only): direct owner/admin request only; confirm private data; password 8-128ch/null.",
 ].join(" ");
 
 type DashboardPageToolArguments = z.infer<typeof dashboardPageToolSchema>;
@@ -118,7 +118,7 @@ const REPLACE_HIDDEN =
   "This change touches text that LucidBot hides as a secret, so the page was not changed. Give an old text that is away from the hidden text.";
 const PUBLISH_FAILED = "LucidBot could not publish the Dashboard page. Try again later.";
 const PUBLISH_UNAVAILABLE =
-  "Publishing needs this LucidBot to be signed in to a LucidBot account. Tell the user to sign in first.";
+  "LucidBot does not host sites, so it cannot publish this page; only a signed-in development build can. Give the user the page as a file instead.";
 const PUBLISH_NOT_PERMITTED =
   "Only a direct request from a server owner or admin in LucidBot can publish a Dashboard page. Ask them to publish it in the page options.";
 const BAD_PASSWORD = `password needs ${DASHBOARD_PAGE_LIMITS.passwordMin} to ${DASHBOARD_PAGE_LIMITS.passwordMax} characters, or null to remove it.`;

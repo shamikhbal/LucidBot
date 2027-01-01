@@ -1456,7 +1456,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     section: EXPERIMENTAL_SECTION,
     place: `On a computer (desktop and web client; not on the phone app): ${SERVER_SETTINGS} > Experimental > Features > App Studio turns it on for all members. Then open More > App Studio (or pin it in the left bar).`,
     about:
-      "Only the owner or an admin turns App Studio on or off. Lets members build, preview, export, share live and remix interactive web apps and 2D/3D/Godot games with agents.",
+      "Only the owner or an admin turns App Studio on or off. Lets members build, preview and export interactive web apps and 2D/3D/Godot games with agents.",
     words:
       "app studio game studio build games interactive web apps share friends multiplayer leaderboard poll survey prototype remix godot experimental",
     foundWithoutServerWord: ["studio", "game", "games", "interactive", "remix", "godot", "multiplayer"],
@@ -1717,7 +1717,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "On a computer (desktop and web client): open App Studio in the left navigation bar (or More > App Studio). If it is not shown, a server owner or admin turns it on under Server settings > Experimental > Features > App Studio.",
     about:
-      "Build interactive web apps, tools, and 2D/3D/Godot games with agents without writing code. Includes instant live preview, version History, and Save to my computer in the menu, which gives a file to pass on. LucidBot does not host apps, so there are no Share links, and no multiplayer, polls or leaderboards between devices.",
+      "Build interactive web apps, tools, and 2D/3D/Godot games with agents without writing code. Includes instant live preview, version History, and Export for web in the menu, which gives a file to pass on. LucidBot does not host apps, so there are no Share links, and no multiplayer, polls or leaderboards between devices (only in development builds).",
     words:
       "app studio game studio build web app interactive game games mini app share friends multiplayer room poll survey leaderboard remix history",
     matchesQuery: (query) =>
@@ -1820,7 +1820,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
     place:
       "Desktop app and web client: select Dashboard in the narrow bar on the left (or More > Dashboard). On the phone app: open the server sidebar > Dashboard.",
     about:
-      "Agent-built recurring metric cards, custom card tabs and HTML report pages that can be refreshed, updated on request, popped out, or published as links.",
+      "Agent-built recurring metric cards, custom card tabs and HTML report pages that can be refreshed, updated on request or popped out. Public links to pages exist only in development builds.",
     words: "dashboard dashboards report reports cards metrics chart charts",
   },
   {

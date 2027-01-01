@@ -22,13 +22,14 @@ const agent: AgentSummary = {
 };
 
 function appStudioInstructions(sharesApps: boolean): string {
-  return developerInstructionParts(agent, "/shared", [], "/automation", DEFAULT_AGENT_DEFAULTS, { sharesApps })
-    .instructions;
+  const options = { sharesApps, godotGames: true };
+  return developerInstructionParts(agent, "/shared", [], "/automation", DEFAULT_AGENT_DEFAULTS, options).instructions;
 }
 
 it("tells App Studio about Share and live rooms only where apps can be shared", () => {
-  expect(appStudioInstructions(true)).toMatch(/press Share in App Studio/u);
-  expect(appStudioInstructions(true)).toMatch(/openbot\.joinRoom/u);
-  expect(appStudioInstructions(false)).not.toMatch(/press Share|Share link|openbot\.joinRoom/u);
-  expect(appStudioInstructions(false)).toMatch(/no Share button/u);
+  const shared = appStudioInstructions(true);
+  for (const text of ["press Share in App Studio", "openbot.joinRoom", "openbotGodot"]) expect(shared).toContain(text);
+  const alone = appStudioInstructions(false);
+  expect(alone).not.toMatch(/press Share|Share link|openbot\.joinRoom|openbotGodot/u);
+  expect(alone).toMatch(/no Share button/u);
 });
