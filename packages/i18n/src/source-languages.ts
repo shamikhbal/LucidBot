@@ -1,6 +1,6 @@
 import type { UiAction, UiConfirmBlock, UiConfirmField } from "@openbot/contracts/ui-blocks";
 import type { TranslatedLocale } from "./locale";
-import { createTranslate, createTranslatorCache, productText, type Translate } from "./message";
+import { createTranslate, createTranslatorCache, shownText, type Translate } from "./message";
 import { source as en } from "./messages/en/source";
 import { sourceTranslation } from "./source-catalogs";
 import { createSourceLocalizer } from "./source-matcher";
@@ -34,7 +34,7 @@ export function* fixedErrorTexts(locale: TranslatedLocale) {
   const messages = sourceTranslation(locale);
   if (!messages) return;
   for (const [key, text] of Object.entries(messages)) {
-    if (key.startsWith("error.") && typeof text === "string" && !text.includes("{")) yield productText(text, locale);
+    if (key.startsWith("error.") && typeof text === "string" && !text.includes("{")) yield shownText(text, locale);
   }
 }
 

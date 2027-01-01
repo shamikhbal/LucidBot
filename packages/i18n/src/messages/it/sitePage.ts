@@ -130,7 +130,6 @@ export const messages = {
   "sitePage.report.sending": "Invio…",
   "sitePage.report.tooMany": "Troppe segnalazioni. Riprova più tardi.",
   "sitePage.report.sendFailed": "Impossibile inviare la segnalazione. Riprova.",
-  "sitePage.report.writeTo": "Puoi anche scrivere a {email}.",
   "sitePage.report.sentTitle": "Segnalazione inviata",
   "sitePage.report.sentBody": "Grazie. Abbiamo ricevuto la tua segnalazione.",
   "sitePage.report.home": "Vai alla pagina iniziale",

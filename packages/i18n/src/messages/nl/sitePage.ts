@@ -132,7 +132,6 @@ export const messages = {
   "sitePage.report.sending": "Versturen…",
   "sitePage.report.tooMany": "Te veel meldingen. Probeer het later opnieuw.",
   "sitePage.report.sendFailed": "Kan de melding niet versturen. Probeer het opnieuw.",
-  "sitePage.report.writeTo": "Je kunt ook schrijven naar {email}.",
   "sitePage.report.sentTitle": "Melding verstuurd",
   "sitePage.report.sentBody": "Bedankt. We hebben je melding ontvangen.",
   "sitePage.report.home": "Naar de startpagina",

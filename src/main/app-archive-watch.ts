@@ -3,11 +3,11 @@ import { createHash } from "node:crypto";
 import { closeSync, type FSWatcher, fstatSync, openSync, readSync, watch } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { RELEASES_URL } from "@openbot/contracts/own-addresses";
 import type { AppTranslate } from "@openbot/i18n";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 import { Option, Schema } from "effect";
 import { dialog, shell } from "electron";
-import { DOWNLOAD_URL } from "./download-url";
 
 const logger = createOpenBotLogger("app-archive");
 const SETTLE_MS = 2_000;
@@ -66,7 +66,7 @@ async function showArchiveChanged(translate: AppTranslate): Promise<void> {
     defaultId: 0,
     cancelId: 1,
   });
-  if (response === 0) await shell.openExternal(DOWNLOAD_URL);
+  if (response === 0) await shell.openExternal(RELEASES_URL);
 }
 
 export function watchAppArchive(resourcesPath: string, translate: AppTranslate): () => void {

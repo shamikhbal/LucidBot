@@ -1182,7 +1182,7 @@ function downloadShareCard(element: Element, lines: { kicker: string; title: str
   context.font = `600 40px ${family}`;
   for (const [index, fact] of lines.facts.entries()) context.fillText(fact, x, 430 + index * 64, 1040);
   context.font = `600 28px ${family}`;
-  context.fillText("openbot.run", x, 600);
+  context.fillText("LucidBot", x, 600);
   const link = document.createElement("a");
   link.href = canvas.toDataURL("image/png");
   link.download = "openbot-year.png";
@@ -1259,7 +1259,7 @@ function ShareSlide(props: { context: SlideContext }) {
         title: title(),
         line: profileLine(text, story),
         facts: facts(),
-        site: "openbot.run",
+        site: "LucidBot",
       },
       (value) => text.format.number(value),
     );

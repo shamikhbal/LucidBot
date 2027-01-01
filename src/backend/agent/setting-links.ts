@@ -10,6 +10,7 @@ import {
   SETTING_LINK_IDS,
   type SettingLinkId,
 } from "@openbot/contracts/ipc";
+import { WEB_APP_ADDRESS } from "@openbot/contracts/own-addresses";
 import { TRANSLATED_LOCALES, type TranslatedLocale } from "@openbot/i18n/locale";
 import { type PhoneSettingNameKey, type SettingNameKey, settingName } from "@openbot/i18n/setting-names";
 
@@ -23,7 +24,7 @@ interface SettingLinkEntry {
 }
 
 const APP = "LucidBot Settings";
-const WEB_PREFS = "Web client (openbot.run/app): Settings > Preferences";
+const WEB_PREFS = `Web client (${WEB_APP_ADDRESS}): Settings > Preferences`;
 const AGENT = "agent settings (side panel of the agent's chat)";
 const PHONE_VOICE_PATH =
   "On the phone, Voice is in the personal settings, not in Server settings: open the server menu (Open servers) and tap the user's name at the bottom to open Settings.";
@@ -1108,8 +1109,7 @@ function asksAboutNextMessage(query: readonly string[]): boolean {
 const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Add a server",
-    place:
-      "On a computer: the server button at the bottom of the narrow bar on the left, below Settings (Open server menu for <server name>) > Add a server, or Add remote server when no plans show. In the Server rail layout, use the + button at the bottom of the server list instead; with plans, it opens Add a server directly. Add a server opens Run LucidBot 24/7 on an external server, with hosted server plans. In it, Other options > New server on another computer gives one install command for a Linux computer or VPS that the user owns (Ubuntu 24.04 or 26.04). When no plans show, New server on another computer is in that menu itself. New server on another computer is only in the desktop app, not in the browser at openbot.run/app. On the phone app: Servers > Add a server, for a hosted server.",
+    place: `On a computer: the server button at the bottom of the narrow bar on the left, below Settings (Open server menu for <server name>) > Add a server, or Add remote server when no plans show. In the Server rail layout, use the + button at the bottom of the server list instead; with plans, it opens Add a server directly. Add a server opens Run LucidBot 24/7 on an external server, with hosted server plans. In it, Other options > New server on another computer gives one install command for a Linux computer or VPS that the user owns (Ubuntu 24.04 or 26.04). When no plans show, New server on another computer is in that menu itself. New server on another computer is only in the desktop app, not in the browser at ${WEB_APP_ADDRESS}. On the phone app: Servers > Add a server, for a hosted server.`,
     about:
       "A server that runs 24/7 on another computer, so that agents, routines and chat apps such as WhatsApp keep working while this computer is off. The user runs the install command as root on that computer, then opens the new server and connects a provider and apps there. When the user gives the SSH address, create_server_install_command makes the same command for you to run over SSH. Never run it, or `openbot logout`, on the computer that you run on: it is already connected.",
     words:
@@ -1182,8 +1182,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     title: "Publish this server",
     section: MEMBERS_SECTION,
     place: `On the computer that runs the server: ${SERVER_SETTINGS} > Members > Access > Publish this server.`,
-    about:
-      "Only on the computer that runs the server, by its owner. On: the user's phone, the browser extension, the web app at openbot.run/app and the user's other computers can open this server, and invited people can join it. That computer must stay on, awake and with LucidBot open. Another computer cannot turn it on; when a server of the user's own other computer shows as offline or does not connect, the user turns it on there. Off: only this computer uses the server.",
+    about: `Only on the computer that runs the server, by its owner. On: the user's phone, the browser extension, the web app at ${WEB_APP_ADDRESS} and the user's other computers can open this server, and invited people can join it. That computer must stay on, awake and with LucidBot open. Another computer cannot turn it on; when a server of the user's own other computer shows as offline or does not connect, the user turns it on there. Off: only this computer uses the server.`,
     words:
       "publish published unpublished reachable reach online offline remote access share sharing other devices device phone mobile extension web another second",
     foundWithoutServerWord: ["publish", "published", "reachable"],
@@ -1418,7 +1417,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Send voice as audio",
     section: PROVIDERS_SECTION,
-    place: `On a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Providers > the provider > Voice > Send voice as audio.`,
+    place: `On a computer (also in a browser at ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Providers > the provider > Voice > Send voice as audio.`,
     about:
       "Only the owner or an admin, for each provider; a member asks the owner. Off by default. On: in a voice conversation, the model gets the voice recording with the transcript, so it can correct errors in the transcript. The switch shows only for a provider that has a model that can hear audio.",
     words: [...VOICE_AUDIO_WORDS, ...VOICE_AUDIO_USE_WORDS].join(" "),
@@ -1428,7 +1427,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Suggest the next message",
     section: PROVIDERS_SECTION,
-    place: `On a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Providers > the provider, such as Claude or ChatGPT > Suggestions > Suggest the next message. On the phone app: Server settings > Providers > the provider > Suggest the next message.`,
+    place: `On a computer (also in a browser at ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Providers > the provider, such as Claude or ChatGPT > Suggestions > Suggest the next message. On the phone app: Server settings > Providers > the provider > Suggest the next message.`,
     about: `Only the owner or an admin; a member asks the owner. On, the default: after an agent replies in its main chat, the empty message field can show a suggested next message in gray. Tab puts it in the field on a computer, and a space on the phone. A suggestion does not show after each reply. Each suggestion uses one more short model request. It is one switch for the whole server: the user changes it once, on the page of any of these providers, and it applies to all of them: ${PROMPT_SUGGESTION_PROVIDERS.map(agentProviderName).join(", ")}.`,
     words: ["suggest reply prompt composer gray grey text tab", ...TYPING_HELP_WORDS].join(" "),
     matchesQuery: asksAboutNextMessage,
@@ -1437,8 +1436,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Email",
     section: GENERAL_SECTION,
-    place:
-      "On a computer (desktop and openbot.run/app): More > Email (or pinned in the left bar). With no mailbox, an owner or admin selects Connect an email account; with a mailbox, the mailbox menu has Add account. When Email is not shown, turn on Server settings > General > Email first (and choose Default mailbox there when multiple accounts exist). On the phone app: open Email from the server sidebar or Server settings > Experimental > Email (toggling Email on/off is computer-only).",
+    place: `On a computer (desktop and ${WEB_APP_ADDRESS}): More > Email (or pinned in the left bar). With no mailbox, an owner or admin selects Connect an email account; with a mailbox, the mailbox menu has Add account. When Email is not shown, turn on Server settings > General > Email first (and choose Default mailbox there when multiple accounts exist). On the phone app: open Email from the server sidebar or Server settings > Experimental > Email (toggling Email on/off is computer-only).`,
     about:
       "Only an owner or an admin connects a mailbox; a member asks them. Every member of the server reads and sends from it, and agents use it with their email tools. It needs an email account with IMAP and SMTP. LucidBot finds the server settings of many providers; some providers, such as Gmail, need an app password (Make an app password). Outlook.com and Microsoft 365 take no password in LucidBot: Connect opens the Microsoft page, and the user signs in there.",
     words: "email emails mail mailbox mailboxes inbox inboxes imap smtp gmail outlook hotmail default",
@@ -1447,7 +1445,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "CRM",
     section: EXPERIMENTAL_SECTION,
-    place: `On a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Experimental > CRM turns it on. Then the CRM page is in More (the button after the page buttons at the top of the narrow bar on the left) > CRM, and in that bar when it is pinned. The phone app has no CRM page.`,
+    place: `On a computer (also in a browser at ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Experimental > CRM turns it on. Then the CRM page is in More (the button after the page buttons at the top of the narrow bar on the left) > CRM, and in that bar when it is pinned. The phone app has no CRM page.`,
     about:
       "Only the owner or an admin turns on and opens the CRM; it is off by default. It keeps customers, plans and payments. To let an agent use it: CRM > Suggestions > the button with the number of agents > choose Suggest changes for the agent, or Edit customers to let it change customers without approval. The plug button (Connectors) copies customers and payments from Stripe.",
     words: "crm customer customers client clients lead leads stripe experimental",
@@ -1565,7 +1563,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Gemini live voice key of a server",
     section: AGENT_DEFAULTS_SECTION,
-    place: `On a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Agent defaults > Gemini live voice.`,
+    place: `On a computer (also in a browser at ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Agent defaults > Gemini live voice.`,
     about:
       "Only the owner or an admin, and only for a server on another computer; a member asks the owner. The Gemini API key that voice conversations with Gemini 4 Live use on that server. The voice, the requests and the replies go to Google. For the server on this computer, the key is in Settings > Voice > Gemini live voice.",
     words: ["gemini", ...GEMINI_LIVE_KEY_WORDS].join(" "),
@@ -1607,7 +1605,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Updates",
     section: UPDATES_SECTION,
-    place: `For a joined server, on a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Updates > Check for updates, then Update when idle. On the phone app: the server's Server settings > Updates, with the same buttons. In the desktop app on the computer that runs the server, use LucidBot Settings > Updates instead.`,
+    place: `For a joined server, on a computer (also in a browser at ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Updates > Check for updates, then Update when idle. On the phone app: the server's Server settings > Updates, with the same buttons. In the desktop app on the computer that runs the server, use LucidBot Settings > Updates instead.`,
     about:
       "Updates LucidBot on the server that runs the agents, and lets owners/admins toggle Early access, Download updates automatically, Install updates automatically, Restart now, or Cancel update. The app on the user's computer has its own version and its own updates, so after an app update the server can still be on an old version, without new features and models. A member can request an update when idle if the server allows it, or asks the owner. The restart disconnects members briefly.",
     words: UPDATE_WORDS.join(" "),
@@ -1619,7 +1617,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Browser profiles",
     section: BROWSER_PROFILES_SECTION,
-    place: `On a computer (desktop and openbot.run/app): ${SERVER_SETTINGS} > Browser profiles > Profiles. On the phone app: Server settings > Browser profiles > Profiles.`,
+    place: `On a computer (desktop and ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Browser profiles > Profiles. On the phone app: Server settings > Browser profiles > Profiles.`,
     about:
       "Only the owner or an admin. Create, rename, recolor, assign agents to, Clear data on, or delete isolated LucidBot browser profiles (each keeps separate sign-ins and cookies, alongside the Shared default profile).",
     words: "browser profiles profile cookies sign in isolated clear data shared add create",
@@ -1630,7 +1628,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Browser proxy",
     section: BROWSER_PROFILES_SECTION,
-    place: `On a computer (also in a browser at openbot.run/app): ${SERVER_SETTINGS} > Browser profiles. Type a Profile name and select Add. Then, in the menu of that profile: Proxy > New proxy…, and type the address (such as http://127.0.0.1:8080 or socks5://user:password@host:1080), or choose Use your computer… (desktop app on a remote server) to route that profile through a member's own computer connection. On the phone app: Server settings > Browser profiles > Add profile > Proxy. Last, select that profile in the agent's settings > Browser > Browser profile (on the phone app: Agent info > Advanced > Browser profile), or move the agent with set_browser_profile when asked.`,
+    place: `On a computer (also in a browser at ${WEB_APP_ADDRESS}): ${SERVER_SETTINGS} > Browser profiles. Type a Profile name and select Add. Then, in the menu of that profile: Proxy > New proxy…, and type the address (such as http://127.0.0.1:8080 or socks5://user:password@host:1080), or choose Use your computer… (desktop app on a remote server) to route that profile through a member's own computer connection. On the phone app: Server settings > Browser profiles > Add profile > Proxy. Last, select that profile in the agent's settings > Browser > Browser profile (on the phone app: Agent info > Advanced > Browser profile), or move the agent with set_browser_profile when asked.`,
     about:
       "Only the owner or an admin; a member asks them (a member shares their own computer from the desktop app). The LucidBot browser opens the pages of that profile through the proxy, also when the proxy of the computer is off. The Shared profile and Only this agent cannot have a proxy of their own: they use the proxy settings of the computer that runs LucidBot. To send every profile without its own proxy through a person's own computer, use the switch Browse through my computer at the top of Browser profiles or in the agent's settings > Browser (joined server, turned on in the desktop app). HTTPS_PROXY in the variables of a provider applies only to that provider and the commands of its agents, not to the browser. A new profile has no sign-ins, so the user signs in to sites again. 127.0.0.1 is the computer that runs LucidBot.",
     words: ["browser profile", ...PROXY_WORDS, ...BROWSER_NETWORK_WORDS].join(" "),
@@ -1648,7 +1646,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Share this computer with agents",
     section: GENERAL_SECTION,
-    place: `In the LucidBot desktop app on the computer to share: open the server that runs the agent, then ${SERVER_SETTINGS} > General > Your computer > Share this computer with agents (and Computer name when on). The desktop app and that server must be version 0.90.0 or later. The web app at openbot.run/app and the phone app do not have it.`,
+    place: `In the LucidBot desktop app on the computer to share: open the server that runs the agent, then ${SERVER_SETTINGS} > General > Your computer > Share this computer with agents (and Computer name when on). The desktop app and that server must be version 0.90.0 or later. The web app at ${WEB_APP_ADDRESS} and the phone app do not have it.`,
     about:
       "Each member, for their own computer. On: the agents of that server can use this computer for the member who turned it on (run commands, read and write files, open links, take screenshots, and Computer Use when it is ready), with Approval set to Ask each time or Full access. In Ask each time, the choice Allow this agent until you stop sharing stops the questions for that agent. To get the questions again, the user turns Share this computer with agents off and on again, or quits LucidBot on that computer and opens it again. This applies to all agents: no control does it for one agent. The server of this computer does not show it: its agents already run on this computer.",
     words: "sharing shared let allow use connected user approval ask always undo reset revoke computer name",
@@ -1660,8 +1658,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   },
   {
     title: "WhatsApp: Personal number",
-    place:
-      "On a computer, in the LucidBot app (also in a browser at openbot.run/app): Marketplace > Apps > WhatsApp, then the Personal number switch under the linked number. On the phone app: Marketplace > Apps > WhatsApp > Personal number.",
+    place: `On a computer, in the LucidBot app (also in a browser at ${WEB_APP_ADDRESS}): Marketplace > Apps > WhatsApp, then the Personal number switch under the linked number. On the phone app: Marketplace > Apps > WhatsApp > Personal number.`,
     about:
       "Only the owner or an admin. On: only the user's “Message yourself” chat and the people that the user allowed reach the agents; unknown people get no reply and no code, and the waiting code requests are deleted. Off: each unknown person who writes gets a code (“This number answers only people that its owner allowed. Give the owner this code”), and the user approves them in Requests. To stop all replies of the number, also to allowed people: Pause on a computer, or turn off Answer messages on the phone app. WhatsApp also supports WhatsApp Agent mode (direct key-based agent link) alongside the linked-number mode, plus customizable Status messages.",
     words:
@@ -1671,8 +1668,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   },
   {
     title: "WhatsApp: Read only",
-    place:
-      "On a computer, in the LucidBot app (also in a browser at openbot.run/app): Marketplace > Apps > WhatsApp, then the list on the row of the contact or group in the section Who can write to (the number). On the phone app: Marketplace > Apps > WhatsApp, then tap the contact or group.",
+    place: `On a computer, in the LucidBot app (also in a browser at ${WEB_APP_ADDRESS}): Marketplace > Apps > WhatsApp, then the list on the row of the contact or group in the section Who can write to (the number). On the phone app: Marketplace > Apps > WhatsApp, then tap the contact or group.`,
     about:
       "Only the owner or an admin. For one allowed contact or group. Read only: agents read the chat, and LucidBot never replies or posts there. To let LucidBot reply again, on a computer select Can give work for a contact, or Mentions only or Every message for a group; on the phone app tap Let it give work. An agent can ask to turn Read only on, but cannot turn it off.",
     words:
@@ -1682,8 +1678,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   },
   {
     title: "Messaging apps: Discord, Slack, and Telegram",
-    place:
-      "On a computer (desktop and openbot.run/app) and on the phone app: Marketplace > Apps > Discord, Slack, or Telegram.",
+    place: `On a computer (desktop and ${WEB_APP_ADDRESS}) and on the phone app: Marketplace > Apps > Discord, Slack, or Telegram.`,
     about:
       "Only the owner or an admin connects and configures messaging apps. Discord supports multiple servers, Allowed roles (Who can talk to LucidBot: Everyone or selected roles), an orchestrator agent, Pause/Resume and Reconnect. Slack supports multiple workspaces, orchestrator agent and Pause/Resume. Telegram supports direct and group chats by link/QR, orchestrator agent and Pause/Resume. All messaging apps also let you customize Status messages.",
     words:
@@ -1767,8 +1762,7 @@ const CHAT_PLACES: readonly FilteredPlaceEntry[] = [
   },
   {
     title: "Handoffs per request",
-    place:
-      "On a computer (also in a browser at openbot.run/app): open the channel, click its name at the top to open Channel settings, then Handoffs per request. On the phone app: open the channel, tap its name at the top, then Handoffs per request, then Save channel. An archived channel does not have the row. If another channel does not have it, update LucidBot on that computer or phone.",
+    place: `On a computer (also in a browser at ${WEB_APP_ADDRESS}): open the channel, click its name at the top to open Channel settings, then Handoffs per request. On the phone app: open the channel, tap its name at the top, then Handoffs per request, then Save channel. An archived channel does not have the row. If another channel does not have it, update LucidBot on that computer or phone.`,
     about:
       "For one channel: how many times its agents can hand work to each other for one request before the task stops and waits for the user. The choices are 8 (default), 16, 32 and 64. Only a person who can chat with every member of the channel can change it. A new limit does not start a stopped task again: on a computer, Continue for longer on the card of the stopped task sets a higher limit and continues the task.",
     words: ["channel limits automatic hand over", ...HANDOFF_WORDS, ...DELEGATION_WORDS].join(" "),

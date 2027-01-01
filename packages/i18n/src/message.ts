@@ -1,3 +1,4 @@
+import { withOwnAddresses } from "@openbot/contracts/own-addresses";
 import type { TranslatedLocale } from "./locale";
 import { pluralCategory } from "./plural";
 
@@ -64,6 +65,10 @@ export function productText(text: string, locale: string): string {
   return withArticle.replaceAll("OpenBot", "LucidBot");
 }
 
+export function shownText(text: string, locale: string): string {
+  return withOwnAddresses(productText(text, locale));
+}
+
 function countOf(values: ReadonlyMap<string, MessageValue> | undefined): number {
   const count = values?.get("count");
   return typeof count === "number" ? count : 0;
@@ -82,7 +87,7 @@ export function createTranslate<Source extends MessageCatalog>(input: {
     if (message === undefined) return key;
     const locale = translated === undefined ? "en" : input.locale;
     const form = typeof message === "string" ? message : selectForm(message, countOf(values), locale);
-    const text = productText(form, locale);
+    const text = shownText(form, locale);
     return values ? interpolate(text, values) : text;
   };
 }

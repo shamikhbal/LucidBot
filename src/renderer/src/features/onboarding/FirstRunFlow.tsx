@@ -15,7 +15,6 @@ import { useText } from "@openbot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, createUniqueId, onFlush, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
-import { ConsentNotice } from "./AnalyticsConsent";
 import { FirstRunChat } from "./FirstRunChat";
 import { FirstRunExistingServers, type FirstRunServer, FirstRunTeam } from "./FirstRunExistingServers";
 import { FirstRunLaunch } from "./FirstRunLaunch";
@@ -24,7 +23,6 @@ import { firstRunTransition } from "./first-run-transition";
 import { LanguageStep } from "./LanguageStep";
 import { createOnboardingTeam, onboardingSessionSeed } from "./onboarding-avatars";
 import type { OnboardingJourney } from "./onboarding-context";
-import { onboardingPort } from "./onboarding-port";
 import { FREE_PROVIDER } from "./onboarding-provider-rows";
 import {
   createSetupProviders,
@@ -61,8 +59,6 @@ export interface FirstRunFlowProps extends SetupProviderProps {
 }
 
 const TEAM_SIZE = 7;
-const TERMS_URL = "https://openbot.run/terms";
-const PRIVACY_URL = "https://openbot.run/privacy";
 const CHAT_ANALYTICS_STEPS = {
   plan: "choose",
   connect: "plan",
@@ -545,8 +541,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
   const setupReference = () => skipFailure()?.reference ?? providers.errorReference();
   const waitCancellable = () => state.finishWhenReady && !state.saving;
   const connectDescription = () => (next.blockedReason() ? connectReasonId : undefined);
-  const openTerms = () => void onboardingPort().openUrl(TERMS_URL);
-  const openPrivacy = () => void onboardingPort().openUrl(PRIVACY_URL);
   const chatShown = () => !existingShown();
   const setupCovered = () => changingLanguage() || joining();
   const chatHidden = () => setupCovered() || launchShown();
@@ -637,7 +631,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
             },
             onChoose: choosePlan,
             onJoinServer: joinServer,
-            consent: () => <ConsentNotice onOpenTerms={openTerms} onOpenPrivacy={openPrivacy} />,
             actions: () => (
               <Show when={state.picked}>
                 <Button variant="ghost" disabled={busy()} onClick={showAllProviders}>
@@ -700,8 +693,6 @@ export function FirstRunFlow(props: FirstRunFlowProps) {
                       onOpen={(server) => void openServer(server)}
                       onStartNew={() => void startNew()}
                       onJoinServer={joinServer}
-                      onOpenTerms={openTerms}
-                      onOpenPrivacy={openPrivacy}
                     />
                   </section>
                 </Show>

@@ -124,7 +124,6 @@ export const messages = {
   "sitePage.report.sending": "שולח…",
   "sitePage.report.tooMany": "יותר מדי דיווחים. יש לנסות שוב מאוחר יותר.",
   "sitePage.report.sendFailed": "לא ניתן לשלוח את הדיווח. יש לנסות שוב.",
-  "sitePage.report.writeTo": "אפשר גם לכתוב אל {email}.",
   "sitePage.report.sentTitle": "הדיווח נשלח",
   "sitePage.report.sentBody": "תודה. קיבלנו את הדיווח שלך.",
   "sitePage.report.home": "מעבר לדף הבית",

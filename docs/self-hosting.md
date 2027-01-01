@@ -143,11 +143,12 @@ account origin. It has the pages that the invitations open.
 | Variable | Example | Used by |
 | --- | --- | --- |
 | `LUCIDBOT_ACCOUNT_ORIGIN` | `https://api.example.com` | Desktop, Worker, web client, browser extension and Obsidian plugin |
-| `LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | Desktop, always with the account origin |
+| `LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | The same builds, always with the account origin |
 | `EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN` | `https://api.example.com` | Phone app |
+| `EXPO_PUBLIC_LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | Phone app, always with the account origin |
 
 A build without an account origin uses `https://lucidbot.invalid`, which does not exist. Such a
-desktop app needs the variables below. Email sign-in on the phone needs the built-in origin.
+desktop app needs the variables below, and its texts still name `lucidbot.invalid`. Email sign-in on the phone needs the built-in origin.
 Links to agents, plugins, Marketplace items, chats, emails and published pages also need it, and
 so do the app icons in the Marketplace, Godot games in the web client and exported Godot web games. MCP sign-in to TradingView, NoCFO, Found and Meta also needs
 it, because these services return only to an `https` address. LucidBot has no Meta app: to connect Meta's

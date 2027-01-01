@@ -3,7 +3,6 @@ import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
-import { ConsentNotice } from "../src/features/onboarding/AnalyticsConsent";
 import { SignInScene } from "../src/features/onboarding/SignInScene";
 import "../src/features/web-client/web-client.css";
 
@@ -106,12 +105,6 @@ export const CompanySignIn: Story = {
   args: {
     state: { status: "company_sign_in", email: "person@example.com" },
     onOpenCompanySignIn: async () => undefined,
-  },
-};
-
-export const WebClient: Story = {
-  render: (storyArgs) => {
-    return <AccountLogin {...storyArgs} notice={<ConsentNotice onOpenTerms={fn()} onOpenPrivacy={fn()} />} />;
   },
 };
 

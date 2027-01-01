@@ -120,7 +120,6 @@ export const messages = {
   "sitePage.report.sending": "提交中…",
   "sitePage.report.tooMany": "举报次数过多。请稍后重试。",
   "sitePage.report.sendFailed": "无法提交举报。请重试。",
-  "sitePage.report.writeTo": "你也可以发邮件到 {email}。",
   "sitePage.report.sentTitle": "举报已提交",
   "sitePage.report.sentBody": "谢谢。我们已收到你的举报。",
   "sitePage.report.home": "回到主页",

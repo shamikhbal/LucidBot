@@ -97,9 +97,6 @@ export const messages = defineMessages("onboarding", {
   "onboarding.existing.startNewDetail": "Make a new team here. Your servers keep their agents and chats.",
   "onboarding.existing.openFailed":
     "OpenBot could not open {name}. Make sure that the computer is on and OpenBot is open there. You can also start new on this computer.",
-  "onboarding.consent.notice": "By continuing, you accept the {terms} and acknowledge the {privacy}.",
-  "onboarding.consent.termsLink": "Terms of Service",
-  "onboarding.consent.privacyLink": "Privacy Policy",
   "onboarding.opening": "Opening OpenBot…",
   "onboarding.launch.downloading": "Getting the free AI ready…",
   "onboarding.launch.agents": "Setting up your agents…",

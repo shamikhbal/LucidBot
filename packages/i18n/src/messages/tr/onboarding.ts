@@ -101,9 +101,6 @@ export const messages = {
     "Burada yeni bir ekip oluşturun. Sunucularınız ajanlarını ve sohbetlerini korur.",
   "onboarding.existing.openFailed":
     "OpenBot, {name} sunucusunu açamadı. O bilgisayarın açık olduğundan ve OpenBot'un orada çalıştığından emin olun. Bu bilgisayarda sıfırdan da başlayabilirsiniz.",
-  "onboarding.consent.notice": "Devam ederek {terms}’nı kabul etmiş ve {privacy}’nı okumuş olursunuz.",
-  "onboarding.consent.termsLink": "Hizmet Şartları",
-  "onboarding.consent.privacyLink": "Gizlilik Politikası",
   "onboarding.opening": "OpenBot başlıyor…",
   "onboarding.launch.downloading": "Ücretsiz yapay zekâ hazırlanıyor…",
   "onboarding.launch.agents": "Ajanlarınız ayarlanıyor…",
