@@ -58,5 +58,5 @@ export const messages = {
     "Ushbu domenlardan biri allaqachon boshqa server orqali kirish uchun ishlatilmoqda.",
   "error.auth.companySignInNoServer": "Kompaniya orqali kirishni sozlashdan oldin ushbu serverni ishga tushiring.",
   "error.auth.browserExtensionNotListed":
-    "OpenBot ushbu kengaytmani tanimaydi. Bekor qilish tugmasini bosing va OpenBot kengaytmasini Chrome Web Store doʻkonidan oʻrnating. Elektron pochta kodidan faqat ushbu kengaytmani OpenBot GitHub omboridan olgan boʻlsangiz foydalaning.",
+    "OpenBot ushbu kengaytmani tanimaydi. Bekor qilish tugmasini bosing va OpenBot kengaytmasini openbot.run/download sahifasidagi koʻrsatmaga koʻra oʻrnating. Elektron pochta kodidan faqat ushbu kengaytmani OpenBot GitHub omboridan olgan boʻlsangiz foydalaning.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1266,8 +1266,8 @@ The extension (`apps/browser-extension`) sends a post from X to the user's X age
 `marketplace/production-catalog`). On desktop and web, the user adds this agent with the X app of
 the Marketplace (`MarketplaceXAppPage` in `packages/ui/src/features/marketplace`), not from the Agents
 tab. Its setup has two steps, as a chat app has: get the extension (`CHROME_EXTENSION_URL`), then add the
-agent through the usual Marketplace install. `CHROME_EXTENSION_URL` is the releases page of LucidBot,
-because LucidBot has no Chrome Web Store page. The service accepts only the extension IDs in
+agent through the usual Marketplace install. `CHROME_EXTENSION_URL` is the `/download` page of the account
+service, because LucidBot has no Chrome Web Store page. The service accepts only the extension IDs in
 `BROWSER_EXTENSION_IDS` of `apps/auth-api/wrangler.jsonc`. The X app shows on this computer, and on a joined server only for an
 admin that can install agents (`agent-install-v1`), as Discord and the other chat apps do.
 There are three parts:

@@ -135,8 +135,8 @@ export const messages = {
   "marketplace.xApp.extensionStepTitle": "OpenBot を Chrome に追加",
   "marketplace.xApp.extensionStepDescription":
     "拡張機能は、@openbot_ で返信したときに X のポストを読み取り、このサーバーに送ります。",
-  "marketplace.xApp.extensionStepStore": "Chrome Web Store で OpenBot のページを開く",
-  "marketplace.xApp.extensionStepAdd": "「Chrome に追加」をクリック",
+  "marketplace.xApp.extensionStepStore": "OpenBot のダウンロードページを開く",
+  "marketplace.xApp.extensionStepAdd": "ガイドに従って拡張機能を Chrome に追加",
   "marketplace.xApp.extensionStepSignIn": "OpenBot のサイドパネルを開き、このサーバーにサインイン",
   "marketplace.xApp.agentStepTitle": "X エージェントを追加",
   "marketplace.xApp.agentStepDescription":

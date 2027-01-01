@@ -1,5 +1,5 @@
 import type { MobileReleaseNotes } from "@openbot/contracts/mobile-features";
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { CHANGELOG_URL } from "@openbot/contracts/own-addresses";
 import { StatusBar } from "expo-status-bar";
 import { Button, Spinner, Typography } from "heroui-native";
 import { type PropsWithChildren, useCallback, useEffect, useState } from "react";
@@ -406,7 +406,7 @@ export function OtaUpdateBlock({
                 accessibilityRole="link"
                 hitSlop={8}
                 style={({ pressed }) => ({ opacity: pressed ? 0.35 : 0.6 })}
-                onPress={() => void Linking.openURL(RELEASES_URL).catch(() => undefined)}
+                onPress={() => void Linking.openURL(CHANGELOG_URL).catch(() => undefined)}
               >
                 <Typography.Paragraph type="body-sm" className="font-medium underline" style={{ color: colors.eye }}>
                   {t("mobile.app.update.fullChangelog")}

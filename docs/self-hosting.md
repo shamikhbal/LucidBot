@@ -46,12 +46,29 @@ path. Build the account service with the same two origins.
 | `EXPO_PUBLIC_LUCIDBOT_SIGNAL_ORIGIN` | `wss://signal.example.com` | Phone app, always with the account origin |
 
 A build without an account origin uses `https://lucidbot.invalid`, which does not exist. Such a
-desktop app needs the variables below, and its texts still name `lucidbot.invalid`. Email sign-in on the phone needs the built-in origin.
+desktop app needs the variables below, and its texts and download links still name `lucidbot.invalid`. Email sign-in on the phone needs the built-in origin.
 Links to agents, plugins, Marketplace items, chats, emails and published pages also need it, and
 so do the command for a new server, the app icons in the Marketplace, Godot games in the web client and exported Godot web games. MCP sign-in to TradingView, NoCFO, Found and Meta also needs
 it, because these services return only to an `https` address. LucidBot has no Meta app: to connect Meta's
 MCP server, add `https://mcp.facebook.com/ads` as an own MCP server, save your own Meta app as its
 sign-in app, and add `<account origin>/oauth/mcp-callback` to the redirect addresses of that app.
+
+### Browser extension
+
+The extension is not in the Chrome Web Store. Build it and load it in Chrome.
+
+1. Run `bun install --frozen-lockfile --ignore-scripts` in this repository.
+2. Run `bun run --cwd apps/browser-extension build` with the two `LUCIDBOT_` variables of the table.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Select **Load unpacked** and choose `apps/browser-extension/dist`.
+5. Open the side panel and sign in with an email code. The sign-in with the web app or the desktop app works
+   only if `BROWSER_EXTENSION_IDS` in `apps/auth-api/wrangler.jsonc` has the
+   id that Chrome shows for the extension.
+
+Keep the folder: Chrome loads the extension from there. After a new build, select the reload button of
+the extension on the same page.
+
+### Start with other addresses
 
 To give the addresses at start, do these steps on each computer that hosts or connects.
 

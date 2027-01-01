@@ -65,7 +65,7 @@ import {
 import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
 import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
 import { decodeMcpLinkResult } from "@openbot/contracts/openbot-mcp";
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { POKKA_MINI_MODEL_DIRECTORY, POKKA_MODEL_DIRECTORY } from "@openbot/contracts/pokka-models";
 import { isValidSemver } from "@openbot/contracts/release-version";
@@ -6678,7 +6678,7 @@ export async function createApplicationServices({
             : {
                 openDownloadPage: () =>
                   externalLinks
-                    .open(RELEASES_URL)
+                    .open(DOWNLOAD_URL)
                     .pipe(Effect.mapError((cause) => new UpdateOperationFailure({ cause }))),
               }),
         }

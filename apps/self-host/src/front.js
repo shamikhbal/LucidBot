@@ -8,6 +8,10 @@ const ENGINE_TYPES = {
 const UPDATE_FILE =
   /^\/_openbot\/updates\/(latest[a-z0-9-]*\.yml|LucidBot-[\w.+-]+\.(?:zip|dmg|exe|AppImage)(?:\.blockmap)?)$/;
 
+const INSTALLER = /^LucidBot-(\d+\.\d+\.\d+)-(arm64|x64|x86_64)\.(dmg|exe|AppImage)$/;
+const SYSTEMS = { dmg: "macOS", exe: "Windows", AppImage: "Linux" };
+const GUIDES = "https://github.com/shamikhbal/LucidBot/blob/main";
+
 async function engineFile(request, files) {
   const [, file, kind] = ENGINE_FILE.exec(new URL(request.url).pathname) ?? [];
   const found = file && ["GET", "HEAD"].includes(request.method) && (await files.fetch(`http://engine/${file}.gz`));
@@ -49,6 +53,44 @@ async function updateFile(request, files) {
   return new Response(found.body, { status: found.status, headers });
 }
 
+async function downloadPage(request, files) {
+  if (!["GET", "HEAD"].includes(request.method)) return new Response("Use GET.\n", { status: 405 });
+  const listing = await files.fetch("http://updates/");
+  const installers = (listing.ok ? await listing.json() : [])
+    .flatMap(({ name }) => {
+      const [, version, chip, kind] = INSTALLER.exec(name) ?? [];
+      if (!version) return [];
+      const processor = kind !== "dmg" ? chip : chip === "arm64" ? "Apple silicon" : "Intel";
+      return [{ name, version, label: `${SYSTEMS[kind]}, ${processor}` }];
+    })
+    .sort((left, right) => right.version.localeCompare(left.version, "en", { numeric: true }));
+  const rows = installers.map(
+    ({ name, version, label }) => `<li><a href="/_openbot/updates/${name}">${label}</a> ${version}</li>`,
+  );
+  const page = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download LucidBot</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1.5rem}</style>
+<h1>Download LucidBot</h1>
+${rows.length ? `<p>Newest first.</p>\n<ul>\n${rows.join("\n")}\n</ul>` : "<p>This server has no installers yet.</p>"}
+<p>LucidBot is not in an app store or the Chrome Web Store. Build the <a href="${GUIDES}/apps/mobile/README.md">phone app</a> or the
+<a href="${GUIDES}/docs/self-hosting.md#browser-extension">browser extension</a> from the source code.</p>
+<p><a href="/app">Open LucidBot in this browser</a></p>
+</html>
+`;
+  return new Response(request.method === "HEAD" ? null : page, {
+    headers: {
+      "Cache-Control": "no-store",
+      "Content-Security-Policy":
+        "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 function firstPathPart(pathname) {
   let path = pathname;
   try {
@@ -72,6 +114,7 @@ export default {
     if (Object.hasOwn(MOVED_PAGES, page)) {
       return new Response(null, { status: 302, headers: { Location: MOVED_PAGES[page], "Cache-Control": "no-store" } });
     }
+    if (page === "download") return downloadPage(request, UPDATES);
     if (request.headers.get("X-Forwarded-Proto") === "https") url.protocol = "https:";
     return ACCOUNT.fetch(new Request(url, request), { cf: {} });
   },

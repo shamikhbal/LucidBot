@@ -52,7 +52,7 @@ export const messages = {
   "mobile.app.update.later": "稍後",
   "mobile.app.update.failedTitle": "無法更新",
   "mobile.app.update.restartFailed": "關閉 OpenBot 並重新開啟以完成更新。",
-  "mobile.app.update.storeFailed": "請開啟 github.com/shamikhbal/LucidBot/releases 更新 OpenBot。",
+  "mobile.app.update.storeFailed": "請開啟 openbot.run/download 更新 OpenBot。",
   "mobile.app.update.whatsNew": "新功能",
   "mobile.app.update.hideWhatsNew": "收起",
   "mobile.app.update.releaseTitle": "OpenBot {version}",

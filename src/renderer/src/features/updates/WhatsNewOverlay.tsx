@@ -1,4 +1,4 @@
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { CHANGELOG_URL } from "@openbot/contracts/own-addresses";
 import { toast } from "@openbot/ui";
 import { WhatsNewDialog } from "@openbot/ui/features/updates/WhatsNewDialog";
 import { useText } from "@openbot/ui/text";
@@ -27,7 +27,7 @@ export function WhatsNewOverlay(props: { ready: boolean }) {
       onRetry={whatsNew.retry}
       onOpenChangelog={() => {
         void appPort()
-          .openUrl(RELEASES_URL)
+          .openUrl(CHANGELOG_URL)
           .catch((error: unknown) => toast.error(errorMessage(error, t("update.whatsNew.changelogFailed")), { error }));
       }}
     />

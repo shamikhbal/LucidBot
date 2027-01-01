@@ -50,5 +50,5 @@ export const messages = defineMessages("error.auth", {
   "error.auth.companySignInDomainTaken": "One of these domains already signs in through another server.",
   "error.auth.companySignInNoServer": "Start this server before you set up company sign-in.",
   "error.auth.browserExtensionNotListed":
-    "OpenBot does not recognize this extension. Click Cancel and install OpenBot from the Chrome Web Store. Use an email code only if you got this extension from OpenBot's GitHub repository.",
+    "OpenBot does not recognize this extension. Click Cancel and install the OpenBot extension as openbot.run/download tells you. Use an email code only if you got this extension from OpenBot's GitHub repository.",
 });

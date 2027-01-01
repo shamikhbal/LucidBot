@@ -150,8 +150,8 @@ export const messages = defineMessages("marketplace", {
   "marketplace.xApp.extensionStepTitle": "Add OpenBot to Chrome",
   "marketplace.xApp.extensionStepDescription":
     "The extension reads a post on X when you reply with @openbot_ and sends it to this server.",
-  "marketplace.xApp.extensionStepStore": "Open the OpenBot page in the Chrome Web Store",
-  "marketplace.xApp.extensionStepAdd": "Click Add to Chrome",
+  "marketplace.xApp.extensionStepStore": "Open the OpenBot download page",
+  "marketplace.xApp.extensionStepAdd": "Add the extension to Chrome as its guide tells you",
   "marketplace.xApp.extensionStepSignIn": "Open the OpenBot side panel and sign in to this server",
   "marketplace.xApp.agentStepTitle": "Add the X agent",
   "marketplace.xApp.agentStepDescription": "X gets the posts that you send from X. OpenBot adds it to this server.",

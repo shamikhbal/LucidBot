@@ -95,6 +95,10 @@ for (const [file, type] of [
 }
 process.stdout.write("The game engine files load.\n");
 
+const download = await fetch(new URL("/download", ACCOUNT_URL), { redirect: "manual" });
+assert.equal(download.status, 200, "The download page does not open.");
+assert.match(await download.text(), /<h1>Download LucidBot<\/h1>/u);
+
 const phone = await fetch(new URL("/_openbot/phone-updates/manifest", ACCOUNT_URL), {
   headers: {
     "expo-platform": "android",

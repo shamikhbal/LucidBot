@@ -11,18 +11,12 @@ API plugin, or a copy of the vault on the server.
   providers can charge for use.
 - A network connection to the account service and the server.
 
-## Install from Community plugins
+## Install
 
-1. In Obsidian, open **Settings → Community plugins** and select **Browse**.
-2. Search for [OpenBot](https://community.obsidian.md/plugins/openbot).
-3. Select **Install** and then **Enable**.
+The plugin of this fork is not in the Obsidian directory. The OpenBot plugin there is not for your own
+account service.
 
-If you cannot find OpenBot in the directory, use the package below.
-
-## Install from a package
-
-1. Download [openbot.zip](https://github.com/openbot-hub/openbot-obsidian/releases/latest/download/openbot.zip)
-   or [build it](#build-and-test).
+1. [Build](#build-and-test) `openbot.zip`.
 2. Extract the `openbot` folder into `.obsidian/plugins/` in your vault. If you changed
    the vault configuration folder, use that folder in place of `.obsidian`.
 3. Check that `main.js`, `manifest.json` and `styles.css` are directly in `plugins/openbot/`.

@@ -14,7 +14,7 @@ import {
   externalLinkAppName,
   GROK_BOT_EXPORT_URL,
 } from "@openbot/contracts/ipc";
-import { GUIDES_URL, RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { CHANGELOG_URL, DOWNLOAD_URL, GUIDES_URL } from "@openbot/contracts/own-addresses";
 import { appLanguageOption } from "@openbot/i18n/languages";
 import { Effect } from "effect";
 import { app, type BrowserWindow, type OpenDialogOptions, systemPreferences, type WebContents } from "electron";
@@ -74,11 +74,11 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | (() => string)
   "claude-install": "https://code.claude.com/docs",
   "hermes-install": "https://hermes-agent.nousresearch.com/docs/getting-started/installation",
   "report-problem": () => bugReportFormUrl(feedbackFacts()),
-  changelog: RELEASES_URL,
+  changelog: CHANGELOG_URL,
   guides: GUIDES_URL,
   "grok-bot-export": GROK_BOT_EXPORT_URL,
   "hosted-server-contact": HOSTED_SERVER_CONTACT_URL,
-  download: RELEASES_URL,
+  download: DOWNLOAD_URL,
   "chrome-extension": CHROME_EXTENSION_URL,
   "mac-screen-recording": MAC_PERMISSION_URLS["screen-recording"],
 };

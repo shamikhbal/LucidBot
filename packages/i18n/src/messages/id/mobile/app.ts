@@ -51,7 +51,7 @@ export const messages = {
   "mobile.app.update.later": "Nanti",
   "mobile.app.update.failedTitle": "Gagal memperbarui",
   "mobile.app.update.restartFailed": "Tutup dan buka kembali OpenBot untuk menyelesaikan pembaruan.",
-  "mobile.app.update.storeFailed": "Buka github.com/shamikhbal/LucidBot/releases dan perbarui OpenBot di sana.",
+  "mobile.app.update.storeFailed": "Buka openbot.run/download dan perbarui OpenBot di sana.",
   "mobile.app.update.whatsNew": "Yang baru",
   "mobile.app.update.hideWhatsNew": "Sembunyikan",
   "mobile.app.update.releaseTitle": "OpenBot {version}",

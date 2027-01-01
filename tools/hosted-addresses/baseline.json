@@ -329,7 +329,7 @@
   },
   "packages/contracts/src/own-addresses.ts": {
     "hooks.openbot.run": 2,
-    "openbot-hub": 2,
+    "openbot-hub": 4,
     "openbot.run": 4
   },
   "packages/contracts/src/search-console-mcp.ts": {
@@ -351,6 +351,9 @@
   "packages/i18n/src/messages/ar/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/ar/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/ar/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -370,6 +373,9 @@
   "packages/i18n/src/messages/cs/billing.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/cs/error/auth.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/cs/error/backend.ts": {
     "hooks.openbot.run": 1,
     "openbot.run": 1
@@ -379,6 +385,9 @@
   },
   "packages/i18n/src/messages/cs/extension.ts": {
     "openbot.run": 4
+  },
+  "packages/i18n/src/messages/cs/mobile/app.ts": {
+    "openbot.run": 1
   },
   "packages/i18n/src/messages/cs/mobile/server.ts": {
     "openbot-hub": 1
@@ -409,6 +418,9 @@
   "packages/i18n/src/messages/de/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/de/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/de/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -428,6 +440,9 @@
   "packages/i18n/src/messages/en/billing.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/en/error/auth.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/en/error/backend.ts": {
     "hooks.openbot.run": 1,
     "openbot.run": 1
@@ -437,6 +452,9 @@
   },
   "packages/i18n/src/messages/en/extension.ts": {
     "openbot.run": 4
+  },
+  "packages/i18n/src/messages/en/mobile/app.ts": {
+    "openbot.run": 1
   },
   "packages/i18n/src/messages/en/mobile/server.ts": {
     "openbot-hub": 1
@@ -465,6 +483,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/es/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/es/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/es/mobile/server.ts": {
@@ -496,6 +517,9 @@
   "packages/i18n/src/messages/fr/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/fr/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/fr/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -523,6 +547,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/he/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/he/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/he/mobile/server.ts": {
@@ -554,6 +581,9 @@
   "packages/i18n/src/messages/id/extension.ts": {
     "openbot.run": 4
   },
+  "packages/i18n/src/messages/id/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/id/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -581,6 +611,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/it/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/it/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/it/mobile/server.ts": {
@@ -612,6 +645,9 @@
   "packages/i18n/src/messages/ja/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/ja/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/ja/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -639,6 +675,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/ko/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ko/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/ko/mobile/server.ts": {
@@ -670,6 +709,9 @@
   "packages/i18n/src/messages/nl/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/nl/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/nl/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -697,6 +739,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/pl/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/pl/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/pl/mobile/server.ts": {
@@ -728,6 +773,9 @@
   "packages/i18n/src/messages/pt/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/pt/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/pt/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -755,6 +803,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/ru/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/ru/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/ru/mobile/server.ts": {
@@ -786,6 +837,9 @@
   "packages/i18n/src/messages/th/extension.ts": {
     "openbot.run": 4
   },
+  "packages/i18n/src/messages/th/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/th/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -815,6 +869,9 @@
   "packages/i18n/src/messages/tr/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/tr/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/tr/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -834,6 +891,9 @@
   "packages/i18n/src/messages/uz/billing.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/uz/error/auth.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/uz/error/backend.ts": {
     "hooks.openbot.run": 1,
     "openbot.run": 1
@@ -843,6 +903,9 @@
   },
   "packages/i18n/src/messages/uz/extension.ts": {
     "openbot.run": 4
+  },
+  "packages/i18n/src/messages/uz/mobile/app.ts": {
+    "openbot.run": 1
   },
   "packages/i18n/src/messages/uz/mobile/server.ts": {
     "openbot-hub": 1
@@ -873,6 +936,9 @@
   "packages/i18n/src/messages/zh-Hant/extension.ts": {
     "openbot.run": 1
   },
+  "packages/i18n/src/messages/zh-Hant/mobile/app.ts": {
+    "openbot.run": 1
+  },
   "packages/i18n/src/messages/zh-Hant/mobile/server.ts": {
     "openbot-hub": 1
   },
@@ -900,6 +966,9 @@
     "openbot.run": 3
   },
   "packages/i18n/src/messages/zh/extension.ts": {
+    "openbot.run": 1
+  },
+  "packages/i18n/src/messages/zh/mobile/app.ts": {
     "openbot.run": 1
   },
   "packages/i18n/src/messages/zh/mobile/server.ts": {

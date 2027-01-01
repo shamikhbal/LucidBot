@@ -383,7 +383,7 @@ applications, and an exclusion in Microsoft Defender or another antivirus does n
 the Event Viewer, Smart App Control writes events 3077 and 3033 under **Applications and Services
 Logs > Microsoft > Windows > CodeIntegrity > Operational**.
 
-1. Install the latest version of OpenBot from https://openbot.run/download, over the installed
+1. Install the latest version of OpenBot from `<account host>/download`, over the installed
    version. When automatic downloads are on, versions after 0.91.1 install the latest version
    themselves when their window is blocked.
 2. If the latest version is also blocked, find the OpenBot folder: right-click the OpenBot shortcut
@@ -404,12 +404,12 @@ it writes anything. Your data is intact.
 
 Do not follow the reset steps below, and do not move the folder. When in-app updates and automatic
 downloads are on, OpenBot installs the latest version and opens again. Otherwise, or when the
-update fails, install the latest version from [openbot.run/download](https://openbot.run/download).
+update fails, install the latest version from `<account host>/download`.
 
 When the latest version is the one that did not open several times in a row, OpenBot does not install
 it again. It says that the latest OpenBot did not open, and it keeps your data as it is. Install a
-version newer than the one it names when one is available on the
-[releases page](https://github.com/openbot-hub/openbot/releases), and report the problem with the
+version newer than the one it names when one is available on that
+page, and report the problem with the
 details below.
 
 Then remove the older copy. On Windows, look for a second OpenBot in Settings → Apps, and pin the

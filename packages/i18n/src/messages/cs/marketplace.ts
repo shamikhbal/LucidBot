@@ -182,8 +182,8 @@ export const messages = {
   "marketplace.xApp.extensionStepTitle": "Přidejte OpenBot do Chrome",
   "marketplace.xApp.extensionStepDescription":
     "Rozšíření přečte příspěvek na X, když odpovíte zmínkou @openbot_, a pošle ho na tento server.",
-  "marketplace.xApp.extensionStepStore": "Otevřete stránku OpenBot v Internetovém obchodě Chrome",
-  "marketplace.xApp.extensionStepAdd": "Klikněte na Přidat do Chromu",
+  "marketplace.xApp.extensionStepStore": "Otevřete stránku pro stažení OpenBot",
+  "marketplace.xApp.extensionStepAdd": "Přidejte rozšíření do Chromu podle návodu",
   "marketplace.xApp.extensionStepSignIn": "Otevřete boční panel OpenBot a přihlaste se k tomuto serveru",
   "marketplace.xApp.agentStepTitle": "Přidejte agenta pro X",
   "marketplace.xApp.agentStepDescription": "X dostává příspěvky, které posíláte z X. OpenBot ho přidá na tento server.",

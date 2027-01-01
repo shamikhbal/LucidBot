@@ -1,4 +1,4 @@
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import type { AppTextKey, AppTranslate, TranslatedLocale } from "@openbot/i18n";
 import { localeDirection } from "@openbot/i18n";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
@@ -172,7 +172,7 @@ async function runRecoveryDialog(options: StartRecoveryOptions): Promise<Recover
       title: t("startup.recoveryWindowTitle"),
       message: t("startup.recoveryTitle"),
       detail: shownNotice ? `${body}\n\n${hint}\n\n${shownNotice}` : `${body}\n\n${hint}`,
-      buttons: actions.map((action) => t(ACTION_LABELS[action])),
+      buttons: actions.map((action) => actionLabel(options, action)),
       defaultId: 0,
       cancelId: actions.length - 1,
       noLink: true,
@@ -206,6 +206,11 @@ function shownActions({ summary, previousRelease }: StartRecoveryOptions): Recov
   return ["retry", ...version, "export-diagnostics", "open-data-folder", "quit"];
 }
 
+function actionLabel({ previousRelease, translate }: StartRecoveryOptions, action: RecoveryAction): string {
+  const label = translate(ACTION_LABELS[action]);
+  return action === "previous-version" ? `${label} (${previousRelease})` : label;
+}
+
 function noticeText(t: AppTranslate, notice: Notice | null): string | null {
   if (notice === "diagnosticsSaved") return t("startup.recoveryDiagnosticsSaved");
   if (notice === "actionFailed") return t("startup.recoveryActionFailed");
@@ -214,14 +219,12 @@ function noticeText(t: AppTranslate, notice: Notice | null): string | null {
 
 async function runAction(
   action: Exclude<RecoveryAction, "retry" | "quit">,
-  { summary, previousRelease, translate }: StartRecoveryOptions,
+  { summary, translate }: StartRecoveryOptions,
   window: BrowserWindow | null,
 ): Promise<Notice | null> {
   try {
     if (action === "previous-version" || action === "latest-version") {
-      await shell.openExternal(
-        previousRelease ? `${RELEASES_URL}/tag/v${encodeURIComponent(previousRelease)}` : RELEASES_URL,
-      );
+      await shell.openExternal(DOWNLOAD_URL);
       return null;
     }
     if (action === "open-data-folder") {
@@ -252,7 +255,7 @@ function recoveryPage(options: StartRecoveryOptions, plush: string | null, notic
   const t = options.translate;
   const text = (value: string) => escapeHtml(value).replaceAll("\n", "<br>");
   const link = (action: RecoveryAction, primary = false) =>
-    `<a class="button${primary ? " primary" : ""}" href="${escapeHtml(actionUrl(action))}">${text(t(ACTION_LABELS[action]))}</a>`;
+    `<a class="button${primary ? " primary" : ""}" href="${escapeHtml(actionUrl(action))}">${text(actionLabel(options, action))}</a>`;
   const { body, hint } = recoveryText(options);
   const shownNotice = noticeText(t, notice);
   return `<!doctype html>

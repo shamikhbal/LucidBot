@@ -127,8 +127,8 @@ export const messages = {
   "marketplace.xApp.extensionStepTitle": "Chrome에 OpenBot 추가",
   "marketplace.xApp.extensionStepDescription":
     "확장 프로그램은 @openbot_으로 답글을 달 때 X의 게시물을 읽어 이 서버로 보냅니다.",
-  "marketplace.xApp.extensionStepStore": "Chrome Web Store에서 OpenBot 페이지 열기",
-  "marketplace.xApp.extensionStepAdd": "“Chrome에 추가” 클릭",
+  "marketplace.xApp.extensionStepStore": "OpenBot 다운로드 페이지 열기",
+  "marketplace.xApp.extensionStepAdd": "안내에 따라 Chrome에 확장 프로그램 추가",
   "marketplace.xApp.extensionStepSignIn": "OpenBot 사이드 패널을 열고 이 서버에 로그인",
   "marketplace.xApp.agentStepTitle": "X 에이전트 추가",
   "marketplace.xApp.agentStepDescription": "X는 X에서 보낸 게시물을 받습니다. OpenBot이 이 서버에 추가합니다.",

@@ -50,7 +50,7 @@ export const messages = defineMessages("mobile.app", {
   "mobile.app.update.later": "Later",
   "mobile.app.update.failedTitle": "Could not update",
   "mobile.app.update.restartFailed": "Close OpenBot and open it again to finish the update.",
-  "mobile.app.update.storeFailed": "Open github.com/shamikhbal/LucidBot/releases and update OpenBot there.",
+  "mobile.app.update.storeFailed": "Open openbot.run/download and update OpenBot there.",
   "mobile.app.update.whatsNew": "What's new",
   "mobile.app.update.hideWhatsNew": "Hide",
   "mobile.app.update.releaseTitle": "OpenBot {version}",

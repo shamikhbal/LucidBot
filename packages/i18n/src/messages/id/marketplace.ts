@@ -142,8 +142,8 @@ export const messages = {
   "marketplace.xApp.extensionStepTitle": "Tambahkan OpenBot ke Chrome",
   "marketplace.xApp.extensionStepDescription":
     "Ekstensi membaca postingan di X saat Anda membalas dengan menyebut @openbot_, lalu mengirimkannya ke server ini.",
-  "marketplace.xApp.extensionStepStore": "Buka halaman OpenBot di Chrome Web Store",
-  "marketplace.xApp.extensionStepAdd": "Klik Tambahkan ke Chrome",
+  "marketplace.xApp.extensionStepStore": "Buka halaman unduhan OpenBot",
+  "marketplace.xApp.extensionStepAdd": "Tambahkan ekstensi ke Chrome sesuai panduannya",
   "marketplace.xApp.extensionStepSignIn": "Buka panel samping OpenBot dan masuk ke server ini",
   "marketplace.xApp.agentStepTitle": "Tambah agen X",
   "marketplace.xApp.agentStepDescription":

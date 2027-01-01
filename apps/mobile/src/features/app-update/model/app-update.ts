@@ -4,7 +4,7 @@ import {
   type MobileReleaseNotes,
   parseMobileReleaseNotes,
 } from "@openbot/contracts/mobile-features";
-import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+import { DOWNLOAD_URL } from "@openbot/contracts/own-addresses";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { useQuery } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
@@ -184,7 +184,7 @@ export async function installAppUpdate(update: AppUpdate, reloadColor: string): 
 }
 
 export async function openStorePage(): Promise<void> {
-  await Linking.openURL(RELEASES_URL);
+  await Linking.openURL(DOWNLOAD_URL);
 }
 
 async function fetchReleaseNotes(apiUrl: string, after: string | null, signal: AbortSignal) {

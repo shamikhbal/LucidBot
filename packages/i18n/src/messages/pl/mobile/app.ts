@@ -51,7 +51,7 @@ export const messages = {
   "mobile.app.update.later": "Później",
   "mobile.app.update.failedTitle": "Nie udało się zaktualizować",
   "mobile.app.update.restartFailed": "Zamknij OpenBot i otwórz go ponownie, aby dokończyć aktualizację.",
-  "mobile.app.update.storeFailed": "Otwórz github.com/shamikhbal/LucidBot/releases i zaktualizuj tam OpenBot.",
+  "mobile.app.update.storeFailed": "Otwórz openbot.run/download i zaktualizuj tam OpenBot.",
   "mobile.app.update.whatsNew": "Co nowego",
   "mobile.app.update.hideWhatsNew": "Ukryj",
   "mobile.app.update.releaseTitle": "OpenBot {version}",
