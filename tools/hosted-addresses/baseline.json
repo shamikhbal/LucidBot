@@ -144,9 +144,6 @@
   "apps/auth-api/src/server/mail-domain.ts": {
     "openbot.run": 1
   },
-  "apps/auth-api/src/server/request-auth.ts": {
-    "openbot.site": 1
-  },
   "apps/auth-api/src/server/session-cache.ts": {
     "openbot.run": 1
   },
@@ -1103,9 +1100,6 @@
   },
   "src/backend/agent/setting-links.ts": {
     "openbot.run": 16,
-    "openbot.site": 1
-  },
-  "src/main/content-security-policy.ts": {
     "openbot.site": 1
   },
   "src/main/download-url.ts": {

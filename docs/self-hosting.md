@@ -23,6 +23,8 @@ self-hosted account service with its own keys. See
   service, so give the addresses at start with that setup.
 - Hosted servers, the OpenBot GitHub App, Slack, the OpenBot Telegram bot and the iPhone Live
   Activity relay stay off. Each needs secrets that only we have.
+- Site hosting stays off: an agent cannot publish a site, and App Studio has no **Share** button. Published pages
+  need a site domain on the Public Suffix List, so that one page cannot set cookies for another.
 - The other network connections in [PRIVACY.md](../PRIVACY.md) do not change.
 
 ## What you need

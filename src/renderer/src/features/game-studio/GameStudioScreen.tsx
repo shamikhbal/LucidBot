@@ -443,8 +443,10 @@ export function GameStudioScreen(props: StudioScreenProps) {
   const canDelete = () => props.ready && administers();
   const showStarter = () => selected() === null || draft.state.sending;
   const exploreHostAction = () => (supportsExploreHost() && canChange() ? exploreHost : undefined);
-  const exploreToggleAction = () => (props.port.exploreList ? draft.setExploreOpen : undefined);
-  const exploreRenderer = () => (props.port.exploreList ? renderExplore : undefined);
+  const showsExplore = () =>
+    !!props.port.exploreList && !!props.server && serverSupportsCapability(props.server, STUDIO_EXPLORE_CAPABILITY);
+  const exploreToggleAction = () => (showsExplore() ? draft.setExploreOpen : undefined);
+  const exploreRenderer = () => (showsExplore() ? renderExplore : undefined);
   const renderProject = (id: string | null) => {
     if (id === null) {
       return (
@@ -590,7 +592,9 @@ function NewStudioProject(props: StudioScreenProps) {
     });
   }
 
-  const copyLink = (text: string) => (supportsStudioApps(props) ? sharedAppLink(text, import.meta.env.DEV) : null);
+  const supportsCopy = () =>
+    supportsStudioApps(props) && !!props.server && serverSupportsCapability(props.server, STUDIO_SHARE_CAPABILITY);
+  const copyLink = (text: string) => (supportsCopy() ? sharedAppLink(text, import.meta.env.DEV) : null);
 
   async function openStarter(app: StudioStarterApp) {
     if (draft.state.sending || !start.current()) return;
@@ -650,7 +654,7 @@ function NewStudioProject(props: StudioScreenProps) {
       onDraftChange={draft.change}
       onOpenStarter={(app) => void openStarter(app)}
       onSend={() => void send(draft.state.typed)}
-      copying={supportsStudioApps(props) ? copyLink(draft.state.typed) !== null : undefined}
+      copying={supportsCopy() ? copyLink(draft.state.typed) !== null : undefined}
     />
   );
 }

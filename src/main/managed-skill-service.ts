@@ -11,15 +11,19 @@ import { isMissingFileError } from "../backend/file-errors";
 import { SKILL_OWNERSHIP_MARKER } from "../backend/home-skills";
 import { isPathInside } from "../backend/path-containment";
 
+const SITE_HOSTING_SKILL = "openbot-site-hosting";
+
 export const MANAGED_SKILL_SLUGS: ReadonlySet<string> = new Set([
-  "openbot-site-hosting",
+  SITE_HOSTING_SKILL,
   "openbot-skill-creator",
   "openbot-data",
   "openbot-charts",
 ]);
 
-export function managedSkillsAt(root: string) {
-  return Array.from(MANAGED_SKILL_SLUGS, (slug) => new ManagedSkillService(join(root, slug, "SKILL.md"), slug));
+export function managedSkillsAt(root: string, hostsSites = true) {
+  return Array.from(MANAGED_SKILL_SLUGS)
+    .filter((slug) => hostsSites || slug !== SITE_HOSTING_SKILL)
+    .map((slug) => new ManagedSkillService(join(root, slug, "SKILL.md"), slug));
 }
 
 const pendingManagedSkillSyncs = new Set<Promise<void>>();

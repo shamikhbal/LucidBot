@@ -4979,9 +4979,17 @@ export class TeamApiServer {
         if (capability === STUDIO_APPS_CAPABILITY)
           return !!this.#options.agents.studioApp && this.#options.admin?.appStudio?.get().enabled !== false;
         if (capability === STUDIO_SHARE_CAPABILITY)
-          return !!this.#options.agents.studioShare && this.#options.admin?.appStudio?.get().enabled !== false;
+          return (
+            this.#options.hostedSites !== undefined &&
+            !!this.#options.agents.studioShare &&
+            this.#options.admin?.appStudio?.get().enabled !== false
+          );
         if (capability === STUDIO_EXPLORE_CAPABILITY)
-          return !!this.#options.agents.studioExplore && this.#options.admin?.appStudio?.get().enabled !== false;
+          return (
+            this.#options.hostedSites !== undefined &&
+            !!this.#options.agents.studioExplore &&
+            this.#options.admin?.appStudio?.get().enabled !== false
+          );
         if (capability === AGENT_THREADS_CAPABILITY) return this.#options.agentTasks !== undefined;
         if (capability === AGENT_TASK_UI_BLOCKS_CAPABILITY) return this.#options.agentTasks !== undefined;
         if (capability === AGENT_THREAD_READS_CAPABILITY) return this.#options.agentTasks !== undefined;

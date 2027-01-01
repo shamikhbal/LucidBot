@@ -443,6 +443,12 @@ try {
     store: team,
     agents,
     agentTasks: agents,
+    hostedSites: {
+      listServerSites: () => Effect.die("This check does not list the hosted sites."),
+      deleteServerSite: () => Effect.die("This check does not delete a hosted site."),
+      setServerLiveCreditCap: () => Effect.die("This check does not set a live credit limit."),
+      buySiteSlots: () => Effect.die("This check does not buy a site slot."),
+    },
     mailbox,
     browser: {
       listTabs: () => [],

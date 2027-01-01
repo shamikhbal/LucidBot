@@ -2118,10 +2118,12 @@ export async function createApplicationServices({
     closeDatabaseNow();
   };
   teardown.push(TEARDOWN_ORDER.database, "the database", closeDatabaseCleanly, { afterAbandonedSteps: true });
+  const hostsSites = !app.isPackaged;
   const managedSkills = managedSkillsAt(
     app.isPackaged
       ? join(process.resourcesPath, "managed-skills")
       : resolve(__dirname, "../../resources/managed-skills"),
+    hostsSites,
   );
   const agentsAtStartup = store.list();
   const managedSkillsSync = startManagedSkillsSync(managedSkills, agentsAtStartup);
@@ -2633,7 +2635,7 @@ export async function createApplicationServices({
     signedIn: () => centralAuth.hasSession(),
     language,
   });
-  dashboardPagesService.bindPublishing(dashboardPagePublisher);
+  if (hostsSites) dashboardPagesService.bindPublishing(dashboardPagePublisher);
   dashboardPagePublisher.start();
   centralAuth.on("changed", dashboardPagePublisher.resumeDeletes);
   teardown.push(TEARDOWN_ORDER.dashboardPagePublisher, "the Dashboard page publisher", () => {
@@ -3680,7 +3682,7 @@ export async function createApplicationServices({
     visualPreview: new ChatVisualPreviewer(),
     gamePlaytest: gameWebTest.run,
     gameBuild: gameStudio.builder,
-    studioShare: gameSharing,
+    studioShare: hostsSites ? gameSharing : null,
     remoteChatContent: () => remoteChatContent.get().enabled,
     avatarDecoder: (bytes) => !nativeImage.createFromBuffer(Buffer.from(bytes)).isEmpty(),
     setCommitCoAuthor: (enabled) => agentDefaultsSettings.update({ commitCoAuthor: enabled }),
@@ -3792,12 +3794,14 @@ export async function createApplicationServices({
     prepareAgentWorkspace: (agent) =>
       Effect.forEach(managedSkills, (skill) => skill.syncAgent(agent), { discard: true }),
     installNewAgentSkills: (agentId) => skills.installForNewAgent(agentId),
-    hostedSites: {
-      list: () => hostedSites.list().pipe(toHostedSiteOperationFailed),
-      publish: (input, roots) => hostedSites.publish(input, roots).pipe(toHostedSiteOperationFailed),
-      replace: (input, roots) => hostedSites.replace(input, roots).pipe(toHostedSiteOperationFailed),
-      delete: (siteId) => hostedSites.delete(siteId).pipe(toHostedSiteOperationFailed),
-    },
+    hostedSites: hostsSites
+      ? {
+          list: () => hostedSites.list().pipe(toHostedSiteOperationFailed),
+          publish: (input, roots) => hostedSites.publish(input, roots).pipe(toHostedSiteOperationFailed),
+          replace: (input, roots) => hostedSites.replace(input, roots).pipe(toHostedSiteOperationFailed),
+          delete: (siteId) => hostedSites.delete(siteId).pipe(toHostedSiteOperationFailed),
+        }
+      : null,
     sidebarLayout,
     sidebarUnpin: (personId, chat) =>
       sidebarPins.unpin(
@@ -5434,7 +5438,7 @@ export async function createApplicationServices({
         );
       },
     },
-    hostedSites,
+    ...(hostsSites ? { hostedSites } : {}),
     agentImport,
     hermesImport: {
       read: () => hermesImportRoot().pipe(Effect.flatMap((root) => hermesImport.stage(root))),
