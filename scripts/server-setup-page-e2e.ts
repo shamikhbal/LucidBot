@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
 import type { CentralAuthState, HostStatus } from "@openbot/contracts/ipc";
 import { createOpenBotLogger } from "@openbot/logging";
 import { Effect } from "effect";
@@ -260,7 +261,7 @@ try {
     assert.equal(await recovery.count(), 0);
     checks.sessionRecovery = "shown before sign-in and during code entry, cleared after sign-in";
     const appLink = await tab.getByRole("link", { name: "Open LucidBot" }).getAttribute("href");
-    assert.equal(appLink, "https://openbot.run/app");
+    assert.equal(appLink, `${OPENBOT_CONTROL_PLANE_ORIGIN}/app`);
     await settledScreenshot(tab, join(OUT, "3-online.png"));
     assert.equal(hostStatus.serverName, SERVER_NAME);
 

@@ -1,4 +1,4 @@
-import { createAgentTemplateShareUrl, isAgentTemplateId, isAgentTemplateShareOrigin } from "./agent-template-links";
+import { agentTemplateShareOrigin, createAgentTemplateShareUrl, isAgentTemplateId } from "./agent-template-links";
 import { INPUT_LIMITS } from "./input-limits";
 import { type AvatarColor, type AvatarHue, isAvatarColor, isAvatarHue, isAvatarSeed } from "./ipc-agent-identity";
 import type { ClientAgentSummary } from "./ipc-agents";
@@ -274,11 +274,10 @@ export function decodeHostAgentTemplatePublication(value: unknown): AgentTemplat
     throw new Error("The host returned an invalid agent publication.");
   let origin: string;
   try {
-    origin = new URL(value.shareUrl).origin;
+    origin = agentTemplateShareOrigin(new URL(value.shareUrl).origin);
   } catch {
     throw new Error("The host returned an invalid agent link.");
   }
-  if (!isAgentTemplateShareOrigin(origin)) throw new Error("The host returned an invalid agent link.");
   return {
     templateId: value.templateId,
     shareUrl: createAgentTemplateShareUrl(value.templateId, origin),

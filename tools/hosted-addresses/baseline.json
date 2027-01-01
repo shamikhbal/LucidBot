@@ -339,12 +339,6 @@
   "nix/package.nix": {
     "openbot-hub": 3
   },
-  "packages/contracts/src/agent-template-links.ts": {
-    "openbot.run": 1
-  },
-  "packages/contracts/src/artifact-links.ts": {
-    "openbot.run": 1
-  },
   "packages/contracts/src/credits.ts": {
     "openbot.run": 1
   },
@@ -365,20 +359,11 @@
   "packages/contracts/src/live-app-client.ts": {
     "openbot.site": 1
   },
-  "packages/contracts/src/marketplace-links.ts": {
-    "openbot.run": 1
-  },
-  "packages/contracts/src/mcp-install-links.ts": {
-    "openbot.run": 1
-  },
   "packages/contracts/src/mcp-sign-in-return.ts": {
     "openbot.run": 1
   },
   "packages/contracts/src/outlook-mcp.ts": {
     "openbot.run": 2
-  },
-  "packages/contracts/src/plugin-links.ts": {
-    "openbot.run": 1
   },
   "packages/contracts/src/search-console-mcp.ts": {
     "openbot.run": 1
@@ -1008,9 +993,6 @@
   "scripts/android-apk-release.ts": {
     "openbot.run": 2
   },
-  "scripts/build-plugin-catalog.ts": {
-    "openbot.run": 1
-  },
   "scripts/ci-runners/config": {
     "openbot-hub": 1
   },
@@ -1164,14 +1146,8 @@
   "src/renderer/src/features/onboarding/FirstRunFlow.tsx": {
     "openbot.run": 2
   },
-  "src/renderer/src/features/server-setup/ServerSetupScreen.tsx": {
-    "openbot.run": 1
-  },
   "src/renderer/src/features/servers/AddServerOverlay.tsx": {
     "openbot.run": 2
-  },
-  "src/renderer/src/features/settings/marketplace-plugin-catalog.ts": {
-    "openbot.run": 269
   },
   "src/renderer/src/features/updates/WhatsNewOverlay.tsx": {
     "openbot.run": 1

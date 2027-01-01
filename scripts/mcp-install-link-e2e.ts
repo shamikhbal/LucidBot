@@ -9,6 +9,7 @@ import {
   type McpInstallRefusal,
   type McpInstallRequest,
   mcpInstallFromWebAppSearch,
+  OPENBOT_MCP_INSTALL_ORIGIN,
   parseMcpInstallUrl,
 } from "@openbot/contracts/mcp-install-links";
 import { createOpenBotLogger } from "@openbot/logging";
@@ -49,8 +50,7 @@ const refused = (reason: McpInstallRefusal, name: string | null): McpInstallRequ
   name,
 });
 
-const share =
-  "https://openbot.run/mcp/install?name=t3code&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbWNwIn0%3D";
+const share = `${OPENBOT_MCP_INSTALL_ORIGIN}/mcp/install?name=t3code&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbWNwIn0%3D`;
 const scheme = createOpenBotMcpInstallUrl(EXAMPLE);
 assert.equal(
   scheme,
@@ -139,9 +139,9 @@ check("missing address", custom("t3code", base64({ type: "http" })), refused("ur
 check("hash in link", `${share}#x`, refused("config", null));
 check("oversized config", custom("t3code", "A".repeat(8_200)), refused("config", "t3code"));
 
-check("other https path", "https://openbot.run/mcp/other?name=a&config=b", null);
+check("other https path", `${OPENBOT_MCP_INSTALL_ORIGIN}/mcp/other?name=a&config=b`, null);
 check("http origin", share.replace("https://", "http://"), null);
-check("other origin", share.replace("openbot.run", "openbot.run.evil.example"), null);
+check("other origin", share.replace("/mcp/install", ".evil.example/mcp/install"), null);
 check("other custom host", "lucidbot://mcpx/install?name=a&config=b", null);
 check("not a link", "not a url", null);
 
@@ -163,7 +163,7 @@ assert.deepEqual(parseDeepLink("lucidbot://mcp-auth?code=a&state=b"), { kind: "m
 assert.deepEqual(parseDeepLink("lucidbot://plugins/github"), { kind: "plugin", slug: "github" });
 
 const webPath = createWebAppMcpInstallPath(EXAMPLE);
-const web = mcpInstallFromWebAppSearch(new URL(webPath, "https://openbot.run").search);
+const web = mcpInstallFromWebAppSearch(new URL(webPath, OPENBOT_MCP_INSTALL_ORIGIN).search);
 results.push({ name: "web app path", input: webPath, result: web });
 assert.deepEqual(web, ready(EXAMPLE));
 assert.equal(mcpInstallFromWebAppSearch("?plugin=github"), null);

@@ -1,4 +1,6 @@
-export const OPENBOT_MARKETPLACE_ORIGIN = "https://openbot.run";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
+
+export const OPENBOT_MARKETPLACE_ORIGIN = OPENBOT_CONTROL_PLANE_ORIGIN;
 export const OPENBOT_MARKETPLACE_PATH = "/marketplace";
 export const OPENBOT_MARKETPLACE_HOST = "marketplace";
 export const WEB_APP_MARKETPLACE_AGENT_PARAM = "marketplaceAgent";

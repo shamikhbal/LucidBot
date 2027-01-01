@@ -1,3 +1,4 @@
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
 import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@openbot/contracts/ipc";
 import { Button } from "@openbot/ui";
 import { AccountBrand } from "@openbot/ui/features/account/AccountBrand";
@@ -16,7 +17,7 @@ import {
   text,
 } from "./server-setup-port";
 
-const APP_URL = "https://openbot.run/app";
+const APP_URL = `${OPENBOT_CONTROL_PLANE_ORIGIN}/app`;
 const DEFAULT_SERVER_NAME = "LucidBot";
 const STATUS_POLL_MS = 2_000;
 const ERROR_POLL_MS = 10_000;

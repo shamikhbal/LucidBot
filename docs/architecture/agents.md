@@ -4284,9 +4284,9 @@ A chat link names one agent and, optionally, one of its side threads: the global
 (`TeamIdentity.serverId`, also the `hostId` of the account service), the agent ID and the task ID of
 the thread. `packages/contracts/src/chat-links.ts` makes and reads both forms:
 
-- `https://openbot.run/app?chat=<serverId>&chatAgent=<agentId>&chatThread=<taskId>` opens the web
+- `https://<account host>/app?chat=<serverId>&chatAgent=<agentId>&chatThread=<taskId>` opens the web
   client. The web client of a local development stack copies its own origin; the desktop app always
-  copies `openbot.run`.
+  copies its built-in account origin.
 - `lucidbot://chat/<serverId>/<agentId>?thread=<taskId>` opens the desktop app. The server ID `local`
   names this computer, so a computer with no server identity has only this form.
 
@@ -4299,7 +4299,7 @@ agent.
 - The desktop gets an `lucidbot://chat/...` link from the OS (`deep-link-router.ts`, the `chatLinks` IPC
   group). The web client reads the link from the address at start, removes it from the address, and
   opens it after sign-in. A company sign-in leaves the page, so the link waits in `sessionStorage`
-  for up to 10 minutes (`web-chat-link.ts`). A click on an `https://openbot.run/app?chat=...` link in a chat opens the
+  for up to 10 minutes (`web-chat-link.ts`). A click on an `https://<account host>/app?chat=...` link in a chat opens the
   chat in the app, on both.
 - On a Dashboard card or page, both forms open the chat in the app, on the desktop and in the web client
   (`DashboardScreen`). A link to an agent of the shown server is a chip with the picture of that agent
@@ -4316,7 +4316,7 @@ agent.
   `ChatLinkScreen` selects the server and opens the chat or the thread when the phone has a saved copy of
   the agent or the server is online. When the phone is signed out, the link opens after sign-in. The phone
   refuses the server ID `local`, because it cannot know which computer made the link. It does not open the
-  `https://openbot.run/app?chat=...` form in the app.
+  `https://<account host>/app?chat=...` form in the app.
 
 ## Agent templates
 
@@ -4340,7 +4340,7 @@ card is public, so it never shows the uploaded photo, the instructions (a missin
 role line empty) or the creator name, and the page head of `/agents/<id>` does the same
 (`apps/auth-api/src/lib/agent-template-head.ts`). `bun scripts/agent-template-card-e2e.ts` draws all
 shapes in both styles and checks this. The Worker accepts only a PNG of that size, stores it in R2, and serves it
-as the page's `og:image`, so a post on X shows the agent. `openbot.run/agents/<id>` is a public
+as the page's `og:image`, so a post on X shows the agent. `<account host>/agents/<id>` is a public
 card page, tinted with the avatar colour. The Bloub library uses browser-only APIs when its module
 loads, so the page loads the avatar and its colour in the browser after hydration. Its button opens
 `lucidbot://agents/<id>`, the third renderer link kind in

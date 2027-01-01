@@ -48,7 +48,7 @@ The refresh button does not send a message to the agent.
 A Dashboard page stays on the host. Members with access to the agent can read it. An owner or
 admin can publish a copy or ask the agent to publish its own page in a direct OpenBot chat. The
 host removes known secret formats and uploads one HTML file to the account Worker. Anyone with
-the public link or the site address can open an unprotected copy. The `openbot.run/artifacts/`
+the public link or the site address can open an unprotected copy. The `<account host>/artifacts/`
 link redirects visitors to the report on its own `openbot.site` address. The redirect asks search
 engines to exclude it. A visitor's browser can contact other sites to load images
 or scripts that the report uses.
@@ -3428,7 +3428,7 @@ secrets from these steps first. Command output can contain file contents. Reason
 attachment contents are not sent.
 
 Publishing an agent template from the chat makes its instructions, skills, and routines public to
-anyone with the link at `openbot.run/agents/<id>`, with your account name as the creator. OpenBot
+anyone with the link at `<account host>/agents/<id>`, with your account name as the creator. OpenBot
 stops the publish when a text field looks like a secret. Workspace files and memories are not sent.
 An owner or admin of a server can also publish, update or unpublish an agent of that server from the
 browser client. The host sends the template content and the agent's avatar to that browser for the

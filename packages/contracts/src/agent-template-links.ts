@@ -1,4 +1,6 @@
-export const OPENBOT_AGENT_TEMPLATE_ORIGIN = "https://openbot.run";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
+
+export const OPENBOT_AGENT_TEMPLATE_ORIGIN = OPENBOT_CONTROL_PLANE_ORIGIN;
 export const OPENBOT_AGENT_TEMPLATE_PATH_PREFIX = "/agents/";
 export const OPENBOT_AGENT_TEMPLATE_HOST = "agents";
 export const WEB_APP_AGENT_TEMPLATE_PARAM = "agent";

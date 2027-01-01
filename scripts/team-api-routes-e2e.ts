@@ -24,6 +24,7 @@ import { constants, homedir, tmpdir } from "node:os";
 import { join, parse, resolve } from "node:path";
 import { setImmediate as nextTurn, setTimeout as sleep } from "node:timers/promises";
 import { isDeepStrictEqual } from "node:util";
+import { OPENBOT_ARTIFACT_ORIGIN } from "@openbot/contracts/artifact-links";
 import { itemTypeCountsAsUnread } from "@openbot/contracts/conversation-read";
 import type { CreditMediaModel } from "@openbot/contracts/credit-media";
 import { decodeCustomWidgetSnapshot } from "@openbot/contracts/custom-widgets";
@@ -35108,7 +35109,7 @@ try {
         store,
         sites: fakeSites,
         folder: artifactFolder,
-        apiOrigin: () => "https://api.openbot.run",
+        apiOrigin: () => OPENBOT_ARTIFACT_ORIGIN,
         signedIn: () => hostSignedIn,
         language: { locale: "en", translate: translateFor("en") },
       });
@@ -35147,7 +35148,7 @@ try {
     );
     const published = await actPage(adaToken, { type: "publish", pageId: "page-1" });
     const firstUpload = siteCalls[0];
-    const publicUrl = "https://openbot.run/artifacts/weekly-report-a1b2c3d4e5";
+    const publicUrl = `${OPENBOT_ARTIFACT_ORIGIN}/artifacts/weekly-report-a1b2c3d4e5`;
     const publishedSummary = list(field(published.body, "pages")).find((page) => field(page, "id") === "page-1");
     const publishedRead = await readPage(bobToken, "page-1");
     check(
@@ -35171,6 +35172,22 @@ try {
         !JSON.stringify(publishedRead.body).includes(secret) &&
         dashboardPagesStore.getSnapshot().pages.find((page) => page.id === "page-1")?.published?.siteId === "site-1",
       [secretRefused, summary(published), summary(publishedRead), firstUpload?.html.slice(0, 400)],
+    );
+
+    const movedFile = join(root, "moved-dashboard-pages.json");
+    const pagesText = readFileSync(join(root, DASHBOARD_PAGES_FILE), "utf8");
+    writeFileSync(
+      movedFile,
+      pagesText.replaceAll(publicUrl, publicUrl.replace(OPENBOT_ARTIFACT_ORIGIN, "https://old-account.example")),
+    );
+    const movedStore = new DashboardPagesStore(movedFile);
+    await Effect.runPromise(movedStore.initialize());
+    check(
+      "a build with a new account origin keeps every stored page and gives the public link its own origin",
+      pagesText.includes(publicUrl) &&
+        readFileSync(movedFile, "utf8").includes("https://old-account.example/artifacts/") &&
+        isDeepStrictEqual(movedStore.getSnapshot(), dashboardPagesStore.getSnapshot()),
+      movedStore.getSnapshot().pages.map((page) => page.published?.publicUrl),
     );
 
     const beforeAgentChange = siteCalls.length;

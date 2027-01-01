@@ -146,6 +146,8 @@ account origin. It has the pages that the invitations open.
 
 A build without an account origin uses `https://lucidbot.invalid`, which does not exist. Such a
 desktop app needs the variables below. Email sign-in on the phone needs the built-in origin.
+Links to agents, plugins, Marketplace items, chats, emails and published pages also need it, and
+so do the app icons in the Marketplace.
 
 To give the addresses at start, do these steps on each computer that hosts or connects.
 

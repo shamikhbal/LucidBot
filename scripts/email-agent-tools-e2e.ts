@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
+import { OPENBOT_AGENT_TEMPLATE_ORIGIN } from "@openbot/contracts/agent-template-links";
 import { parseEmailLink } from "@openbot/contracts/email-links";
 import { emailQuote, joinEmailQuote, splitEmailQuote } from "@openbot/contracts/email-quote";
 import {
@@ -543,7 +544,7 @@ const mail: AgentEmail = {
 const LINK_SERVER = "server-e2e-1";
 const tools = new AgentEmailTools(
   () => mail,
-  () => ({ serverId: LINK_SERVER, webOrigin: "https://openbot.run" }),
+  () => ({ serverId: LINK_SERVER, webOrigin: OPENBOT_AGENT_TEMPLATE_ORIGIN }),
 );
 const toolsWithoutLinks = new AgentEmailTools(() => mail);
 const workspace = await mkdtemp(join(tmpdir(), "email-agent-tools-"));
@@ -991,7 +992,7 @@ try {
       assert.ok(answer.note.includes("Markdown link"), answer.note);
       const entry = answer.conversations[0];
       assert.ok(entry);
-      assert.ok(entry.link.startsWith("https://openbot.run/app?"), entry.link);
+      assert.ok(entry.link.startsWith(`${OPENBOT_AGENT_TEMPLATE_ORIGIN}/app?`), entry.link);
       const parsed = parseEmailLink(entry.link);
       assert.ok(parsed, entry.link);
       assert.equal(parsed.serverId, LINK_SERVER);

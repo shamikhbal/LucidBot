@@ -1,9 +1,10 @@
 import { INPUT_LIMITS } from "./input-limits";
+import { OPENBOT_CONTROL_PLANE_ORIGIN } from "./invite-links";
 import { mcpConfigErrors } from "./ipc-mcp-servers";
 import { parseJsonObject } from "./json-value";
 import { isDynamicRecord } from "./runtime-values";
 
-export const OPENBOT_MCP_INSTALL_ORIGIN = "https://openbot.run";
+export const OPENBOT_MCP_INSTALL_ORIGIN = OPENBOT_CONTROL_PLANE_ORIGIN;
 export const OPENBOT_MCP_INSTALL_PATH = "/mcp/install";
 export const OPENBOT_MCP_INSTALL_HOST = "mcp";
 export const OPENBOT_MCP_INSTALL_CUSTOM_PATH = "/install";
