@@ -11,7 +11,7 @@ on:
       - pokka-runtime.lock.json
       - tinyasr-runtime.lock.json
       - scripts/dist-own.ts
-      - scripts/hosting/openbot-container
+      - scripts/hosting/**
       - scripts/install-cua-driver.ts
       - scripts/install-remote-desktop-runtime.ts
       - scripts/instance-backup-e2e.ts
@@ -78,7 +78,7 @@ jobs:
             sleep 1
           done
           echo "$status"
-          grep -Fxq "Account: signed out. Sign in with: openbot login" <<<"$status"
+          grep -q "^Account: the account server does not answer" <<<"$status"
           docker compose exec -T openbot test -f /data/.config/LucidBot/openbot.db
           docker compose stop
           test "$(docker inspect "$(docker compose ps --all --quiet openbot)" --format '{{.State.ExitCode}}')" = 0

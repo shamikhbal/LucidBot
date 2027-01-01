@@ -285,6 +285,7 @@ create() {
   [ ! -e "$env" ] || fail "The instance $name exists."
   [ ! -e "$folder" ] || fail "$folder exists. Move it away or choose another name."
   [ "$(id -u)" -eq 0 ] || fail "Run create as root."
+  docker image inspect lucidbot:latest >/dev/null 2>&1 || fail "This host has no image lucidbot:latest. Build it or load it first."
   ready
 
   install -d -m 0755 "$DATA"

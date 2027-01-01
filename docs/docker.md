@@ -145,7 +145,8 @@ In the container, `openbot status`, `login`, `mobile-connect`, `logout`, `name` 
 
 `docker/instances/` runs more than one OpenBot container on one Linux host with systemd. Each
 instance has its own CPU, memory and disk limit, its own data and its own account. Copy the `docker`
-folder of the repository to the host, for example to `/opt/openbot-docker`, and run as root:
+folder of the repository to the host, for example to `/opt/openbot-docker`, and
+[build or load the image](#build-the-image) there. Then run as root:
 
 ```sh
 /opt/openbot-docker/instances/openbot-instance setup
@@ -231,7 +232,7 @@ Agents have full access in their container, so the host limits what a container 
   no rights there. `create` gives the data to that user. This setting is for the whole Docker
   daemon: Docker then uses another data folder, so containers, images and networks made before are
   not visible until it is removed. To turn it on for existing instances: `down` each instance, add
-  the setting, restart Docker, run `setup`, `chown -R <uid>:<gid>` each `/srv/openbot/<name>/data`,
+  the setting, restart Docker, load or build the image again, run `setup`, `chown -R <uid>:<gid>` each `/srv/openbot/<name>/data`,
   then `up` each instance. `setup` shows a warning when it is off.
 - **DNS.** Docker sends the DNS queries of a container from the network of the container, so the
   firewall also applies to them. When the host uses a resolver on a private or link-local address,
@@ -393,6 +394,10 @@ OpenBot does not update itself in a container. A new image replaces it. An insta
 [Updates from the app](#updates-from-the-app). Do not go back to an older tag: an older OpenBot cannot
 open a database that a newer one migrated, so it does not start.
 
+Before you build or load a new image, give the current one a second tag, for example
+`docker tag lucidbot:latest lucidbot:previous`. There is no registry to get it from again, and
+`openbot-instance` removes an old image that has no tag.
+
 Before you replace the container, make a new copy of all of `/data`, including the keyring and its
 password file:
 
@@ -550,7 +555,8 @@ does not use systemd.
 - Tested on Docker Desktop 4.45 (Docker Engine 28.3, `linux/arm64`) with the 0.29.0 AppImage and the
   scripts of this image: the start with the sandbox on, `openbot status`, a restart, a new container
   on the same volume after a kill, a stop that exits with 0, and the messages for a missing seccomp
-  profile and for a volume that the user cannot write. The release workflow also starts each image.
+  profile and for a volume that the user cannot write. The workflow `packages.yml` starts the
+  image on Ubuntu 24.04 x64, with the AppArmor limit on user namespaces off.
 - Not tested: a sign-in with `openbot login` in a container, remote use of a container from the app,
   Podman, Kubernetes, rootless Docker, and hosts that restrict user namespaces with AppArmor, such as
   Ubuntu 23.10 or newer. On such a host, the container can need an AppArmor profile that permits

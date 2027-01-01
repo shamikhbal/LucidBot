@@ -6,7 +6,8 @@ FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1
 FROM ${BASE} AS release
 COPY LucidBot-*.AppImage /tmp/LucidBot.AppImage
 WORKDIR /tmp
-RUN chmod 0700 LucidBot.AppImage \
+RUN printf '\000\000\000' | dd of=LucidBot.AppImage bs=1 seek=8 conv=notrunc status=none \
+  && chmod 0700 LucidBot.AppImage \
   && ./LucidBot.AppImage --appimage-extract >/dev/null \
   && chmod -R u+rwX,go=rX squashfs-root \
   && test -x squashfs-root/resources/hosting/openbot-container
