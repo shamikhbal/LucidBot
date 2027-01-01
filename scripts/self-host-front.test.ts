@@ -25,6 +25,26 @@ async function open(address: string): Promise<Response> {
   return front.fetch(new Request(address), { ACCOUNT, ACCOUNT_HOST: "account.test", MOVED_PAGES });
 }
 
+async function openUpdate(file: string, init?: RequestInit): Promise<Response> {
+  const { default: front } = await import(path.join(root, "apps/self-host/src/front.js"));
+  const UPDATES = {
+    fetch: async (address: string, { headers }: { headers: { Range?: string } }) => {
+      if (!["/latest-mac.yml", "/LucidBot-1.2.3-arm64.zip"].includes(new URL(address).pathname)) {
+        return new Response(null, { status: 404 });
+      }
+      const [, from, to] = /^bytes=(\d+)-(\d*)$/u.exec(headers.Range ?? "") ?? [];
+      if (!from) return new Response("0123456789");
+      if (Number(from) > 9) return new Response(null, { status: 416 });
+      return new Response("0123456789".slice(Number(from), Number(to) + 1), {
+        status: 206,
+        headers: { "Content-Range": `bytes ${from}-${to}/10` },
+      });
+    },
+  };
+  const request = new Request(`https://account.test/_openbot/updates/${file}`, init);
+  return front.fetch(request, { ACCOUNT_HOST: "account.test", MOVED_PAGES, UPDATES });
+}
+
 describe("self-hosted front", () => {
   it("has a decision for each route of the account Worker", () => {
     const files = readdirSync(ROUTES, { recursive: true, encoding: "utf8" }).filter(
@@ -76,5 +96,29 @@ describe("self-hosted front", () => {
 
   it("refuses an unknown host name before it sends a visitor on", async () => {
     expect((await open("https://other.test/")).status).toBe(421);
+  });
+
+  it("gives the update files, whole or in part", async () => {
+    const whole = await openUpdate("latest-mac.yml");
+    expect([whole.status, whole.headers.get("Cache-Control"), await whole.text()]).toEqual([
+      200,
+      "no-store",
+      "0123456789",
+    ]);
+    const part = await openUpdate("LucidBot-1.2.3-arm64.zip", { headers: { Range: "bytes=2-4" } });
+    expect([part.status, part.headers.get("Content-Range"), await part.text()]).toEqual([206, "bytes 2-4/10", "234"]);
+    const late = await openUpdate("LucidBot-1.2.3-arm64.zip", { headers: { Range: "bytes=20-" } });
+    expect(late.status).toBe(416);
+  });
+
+  it.each(["", "notes.txt", "private/latest-mac.yml", "..%2Flatest-mac.yml", ".env", "LucidBot-9.9.9-arm64.zip"])(
+    "does not give the other update file %j",
+    async (file) => {
+      expect((await openUpdate(file)).status).toBe(404);
+    },
+  );
+
+  it("does not change an update file", async () => {
+    expect((await openUpdate("latest-mac.yml", { method: "PUT", body: "x" })).status).toBe(404);
   });
 });

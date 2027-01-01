@@ -29,9 +29,9 @@ COPY apps/auth-api/migrations ./apps/auth-api/migrations
 COPY apps/auth-api/dist ./apps/auth-api/dist
 COPY apps/self-host/package.json ./apps/self-host/package.json
 COPY apps/self-host/src ./apps/self-host/src
-RUN mkdir -p /data /backups && chown node:node /data /backups && chmod 700 /data /backups
+RUN mkdir -p /data /backups /updates && chown node:node /data /backups && chmod 700 /data /backups
 USER node
-ENV SELF_HOST_DATA=/data SELF_HOST_HOST=0.0.0.0 SELF_HOST_BACKUPS=/backups
+ENV SELF_HOST_DATA=/data SELF_HOST_HOST=0.0.0.0 SELF_HOST_BACKUPS=/backups SELF_HOST_UPDATES=/updates
 EXPOSE 3100
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=3 CMD ["node", "-e", "fetch('http://127.0.0.1:3100/health/ready').then((response) => process.exit(response.ok ? 0 : 1), () => process.exit(1))"]
 ENTRYPOINT ["node", "--max-old-space-size=400", "apps/self-host/src/serve.ts"]

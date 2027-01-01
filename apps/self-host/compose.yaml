@@ -16,6 +16,7 @@ services:
     volumes:
       - account:/data
       - backups:/backups
+      - ${LUCIDBOT_UPDATES:-updates}:/updates:ro
     mem_limit: 1500m
 
   signal:
@@ -54,5 +55,6 @@ services:
 volumes:
   account:
   backups:
+  updates:
   signal:
   mail:

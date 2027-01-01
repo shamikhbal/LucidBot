@@ -23,6 +23,15 @@ The account service is the Worker in `apps/auth-api`. `src/serve.ts` runs the bu
 
 The build also downloads the web files of the Godot engine from its GitHub release, checks them, and puts them in `apps/auth-api/dist/engine`. The service gives them at `/_openbot/game-engine/<version>/` to each person who can connect, without sign-in. The web client and exported web games load the engine from there. A game that was exported with an older engine version stops when the new build does not have that version. The service does not start without this directory, so do not copy `dist` from a build that failed.
 
+## Desktop updates
+
+The service gives the files of the `/updates` volume at `/_openbot/updates/<file>` to each person who can connect, without sign-in. It gives only `latest*.yml` and the LucidBot installers, archives and block maps.
+
+- To supply files, set `LUCIDBOT_UPDATES` to the full path of a directory on the server, each time that you start the containers. Without it, the service uses an empty volume that it cannot write to.
+- The service runs as user 1000. That user must be able to read the files.
+- Copy the installers first and the `latest*.yml` file last, because the apps read that file to find a new version. Keep the block maps of older versions, so that an app can download only the changed parts.
+- The service does not support more than one range in a request. Set `useMultipleRangeRequest: false` in the feed settings of the app, or each update downloads the full file.
+
 ## Check
 
 `src/check.ts` loads the game engine, signs in, connects a host and a client through Signal, ends the session and removes the host. It needs `ACCOUNT_URL`, `SIGNAL_URL`, `MAIL_CATCHER_URL`, `CHECK_EMAIL` and `CHECK_SESSION_FILE`. If the session file exists, the check uses that session.
