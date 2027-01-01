@@ -263,6 +263,10 @@ async function checkPhoneInstall(
   assert.equal(await signInCode(page).count(), 0);
   assert.equal(await button(page, t("onboarding.action.open")).count(), 0);
   await page.getByRole("heading", { name: t("onboarding.chat.phone.install", { platform }), exact: true }).waitFor();
+  await calls.evaluate((actions) => {
+    actions.opened = "";
+    actions.copied = "";
+  });
   await button(page, t("common.download")).click();
   await button(page, t("settings.mobileConnect.app.copyLink")).click();
   await button(page, t("settings.mobileConnect.app.linkCopied")).waitFor();
