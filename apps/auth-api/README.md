@@ -425,16 +425,7 @@ desktop release workflow owns that setting. Test deployment can still set its ow
 `GITHUB_APP_PRIVATE_KEY` is the OpenBot GitHub App's private key as a PKCS #8 PEM. GitHub gives a
 PKCS #1 key; convert it with `openssl pkcs8 -topk8 -nocrypt -in <key>.pem`. With the key, the
 Worker gives the desktop installation tokens, so GitHub shows `openbotgit[bot]` as the author of an
-agent's work. The key also lets `POST /v1/feedback` open an approved bug report or feature idea from the app as
-an issue in `openbot-hub/openbot`, for any signed-in account, three times a minute (`FEEDBACK_RATE_LIMITER`) and 10 times a UTC day (`feedback_daily_counts` in D1). The Worker does not store or log the text. Each report opens a new issue, and [Xardas](../../docs/feedback.md#duplicates) finds the duplicates. With `sameAs`, the text is a comment on that open issue, only for the account that sent it. `POST /v1/feedback/similar` always gives an empty list, so an older app that still asks for similar issues opens a new one. Each report ends with a hidden owner mark
-(`feedback-owner.ts`): a random value and an HMAC of it and the account ID, with a key that HKDF derives
-from the app key. `POST /v1/feedback/withdraw` takes `{ number }` and, for the account whose mark ends
-the text, deletes its comments on that issue or moves its issue to `FEEDBACK_WITHDRAWN_REPOSITORY`, a
-private repository where the app has Issues write access. GitHub keeps every earlier version of an
-edited text, so the route never edits. Without that variable, an issue answers 503
-`feedback_withdraw_unavailable`; a comment can still go. A new app key makes the earlier marks invalid.
-With no key, the route answers 503, the app gives the GitHub form link instead, and the desktop acts
-as the signed-in user. In GitHub Actions the secret is
+agent's work. With no key, the desktop acts as the signed-in user. In GitHub Actions the secret is
 `OPENBOT_GITHUB_APP_PRIVATE_KEY`, because GitHub refuses secret names that start with `GITHUB_`.
 Secrets are never passed as process arguments. The other values are Worker
 variables. The SMTP connection uses TLS from the start and accepts only port 465.

@@ -811,9 +811,8 @@ approval whose notice is `status.agent.reportPhoneProblem`. This route answers t
 "accept" and gives the phone's data to the report. The agent service refuses a plain "accept" of such
 an approval on each path (`POST /v1/respond/approval`, the local IPC), with
 `error.backend.feedbackNeedsPhone` and 403, and the approval keeps waiting; a decline works on each
-client. So no bug report about the phone app goes out without the phone's version, system and log,
-and the account Worker refuses one too (`feedback_needs_phone`), which also stops a host of an older
-version. The desktop and web cards of such a report have no Send and tell the user to send it from
+client. So no bug report about the phone app goes out without the phone's version, system and log.
+The desktop and web cards of such a report have no Send and tell the user to send it from
 the phone app. `src/main/team-api/route-phone-feedback.ts` owns the authorization: `chat` on the
 agent of the request (else 403, or 404 for an agent the member cannot see), the owner only (else
 403), and 409 for a request that no longer waits or that is not such a report.

@@ -44,7 +44,6 @@ export interface WorkerBindings {
   SITE_REPORT_RATE_LIMITER: RateLimit;
   GITHUB_TOKEN_RATE_LIMITER: RateLimit;
   LIVE_ACTIVITY_RATE_LIMITER?: RateLimit;
-  FEEDBACK_RATE_LIMITER?: RateLimit;
   WATCH_TICKET_RATE_LIMITER?: RateLimit;
   EXTENSION_TICKET_RATE_LIMITER?: RateLimit;
   AUTH_IP_RATE_LIMITER?: RateLimit;
@@ -186,7 +185,6 @@ export interface WorkerBindings {
   CONTABO_POOL_AUTH_API_URL?: string;
   GITHUB_APP_CLIENT_ID?: string;
   GITHUB_APP_PRIVATE_KEY?: string;
-  FEEDBACK_WITHDRAWN_REPOSITORY?: string;
   APNS_PRIVATE_KEY?: string;
   APNS_KEY_ID?: string;
   APNS_TEAM_ID?: string;

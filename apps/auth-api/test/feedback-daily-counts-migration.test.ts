@@ -1,6 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
 import { afterEach, describe, expect, it } from "vitest";
-import { COUNT_FEEDBACK, UNCOUNT_FEEDBACK } from "../src/server/feedback-daily-counts";
 import { migratedDatabase, migration } from "./sqlite-d1";
 
 const databases: DatabaseSync[] = [];
@@ -50,21 +49,14 @@ describe("feedback daily counts migration", () => {
     expect(users(database).map((row) => row.id)).toEqual(["new", "owner"]);
   });
 
-  it("counts each account's day up to the limit, gives back a failed send, and deletes the counts with the account", () => {
+  it("deletes the counts with the account", () => {
     const database = beforeMigration();
     database.exec(migration(MIGRATION));
-    const statement = database.prepare(COUNT_FEEDBACK);
-    const count = (userId: string, day: string) => statement.all(userId, day, 2);
-
-    expect(count("owner", "2026-11-08")).toEqual([{ count: 1 }]);
-    expect(count("owner", "2026-11-08")).toEqual([{ count: 2 }]);
-    expect(count("owner", "2026-11-08")).toEqual([]);
-    database.prepare(UNCOUNT_FEEDBACK).run("owner", "2026-11-08");
-    expect(count("owner", "2026-11-08")).toEqual([{ count: 2 }]);
-    expect(count("owner", "2026-11-09")).toEqual([{ count: 1 }]);
-    expect(count("other", "2026-11-08")).toEqual([{ count: 1 }]);
-
-    database.exec("DELETE FROM users WHERE id = 'owner'");
+    database.exec(`
+      INSERT INTO feedback_daily_counts(user_id, day, count)
+      VALUES ('owner', '2026-11-08', 2), ('other', '2026-11-08', 1);
+      DELETE FROM users WHERE id = 'owner';
+    `);
     expect(database.prepare("SELECT user_id, day, count FROM feedback_daily_counts").all()).toEqual([
       { user_id: "other", day: "2026-11-08", count: 1 },
     ]);
