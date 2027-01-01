@@ -183,8 +183,6 @@ export const messages = {
   "onboarding.chat.phone.install": "取得 {platform} 版 OpenBot",
   "onboarding.chat.phone.scan": "用手機相機掃碼安裝應用。",
   "onboarding.chat.phone.signIn": "在 OpenBot 應用中輕點「掃一掃QR 碼」。",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "好的。需要時可以在設定中找到手機應用。",
   "onboarding.chat.nextNamed": "{name}，我們先試試什麼？",
   "onboarding.chat.tour": "OpenBot 能幫我做什麼？",

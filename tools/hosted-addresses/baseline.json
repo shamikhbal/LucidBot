@@ -249,9 +249,6 @@
   "apps/mobile/modules/watch/ios/OpenBotWatch.podspec": {
     "openbot.run": 1
   },
-  "apps/mobile/src/features/app-update/model/app-update.ts": {
-    "openbot.run": 1
-  },
   "apps/self-host/src/check.ts": {
     "openbot.run": 1
   },

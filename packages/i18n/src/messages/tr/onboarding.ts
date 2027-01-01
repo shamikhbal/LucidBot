@@ -194,8 +194,6 @@ export const messages = {
   "onboarding.chat.phone.install": "{platform} için OpenBot’u indir",
   "onboarding.chat.phone.scan": "Uygulamayı yüklemek için kodu telefonunuzun kamerasıyla tarayın.",
   "onboarding.chat.phone.signIn": "OpenBot uygulamasında “QR kodu tara”ya dokunun.",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "Tamam. Telefon uygulaması istediğinizde Ayarlar'da.",
   "onboarding.chat.nextNamed": "Önce neyi deneyelim, {name}?",
   "onboarding.chat.tour": "OpenBot ile neler yapabilirim?",

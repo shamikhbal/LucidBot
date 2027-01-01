@@ -4,6 +4,7 @@ import {
   type MobileReleaseNotes,
   parseMobileReleaseNotes,
 } from "@openbot/contracts/mobile-features";
+import { RELEASES_URL } from "@openbot/contracts/own-addresses";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { useQuery } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
@@ -23,11 +24,6 @@ import { withRequestTimeout } from "@/shared/lib/request-timeout";
 export type AppUpdate =
   | { kind: "ready"; id: string; updateId: string | null }
   | { kind: "store"; id: string; version: string };
-
-const IOS_STORE_URL = "itms-apps://apps.apple.com/app/id6807024266";
-const IOS_STORE_WEB_URL = "https://apps.apple.com/app/id6807024266";
-const ANDROID_STORE_URL = "market://details?id=io.github.shamikhbal.lucidbot.mobile";
-const ANDROID_STORE_WEB_URL = "https://openbot.run/download/android";
 
 const NOTES_STALE_MS = 10 * 60_000;
 
@@ -188,8 +184,7 @@ export async function installAppUpdate(update: AppUpdate, reloadColor: string): 
 }
 
 export async function openStorePage(): Promise<void> {
-  const [url, webUrl] = isIOS ? [IOS_STORE_URL, IOS_STORE_WEB_URL] : [ANDROID_STORE_URL, ANDROID_STORE_WEB_URL];
-  await Linking.openURL(url).catch(() => Linking.openURL(webUrl));
+  await Linking.openURL(RELEASES_URL);
 }
 
 async function fetchReleaseNotes(apiUrl: string, after: string | null, signal: AbortSignal) {

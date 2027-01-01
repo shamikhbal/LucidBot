@@ -632,8 +632,6 @@ export const messages = {
   "settings.mobileConnect.add.install.note":
     "Telefon kamerasini kodga qarating, OpenBot ilovasini oʻrnating, soʻng davom eting.",
   "settings.mobileConnect.add.continue": "Kirishga oʻtish",
-  "settings.mobileConnect.qr.appStore": "App Store doʻkonini ochadi",
-  "settings.mobileConnect.qr.playStore": "Google Play doʻkonini ochadi",
   "settings.mobileConnect.qr.signIn": "OpenBot ilovasida skanerlang",
   "settings.mobileConnect.qr.permanent": "Doimiy kod",
   "settings.mobileConnect.qr.connected": "{name} ulandi",
@@ -646,8 +644,6 @@ export const messages = {
   "settings.mobileConnect.install.platformLabel": "Telefon",
   "settings.mobileConnect.app.copyLink": "Havolani nusxalash",
   "settings.mobileConnect.app.linkCopied": "Havola nusxalandi",
-  "settings.mobileConnect.iosApp.qrLabel": "App Store QR kodi",
-  "settings.mobileConnect.androidApp.qrLabel": "Google Play QR kodi",
   "settings.mobileConnect.signIn.title": "Telefoningizda kiring",
   "settings.mobileConnect.generating": "Yaratilmoqda…",
   "settings.mobileConnect.code.cancel": "Kodni bekor qilish",

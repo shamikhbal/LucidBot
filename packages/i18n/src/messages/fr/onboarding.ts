@@ -198,8 +198,6 @@ export const messages = {
   "onboarding.chat.phone.install": "Obtenir OpenBot pour {platform}",
   "onboarding.chat.phone.scan": "Scannez ce code avec l’appareil photo du téléphone pour installer l’app.",
   "onboarding.chat.phone.signIn": "Dans l’app OpenBot, touchez « Scanner le code QR ».",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "OK. L'app du téléphone se trouve dans les Réglages quand vous la voulez.",
   "onboarding.chat.nextNamed": "Que voulez-vous essayer en premier, {name} ?",
   "onboarding.chat.tour": "Que puis-je faire avec OpenBot ?",

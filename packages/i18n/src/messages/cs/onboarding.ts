@@ -191,8 +191,6 @@ export const messages = {
   "onboarding.chat.phone.install": "Získat OpenBot pro {platform}",
   "onboarding.chat.phone.scan": "Naskenujte fotoaparátem telefonu a nainstalujte aplikaci.",
   "onboarding.chat.phone.signIn": "V aplikaci OpenBot klepněte na „Naskenovat QR kód“.",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "V pořádku. Mobilní aplikaci najdete v Nastavení, kdykoli budete chtít.",
   "onboarding.chat.nextNamed": "Co vyzkoušíme jako první, {name}?",
   "onboarding.chat.tour": "Co všechno mohu s OpenBotem dělat?",

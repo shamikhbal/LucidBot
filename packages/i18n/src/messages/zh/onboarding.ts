@@ -182,8 +182,6 @@ export const messages = {
   "onboarding.chat.phone.install": "获取 {platform} 版 OpenBot",
   "onboarding.chat.phone.scan": "用手机相机扫码安装应用。",
   "onboarding.chat.phone.signIn": "在 OpenBot 应用中轻点“扫一扫二维码”。",
-  "onboarding.chat.phone.appStore": "App Store",
-  "onboarding.chat.phone.googlePlay": "Google Play",
   "onboarding.chat.phone.skipped": "好的。需要时可以在设置中找到手机应用。",
   "onboarding.chat.nextNamed": "{name}，我们先试试什么？",
   "onboarding.chat.tour": "OpenBot 能帮我做什么？",

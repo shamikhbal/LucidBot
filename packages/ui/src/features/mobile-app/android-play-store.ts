@@ -1,1 +1,3 @@
-export const ANDROID_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=run.openbot.mobile";
+import { RELEASES_URL } from "@openbot/contracts/own-addresses";
+
+export const ANDROID_PLAY_STORE_URL = RELEASES_URL;
