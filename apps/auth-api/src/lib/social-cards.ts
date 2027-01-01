@@ -112,7 +112,7 @@ const MARKETPLACE_LISTING_CARDS = {
   skill: { directory: "skills", ids: MARKETPLACE_SKILL_CARD_SLUGS, fallback: MARKETPLACE_SKILL_SOCIAL_IMAGE },
 } as const;
 
-export type MarketplaceListingCardKind = keyof typeof MARKETPLACE_LISTING_CARDS;
+type MarketplaceListingCardKind = keyof typeof MARKETPLACE_LISTING_CARDS;
 
 interface MarketplaceListingImage {
   kind: MarketplaceListingCardKind;
@@ -135,6 +135,16 @@ export function marketplaceListingImageMeta(
     : uploaded;
   const { openGraph, twitter } = pageSocialImageMeta(image, siteUrl);
   return [...openGraph, ...twitter];
+}
+
+export function uploadedCardMeta(
+  card: { path: string | null | undefined; alt: string; width: number; height: number },
+  siteUrl: string,
+) {
+  const { path, alt, width, height } = card;
+  if (!path) return [];
+  const { openGraph, twitter } = pageSocialImageMeta({ path, alt, type: "image/png", width, height }, siteUrl);
+  return [...openGraph, { name: "twitter:card", content: "summary_large_image" }, ...twitter];
 }
 
 export const ARTICLE_SOCIAL_CARDS: Readonly<Record<string, readonly string[]>> = {
@@ -246,14 +256,14 @@ export function pluginSocialImage(plugin: { slug: string; name: string }): PageS
   if (PLUGIN_LOGO_CARD_SLUGS.has(plugin.slug)) {
     return {
       path: `/social/plugins/${plugin.slug}.png`,
-      alt: `${plugin.name} plugin for OpenBot`,
+      alt: `${plugin.name} plugin for LucidBot`,
       ...SHARE_CARD,
     };
   }
   const number = String(pluginMarketplaceCardNumber(plugin.slug)).padStart(2, "0");
   return {
     path: `/social/plugins/marketplace-bg-${number}.png`,
-    alt: "OpenBot Marketplace",
+    alt: "LucidBot Marketplace",
     ...SHARE_CARD,
   };
 }

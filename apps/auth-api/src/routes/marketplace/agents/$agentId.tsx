@@ -19,12 +19,10 @@ export const Route = createFileRoute("/marketplace/agents/$agentId")({
     return { ...page, listing, textCatalog: page.locale };
   },
   head: ({ match, loaderData }) => {
-    if (!loaderData) return marketplaceMissingHead(match.error, match.context.siteUrl);
+    if (!loaderData) return marketplaceMissingHead(match.error);
     const agent = loaderData.listing.agent;
     return marketplaceListingHead(
       {
-        kind: "agent",
-        id: agent.id,
         path: marketplaceListingPath({ kind: "agent", id: agent.id }),
         text: loaderData.text,
         cardUrl: agent.cardUrl,

@@ -1,7 +1,6 @@
 import { Show } from "solid-js";
-import { LandingFooter } from "../landing/LandingFooter";
 import { NotFoundPage } from "../landing/NotFoundPage";
-import { SiteHeader } from "../landing/SiteHeader";
+import { OwnSiteFooter, OwnSiteHeader } from "../landing/OwnSiteFrame";
 import { ButtonLink } from "../ui/button";
 import { isMarketplaceMissingData } from "./marketplace-page-text";
 import "../content/Article.css";
@@ -15,7 +14,7 @@ export function MarketplaceMissingPage(props: { data?: unknown }) {
     <Show when={page()} fallback={siteNotFound()}>
       {(found) => (
         <div class="landing-page plugin-index marketplace-site" lang={found().lang}>
-          <SiteHeader page="content" />
+          <OwnSiteHeader />
           <main class="post-main">
             <div class="post-container">
               <div class="plugin-intro">
@@ -29,7 +28,7 @@ export function MarketplaceMissingPage(props: { data?: unknown }) {
               </div>
             </div>
           </main>
-          <LandingFooter />
+          <OwnSiteFooter />
         </div>
       )}
     </Show>

@@ -3,9 +3,6 @@
     "openbot.run": 4,
     "signal.openbot.run": 2
   },
-  "apps/auth-api/public/robots.txt": {
-    "openbot.run": 1
-  },
   "apps/auth-api/scripts/billing-object-e2e.ts": {
     "openbot.run": 1
   },

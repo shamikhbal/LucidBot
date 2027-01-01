@@ -1,7 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
-import { LandingFooter } from "../landing/LandingFooter";
-import { SiteHeader } from "../landing/SiteHeader";
+import { OwnSiteFooter, OwnSiteHeader } from "../landing/OwnSiteFrame";
 
 export interface TransactionalPageProps {
   titleId: string;
@@ -16,7 +15,7 @@ export function TransactionalPage(props: TransactionalPageProps) {
   return (
     <div class="landing-page transactional-page">
       <Show when={!props.bare}>
-        <SiteHeader page="content" />
+        <OwnSiteHeader />
       </Show>
       <main class="transactional-main" lang={props.lang}>
         <section
@@ -28,7 +27,7 @@ export function TransactionalPage(props: TransactionalPageProps) {
         </section>
       </main>
       <Show when={!props.bare}>
-        <LandingFooter />
+        <OwnSiteFooter />
       </Show>
     </div>
   );

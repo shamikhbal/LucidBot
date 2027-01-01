@@ -23,13 +23,27 @@ async function engineFile(request, files) {
   });
 }
 
+function firstPathPart(pathname) {
+  let path = pathname;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch {
+    // The account Worker answers for an address with a wrong escape.
+  }
+  return (path.split("/").find(Boolean) ?? "").toLowerCase();
+}
+
 export default {
-  fetch(request, { ACCOUNT, ACCOUNT_HOST, ENGINE }) {
+  fetch(request, { ACCOUNT, ACCOUNT_HOST, ENGINE, MOVED_PAGES }) {
     const url = new URL(request.url);
     if (url.hostname !== ACCOUNT_HOST && !LOCAL_HOSTS.includes(url.hostname)) {
       return new Response("This service does not answer for this host name.\n", { status: 421 });
     }
     if (url.pathname.startsWith("/_openbot/game-engine/")) return engineFile(request, ENGINE);
+    const page = firstPathPart(url.pathname);
+    if (Object.hasOwn(MOVED_PAGES, page)) {
+      return new Response(null, { status: 302, headers: { Location: MOVED_PAGES[page], "Cache-Control": "no-store" } });
+    }
     if (request.headers.get("X-Forwarded-Proto") === "https") url.protocol = "https:";
     return ACCOUNT.fetch(new Request(url, request), { cf: {} });
   },

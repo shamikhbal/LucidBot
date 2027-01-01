@@ -160,6 +160,11 @@ a {
     opacity 240ms ease;
 }
 
+.landing-header.own-site-header {
+  position: relative;
+  grid-template-columns: 1fr auto;
+}
+
 .landing-header[data-stuck]::before {
   inset-block: var(--site-header-island-inset);
   inset-inline-start: max(6px, calc(var(--site-header-gutter) - 18px));
@@ -2555,6 +2560,15 @@ svg[data-icon="arrow-right"]:dir(rtl) {
 
 .landing-footer-bottom p {
   margin: 0;
+}
+
+.landing-footer .own-site-footer {
+  margin-top: 0;
+}
+
+.own-site-footer p {
+  max-width: 560px;
+  line-height: 1.55;
 }
 
 .landing-footer-meta {
