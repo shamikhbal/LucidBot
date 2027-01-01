@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash, createSign, createVerify, randomUUID, X509Certificate } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { access, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { gzipSync } from "node:zlib";
 import {
@@ -28,6 +28,29 @@ export interface UpdateStore {
   readBytes(key: string): Promise<Uint8Array | null>;
   exists(key: string): Promise<boolean>;
   write(key: string, body: Uint8Array | string, contentType: string): Promise<void>;
+}
+
+export function directoryStore(directory: string): UpdateStore {
+  const readBytes = (key: string) =>
+    readFile(join(directory, key)).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
+  return {
+    read: async (key) => (await readBytes(key))?.toString("utf8") ?? null,
+    readBytes,
+    exists: (key) =>
+      access(join(directory, key)).then(
+        () => true,
+        () => false,
+      ),
+    write: async (key, body) => {
+      const path = join(directory, key);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(`${path}.new`, body);
+      await rename(`${path}.new`, path);
+    },
+  };
 }
 
 export interface UpdateScope {

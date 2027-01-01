@@ -99,6 +99,16 @@ const download = await fetch(new URL("/download", ACCOUNT_URL), { redirect: "man
 assert.equal(download.status, 200, "The download page does not open.");
 assert.match(await download.text(), /<h1>Download LucidBot<\/h1>/u);
 
+const phone = await fetch(new URL("/_openbot/phone-updates/manifest", ACCOUNT_URL), {
+  headers: {
+    "expo-platform": "android",
+    "expo-protocol-version": "1",
+    "expo-runtime-version": "self-host-check",
+    "expo-channel-name": "production",
+  },
+});
+assert.equal(phone.status, 204, "The phone update service does not answer.");
+
 const browser = await fetch(new URL("/api/browser/email/start", ACCOUNT_URL), {
   method: "POST",
   headers: {

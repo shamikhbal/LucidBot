@@ -1291,12 +1291,14 @@ One-time setup:
 ## Over-the-air updates
 
 An over-the-air (OTA) update sends a new JavaScript bundle to the phones that have a store binary.
-It needs no store review. The phones get it from OpenBot's own update server,
-[`apps/mobile-updates`](../mobile-updates/README.md) at `https://updates.openbot.run`, not from EAS
+It needs no store review. The phones get it from your own account service, which runs
+[`apps/mobile-updates`](../mobile-updates/README.md) at `/_openbot/phone-updates`, not from EAS
 Update. `expo-updates` is the client in the app.
 
-Version 1.4.8 and earlier binaries ask Expo's server and get no update. A binary cannot change its
-update server, so only a newer store version can get one.
+A build has updates only when `EXPO_PUBLIC_LUCIDBOT_ACCOUNT_ORIGIN` is set and
+`certs/certificate.pem` exists (`app.config.js`). Without them, updates are off and the app asks no
+server. A binary cannot change its update server or its certificate. See
+[the setup](#one-time-setup-of-over-the-air-updates).
 
 ### What an update can change
 
@@ -1320,18 +1322,20 @@ store build:
 `mobile:release:patch` changes `version`, so it starts a new runtime version. An update goes only to
 the store version that `app.json` has now.
 
-On a pull request, the CI job `Mobile runtime version` says when the change makes a new runtime
-version. After such a change is on `main`, `main` cannot go to the current store build as an update.
+After such a change is on `main`, `main` cannot go to the current build as an update. The publish
+command refuses it.
 
 ### Commands
 
-Run them from the repository root. The publish, rollout and rollback commands start the
-`Mobile OTA update` workflow for the current branch, so push the branch first.
+Run them from the repository root, with the same `EXPO_PUBLIC_` values as the build: the account
+address is part of the runtime version. The publish, rollout and rollback commands change only the
+directory `MOBILE_OTA_DIRECTORY` on your computer. Phones get the change when you
+[copy the directory to the server](#copy-an-update-to-the-server).
 
 | Command | Use |
 | --- | --- |
 | `bun run mobile:ota:check` | Shows the runtime version of this checkout and the store builds that can get it. It changes nothing. |
-| `bun run mobile:ota:publish -- --platform all --message "Fix the chat scroll"` | Publishes the current branch to all phones of the store builds that can get it. `--platform ios` or `android` selects one platform. `--rollout 10` gives it to 10% of the phones. `--dry-run` runs the checks and the guard, and publishes nothing. |
+| `bun run mobile:ota:publish -- --platform all --message "Fix the chat scroll"` | Writes an update of the current commit for all phones of the store builds that can get it. `--platform ios` or `android` selects one platform. `--rollout 10` gives it to 10% of the phones. `--dry-run` runs the checks and the guard, and publishes nothing. |
 | `bun run mobile:ota:rollout -- --platform all --rollout 50` | Changes the percentage of phones that get the current update. |
 | `bun run mobile:ota:rollback -- --platform all` | Takes the current update back. Phones get the earlier update again, or with `--to-embedded` the bundle in their binary. |
 | `bun run mobile:ota:status` | Shows what the update server gives the phones of each store build. It changes nothing. It asks with no install ID, so during a rollout under 100% it shows the earlier update or "no update". |
@@ -1348,12 +1352,14 @@ commit, or from a commit with the same runtime version (`mobile:ota:check` print
    those builds, and all of `main` can go out.
 3. Write the notes with `bun run mobile:release:ota`, and merge that change before the publish. The
    update banner reads the notes from the account service when the update is ready on the phone; a
-   phone that gets the update before the notes deploy never shows them. Wait for the
-   `Deploy Cloudflare production` job of the merge, and confirm that
-   `https://openbot.run/v1/mobile/changelog?platform=ios&after=<store version>` has the new section.
-4. Run `bun run mobile:ota:publish -- --platform all --message "<what the update does>"`.
-5. Follow the workflow in GitHub Actions. It runs the mobile lint, typecheck and tests, the guard,
-   `expo export`, and the upload. Its summary names each update ID and the store builds that get it.
+   phone that gets the update before the notes deploy never shows them. Deploy the account service,
+   and confirm that `/v1/mobile/changelog?platform=ios&after=<store version>` on it has the new
+   section.
+4. Run the mobile lint, typecheck and tests. The publish command does not run them.
+5. [Copy the directory from the server](#copy-an-update-to-the-server), then run
+   `bun run mobile:ota:publish -- --platform all --message "<what the update does>"`. It runs the
+   guard and `expo export`, and names each update ID and the store builds that get it.
+6. Copy the directory to the server, then run `bun run mobile:ota:status`.
 
 The `release-mobile-ota` agent skill (`.agents/skills/release-mobile-ota`) does these steps with the
 checks before and after the publish.
@@ -1365,8 +1371,7 @@ When step 2 says that the checkout needs a store build, `main` has a native chan
    `mobile-build/<platform>/<version>/<build>/<runtime version>`.
 2. Cherry-pick only the fix. Do not pick a commit that needs native code that the store build does
    not have: the guard cannot see that the JavaScript calls a module that is not in the binary.
-3. Push the branch and publish from it, as above. The workflow runs only on `main` and on
-   `mobile-hotfix/*` branches.
+3. Publish from this branch, as above.
 
 iOS and Android can have store builds from different commits. Publish each platform from a commit
 that its store build accepts.
@@ -1387,18 +1392,18 @@ that its store build accepts.
 - A phone takes a rollback as it takes an update: the header comes, and **Update** restarts the app.
   Without the tap, the next cold start uses the earlier bundle. At a cold start, `expo-updates` on
   Android reports no pending update for a rollback, so the app fetches it again to show the header.
-- `mobile:ota:rollout` and `mobile:ota:rollback` work from each branch and from a checkout that is
-  not up to date. They run the workflow on `main`.
+- `mobile:ota:rollout` and `mobile:ota:rollback` work from each branch. Copy the directory from the
+  server before them and to the server after them, as for a publish.
 - If an update stops at launch, `expo-updates` starts the bundle in the binary and reports the update
   as failed. The server does not send that update to that phone again.
-- A change reaches all phones after 30 seconds at the latest, which is the cache time of the server.
+- The server reads the files for each request, so a change is there when the copy ends.
 
 ### How a phone gets an update
 
 The app asks the server at a cold start, and again when it comes back to the foreground, at most
 one time in 15 minutes (`src/features/app-update/model/app-update.ts`). The cold start counts as a
 check, so to see a new update or a rollback at once, close the app fully and open it. It downloads a new bundle in
-the background. The home header then shows **A new OpenBot is ready**, and **Update** restarts the
+the background. The home header then shows **A new LucidBot is ready**, and **Update** restarts the
 app with the new bundle. Without the tap, the next cold start uses it. The bundle is about 25 MB;
 the server sends it compressed, and the phone downloads only the assets that it does not have.
 
@@ -1435,51 +1440,75 @@ other files stay for the next store version. See
   The DOM components of an update are thus one file each, and those in a binary are split. Check the
   previews of a chat (diagram, PDF, spreadsheet, HTML page, audio) on a phone after a change to a
   DOM component.
-- Do not change `updates.url`, the certificate or the key ID. Binaries with the old values would get
-  no update.
+- Do not change the account address, the certificate or the key ID. Binaries with the old values
+  would get no update.
 
 ### One-time setup of over-the-air updates
 
-1. The update server: see [its README](../mobile-updates/README.md#deployment).
-2. In GitHub repository settings, the `release-mobile-ota` environment has the deployment branches
-   `main` and `mobile-hotfix/*`. Add required reviewers there if a second person must approve each
-   publish.
-3. Environment secrets of `release-mobile-ota`:
-   - `MOBILE_OTA_PRIVATE_KEY`: the PEM text of the update signing key.
-   - `MOBILE_OTA_R2_ACCESS_KEY_ID` and `MOBILE_OTA_R2_SECRET_ACCESS_KEY`: an R2 API token with
-     **Object Read & Write** for the bucket `openbot-mobile-updates` only. The token in Cloudflare
-     is `openbot-mobile-ota-publish`. The access key ID is the ID of the token, and the secret
-     access key is the SHA-256 of its value.
-   - `EXPO_TOKEN`: the same token as in `release-ios`. The workflow reads the public values of the
-     EAS environment with it. It does not use EAS Update.
-   The workflow also reads the repository variable `CLOUDFLARE_ACCOUNT_ID`.
-4. The release workflows make the `mobile-build/` tags. No tag rule may stop GitHub Actions from
-   making them.
-5. `release-mobile.yml` makes the branch `mobile-release-source/<run ID>` on the release commit before
-   the builds. The workflow token cannot make a tag or a release on a commit with a version of a
-   workflow file that no branch has (403, `Resource not accessible by integration`), and `main` can
-   lose that version at any time. Delete the branch only when the run needs no rerun and its Android
-   APK is public or its version is skipped.
+1. Make a key pair in a directory outside the repository, such as `~/lucidbot-phone-signing`. Run
+   this from `apps/mobile`:
 
-The signing key pair comes from `expo-updates codesigning:generate`. The certificate
-`certs/certificate.pem` is public and in each binary; it is valid until November 2046. The private
-key is only in the GitHub secret and in the backup of the developer who made it: it is never in the
-repository or in Cloudflare. If the key is lost, no update can go to the binaries that have this
-certificate. Then make a new pair, replace the certificate, and release a store build.
+   ```bash
+   (umask 077; ../../node_modules/.bin/expo-updates codesigning:generate \
+     --key-output-directory ~/lucidbot-phone-signing/keys \
+     --certificate-output-directory ~/lucidbot-phone-signing/certs \
+     --certificate-validity-duration-years 20 \
+     --certificate-common-name "LucidBot phone updates")
+   ```
+
+2. Copy `certificate.pem` to `apps/mobile/certs/certificate.pem` before each build and each publish.
+   It is public and is part of the runtime version. To keep it out of your commits, add
+   `/apps/mobile/certs/` to the file that `git rev-parse --git-path info/exclude` prints. Do not add it to a `.gitignore` file: an EAS build
+   leaves out the files that `.gitignore` names, and the app then has no updates.
+3. Keep `private-key.pem` secret and make a backup. If you lose it, no update can go to the binaries
+   that have this certificate: make a new pair and a new build.
+4. Record each build that you install on phones as a git tag
+   `mobile-build/<platform>/<version>/<build>/<runtime version>` on its commit, and push the tag to
+   `origin`. `bun scripts/mobile-ota.ts runtime-version --platform android` prints the runtime
+   version. The publish command refuses a commit that no tag accepts.
+
+For a publish or a rollback, set these values:
+
+```bash
+export MOBILE_OTA_DIRECTORY="$HOME/lucidbot-phone-updates"
+export MOBILE_OTA_PRIVATE_KEY="$(cat ~/lucidbot-phone-signing/keys/private-key.pem)"
+```
+
+### Copy an update to the server
+
+The account service reads the directory `phone` in its
+[updates directory](../self-host/README.md#phone-updates). Make the directory `phone` on the server
+one time.
+
+After a new installation of the server, `phone` is empty. Then copy your local files to it before
+you use the first command below, because that command deletes local files that the server does not
+have. It does so on purpose: an update that you decided not to send cannot go out later.
+
+First copy the state of the server to your computer. A publish makes its patches from the earlier
+updates, and a rollback needs them. After the publish, copy the pointers last, so that a phone never
+gets an update whose files are not there:
+
+```bash
+rsync -a --delete <server>:<updates directory>/phone/ "${MOBILE_OTA_DIRECTORY:?}/"
+# bun run mobile:ota:publish, mobile:ota:rollout or mobile:ota:rollback
+rsync -a --exclude pointers "${MOBILE_OTA_DIRECTORY:?}/" <server>:<updates directory>/phone/
+rsync -a "${MOBILE_OTA_DIRECTORY:?}/pointers" <server>:<updates directory>/phone/
+bun run mobile:ota:status
+```
 
 ### Check before a store release
 
-The release workflows stop when the binary does not have the update server, the channel, the
-certificate, or the runtime version of its commit (`mobile-ota.ts verify-build`). A wrong value in a
+`bun scripts/mobile-ota.ts verify-build` fails when an `.ipa` or `.aab` file does not have the update
+server, the channel, the certificate, or the runtime version of its commit. A wrong value in a
 released binary needs a new store build to correct, so also test an update before the store review
-of the first version that uses this server, and after a change to `updates` in `app.json`:
+of the first version that uses this server, and after a change to `updates` in `app.config.js`:
 
 1. Install the build from TestFlight and from the Play internal track.
 2. Publish a small visible change with `--rollout 100`. Only the phones with this new build get it.
-3. Open the app, leave it and come back after 15 minutes, or close and open it two times. Confirm
+3. Copy the directory to the server. Open the app, leave it and come back after 15 minutes, or close and open it two times. Confirm
    the home header, the restart, the change, and the update ID in **Settings → About**.
 4. Open a chat with a diagram, a PDF and an HTML page, to check the DOM components of the update.
-5. Run `bun run mobile:ota:rollback -- --platform all` and confirm that the change goes away.
+5. Run `bun run mobile:ota:rollback -- --platform all`, copy the directory again, and confirm that the change goes away.
 
 ## Product analytics
 
