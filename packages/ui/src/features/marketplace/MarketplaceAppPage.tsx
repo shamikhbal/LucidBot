@@ -100,11 +100,11 @@ function PluginAppPage(props: { scope: MarketplaceScope; app: PluginApp }) {
     model().canConnectApps() && plugin().apps.some((app) => app.macAutomation?.length)
       ? model().macAutomation
       : undefined;
-  const signInAppRows = () =>
+  const signInAppRowIds = () =>
     model().canConnectApps()
       ? plugin().apps.flatMap((entry) =>
           entry.server.transport === "http" && usesOwnMcpSignInApp(entry.server.url)
-            ? (props.app.connections[entry.id]?.accounts ?? [])
+            ? (props.app.connections[entry.id]?.accounts ?? []).map((account) => account.id)
             : [],
         )
       : [];
@@ -258,11 +258,7 @@ function PluginAppPage(props: { scope: MarketplaceScope; app: PluginApp }) {
         </SettingsSection>
       </Show>
       <Show when={model().servers}>
-        {(slots) => (
-          <For each={signInAppRows()} keyed={(row) => row.id}>
-            {(row) => <>{slots().controls({ id: row().id })}</>}
-          </For>
-        )}
+        {(slots) => <For each={signInAppRowIds()}>{(id) => <>{untrack(slots).controls({ id })}</>}</For>}
       </Show>
       <Show when={access()}>
         {(held) => (
