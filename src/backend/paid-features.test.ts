@@ -25,7 +25,16 @@ it("offers no credits for a picture", () => {
   expect(note).not.toMatch(/credits|generate_image/u);
 });
 
-it.each(["add a server", "google apps calls limit", "agent defaults credits approval"])(
+it.each(["google apps calls limit", "gmail stopped", "google drive quota", "server credits"])(
+  "offers no Google apps usage page for %s",
+  (query) => {
+    expect(searchServerPlaces(query).filter(({ title, place }) => /Google apps/u.test(`${title} ${place}`))).toEqual(
+      [],
+    );
+  },
+);
+
+it.each(["add a server", "agent defaults credits approval"])(
   "offers no paid option in the server place for %s",
   (query) => {
     const places = searchServerPlaces(query).filter(({ title }) => title !== "Sites");

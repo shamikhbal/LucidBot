@@ -711,6 +711,10 @@ and Try again sends a message to the agent. When the usage that the card read af
 or paid calls left, a `credits` card becomes the small marker instead. The mobile app hides the system
 message; the agent's reply carries the refusal there.
 
+While `CREDITS_ON` is `false` (`packages/contracts/src/paid-features.ts`), no client shows the Google
+apps page, its links or this card, and `show_setting` does not find the page. A refused call gets only
+the tool error, which says that new free calls start next month.
+
 Two OpenBot tools use the Gmail REST API (`gmail.googleapis.com`) with the token of the Gmail MCP
 sign-in, on the host, so they also work on a joined server: `send_gmail_draft`
 ([`gmail-drafts.ts`](../../src/backend/gmail-drafts.ts)) and `save_gmail_attachments`

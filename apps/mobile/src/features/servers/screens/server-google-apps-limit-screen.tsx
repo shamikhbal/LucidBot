@@ -1,5 +1,6 @@
 import { GOOGLE_APPS_LIMIT_MAX, isGoogleAppsLimit } from "@openbot/contracts/google-apps-usage";
-import { useLocalSearchParams } from "expo-router";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
+import { Redirect, useLocalSearchParams } from "expo-router";
 import { HostAmountForm, wholeNumberOf } from "@/features/servers/components/host-amount-form";
 import { ServerUnavailablePage } from "@/features/servers/components/server-unavailable-page";
 import { useGoogleAppsUsage } from "@/features/servers/model/use-google-apps-usage";
@@ -12,6 +13,7 @@ import { useText } from "@/shared/lib/text";
 export function ServerGoogleAppsLimitScreen() {
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const available = useMobileWorkspaceSelector((workspace) => workspace.canManageGoogleAppsUsage(serverId));
+  if (!CREDITS_ON) return <Redirect href={{ pathname: "/server-settings", params: { serverId } }} />;
   if (!available)
     return (
       <ServerUnavailablePage serverId={serverId} permits={(checks) => checks.canManageGoogleAppsUsage(serverId)} />
