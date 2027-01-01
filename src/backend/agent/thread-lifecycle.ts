@@ -428,6 +428,7 @@ export interface ThreadLifecycleOptions {
   vaultItems: (agentId: string) => VaultContents;
   serverHost: boolean;
   godotGames: boolean;
+  sharesApps: boolean;
   hostedStorageGb?: () => number | null;
   agentCursorDrawn?: boolean;
   computerUseOnWayland?: boolean;
@@ -469,6 +470,7 @@ export class ThreadLifecycle {
   readonly #vaultItems: (agentId: string) => VaultContents;
   readonly #serverHost: boolean;
   readonly #godotGames: boolean;
+  readonly #sharesApps: boolean;
   readonly #hostedStorageGb: () => number | null;
   readonly #agentCursorDrawn: boolean;
   readonly #computerUseOnWayland: boolean;
@@ -537,6 +539,7 @@ export class ThreadLifecycle {
     this.#vaultItems = options.vaultItems;
     this.#serverHost = options.serverHost;
     this.#godotGames = options.godotGames;
+    this.#sharesApps = options.sharesApps;
     this.#hostedStorageGb = options.hostedStorageGb ?? (() => null);
     this.#agentCursorDrawn = options.agentCursorDrawn ?? false;
     this.#computerUseOnWayland = options.computerUseOnWayland ?? false;
@@ -2468,6 +2471,7 @@ export class ThreadLifecycle {
       vaultItems: this.#vaultItems(agent.id),
       serverHost: this.#serverHost,
       godotGames: this.#godotGames,
+      sharesApps: this.#sharesApps,
       hostedStorageGb: this.#hostedStorageGb(),
       agentCursorDrawn: this.#agentCursorDrawn,
       computerUseOnWayland: this.#computerUseOnWayland,

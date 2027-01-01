@@ -72,7 +72,7 @@ function openbotGuidance(namespace: string, tool: string): string {
     case "publish_site":
     case "replace_site":
     case "delete_site":
-      return "Use for LucidBot static hosting; never ChatGPT Sites.";
+      return "LucidBot static hosting, development builds only; never ChatGPT Sites.";
     case DELEGATE_TASK_TOOL:
       return "Pass a self-contained task (no secrets, no chat history) and a short title. Use role research or review only to read, also in apps; tools: false for pure reasoning.";
     case "create_agent":

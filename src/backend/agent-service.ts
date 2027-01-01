@@ -2657,6 +2657,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       }),
       serverHost: hostMemory !== null && hostMemory.host !== "computer",
       godotGames: !!options.gameBuild?.godot,
+      sharesApps: !!options.studioShare,
       ...(options.hostedStorageGb ? { hostedStorageGb: options.hostedStorageGb } : {}),
       ...(options.agentCursorDrawn ? { agentCursorDrawn: true } : {}),
       ...(options.computerUseOnWayland ? { computerUseOnWayland: true } : {}),
