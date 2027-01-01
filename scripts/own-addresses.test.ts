@@ -4,7 +4,7 @@ import { TRANSLATED_LOCALES } from "@openbot/i18n/locale";
 import { shownText } from "@openbot/i18n/message";
 import { sourceText } from "@openbot/i18n/source";
 import { fixedErrorTexts, localizeSourceText } from "@openbot/i18n/source-languages";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 const UPSTREAM = /(?<![@\w])(?:[\w-]+\.)*openbot\.run|openbot-hub/;
 
@@ -18,6 +18,21 @@ describe("own addresses", () => {
     );
     for (const text of ["licenses@openbot.run", "updates.openbot.run", "openbot.run_workflow", "notopenbot.run"]) {
       expect(withOwnAddresses(text)).toBe(text);
+    }
+  });
+
+  it("names the Signal host for webhooks and the account host for the rest", async () => {
+    vi.stubGlobal("__LUCIDBOT_ACCOUNT_ORIGIN__", "https://api.example.com");
+    vi.stubGlobal("__LUCIDBOT_SIGNAL_ORIGIN__", "wss://signal.example.com");
+    vi.resetModules();
+    try {
+      const built = await import("@openbot/contracts/own-addresses");
+      expect(built.withOwnAddresses("Forward hooks.openbot.run, then open openbot.run/app")).toBe(
+        "Forward signal.example.com, then open api.example.com/app",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+      vi.resetModules();
     }
   });
 
