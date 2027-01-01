@@ -6,12 +6,13 @@ const ENGINE_TYPES = {
   txt: "text/plain; charset=utf-8",
 };
 const UPDATE_FILE =
-  /^\/_openbot\/updates\/(latest[a-z0-9-]*\.yml|LucidBot-[\w.+-]+\.(?:zip|dmg|exe|AppImage)(?:\.blockmap)?)$/;
+  /^\/_openbot\/updates\/(latest[a-z0-9-]*\.yml|LucidBot-[\w.+-]+\.(?:zip|dmg|exe|AppImage|apk)(?:\.blockmap)?)$/;
 
 const PLUGIN_PICTURE = /^\/social\/plugins\/[\w-]+\.png$/;
 
-const INSTALLER = /^LucidBot-(\d+\.\d+\.\d+)-(arm64|x64|x86_64)\.(dmg|exe|AppImage)$/;
-const SYSTEMS = { dmg: "macOS", exe: "Windows", AppImage: "Linux" };
+const INSTALLER = /^LucidBot-(\d+(?:\.\d+){2,3})-(arm64|x64|x86_64)\.(dmg|exe|AppImage|apk)$/;
+const SYSTEMS = { dmg: "macOS", exe: "Windows", AppImage: "Linux", apk: "Android" };
+const FILE_TYPES = { yml: "text/yaml; charset=utf-8", apk: "application/vnd.android.package-archive" };
 const GUIDES = "https://github.com/shamikhbal/LucidBot/blob/main";
 
 async function engineFile(request, files) {
@@ -45,7 +46,7 @@ async function updateFile(request, files) {
   const headers = new Headers({
     "Accept-Ranges": "bytes",
     "Cache-Control": file.endsWith(".yml") ? "no-store" : "public, max-age=86400, no-transform",
-    "Content-Type": file.endsWith(".yml") ? "text/yaml; charset=utf-8" : "application/octet-stream",
+    "Content-Type": FILE_TYPES[file.split(".").at(-1)] ?? "application/octet-stream",
     "X-Content-Type-Options": "nosniff",
   });
   for (const name of ["Content-Length", "Content-Range"]) {
@@ -77,8 +78,9 @@ async function downloadPage(request, files) {
 <style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1.5rem}</style>
 <h1>Download LucidBot</h1>
 ${rows.length ? `<p>Newest first.</p>\n<ul>\n${rows.join("\n")}\n</ul>` : "<p>This server has no installers yet.</p>"}
-<p>LucidBot is not in an app store or the Chrome Web Store. Build the <a href="${GUIDES}/apps/mobile/README.md">phone app</a> or the
-<a href="${GUIDES}/docs/self-hosting.md#browser-extension">browser extension</a> from the source code.</p>
+<p>LucidBot is not in an app store or the Chrome Web Store. If the list has no app for your phone, build the
+<a href="${GUIDES}/apps/mobile/README.md">phone app</a> from the source code. Build the
+<a href="${GUIDES}/docs/self-hosting.md#browser-extension">browser extension</a> from the source code too.</p>
 <p><a href="/app">Open LucidBot in this browser</a></p>
 </html>
 `;
