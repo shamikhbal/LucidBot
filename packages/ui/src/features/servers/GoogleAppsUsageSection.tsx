@@ -191,7 +191,8 @@ function MonthBar(props: { plan: UsagePlan; disabled: boolean; onSetLimit: (limi
     });
   const need = () =>
     props.plan.pacedCredits > 0
-      ? text.t("settings.googleApps.bar.need", {
+      ? CREDITS_ON &&
+        text.t("settings.googleApps.bar.need", {
           credits: text.credits(props.plan.pacedCredits),
           month: text.month(props.plan),
         })
@@ -455,7 +456,7 @@ export function GoogleAppsUsageSection(props: GoogleAppsUsageSectionProps) {
     },
   );
   const plan = createMemo((previous?: UsagePlan | null) => {
-    const usage = props.usage;
+    const usage = props.usage && { ...props.usage, limitCredits: CREDITS_ON ? props.usage.limitCredits : null };
     return usage ? planUsage(usage, props.balances, Date.now()) : (previous ?? null);
   });
   const disabled = () => props.disabled === true;

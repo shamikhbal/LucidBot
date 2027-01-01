@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { GoogleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
 import type { GoogleApp } from "@openbot/contracts/google-apps-usage";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import {
   GOOGLE_MCP_DAILY_UNITS_HEADER,
@@ -141,7 +142,9 @@ export class GoogleMcpUsage {
             Effect.map((refusal) =>
               refusal
                 ? {
-                    message: sourceText(REFUSAL_MESSAGES[refusal], { service: service.name }),
+                    message: CREDITS_ON
+                      ? sourceText(REFUSAL_MESSAGES[refusal], { service: service.name })
+                      : `The free ${service.name} calls of this month are used. New free calls start next month.`,
                     stop: refusal === "unavailable" ? null : { stop: refusal, app },
                   }
                 : null,
