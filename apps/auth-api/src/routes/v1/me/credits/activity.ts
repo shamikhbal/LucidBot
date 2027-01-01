@@ -6,7 +6,7 @@ import {
   apiError,
   billingErrorResponse,
   json,
-  requestBillingService,
+  requestCreditsBilling,
   requestUser,
 } from "../../../../server/request-auth";
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/v1/me/credits/activity")({
           Effect.gen(function* () {
             const user = yield* requestUser(request);
             if (!user) return apiError(401, "unauthorized", "Sign in is required.");
-            const billing = requestBillingService();
+            const billing = requestCreditsBilling();
             return json(billing ? yield* billing.credits.activity(user.id) : EMPTY_CREDIT_ACTIVITY);
           }),
           billingErrorResponse,

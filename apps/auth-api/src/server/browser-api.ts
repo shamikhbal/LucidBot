@@ -149,6 +149,7 @@ export interface BrowserApiServices {
     | "credits"
     | "referralCredit"
   > | null;
+  creditsBilling: () => Pick<BillingService, "credits"> | null;
   referrals: () => Pick<Referrals, "page">;
   accountDeletion: () => AccountDeletion;
   avatarBucket: () => R2Bucket;
@@ -659,7 +660,7 @@ const handleCredits = Effect.fn("BrowserApi.handleCredits")(function* (
   user: AuthUser,
   services: BrowserApiServices,
 ) {
-  const billing = services.billing();
+  const billing = services.creditsBilling();
   if (path === "v1/me/credits" && request.method === "GET")
     return json(billing ? yield* billing.credits.getState(user.id, "replica") : CREDITS_UNAVAILABLE_STATE);
   if (path === "v1/me/credits/activity" && request.method === "GET")

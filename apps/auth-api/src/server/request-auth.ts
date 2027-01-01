@@ -2,6 +2,7 @@ import { env, waitUntil } from "cloudflare:workers";
 import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@openbot/contracts/credit-media";
 import { HOSTING_DEVELOPER_KEY_HEADER } from "@openbot/contracts/hosted-servers";
 import { HOSTED_SITE_HOST_ID_HEADER, HOSTED_SITE_HOST_TOKEN_HEADER } from "@openbot/contracts/hosted-sites";
+import { CREDITS_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 import { Effect } from "effect";
@@ -342,7 +343,7 @@ export function requestCreditMedia(): CreditMediaService {
     database: bindings.DB,
     hosts: hostD1Rows(bindings),
     billing: billingD1(bindings),
-    gateway: mediaGatewayFromBinding(bindings.MEDIA_GATEWAY),
+    gateway: CREDITS_ON ? mediaGatewayFromBinding(bindings.MEDIA_GATEWAY) : null,
     now: () => Date.now(),
     analytics: accountAnalytics(bindings),
     replicaOwnerReads: tokenOwnerReadsOn(bindings),
@@ -418,7 +419,7 @@ export function requestNearIntentsRelay(): NearIntentsRelay {
   const bindings = requireWorkerBindings(env);
   return new NearIntentsRelay({
     database: bindings.DB,
-    partnerKey: bindings.NEAR_INTENTS_PARTNER_KEY,
+    partnerKey: CREDITS_ON ? bindings.NEAR_INTENTS_PARTNER_KEY : undefined,
     ownerLimiter: bindings.NEAR_RELAY_RATE_LIMITER,
     createLimiter: bindings.NEAR_CREATE_RATE_LIMITER,
   });
@@ -443,8 +444,20 @@ export function creditMediaErrorResponse(error: unknown): Response {
   return remoteControlPlaneErrorResponse(error);
 }
 
-export function requestBillingService(): BillingService | null {
+export function requestStripeBilling(): BillingService | null {
   return requestHostedBilling().billing;
+}
+
+export function requestBillingService(): BillingService | null {
+  return SUBSCRIPTIONS_ON ? requestStripeBilling() : null;
+}
+
+export function requestCreditsBilling(): BillingService | null {
+  return CREDITS_ON ? requestStripeBilling() : null;
+}
+
+export function creditsOffResponse(status: 402 | 503 = 503): Response | null {
+  return CREDITS_ON ? null : apiError(status, "credits_unavailable", sourceText("error.billing.creditsUnavailable"));
 }
 
 export function requestCustomServerOffers(): CustomServerOffers {
@@ -736,7 +749,7 @@ const remoteControlPlanes = new WeakMap<
 
 const seatPerson: SeatPerson = (ownerUserId, email) =>
   Effect.suspend(() => {
-    const { billing } = requestHostedBilling();
+    const billing = requestBillingService();
     return billing ? billing.license.seatPerson(ownerUserId, email) : Effect.succeed("full" as const);
   }).pipe(
     Effect.mapError(

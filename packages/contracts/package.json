@@ -33,6 +33,7 @@
     "./cancel-feedback": "./src/cancel-feedback.ts",
     "./cli-version": "./src/cli-version.ts",
     "./credits": "./src/credits.ts",
+    "./paid-features": "./src/paid-features.ts",
     "./credit-media": "./src/credit-media.ts",
     "./google-apps-usage": "./src/google-apps-usage.ts",
     "./google-apps-stop-events": "./src/google-apps-stop-events.ts",
