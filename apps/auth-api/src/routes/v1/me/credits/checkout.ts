@@ -7,7 +7,7 @@ import {
   apiError,
   billingErrorResponse,
   json,
-  requestBillingService,
+  requestCreditsBilling,
   requestUser,
 } from "../../../../server/request-auth";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/v1/me/credits/checkout")({
           Effect.gen(function* () {
             const user = yield* requestUser(request);
             if (!user) return apiError(401, "unauthorized", "Sign in is required.");
-            const billing = requestBillingService();
+            const billing = requestCreditsBilling();
             if (!billing) return apiError(503, "billing_unavailable", "Billing is not available.");
             const input = parseCreditCheckoutRequest(yield* readJsonObject(request));
             if (!input) return apiError(400, "invalid_billing_request", "The billing request is invalid.");

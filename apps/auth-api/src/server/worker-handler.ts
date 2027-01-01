@@ -1,4 +1,5 @@
 import { ACCOUNT_LIVE_BROWSER_PATH, ACCOUNT_LIVE_PATH, hostLiveHostId } from "@openbot/contracts/account-live";
+import { SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { Effect, Exit, Result } from "effect";
 import { routeRequest as routeHostedSiteRequest } from "../../../site-router/src/index";
 import type { LiveBindings } from "../../../site-router/src/live-route";
@@ -353,8 +354,9 @@ export function createWorkerHandler(
             ),
           ),
         ]);
+        await runApiEffect(delivery);
+        if (!SUBSCRIPTIONS_ON) return;
         await Promise.all([
-          runApiEffect(delivery),
           withHostD1Truth(bindings, () => {
             const { analytics, flush } = tickAnalytics(bindings);
             return runApiEffect(
@@ -378,7 +380,8 @@ export function createWorkerHandler(
       }
       const now = controller.scheduledTime;
       const hostingThenRetention = Effect.gen(function* () {
-        const hostingResult = bindings.BOAT_API_KEY ? yield* tickHostedServers(bindings, now) : null;
+        const hostingResult =
+          SUBSCRIPTIONS_ON && bindings.BOAT_API_KEY ? yield* tickHostedServers(bindings, now) : null;
         if (hostingResult && Object.values(hostingResult).some(Boolean)) {
           console.info("Hosted server check completed.", hostingResult);
         }
@@ -494,7 +497,7 @@ const tickReferralCredit = Effect.fn("ReferralCredit.tick")(function* (
   bindings: Pick<WorkerBindings, "DB"> & Partial<Pick<WorkerBindings, "STRIPE_SECRET_KEY">>,
 ) {
   const secretKey = bindings.STRIPE_SECRET_KEY?.trim();
-  if (!secretKey) return;
+  if (!SUBSCRIPTIONS_ON || !secretKey) return;
   const billing = new BillingService({
     database: bindings.DB,
     billing: billingD1(bindings),
@@ -651,7 +654,7 @@ const tickContaboPool = Effect.fn("ContaboPool.tick")(function* (bindings: Conta
   const user = bindings.CONTABO_API_USER?.trim();
   const password = bindings.CONTABO_API_PASSWORD;
   const authApiUrl = bindings.CONTABO_POOL_AUTH_API_URL?.trim();
-  if (!clientId || !clientSecret || !user || !password || !authApiUrl) return;
+  if (!SUBSCRIPTIONS_ON || !clientId || !clientSecret || !user || !password || !authApiUrl) return;
   const send = (input: string, init: RequestInit) => fetch(input, init);
   const alert = createHostedPoolAlert(bindings.HOSTED_POOL_ALERT_WEBHOOK_URL, send);
   const result = yield* refillContaboPool({

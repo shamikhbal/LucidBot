@@ -1,3 +1,4 @@
+import { CREDITS_ON, SUBSCRIPTIONS_ON } from "@openbot/contracts/paid-features";
 import { Effect } from "effect";
 import { NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { withAccountLiveCredits } from "./account-live";
@@ -88,7 +89,7 @@ export function createHostedBilling(
   const hostTruth = hostD1WriteTruth(bindings);
   const hostMode = hostD1Mode(bindings);
   const hostListCopy = hostListCopyNamespace(bindings);
-  const secretKey = bindings.STRIPE_SECRET_KEY?.trim();
+  const secretKey = CREDITS_ON || SUBSCRIPTIONS_ON ? bindings.STRIPE_SECRET_KEY?.trim() : undefined;
   const billing = secretKey
     ? new BillingService({
         database: bindings.DB,
@@ -168,7 +169,7 @@ export function createHostedBilling(
     removeHost: options.removeHost,
     developerKey: options.developerKey ?? null,
     hostTruth,
-    billing,
+    billing: SUBSCRIPTIONS_ON ? billing : null,
     analytics,
     schedule: options.schedule,
     sessionCache: new SessionCache(bindings.DB, bindings.SESSION_FEED_SHARED),

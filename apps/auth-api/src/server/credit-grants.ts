@@ -1,5 +1,6 @@
 import { CREDIT_WELCOME, type CreditExpiring, creditsFromTenths, creditTenths } from "@openbot/contracts/credits";
 import { LICENSE_SEAT_MONTHLY_CREDITS } from "@openbot/contracts/license";
+import { CREDITS_ON } from "@openbot/contracts/paid-features";
 import { Effect } from "effect";
 import { type AccountAnalytics, NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { billingWalletChanged } from "./billing-copy-notice";
@@ -289,6 +290,7 @@ export class CreditGrants {
     this: CreditGrants,
     subscriptionId: string | null,
   ): Effect.fn.Return<number, Failure> {
+    if (!CREDITS_ON) return 0;
     const now = this.#now();
     const due = yield* this.#dueGrants(subscriptionId, now);
     let issued = 0;
@@ -510,6 +512,7 @@ export class CreditGrants {
     this: CreditGrants,
     { userId, email }: WelcomeUser,
   ): Effect.fn.Return<boolean, Failure> {
+    if (!CREDITS_ON) return false;
     const grantId = welcomeGrantId(userId);
     const now = this.#now();
     const [inserted] = yield* billingCall(() =>

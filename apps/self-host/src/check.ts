@@ -113,6 +113,22 @@ const me = await fetch(new URL("/v1/me", ACCOUNT_URL), { headers: { Authorizatio
 assert.equal((await read(me, 200, z.object({ email: z.string() }))).email, CHECK_EMAIL);
 process.stdout.write(known ? "The saved session still works.\n" : "Sign-in works and a stranger is refused.\n");
 
+for (const path of ["/v1/me/billing", "/v1/me/license", "/v1/me/credits", "/v2/hosting/servers"]) {
+  const paid = await fetch(new URL(path, ACCOUNT_URL), { headers: { Authorization: `Bearer ${token}` } });
+  const { available } = await read(paid, 200, z.object({ available: z.boolean() }));
+  assert.equal(available, false, `${path} offers a paid feature.`);
+}
+const errorSchema = z.object({ error: z.object({ code: z.string() }) });
+for (const [path, code] of [
+  ["/v1/sites/slots", "credits_unavailable"],
+  ["/v1/google-apps/credits", "credits_unavailable"],
+  ["/v1/me/credits/checkout", "billing_unavailable"],
+  ["/v1/me/license/checkout", "billing_unavailable"],
+] as const) {
+  assert.equal((await read(await post(path, {}, token), 503, errorSchema)).error.code, code);
+}
+process.stdout.write("Credits and subscriptions are off.\n");
+
 const hostId = randomUUID();
 const host = await read(
   await post("/v2/remote/hosts/register", { hostId, name: "Self-host check", ownerMembershipId: randomUUID() }, token),

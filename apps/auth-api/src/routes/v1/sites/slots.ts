@@ -7,6 +7,7 @@ import { readJsonObject } from "../../../server/json-body";
 import {
   apiError,
   creditMediaErrorResponse,
+  creditsOffResponse,
   hostedSiteErrorResponse,
   json,
   requestHostedSiteScope,
@@ -22,6 +23,8 @@ export const Route = createFileRoute("/v1/sites/slots")({
           Effect.gen(function* () {
             const user = yield* requestUser(request);
             if (!user) return apiError(401, "unauthorized", "Sign in is required.");
+            const off = creditsOffResponse();
+            if (off) return off;
             const body = yield* readJsonObject(request);
             const purchase = yield* Effect.try({
               try: () => parseBuyHostedSiteSlots(body),

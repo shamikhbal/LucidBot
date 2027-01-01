@@ -203,6 +203,7 @@ const hostList = createWorkerHandler((request) => {
       ownerTransferEmailDelivery: requestOwnerTransferEmailDelivery,
       schedule,
       billing: requestBillingService,
+      creditsBilling: requestBillingService,
       referrals: requestReferrals,
       accountDeletion: requestAccountDeletion,
       avatarBucket: requestAvatarBucket,

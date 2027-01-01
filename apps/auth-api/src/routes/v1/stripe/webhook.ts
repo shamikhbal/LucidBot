@@ -3,7 +3,7 @@ import { Effect } from "effect";
 import { BillingError } from "../../../server/billing-service";
 import { runApiResponse } from "../../../server/effect-runtime";
 import { JSON_BODY_LIMIT, JsonBodyError, readRequestBytes } from "../../../server/json-body";
-import { apiError, billingErrorResponse, json, requestBillingService } from "../../../server/request-auth";
+import { apiError, billingErrorResponse, json, requestStripeBilling } from "../../../server/request-auth";
 
 const STRIPE_EVENT_LIMIT = 16 * JSON_BODY_LIMIT;
 
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/v1/stripe/webhook")({
       POST: ({ request }) =>
         runApiResponse(
           Effect.gen(function* () {
-            const billing = requestBillingService();
+            const billing = requestStripeBilling();
             if (!billing) return apiError(503, "billing_unavailable", "Billing is not available.");
             const payload = new TextDecoder().decode(yield* readRequestBytes(request, STRIPE_EVENT_LIMIT));
             yield* billing.handleWebhook(payload, request.headers.get("Stripe-Signature"));
