@@ -3,7 +3,7 @@ import { NETWORK_FAILURE_TEXT } from "../acp-sign-in";
 import { type AddressLookup, systemAddressLookup } from "../network-address";
 import { usesProxy } from "../provider-drivers";
 
-const PROBE_HOSTS = ["openbot.run", "github.com"] as const;
+const PROBE_HOSTS = ["example.com", "github.com"] as const;
 const PROBE_TIMEOUT = "5 seconds";
 const DIRECT_CONNECTION = "DIRECT";
 const WAIT_STEPS_MS = [5_000, 15_000, 30_000, 60_000] as const;

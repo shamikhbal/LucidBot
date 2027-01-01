@@ -353,9 +353,6 @@
   "packages/contracts/src/ipc-conversation-events.ts": {
     "openbot.site": 2
   },
-  "packages/contracts/src/live-app-client.ts": {
-    "openbot.site": 1
-  },
   "packages/contracts/src/outlook-mcp.ts": {
     "openbot.run": 2
   },
@@ -1098,9 +1095,6 @@
   },
   "scripts/umbrel-app.ts": {
     "openbot-hub": 1
-  },
-  "src/backend/agent/connection-check.ts": {
-    "openbot.run": 1
   },
   "src/backend/agent/hosted-site-coordinator.ts": {
     "openbot.site": 2

@@ -2971,7 +2971,7 @@ The ACP flavor marks the error with `continuesAfterWork`, and its cause stays
 A dropped connection that comes from this computer does not move the agent to a backup that also needs
 the internet. When the provider error names a name lookup or network failure (`NETWORK_FAILURE_TEXT`
 and a few more codes, `isOfflineDiagnostic` in `agent/connection-check.ts`), OpenBot asks the system's
-DNS for `openbot.run` and `github.com` while the turn still runs. The computer counts as offline only
+DNS for `example.com` and `github.com` while the turn still runs. The computer counts as offline only
 when both lookups fail and no proxy is in use: no proxy variable in the environment, in the provider's
 variables or in Claude's settings file, and no system proxy. A network that opens the internet only
 through a proxy often has no public DNS, so there the agent moves as before.
