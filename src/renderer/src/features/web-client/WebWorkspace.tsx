@@ -2212,7 +2212,8 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     const hostId = workspace.state.host?.hostId;
     return hostId ? chatLinkCopy(hostId, agentTemplateShareOrigin(window.location.origin)) : undefined;
   });
-  const [billingOpen, setBillingOpen] = createSignal(false);
+  const [billingWanted, setBillingOpen] = createSignal(false);
+  const billingOpen = () => BILLING_ON && billingWanted();
   const [billingRowRequest, setBillingRowRequest] = createSignal<Omit<WebSettingRowRequest, "tab" | "nonce"> | null>(
     null,
   );
@@ -5566,7 +5567,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                     restoreFocusTarget={leaveRequest()?.trigger}
                   />
                   <BillingDialog
-                    open={BILLING_ON && billingOpen()}
+                    open={billingOpen()}
                     onOpenChange={(open) => {
                       setBillingOpen(open);
                       if (!open) setLicenseStart(null);

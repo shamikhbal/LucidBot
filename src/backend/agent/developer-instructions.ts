@@ -858,13 +858,13 @@ function toolDispatchInstruction(
     agent.provider === "codex"
       ? " In exec, call openbot/openbot_browser/image_gen directly (omitted from ALL_TOOLS); use openbot.read_image for local images (>6 MB); pass absolute paths to mcp__codex_apps__ files."
       : agent.provider === "opencode" || options.openCodeExecute === true
-        ? ` In execute, send plain JS (no fences) and run unlisted tools via tools.openbot.tool_call({name,arguments}). Only when a routine run or teammate update has nothing to report, call tools.openbot.${ROUTINE_NO_UPDATE_TOOL}({}) in execute (only there, if OpenCode refuses it with "No tool named", reply only ${ROUTINE_NO_UPDATE_MARKER}). If own media tool hits balance/limit, ask before LucidBot credits (openbot.generate_image/generate_video via tool_call).${
+        ? ` In execute, send plain JS (no fences) and run unlisted tools via tools.openbot.tool_call({name,arguments}). Only when a routine run or teammate update has nothing to report, call tools.openbot.${ROUTINE_NO_UPDATE_TOOL}({}) in execute (only there, if OpenCode refuses it with "No tool named", reply only ${ROUTINE_NO_UPDATE_MARKER}).${CREDITS_ON ? " If own media tool hits balance/limit, ask before LucidBot credits (openbot.generate_image/generate_video via tool_call)." : ""}${
             platform === "win32"
               ? " Use forward slashes in execute paths and straight quotes/hyphens in shell commands."
               : ""
           }${options.openCodeExecute === true ? " Call OpenCode's own tools directly, never inside execute." : ""}`
         : agent.provider === "grok"
-          ? " Find unlisted tools via search_tool/use_tool (double underscore, e.g. openbot__tool_call); run tools not in search_tool via openbot__tool_call with dotted name. If Grok video fails at 0/0 limit, ask before openbot.generate_video."
+          ? ` Find unlisted tools via search_tool/use_tool (double underscore, e.g. openbot__tool_call); run tools not in search_tool via openbot__tool_call with dotted name.${CREDITS_ON ? " If Grok video fails at 0/0 limit, ask before openbot.generate_video." : ""}`
           : agent.provider === "pi" || isKeyOnlyProvider(agent.provider)
             ? ' openbot.tool_search/tool_call are mcp__openbot_…__tool_search/tool_call; openbot.request_api_key and openbot.show_setting are unlisted—search "request api key"/"show setting" and run via openbot.tool_call with qualified name; plain tool_search only loads <mcp_servers> tools.'
             : agent.provider === "muse"

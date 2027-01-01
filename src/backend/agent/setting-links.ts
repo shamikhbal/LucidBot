@@ -1116,7 +1116,7 @@ function asksAboutNextMessage(query: readonly string[]): boolean {
 const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Add a server",
-    place: `On a computer: the server button at the bottom of the narrow bar on the left, below Settings (Open server menu for <server name>) > Add a server, or Add remote server when no plans show. In the Server rail layout, use the + button at the bottom of the server list instead; with plans, it opens Add a server directly. Add a server opens Run LucidBot 24/7 on an external server, with hosted server plans. In it, Other options > New server on another computer gives one install command for a Linux computer or VPS that the user owns (Ubuntu 24.04 or 26.04). When no plans show, New server on another computer is in that menu itself. New server on another computer is only in the desktop app, not in the browser at ${WEB_APP_ADDRESS}. On the phone app: Servers > Add a server, for a hosted server.`,
+    place: `On a computer: the server button at the bottom of the narrow bar on the left, below Settings (Open server menu for <server name>)${SUBSCRIPTIONS_ON ? " > Add a server, or Add remote server when no plans show" : " > New server on another computer, or Add remote server"}. In the Server rail layout, use the + button at the bottom of the server list instead${SUBSCRIPTIONS_ON ? "; with plans, it opens Add a server directly. Add a server opens Run LucidBot 24/7 on an external server, with hosted server plans. In it, Other options > New server on another computer" : ". New server on another computer"} gives one install command for a Linux computer or VPS that the user owns (Ubuntu 24.04 or 26.04). ${SUBSCRIPTIONS_ON ? "When no plans show, New server on another computer is in that menu itself. " : ""}New server on another computer is only in the desktop app, not in the browser at ${WEB_APP_ADDRESS}. ${SUBSCRIPTIONS_ON ? " On the phone app: Servers > Add a server, for a hosted server." : ""}`,
     about:
       "A server that runs 24/7 on another computer, so that agents, routines and chat apps such as WhatsApp keep working while this computer is off. The user runs the install command as root on that computer, then opens the new server and connects a provider and apps there. When the user gives the SSH address, create_server_install_command makes the same command for you to run over SSH. Never run it, or `openbot logout`, on the computer that you run on: it is already connected.",
     words:
@@ -1378,8 +1378,7 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
     title: "Google apps",
     section: GOOGLE_APPS_SECTION,
     place: `On a computer: ${SERVER_SETTINGS} > Google apps. On the phone app: the server's Server settings > Google apps.`,
-    about:
-      "Only the owner or an admin, and only on a server with LucidBot 0.88.0 or newer; a member asks the owner. The calls that agents make to Gmail, Google Calendar and Google Drive this month. Each server gets free calls each month; after them, calls use the server's LucidBot credits. When the server has no credits or reaches its monthly credit limit, these calls stop. Here the owner or admin changes the monthly credit limit, moves personal credits (phone) or buys credits (computer).",
+    about: `Only the owner or an admin, and only on a server with LucidBot 0.88.0 or newer; a member asks the owner. The calls that agents make to Gmail, Google Calendar and Google Drive this month. Each server gets free calls each month; after them, ${CREDITS_ON ? "calls use the server's LucidBot credits. When the server has no credits or reaches its monthly credit limit, these calls stop. Here the owner or admin changes the monthly credit limit, moves personal credits (phone) or buys credits (computer)." : "these calls stop until the next month."}`,
     words: ["buy balance", ...GOOGLE_APP_WORDS, ...GOOGLE_APP_USE_WORDS].join(" "),
     matchesQuery: asksAboutGoogleAppUse,
     shownBesideOthers: true,
@@ -1552,9 +1551,8 @@ const SERVER_PLACES: readonly ServerPlaceEntry[] = [
   {
     title: "Server agent defaults",
     section: AGENT_DEFAULTS_SECTION,
-    place: `On a computer: ${SERVER_SETTINGS} > Agent defaults (Models > Model and effort, Threads and timezone > Agents on this server, Credits, Speech recognition, Google Meet, Defaults, Git commits, Agent voices). On the phone app: Server settings > Agents.`,
-    about:
-      "Only the owner or an admin. Set server-wide defaults and Set all for Local scripts (Off/View only/Full + hourly request limit), Agent starts new chats, Show the plan before long tasks (with auto-start delay), Steer agents while they work, Credit LucidBot in git commits (co-author), Agents on this server limit, Credits spending approval (allow credits, spend threshold, ask when needed), remote server Speech recognition and Google Meet STT models, and on computer bulk Model and effort and Agent voices.",
+    place: `On a computer: ${SERVER_SETTINGS} > Agent defaults (Models > Model and effort, Threads and timezone > Agents on this server, ${CREDITS_ON ? "Credits, " : ""}Speech recognition, Google Meet, Defaults, Git commits, Agent voices). On the phone app: Server settings > Agents.`,
+    about: `Only the owner or an admin. Set server-wide defaults and Set all for Local scripts (Off/View only/Full + hourly request limit), Agent starts new chats, Show the plan before long tasks (with auto-start delay), Steer agents while they work, Credit LucidBot in git commits (co-author), Agents on this server limit, ${CREDITS_ON ? "Credits spending approval (allow credits, spend threshold, ask when needed), " : ""}remote server Speech recognition and Google Meet STT models, and on computer bulk Model and effort and Agent voices.`,
     words:
       "defaults agent limit max agents co author authored coauthor git commits credits approval threshold spend plan auto start steer local scripts hourly rate bulk models voices",
     matchesQuery: (query) =>

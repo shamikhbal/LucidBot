@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { codexPictureAccessNote } from "./agent/developer-instructions";
-import { searchSettingLinks } from "./agent/setting-links";
+import { searchServerPlaces, searchSettingLinks } from "./agent/setting-links";
 import { BROWSER_TOOL_DEFINITIONS } from "./browser-tools";
 import { OPENBOT_TOOL_DEFINITIONS } from "./openbot-tools";
 
@@ -24,3 +24,13 @@ it("offers no credits for a picture", () => {
   expect(note).toContain("paid ChatGPT plan");
   expect(note).not.toMatch(/credits|generate_image/u);
 });
+
+it.each(["add a server", "google apps calls limit", "agent defaults credits approval"])(
+  "offers no paid option in the server place for %s",
+  (query) => {
+    const places = searchServerPlaces(query).filter(({ title }) => title !== "Sites");
+    expect(places).not.toEqual([]);
+    for (const { place, about } of places)
+      expect(`${place} ${about}`).not.toMatch(/credits|hosted server|no plans show|with plans/u);
+  },
+);

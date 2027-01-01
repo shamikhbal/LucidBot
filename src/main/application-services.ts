@@ -5646,7 +5646,7 @@ export async function createApplicationServices({
       centralAuth.handOverRemoteHostKey(hostId, handover).pipe(toRemoteWorkflowError),
     onKeyRotated: () => remoteServers?.requestDirectoryRefresh(),
     requireReplaceableServer: () => {
-      if (nearWallet.connectedToServer()) throw new Error(sourceText("error.team.newServerHasWallet"));
+      if (CREDITS_ON && nearWallet.connectedToServer()) throw new Error(sourceText("error.team.newServerHasWallet"));
     },
     onServerReplaced: () => {
       signalIngress.reconnect();
