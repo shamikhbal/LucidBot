@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash, randomBytes, X509Certificate } from "node:crypto";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -11,11 +11,7 @@ const logger = createOpenBotLogger("dist-mac-own");
 
 const BUILDS_PER_PATCH = 1000;
 
-/**
- * Gives each own build a version that is newer than the one before it, also when two builds have the
- * same upstream version. Build 2 of 0.98.1 is 0.98.1002, and build 1 of 0.98.2 is 0.98.2001.
- */
-export function ownBuildVersion(upstreamVersion: string, buildNumber: string | undefined): string {
+function ownBuildVersion(upstreamVersion: string, buildNumber: string | undefined): string {
   const match = /^(\d+)\.(\d+)\.(\d+)$/u.exec(upstreamVersion);
   if (!match) throw new Error(`The upstream version ${upstreamVersion} must have three numbers.`);
   if (!buildNumber || !/^[1-9]\d{0,2}$/u.test(buildNumber)) {
@@ -56,13 +52,13 @@ async function main(): Promise<void> {
     JSON.stringify({
       extends: resolve("electron-builder.yml"),
       extraMetadata: { version },
-      // The feed answers one range for each request.
       publish: { provider: "generic", url: `${accountOrigin}/_openbot/updates`, useMultipleRangeRequest: false },
       mac: { identity: "-", sign: "./scripts/mac-own-signature.ts", notarize: false },
     }),
   );
   await rm("dist", { recursive: true, force: true });
 
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.on(signal, () => {});
   const keychainDirectory = await mkdtemp(join(tmpdir(), "lucidbot-keychain-"));
   const keychain = join(keychainDirectory, "signing.keychain-db");
   const password = randomBytes(24).toString("hex");
@@ -78,13 +74,15 @@ async function main(): Promise<void> {
       LUCIDBOT_MAC_IDENTITY: identity,
     });
   } finally {
-    security("delete-keychain", keychain);
+    spawnSync("/usr/bin/security", ["delete-keychain", keychain], { stdio: "ignore" });
     await rm(keychainDirectory, { recursive: true, force: true });
   }
 
+  const app = resolve("dist", process.arch === "arm64" ? "mac-arm64" : "mac", "LucidBot.app");
+  run("/usr/bin/codesign", ["--verify", "--deep", "--strict", "-R", `=certificate leaf = H"${identity}"`, app]);
   run("bun", ["run", "verify:package"], { LUCIDBOT_PACKAGE_VERSION: version });
   run("bun", ["run", "verify:update-artifacts", "macos"]);
-  logger.info(`Built LucidBot ${version}. Copy the files of dist to the updates directory, latest-mac.yml last.`);
+  logger.info(`Built LucidBot ${version}. Copy dist/LucidBot-* to the updates directory, then dist/latest-mac.yml.`);
 }
 
 function run(command: string, args: readonly string[], environment: Record<string, string> = {}): void {
@@ -92,7 +90,11 @@ function run(command: string, args: readonly string[], environment: Record<strin
 }
 
 function security(...args: readonly string[]): void {
-  execFileSync("/usr/bin/security", args, { stdio: ["ignore", "ignore", "pipe"] });
+  const { status, stderr } = spawnSync("/usr/bin/security", args, {
+    encoding: "utf8",
+    stdio: ["ignore", "ignore", "pipe"],
+  });
+  if (status !== 0) throw new Error(`security ${args[0]} failed: ${stderr?.trim() ?? ""}`);
 }
 
 if (import.meta.main) await main();
